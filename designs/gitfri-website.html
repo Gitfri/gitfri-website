@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gitfri — website</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:100,200,300,400,500,600,700,800,900&amp;display=swap">
+<style>
+:root {
+  --colors-background: #ffffff;
+  --colors-border: #e5e7eb;
+  --colors-muted: #6b7280;
+  --colors-on-primary: #ffffff;
+  --colors-primary: #4f46e5;
+  --colors-primary-hover: #4338ca;
+  --colors-surface: #f4f4f6;
+  --colors-text: #111827;
+  --fonts-sans: 'Inter', system-ui, sans-serif;
+  --radii-full: 999px;
+  --radii-lg: 16px;
+  --radii-md: 10px;
+  --radii-sm: 6px;
+  --shadows-md: 0 8px 24px rgba(17,24,39,0.08), 0 2px 6px rgba(17,24,39,0.06);
+  --shadows-sm: 0 1px 2px rgba(17,24,39,0.06), 0 1px 3px rgba(17,24,39,0.08);
+  --spacing-2xl: 48px;
+  --spacing-lg: 24px;
+  --spacing-md: 16px;
+  --spacing-sm: 8px;
+  --spacing-xl: 32px;
+  --spacing-xs: 4px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; font-size: 16px; color: #000; }
+button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; text-align: inherit; }
+a { color: inherit; text-decoration: none; }
+.t-body { font-family:var(--fonts-sans); font-size:16px; font-weight:400; line-height:1.5; }
+.t-display { font-family:var(--fonts-sans); font-size:48px; font-weight:700; line-height:1.1; letter-spacing:-0.02em; }
+.t-h1 { font-family:var(--fonts-sans); font-size:32px; font-weight:700; line-height:1.2; letter-spacing:-0.01em; }
+.t-h2 { font-family:var(--fonts-sans); font-size:24px; font-weight:600; line-height:1.3; }
+.t-label { font-family:var(--fonts-sans); font-size:14px; font-weight:600; line-height:1.2; }
+.t-small { font-family:var(--fonts-sans); font-size:14px; font-weight:400; line-height:1.45; }
+</style>
+</head>
+<body>
+  <div style="position:relative;width:1440px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:24px;padding:0px 0px 0px 0px;background:#f3f3f5;overflow:hidden;">
+    <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:14px 28px;background:rgba(245,245,247,0.85);border-bottom:1px solid #e3e3e8;">
+      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;">
+        <p style="position:relative;flex-shrink:0;font-size:15px;font-weight:700;color:#111111;white-space:pre;">gitfri</p>
+        <p style="position:relative;flex-shrink:0;font-size:14px;color:#555;white-space:pre;">features</p>
+        <p style="position:relative;flex-shrink:0;font-size:14px;color:#555;white-space:pre;">pricing</p>
+        <p style="position:relative;flex-shrink:0;font-size:14px;color:#555;white-space:pre;">changelog</p>
+        <p style="position:relative;flex-shrink:0;font-size:14px;color:#555;white-space:pre;">docs</p>
+      </div>
+      <div style="position:relative;width:32px;height:32px;flex-shrink:0;background:linear-gradient(180deg, #b8eaff 0%, #0058cc 66%);border-radius:8.16px;overflow:hidden;">
+        <p style="position:absolute;left:7.34px;top:0px;font-size:22.46px;font-weight:500;color:#ffffff;white-space:pre;">/&gt;</p>
+        <img src="assets/f0ee13dc908287af34247154087c4a7a2525f594515bbe5b550abae02f263c47.png" alt="image" style="position:absolute;left:-1.22px;top:18.62px;width:51.51px;height:28.95px;transform:rotate(-40deg);display:block;object-fit:cover;">
+        <img src="assets/f0ee13dc908287af34247154087c4a7a2525f594515bbe5b550abae02f263c47.png" alt="image" style="position:absolute;left:-3.26px;top:-15.9px;width:32.35px;height:18.21px;transform:rotate(-40deg);display:block;object-fit:cover;">
+        <img src="assets/f0ee13dc908287af34247154087c4a7a2525f594515bbe5b550abae02f263c47.png" alt="image" style="position:absolute;left:-12.1px;top:22.02px;width:29.63px;height:16.72px;opacity:0.8;display:block;object-fit:cover;">
+      </div>
+      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;">
+        <p style="position:relative;flex-shrink:0;font-size:14px;color:#555;white-space:pre;">◐</p>
+        <p style="position:relative;flex-shrink:0;font-size:13px;color:#555;white-space:pre;">◉</p>
+        <p style="position:relative;flex-shrink:0;font-size:11px;color:#555;white-space:pre;">▮▮▯</p>
+        <p style="position:relative;flex-shrink:0;font-size:13px;color:#555;white-space:pre;">8:20 PM</p>
+        <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:600;color:#2f7bff;white-space:pre;">get gitfri</p>
+      </div>
+    </div>
+    <div style="position:relative;align-self:stretch;height:720px;flex-shrink:0;">
+      <div style="position:absolute;left:70px;top:80px;width:230px;height:160px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+        <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#f2f2f5;border-bottom:1px solid #d4d4d9;">
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+          </div>
+          <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">button.tsx</p>
+          <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+        </div>
+        <div style="position:relative;align-self:stretch;flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;padding:14px;background:#17171c;">
+          <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:10px;color:#7ab8ff;white-space:pre;">&lt;Button size=&quot;lg&quot;&gt;</p>
+          <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:10px;color:#d4d4d8;white-space:pre;">  get gitfri</p>
+          <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:10px;color:#7ab8ff;white-space:pre;">&lt;/Button&gt;</p>
+          <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:10px;color:#6bd08a;white-space:pre;">// synced to canvas ✓</p>
+        </div>
+      </div>
+      <div style="position:absolute;left:1090px;top:70px;width:250px;height:170px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+        <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#f2f2f5;border-bottom:1px solid #d4d4d9;">
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+          </div>
+          <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">pricing — canvas</p>
+          <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+        </div>
+        <div style="position:relative;align-self:stretch;flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;background:#f7f7f9;">
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;">
+            <div style="position:relative;width:60px;height:70px;flex-shrink:0;background:#ffffff;border:1px solid #d4d4d9;border-radius:6px;"></div>
+            <div style="position:relative;width:60px;height:80px;flex-shrink:0;background:#e8f1ff;border:1.5px solid #2f7bff;border-radius:6px;"></div>
+            <div style="position:relative;width:60px;height:70px;flex-shrink:0;background:#ffffff;border:1px solid #d4d4d9;border-radius:6px;"></div>
+          </div>
+          <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:500;color:#86868b;white-space:pre;">3 frames · edited just now</p>
+        </div>
+      </div>
+      <div style="position:absolute;left:40px;top:420px;width:220px;height:150px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+        <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#f2f2f5;border-bottom:1px solid #d4d4d9;">
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+          </div>
+          <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">history</p>
+          <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+        </div>
+        <div style="position:relative;align-self:stretch;flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;padding:14px;">
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;">
+            <div style="position:relative;width:8px;height:8px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+            <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#111111;white-space:pre;">pricing cards → pro</p>
+          </div>
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;">
+            <div style="position:relative;width:8px;height:8px;flex-shrink:0;background:#2f7bff;border-radius:50%;"></div>
+            <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#111111;white-space:pre;">mobile frame added</p>
+          </div>
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;">
+            <div style="position:relative;width:8px;height:8px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+            <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#111111;white-space:pre;">hero title 155 → 88</p>
+          </div>
+          <p style="position:relative;flex-shrink:0;font-size:10px;color:#86868b;white-space:pre;">main · 3 commits ahead</p>
+        </div>
+      </div>
+      <div style="position:absolute;left:1160px;top:400px;width:200px;height:210px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+        <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#f2f2f5;border-bottom:1px solid #d4d4d9;">
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+          </div>
+          <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">live</p>
+          <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+        </div>
+        <div style="position:relative;align-self:stretch;flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;background:#f7f7f9;">
+          <div style="position:relative;width:150px;height:18px;flex-shrink:0;background:#e9e9ee;border-radius:4px;"></div>
+          <div style="position:relative;width:110px;height:10px;flex-shrink:0;background:#e9e9ee;border-radius:4px;"></div>
+          <div style="position:relative;width:150px;height:60px;flex-shrink:0;background:#dbe9ff;border-radius:8px;"></div>
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:2px;">
+            <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:700;color:#ff4fa3;white-space:pre;">➤</p>
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:2px 6px;background:#ff4fa3;border-radius:6px;">
+              <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:600;color:#fff;white-space:pre;">maya</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="position:absolute;left:330px;top:110px;font-family:monospace;font-size:18px;font-weight:500;color:#333;white-space:pre;">^ ω ^</p>
+      <p style="position:absolute;left:880px;top:60px;font-family:monospace;font-size:16px;font-weight:500;color:#333;white-space:pre;">¯\_(ツ)_/¯</p>
+      <p style="position:absolute;left:1040px;top:300px;font-family:monospace;font-size:16px;font-weight:500;color:#333;white-space:pre;">{ ^-^ }</p>
+      <p style="position:absolute;left:300px;top:520px;font-family:monospace;font-size:15px;font-weight:500;color:#333;white-space:pre;">(¬_¬)</p>
+      <div style="position:absolute;left:980px;top:120px;width:118px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;border:2px solid #e5322d;border-radius:8px;box-shadow:0 6px 14px rgba(0,0,0,0.12);overflow:hidden;">
+        <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0px;padding:4px 0px;background:#e5322d;">
+          <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:700;color:#ffffff;white-space:pre;">Hello</p>
+          <p style="position:relative;flex-shrink:0;font-size:8px;font-weight:500;color:#ffffff;white-space:pre;">my name is</p>
+        </div>
+        <div style="position:relative;align-self:stretch;height:40px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#ffffff;">
+          <p style="position:relative;flex-shrink:0;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#111111;white-space:pre;">gitfri</p>
+        </div>
+        <div style="position:relative;align-self:stretch;height:8px;flex-shrink:0;background:#e5322d;"></div>
+      </div>
+      <div style="position:absolute;left:190px;top:240px;width:118px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;border:2px solid #e5322d;border-radius:8px;box-shadow:0 6px 14px rgba(0,0,0,0.12);overflow:hidden;">
+        <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0px;padding:4px 0px;background:#e5322d;">
+          <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:700;color:#ffffff;white-space:pre;">Hello</p>
+          <p style="position:relative;flex-shrink:0;font-size:8px;font-weight:500;color:#ffffff;white-space:pre;">my name is</p>
+        </div>
+        <div style="position:relative;align-self:stretch;height:40px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#ffffff;">
+          <p style="position:relative;flex-shrink:0;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#111111;white-space:pre;">you</p>
+        </div>
+        <div style="position:relative;align-self:stretch;height:8px;flex-shrink:0;background:#e5322d;"></div>
+      </div>
+      <div style="position:absolute;left:450px;top:130px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
+        <div style="position:relative;width:20px;height:7px;flex-shrink:0;background:#5aa9f5;border-radius:2px;"></div>
+        <div style="position:relative;width:46px;height:34px;flex-shrink:0;background:linear-gradient(180deg,#8cc8ff,#5aa9f5);border-radius:4px;"></div>
+      </div>
+      <div style="position:absolute;left:1010px;top:470px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
+        <div style="position:relative;width:18px;height:6px;flex-shrink:0;background:#5aa9f5;border-radius:2px;"></div>
+        <div style="position:relative;width:41px;height:30px;flex-shrink:0;background:linear-gradient(180deg,#8cc8ff,#5aa9f5);border-radius:4px;"></div>
+      </div>
+      <div style="position:absolute;left:260px;top:640px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
+        <div style="position:relative;width:16px;height:5px;flex-shrink:0;background:#5aa9f5;border-radius:2px;"></div>
+        <div style="position:relative;width:36px;height:27px;flex-shrink:0;background:linear-gradient(180deg,#8cc8ff,#5aa9f5);border-radius:4px;"></div>
+      </div>
+      <div style="position:absolute;left:1220px;top:650px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
+        <div style="position:relative;width:16px;height:5px;flex-shrink:0;background:#5aa9f5;border-radius:2px;"></div>
+        <div style="position:relative;width:36px;height:27px;flex-shrink:0;background:linear-gradient(180deg,#8cc8ff,#5aa9f5);border-radius:4px;"></div>
+      </div>
+      <div style="position:absolute;left:340px;top:210px;width:760px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:26px;">
+        <p style="position:relative;flex-shrink:0;font-size:128px;font-weight:700;line-height:1;letter-spacing:-0.045em;color:#111111;text-align:center;white-space:pre;">gitfri</p>
+        <p style="position:relative;flex-shrink:0;font-size:22px;color:#3e3d3d;text-align:center;white-space:pre;">your code and your design, finally in the same room</p>
+        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:14px;">
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;">
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:10px 18px;background:linear-gradient(180deg, #ffffff 14%, #ffffff 32%, #2997ff 100%);border:1px solid #001657;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2064%2064%22%20preserveAspectRatio%3D%22none%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Cg%20id%3D%22Mac%22%3E%3Cpath%20d%3D%22m31.85%2015.64c.3-6%203.78-10.4%209-11.5a1%201%200%200%201%201.23%201c.17%206.34-4.79%2011.33-9.24%2011.55a1%201%200%200%201%20-.99-1.05zm23.3%2030.14a2.46%202.46%200%200%200%20-.07-.29%201.08%201.08%200%200%200%20-.1-.27%202.15%202.15%200%200%200%20-.14-.26%201.3%201.3%200%200%200%20-.18-.23%201.89%201.89%200%200%200%20-.2-.2l-.16-.12a12%2012%200%200%201%20-4.63-9.16%209.89%209.89%200%200%201%203.72-8.39l.19-.18.13-.15a1.25%201.25%200%200%200%20.09-.12%201.85%201.85%200%200%200%20.2-.41c0-.06%200-.12.07-.19s0-.2%200-.3a2.11%202.11%200%200%200%200-.25%201.64%201.64%200%200%200%200-.38%201.05%201.05%200%200%200%20-.06-.24%201.19%201.19%200%200%200%20-.08-.2%202.12%202.12%200%200%200%20-.11-.21%201.07%201.07%200%200%200%20-.15-.22%2010.67%2010.67%200%200%200%20-4.84-4.38c-5.26-2.22-9.18-1.1-12.33-.2a14.32%2014.32%200%200%201%20-3.66.73h-.1a13.93%2013.93%200%200%201%20-3.55-.73c-3.15-.9-7.08-2-12.33.21-2.84%201.19-5.1%203.9-6.52%207.83-2.36%206.48-1.94%2015%201%2020.76.41.79.82%201.69%201.25%202.64%201.76%203.9%203.95%208.76%208.5%2010.47a10.17%2010.17%200%200%200%203.58.67%2014.76%2014.76%200%200%200%205.33-1.17%209.2%209.2%200%200%201%202.88-.77%209.2%209.2%200%200%201%202.88.77%2014.76%2014.76%200%200%200%205.24%201.21%2010.17%2010.17%200%200%200%203.58-.67c4.56-1.71%206.75-6.57%208.51-10.48.43-.94.83-1.84%201.25-2.65.21-.43.41-.86.6-1.31l.07-.18a1.29%201.29%200%200%200%20.08-.28.07.07%200%200%200%200%200%201.5%201.5%200%200%200%200-.37%202.64%202.64%200%200%200%20.06-.33z%22%20fill%3D%22%23222%22%3E%3C%2Fpath%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:24px;height:24px;flex-shrink:0;display:block;object-fit:fill;">
+              <p style="position:relative;flex-shrink:0;font-size:16px;font-weight:500;color:#111111;white-space:pre;"> download for mac</p>
+            </div>
+            <p style="position:relative;flex-shrink:0;font-size:11px;color:#86868b;white-space:pre;">free to try. macOS 14 or higher</p>
+          </div>
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;">
+            <div style="position:relative;height:46px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:10px 18px;background:linear-gradient(180deg, #ffffff 52%, #c4c4c8 100%);border:1px solid #000000;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20version%3D%221.1%22%20id%3D%22Layer_1%22%20x%3D%220px%22%20y%3D%220px%22%20viewBox%3D%220%200%20291.346%20291.346%22%20style%3D%22enable-background%3Anew%200%200%20291.346%20291.346%3B%22%20preserveAspectRatio%3D%22none%22%20width%3D%22291.346%22%20height%3D%22291.346%22%3E%0A%3Cg%3E%0A%09%3Cpath%20style%3D%22fill%3A%2326A6D1%3B%22%20d%3D%22M117.547%2C266.156L0%2C249.141v-94.296h117.547V266.156z%22%3E%3C%2Fpath%3E%0A%09%3Cpath%20style%3D%22fill%3A%233DB39E%3B%22%20d%3D%22M291.346%2C136.51H136.31l0.055-114.06L291.346%2C0.009V136.51z%22%3E%3C%2Fpath%3E%0A%09%3Cpath%20style%3D%22fill%3A%23F4B459%3B%22%20d%3D%22M291.346%2C291.337l-155.091-22.459l0.182-114.015h154.909V291.337z%22%3E%3C%2Fpath%3E%0A%09%3Cpath%20style%3D%22fill%3A%23E2574C%3B%22%20d%3D%22M117.547%2C136.51H0V42.205l117.547-17.024V136.51z%22%3E%3C%2Fpath%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:21px;height:21px;flex-shrink:0;display:block;object-fit:fill;">
+              <p style="position:relative;flex-shrink:0;font-size:16px;font-weight:500;color:#111111;white-space:pre;"> download for windows</p>
+            </div>
+            <p style="position:relative;flex-shrink:0;font-size:11px;color:#86868b;white-space:pre;">free to try. windows 10 or higher</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding:0px 0px 40px 0px;">
+      <div style="position:relative;width:1120px;height:560px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+        <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#f2f2f5;border-bottom:1px solid #d4d4d9;">
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+          </div>
+          <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">gitfri — pricing.tsx ⇄ canvas</p>
+          <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+        </div>
+        <div style="position:relative;align-self:stretch;flex:1 1 0;min-height:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;">
+          <div style="position:relative;width:470px;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;padding:24px;background:#17171c;">
+            <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:13px;color:#7ab8ff;white-space:pre;">export function Pricing() {</p>
+            <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:13px;color:#d4d4d8;white-space:pre;">  return (</p>
+            <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:13px;color:#7ab8ff;white-space:pre;">    &lt;Cards layout=&quot;row&quot;&gt;</p>
+            <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:13px;color:#7ab8ff;white-space:pre;">      &lt;Plan name=&quot;free&quot; price={0} /&gt;</p>
+            <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:13px;color:#7ab8ff;white-space:pre;">      &lt;Plan name=&quot;pro&quot; price={12} popular /&gt;</p>
+            <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:13px;color:#7ab8ff;white-space:pre;">      &lt;Plan name=&quot;team&quot; price={24} /&gt;</p>
+            <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:13px;color:#7ab8ff;white-space:pre;">    &lt;/Cards&gt;</p>
+            <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:13px;color:#d4d4d8;white-space:pre;">  )</p>
+            <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:13px;color:#d4d4d8;white-space:pre;">}</p>
+            <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:13px;color:#d4d4d8;white-space:pre;"> </p>
+            <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:13px;color:#6bd08a;white-space:pre;">// ↔ live in canvas · last sync 2s ago</p>
+          </div>
+          <div style="position:relative;flex:1 1 0;min-width:0;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f4f5f8;">
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;">
+              <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:600;color:#2f7bff;white-space:pre;">Frame — Pricing</p>
+            </div>
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:18px;background:rgba(47,123,255,0.04);border:1px solid #2f7bff;">
+              <div style="position:relative;width:150px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:18px 14px;background:#ffffff;border:1px solid #d4d4d9;border-radius:10px;box-shadow:var(--shadows-sm);">
+                <p style="position:relative;flex-shrink:0;font-size:13px;font-weight:600;color:#111111;white-space:pre;">free</p>
+                <p style="position:relative;flex-shrink:0;font-size:28px;font-weight:700;color:#111111;white-space:pre;">$0</p>
+                <div style="position:relative;width:80px;height:22px;flex-shrink:0;background:#eeeeef;border:1px solid #d4d4d9;border-radius:999px;"></div>
+                <div style="position:relative;width:110px;height:6px;flex-shrink:0;background:#e6e6ea;border-radius:3px;"></div>
+                <div style="position:relative;width:90px;height:6px;flex-shrink:0;background:#e6e6ea;border-radius:3px;"></div>
+                <div style="position:relative;width:100px;height:6px;flex-shrink:0;background:#e6e6ea;border-radius:3px;"></div>
+              </div>
+              <div style="position:relative;width:150px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:18px 14px;background:#ffffff;border:2px solid #2f7bff;border-radius:10px;box-shadow:var(--shadows-sm);">
+                <p style="position:relative;flex-shrink:0;font-size:13px;font-weight:600;color:#111111;white-space:pre;">pro</p>
+                <p style="position:relative;flex-shrink:0;font-size:28px;font-weight:700;color:#111111;white-space:pre;">$12</p>
+                <div style="position:relative;width:80px;height:22px;flex-shrink:0;background:linear-gradient(180deg,#fff 30%,#2997ff);border:1px solid #001657;border-radius:999px;"></div>
+                <div style="position:relative;width:110px;height:6px;flex-shrink:0;background:#e6e6ea;border-radius:3px;"></div>
+                <div style="position:relative;width:90px;height:6px;flex-shrink:0;background:#e6e6ea;border-radius:3px;"></div>
+                <div style="position:relative;width:100px;height:6px;flex-shrink:0;background:#e6e6ea;border-radius:3px;"></div>
+              </div>
+              <div style="position:relative;width:150px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:18px 14px;background:#ffffff;border:1px solid #d4d4d9;border-radius:10px;box-shadow:var(--shadows-sm);">
+                <p style="position:relative;flex-shrink:0;font-size:13px;font-weight:600;color:#111111;white-space:pre;">team</p>
+                <p style="position:relative;flex-shrink:0;font-size:28px;font-weight:700;color:#111111;white-space:pre;">$24</p>
+                <div style="position:relative;width:80px;height:22px;flex-shrink:0;background:#eeeeef;border:1px solid #d4d4d9;border-radius:999px;"></div>
+                <div style="position:relative;width:110px;height:6px;flex-shrink:0;background:#e6e6ea;border-radius:3px;"></div>
+                <div style="position:relative;width:90px;height:6px;flex-shrink:0;background:#e6e6ea;border-radius:3px;"></div>
+                <div style="position:relative;width:100px;height:6px;flex-shrink:0;background:#e6e6ea;border-radius:3px;"></div>
+              </div>
+            </div>
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:4px;">
+              <p style="position:relative;flex-shrink:0;font-size:18px;font-weight:700;color:#ff4fa3;white-space:pre;">➤</p>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:3px 8px;background:#ff4fa3;border-radius:6px;">
+                <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:600;color:#fff;white-space:pre;">maya is moving “pro”</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:10px 18px;background:rgba(17,17,17,0.72);border-radius:999px;">
+        <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:600;color:#ffffff;white-space:pre;">▶  watch the demo</p>
+      </div>
+    </div>
+    <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:60px;padding:60px 0px 60px 0px;">
+      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:90px;padding:40px 0px;">
+        <div style="position:relative;width:340px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:36px;">
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;">
+            <div style="position:relative;width:4px;height:4px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:8px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:6px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:12px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:18px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:10px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:22px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:14px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:8px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:16px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:6px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:10px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:4px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+          </div>
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:10px 18px;background:linear-gradient(180deg, #e9f2ff 0%, #b9d6ff 100%);border:1.5px solid #2f7bff;border-radius:18px;box-shadow:0 6px 18px rgba(47,123,255,0.25);">
+            <p style="position:relative;flex-shrink:0;font-size:18px;font-weight:500;color:#111111;white-space:pre;">gitfri, make the hero bigger|</p>
+          </div>
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;">
+            <p style="position:relative;flex-shrink:0;font-size:22px;font-weight:600;letter-spacing:-0.01em;color:#111111;white-space:pre;">design right on your code</p>
+            <p style="position:relative;align-self:stretch;flex-shrink:0;font-size:15px;line-height:1.5;color:#55555a;white-space:pre-wrap;overflow-wrap:break-word;">every frame on the canvas is a real file in your repo. drag, resize and restyle, and gitfri writes the change back to code.</p>
+          </div>
+        </div>
+        <div style="position:relative;width:640px;height:400px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+          <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#f2f2f5;border-bottom:1px solid #d4d4d9;">
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+            </div>
+            <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">same file, two views</p>
+            <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+          </div>
+          <div style="position:relative;align-self:stretch;flex:1 1 0;min-height:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;">
+            <div style="position:relative;width:240px;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:14px;background:#ffffff;">
+              <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:600;color:#86868b;white-space:pre;">hero.tsx</p>
+              <div style="position:relative;align-self:stretch;flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;padding:14px;background:#17171c;border-radius:6px;">
+                <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:12px;color:#7ab8ff;white-space:pre;">&lt;h1 size={88}&gt;</p>
+                <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:12px;color:#d4d4d8;white-space:pre;">  gitfri</p>
+                <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:12px;color:#7ab8ff;white-space:pre;">&lt;/h1&gt;</p>
+              </div>
+            </div>
+            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0px 8px;">
+              <p style="position:relative;flex-shrink:0;font-size:26px;font-weight:600;color:#2f7bff;white-space:pre;">⇄</p>
+            </div>
+            <div style="position:relative;flex:1 1 0;min-width:0;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f4f5f8;">
+              <p style="position:relative;flex-shrink:0;font-size:64px;font-weight:700;letter-spacing:-0.04em;color:#111111;white-space:pre;">gitfri</p>
+              <div style="position:relative;width:160px;height:10px;flex-shrink:0;background:#e6e6ea;border-radius:5px;"></div>
+              <div style="position:relative;width:120px;height:30px;flex-shrink:0;background:linear-gradient(180deg,#fff 30%,#2997ff);border:1px solid #001657;border-radius:999px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:90px;padding:40px 0px;">
+        <div style="position:relative;width:640px;height:400px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+          <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#f2f2f5;border-bottom:1px solid #d4d4d9;">
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+            </div>
+            <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">history — main</p>
+            <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+          </div>
+          <div style="position:relative;align-self:stretch;flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;padding:20px;background:#f7f7f9;">
+            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:12px 16px;background:#ffffff;border:1px solid #ececf0;border-radius:8px;">
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+              <div style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;">
+                <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:500;color:#111111;white-space:pre;">design: pro card is now popular</p>
+                <p style="position:relative;flex-shrink:0;font-size:12px;color:#86868b;white-space:pre;">you · just now</p>
+              </div>
+              <p style="position:relative;flex-shrink:0;font-size:12px;font-weight:600;color:#2f7bff;white-space:pre;">view diff</p>
+            </div>
+            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:12px 16px;background:#ffffff;border:1px solid #ececf0;border-radius:8px;">
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#2f7bff;border-radius:50%;"></div>
+              <div style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;">
+                <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:500;color:#111111;white-space:pre;">design: mobile frame 390px</p>
+                <p style="position:relative;flex-shrink:0;font-size:12px;color:#86868b;white-space:pre;">maya · 4m</p>
+              </div>
+              <p style="position:relative;flex-shrink:0;font-size:12px;font-weight:600;color:#2f7bff;white-space:pre;">view diff</p>
+            </div>
+            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:12px 16px;background:#ffffff;border:1px solid #ececf0;border-radius:8px;">
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+              <div style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;">
+                <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:500;color:#111111;white-space:pre;">code: Plan accepts `popular`</p>
+                <p style="position:relative;flex-shrink:0;font-size:12px;color:#86868b;white-space:pre;">agent · 9m</p>
+              </div>
+              <p style="position:relative;flex-shrink:0;font-size:12px;font-weight:600;color:#2f7bff;white-space:pre;">view diff</p>
+            </div>
+            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:12px 16px;background:#ffffff;border:1px solid #ececf0;border-radius:8px;">
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+              <div style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;">
+                <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:500;color:#111111;white-space:pre;">revert: footer spacing</p>
+                <p style="position:relative;flex-shrink:0;font-size:12px;color:#86868b;white-space:pre;">leo · 1h</p>
+              </div>
+              <p style="position:relative;flex-shrink:0;font-size:12px;font-weight:600;color:#2f7bff;white-space:pre;">view diff</p>
+            </div>
+          </div>
+        </div>
+        <div style="position:relative;width:340px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:36px;">
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;">
+            <div style="position:relative;width:4px;height:4px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:8px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:6px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:12px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:18px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:10px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:22px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:14px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:8px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:16px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:6px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:10px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:4px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+          </div>
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:10px 18px;background:linear-gradient(180deg, #e9f2ff 0%, #b9d6ff 100%);border:1.5px solid #2f7bff;border-radius:18px;box-shadow:0 6px 18px rgba(47,123,255,0.25);">
+            <p style="position:relative;flex-shrink:0;font-size:18px;font-weight:500;color:#111111;white-space:pre;">gitfri, who changed this?</p>
+          </div>
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;">
+            <p style="position:relative;flex-shrink:0;font-size:22px;font-weight:600;letter-spacing:-0.01em;color:#111111;white-space:pre;">every edit is a commit</p>
+            <p style="position:relative;align-self:stretch;flex-shrink:0;font-size:15px;line-height:1.5;color:#55555a;white-space:pre-wrap;overflow-wrap:break-word;">nothing gets lost. each change on the canvas lands in git history, so you can diff it, review it, or roll it back like any other code.</p>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:90px;padding:40px 0px;">
+        <div style="position:relative;width:340px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:36px;">
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;">
+            <div style="position:relative;width:4px;height:4px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:8px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:6px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:12px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:18px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:10px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:22px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:14px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:8px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:16px;flex-shrink:0;background:#1a1a1a;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:6px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:10px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+            <div style="position:relative;width:4px;height:4px;flex-shrink:0;background:#c7c7cc;border-radius:2px;"></div>
+          </div>
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:10px 18px;background:linear-gradient(180deg, #e9f2ff 0%, #b9d6ff 100%);border:1.5px solid #2f7bff;border-radius:18px;box-shadow:0 6px 18px rgba(47,123,255,0.25);">
+            <p style="position:relative;flex-shrink:0;font-size:18px;font-weight:500;color:#111111;white-space:pre;">gitfri, redo pricing for mobile</p>
+          </div>
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;">
+            <p style="position:relative;flex-shrink:0;font-size:22px;font-weight:600;letter-spacing:-0.01em;color:#111111;white-space:pre;">agents that design with you</p>
+            <p style="position:relative;align-self:stretch;flex-shrink:0;font-size:15px;line-height:1.5;color:#55555a;white-space:pre-wrap;overflow-wrap:break-word;">describe what you want out loud. gitfri's agents edit the canvas live while your team watches, and you keep only what you like.</p>
+          </div>
+        </div>
+        <div style="position:relative;width:640px;height:400px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+          <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#f2f2f5;border-bottom:1px solid #d4d4d9;">
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+            </div>
+            <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">agent</p>
+            <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+          </div>
+          <div style="position:relative;align-self:stretch;flex:1 1 0;min-height:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;">
+            <div style="position:relative;width:300px;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:18px;background:#f7f7f9;">
+              <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;padding:12px 14px;background:#ffffff;border:1px solid #ececf0;border-radius:10px;">
+                <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:600;color:#86868b;white-space:pre;">you</p>
+                <p style="position:relative;align-self:stretch;flex-shrink:0;font-size:14px;font-weight:500;color:#111111;white-space:pre-wrap;overflow-wrap:break-word;">make the pricing section feel more premium</p>
+              </div>
+              <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;padding:12px 14px;background:#eaf2ff;border-radius:10px;">
+                <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:600;color:#2f7bff;white-space:pre;">gitfri agent</p>
+                <p style="position:relative;align-self:stretch;flex-shrink:0;font-size:14px;font-weight:500;color:#111111;white-space:pre-wrap;overflow-wrap:break-word;">bumped type scale, added a sky background, highlighted pro. 6 layers changed.</p>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:8px;">
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:6px 14px;background:linear-gradient(180deg, #ffffff 14%, #ffffff 32%, #2997ff 100%);border:1px solid #001657;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+                  <p style="position:relative;flex-shrink:0;font-size:13px;font-weight:500;color:#111111;white-space:pre;">keep it</p>
+                </div>
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:6px 14px;background:linear-gradient(180deg, #ffffff 52%, #c4c4c8 100%);border:1px solid #000000;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+                  <p style="position:relative;flex-shrink:0;font-size:13px;font-weight:500;color:#111111;white-space:pre;">undo</p>
+                </div>
+              </div>
+            </div>
+            <div style="position:relative;flex:1 1 0;min-width:0;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#ffffff;">
+              <div style="position:relative;width:220px;height:120px;flex-shrink:0;background:linear-gradient(180deg,#5aa0ff,#cfe3ff);border-radius:10px;"></div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:8px;">
+                <div style="position:relative;width:60px;height:80px;flex-shrink:0;background:#f4f5f8;border:1px solid #d4d4d9;border-radius:6px;"></div>
+                <div style="position:relative;width:60px;height:90px;flex-shrink:0;background:#eaf2ff;border:2px solid #2f7bff;border-radius:6px;"></div>
+                <div style="position:relative;width:60px;height:80px;flex-shrink:0;background:#f4f5f8;border:1px solid #d4d4d9;border-radius:6px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative;align-self:stretch;height:520px;flex-shrink:0;">
+      <div style="position:absolute;left:150px;top:60px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;">
+        <div style="position:relative;width:110px;height:26px;flex-shrink:0;background:#f3b6ff;border:1px solid rgba(0,0,0,0.08);border-radius:6px;"></div>
+        <div style="position:relative;width:110px;height:26px;flex-shrink:0;background:#e79bff;border:1px solid rgba(0,0,0,0.08);border-radius:6px;"></div>
+        <div style="position:relative;width:110px;height:26px;flex-shrink:0;background:#d77cff;border:1px solid rgba(0,0,0,0.08);border-radius:6px;"></div>
+        <div style="position:relative;width:110px;height:26px;flex-shrink:0;background:#c45ef7;border:1px solid rgba(0,0,0,0.08);border-radius:6px;"></div>
+        <div style="position:relative;width:110px;height:26px;flex-shrink:0;background:#b84cf0;border:1px solid rgba(0,0,0,0.08);border-radius:6px;"></div>
+      </div>
+      <div style="position:absolute;left:1180px;top:60px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;">
+        <div style="position:relative;width:110px;height:26px;flex-shrink:0;background:#eef0a8;border:1px solid rgba(0,0,0,0.08);border-radius:6px;"></div>
+        <div style="position:relative;width:110px;height:26px;flex-shrink:0;background:#dfe38a;border:1px solid rgba(0,0,0,0.08);border-radius:6px;"></div>
+        <div style="position:relative;width:110px;height:26px;flex-shrink:0;background:#cfd36f;border:1px solid rgba(0,0,0,0.08);border-radius:6px;"></div>
+        <div style="position:relative;width:110px;height:26px;flex-shrink:0;background:#bfc35a;border:1px solid rgba(0,0,0,0.08);border-radius:6px;"></div>
+        <div style="position:relative;width:110px;height:26px;flex-shrink:0;background:#adb24a;border:1px solid rgba(0,0,0,0.08);border-radius:6px;"></div>
+      </div>
+      <div style="position:absolute;left:440px;top:0px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:24px;">
+        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:5px 12px;background:#ffffff;border:1px solid #d4d4d9;border-radius:999px;">
+          <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:600;letter-spacing:0.08em;color:#6e6e73;white-space:pre;">THE DREAM</p>
+        </div>
+        <div style="position:relative;width:560px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+          <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#f5efd9;border-bottom:1px solid #d4d4d9;">
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+            </div>
+            <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">notes</p>
+            <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+          </div>
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;padding:24px 28px;">
+            <p style="position:relative;align-self:stretch;flex-shrink:0;font-size:17px;font-weight:500;line-height:1.55;color:#111111;white-space:pre-wrap;overflow-wrap:break-word;">design tools and code have lived in two different worlds for too long.</p>
+            <p style="position:relative;align-self:stretch;flex-shrink:0;font-size:17px;line-height:1.55;color:#55555a;white-space:pre-wrap;overflow-wrap:break-word;">designers redraw what engineers already built. engineers rebuild what designers already drew. the handoff eats weeks.</p>
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:0px 4px;background:#fff3a8;">
+              <p style="position:relative;flex-shrink:0;font-size:17px;font-weight:600;line-height:1.55;color:#111111;white-space:pre;">we think the canvas should just be the code.</p>
+            </div>
+            <p style="position:relative;align-self:stretch;flex-shrink:0;font-size:17px;line-height:1.55;color:#55555a;white-space:pre-wrap;overflow-wrap:break-word;">gitfri is our first step there. it's early, so try it and tell us what breaks.|</p>
+            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 0px 0px 0px;">
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                <div style="position:relative;width:36px;height:36px;flex-shrink:0;background:linear-gradient(135deg,#8cc8ff,#2f7bff);border-radius:999px;"></div>
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
+                  <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:600;color:#111111;white-space:pre;">the gitfri team</p>
+                  <p style="position:relative;flex-shrink:0;font-size:12px;color:#86868b;white-space:pre;">builders</p>
+                </div>
+              </div>
+              <p style="position:relative;flex-shrink:0;font-size:30px;font-weight:700;letter-spacing:-0.04em;color:#111111;font-style:italic;white-space:pre;">gitfri</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="position:absolute;left:1150px;top:360px;font-family:monospace;font-size:16px;font-weight:500;color:#333;white-space:pre;">( •_•)&gt;⌐■-■</p>
+    </div>
+    <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:36px;padding:40px 0px 80px 0px;border-top:1px solid #e0e0e5;">
+      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:5px 12px;background:#ffffff;border:1px solid #d4d4d9;border-radius:999px;">
+        <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:600;letter-spacing:0.08em;color:#6e6e73;white-space:pre;">FEEDBACK</p>
+      </div>
+      <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;">
+        <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:40px;overflow:hidden;">
+          <p style="position:relative;flex-shrink:0;font-size:64px;font-weight:600;letter-spacing:-0.03em;color:#c9c9ce;white-space:pre;">they ship with it every day</p>
+          <p style="position:relative;flex-shrink:0;font-size:64px;font-weight:600;letter-spacing:-0.03em;color:#111111;white-space:pre;">they ship with it every day</p>
+          <p style="position:relative;flex-shrink:0;font-size:64px;font-weight:600;letter-spacing:-0.03em;color:#c9c9ce;white-space:pre;">they ship with it every day</p>
+        </div>
+        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:10px 18px;background:linear-gradient(90deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#c77dff);border:2px solid #111;border-radius:999px;">
+          <p style="position:relative;flex-shrink:0;font-size:20px;font-weight:800;color:#ffffff;font-style:italic;white-space:pre;">ship it!</p>
+        </div>
+      </div>
+      <div style="position:relative;width:1000px;flex-shrink:0;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));align-items:stretch;gap:18px;">
+        <div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+          <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#dff3e4;border-bottom:1px solid #d4d4d9;">
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+            </div>
+            <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">post</p>
+            <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+          </div>
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:16px;">
+            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;">
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                <div style="position:relative;width:34px;height:34px;flex-shrink:0;background:#e3e3e8;border-radius:999px;"></div>
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;">
+                  <p style="position:relative;flex-shrink:0;font-size:13px;font-weight:600;color:#111111;white-space:pre;">your first fan</p>
+                  <p style="position:relative;flex-shrink:0;font-size:12px;color:#86868b;white-space:pre;">@handle</p>
+                </div>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:2px 10px;border:1px solid #d4d4d9;border-radius:6px;">
+                <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:600;color:#2f7bff;white-space:pre;">+</p>
+              </div>
+            </div>
+            <p style="position:relative;align-self:stretch;flex-shrink:0;font-size:14px;line-height:1.45;color:#55555a;white-space:pre-wrap;overflow-wrap:break-word;">placeholder: drop in a real post from a real gitfri user here</p>
+            <p style="position:relative;flex-shrink:0;font-size:11px;color:#86868b;white-space:pre;">date · time</p>
+          </div>
+        </div>
+        <div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+          <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#dbe7ff;border-bottom:1px solid #d4d4d9;">
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+            </div>
+            <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">post</p>
+            <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+          </div>
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:16px;">
+            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;">
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                <div style="position:relative;width:34px;height:34px;flex-shrink:0;background:#e3e3e8;border-radius:999px;"></div>
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;">
+                  <p style="position:relative;flex-shrink:0;font-size:13px;font-weight:600;color:#111111;white-space:pre;">your first fan</p>
+                  <p style="position:relative;flex-shrink:0;font-size:12px;color:#86868b;white-space:pre;">@handle</p>
+                </div>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:2px 10px;border:1px solid #d4d4d9;border-radius:6px;">
+                <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:600;color:#2f7bff;white-space:pre;">+</p>
+              </div>
+            </div>
+            <p style="position:relative;align-self:stretch;flex-shrink:0;font-size:14px;line-height:1.45;color:#55555a;white-space:pre-wrap;overflow-wrap:break-word;">placeholder: drop in a real post from a real gitfri user here</p>
+            <p style="position:relative;flex-shrink:0;font-size:11px;color:#86868b;white-space:pre;">date · time</p>
+          </div>
+        </div>
+        <div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+          <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#ffe1e1;border-bottom:1px solid #d4d4d9;">
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+            </div>
+            <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">post</p>
+            <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+          </div>
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:16px;">
+            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;">
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                <div style="position:relative;width:34px;height:34px;flex-shrink:0;background:#e3e3e8;border-radius:999px;"></div>
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;">
+                  <p style="position:relative;flex-shrink:0;font-size:13px;font-weight:600;color:#111111;white-space:pre;">your first fan</p>
+                  <p style="position:relative;flex-shrink:0;font-size:12px;color:#86868b;white-space:pre;">@handle</p>
+                </div>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:2px 10px;border:1px solid #d4d4d9;border-radius:6px;">
+                <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:600;color:#2f7bff;white-space:pre;">+</p>
+              </div>
+            </div>
+            <p style="position:relative;align-self:stretch;flex-shrink:0;font-size:14px;line-height:1.45;color:#55555a;white-space:pre-wrap;overflow-wrap:break-word;">placeholder: drop in a real post from a real gitfri user here</p>
+            <p style="position:relative;flex-shrink:0;font-size:11px;color:#86868b;white-space:pre;">date · time</p>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;padding:20px 28px;background:#ffffff;border:1px solid #e3e3e8;border-radius:10px;box-shadow:var(--shadows-md);">
+        <p style="position:relative;flex-shrink:0;font-size:18px;font-weight:500;color:#111111;white-space:pre;">join the first builders using gitfri.</p>
+        <p style="position:relative;flex-shrink:0;font-size:18px;font-weight:600;color:#2f7bff;white-space:pre;">get early access</p>
+      </div>
+    </div>
+    <div style="position:relative;width:1200px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:32px;padding:80px 0px 70px 0px;background:#3d7fd6;border-radius:16px;overflow:hidden;">
+      <img src="assets/4035dce64809e4a4116ded51f0b824a03f11fb7e9e7633c617f5a5c2031e8c58.png" alt="Sky" style="position:absolute;left:0px;top:0px;width:1200px;height:1250px;display:block;object-fit:cover;">
+      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;">
+        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:5px 12px;background:#ffffff;border:1px solid #d4d4d9;border-radius:999px;">
+          <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:600;letter-spacing:0.08em;color:#6e6e73;white-space:pre;">PRICING</p>
+        </div>
+        <p style="position:relative;flex-shrink:0;font-size:56px;font-weight:600;line-height:1.05;letter-spacing:-0.03em;color:#ffffff;text-align:center;white-space:pre;">gitfri, your way</p>
+        <p style="position:relative;flex-shrink:0;font-size:18px;color:#ffffff;text-align:center;white-space:pre;">three simple plans. cancel anytime.</p>
+      </div>
+      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:4px 16px 4px 4px;background:rgba(255,255,255,0.25);border:1px solid rgba(255,255,255,0.6);border-radius:999px;">
+        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;padding:8px 16px;background:#ffffff;border-radius:999px;box-shadow:var(--shadows-sm);">
+          <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:600;color:#111111;white-space:pre;">yearly</p>
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:2px 6px;background:#dff5e3;border-radius:6px;">
+            <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:600;color:#1e8e3e;white-space:pre;">-20%</p>
+          </div>
+        </div>
+        <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:500;color:#ffffff;white-space:pre;">monthly</p>
+      </div>
+      <div style="position:relative;width:1040px;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:22px;">
+        <div style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+          <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#f2f2f5;border-bottom:1px solid #d4d4d9;">
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+            </div>
+            <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">free</p>
+            <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+          </div>
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:linear-gradient(180deg, rgba(255,255,255,0.96) 40%, rgba(240,242,247,0.94) 100%);">
+            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding:22px 16px 22px 16px;">
+              <p style="position:relative;flex-shrink:0;font-size:24px;font-weight:600;color:#111111;white-space:pre;">free</p>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;">
+                <p style="position:relative;flex-shrink:0;font-size:16px;color:#111111;white-space:pre;">see what the fuss is about.</p>
+                <p style="position:relative;flex-shrink:0;font-size:11px;color:#86868b;white-space:pre;">best for trying it out</p>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;">
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;">
+                  <p style="position:relative;flex-shrink:0;font-size:56px;font-weight:600;letter-spacing:-0.03em;color:#111111;white-space:pre;">$0</p>
+                </div>
+                <p style="position:relative;flex-shrink:0;font-size:12px;color:#404040;white-space:pre;">free forever, no card needed</p>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:9px 22px;background:linear-gradient(180deg, #ffffff 52%, #c4c4c8 100%);border:1px solid #000000;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+                <p style="position:relative;flex-shrink:0;font-size:15px;font-weight:500;color:#111111;white-space:pre;">start free</p>
+              </div>
+            </div>
+            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:11px;padding:18px 20px 22px 20px;border-top:1px solid #e4e4e8;">
+              <p style="position:relative;flex-shrink:0;font-size:13px;color:#86868b;white-space:pre;">includes</p>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                  <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                </div>
+                <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">2 projects, 3 collaborators</p>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                  <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                </div>
+                <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">canvas ↔ code sync</p>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                  <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                </div>
+                <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">git history for every edit</p>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                  <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                </div>
+                <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">a few agent edits a day</p>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                  <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                </div>
+                <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">mac + windows apps</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;">
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:4px 12px;background:#2f7bff;border-radius:999px;">
+            <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:600;color:#ffffff;white-space:pre;">popular</p>
+          </div>
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+            <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#cfe0ff;border-bottom:1px solid #d4d4d9;">
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+                <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+                <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+                <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+              </div>
+              <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">pro</p>
+              <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+            </div>
+            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:linear-gradient(180deg, rgba(255,255,255,0.96) 40%, rgba(240,242,247,0.94) 100%);">
+              <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding:22px 16px 22px 16px;">
+                <p style="position:relative;flex-shrink:0;font-size:24px;font-weight:600;color:#111111;white-space:pre;">pro</p>
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;">
+                  <p style="position:relative;flex-shrink:0;font-size:16px;color:#111111;white-space:pre;">design and ship, all day.</p>
+                  <p style="position:relative;flex-shrink:0;font-size:11px;color:#86868b;white-space:pre;">best for solo makers</p>
+                </div>
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;">
+                  <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;">
+                    <p style="position:relative;flex-shrink:0;font-size:56px;font-weight:600;letter-spacing:-0.03em;color:#111111;white-space:pre;">$12</p>
+                    <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:3px 8px;background:#dff5e3;border-radius:6px;">
+                      <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:600;color:#1e8e3e;white-space:pre;">save $3/mo</p>
+                    </div>
+                  </div>
+                  <p style="position:relative;flex-shrink:0;font-size:12px;color:#404040;white-space:pre;">per month, billed yearly</p>
+                </div>
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:9px 22px;background:linear-gradient(180deg, #ffffff 14%, #ffffff 32%, #2997ff 100%);border:1px solid #001657;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+                  <p style="position:relative;flex-shrink:0;font-size:15px;font-weight:500;color:#111111;white-space:pre;">get pro</p>
+                </div>
+              </div>
+              <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:11px;padding:18px 20px 22px 20px;border-top:1px solid #e4e4e8;">
+                <p style="position:relative;flex-shrink:0;font-size:13px;color:#86868b;white-space:pre;">everything in free, plus</p>
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                  <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                    <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                  </div>
+                  <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">unlimited projects</p>
+                </div>
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                  <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                    <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                  </div>
+                  <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">unlimited agent edits</p>
+                </div>
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                  <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                    <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                  </div>
+                  <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">branch previews for designs</p>
+                </div>
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                  <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                    <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                  </div>
+                  <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">export to react + tailwind</p>
+                </div>
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                  <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                    <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                  </div>
+                  <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">priority support</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+          <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#f2f2f5;border-bottom:1px solid #d4d4d9;">
+            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+              <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+            </div>
+            <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">team</p>
+            <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+          </div>
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:linear-gradient(180deg, rgba(255,255,255,0.96) 40%, rgba(240,242,247,0.94) 100%);">
+            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding:22px 16px 22px 16px;">
+              <p style="position:relative;flex-shrink:0;font-size:24px;font-weight:600;color:#111111;white-space:pre;">team</p>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;">
+                <p style="position:relative;flex-shrink:0;font-size:16px;color:#111111;white-space:pre;">one canvas for the whole crew.</p>
+                <p style="position:relative;flex-shrink:0;font-size:11px;color:#86868b;white-space:pre;">best for teams of 3+</p>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;">
+                <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;">
+                  <p style="position:relative;flex-shrink:0;font-size:56px;font-weight:600;letter-spacing:-0.03em;color:#111111;white-space:pre;">$24</p>
+                  <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:3px 8px;background:#dff5e3;border-radius:6px;">
+                    <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:600;color:#1e8e3e;white-space:pre;">save $6/mo</p>
+                  </div>
+                </div>
+                <p style="position:relative;flex-shrink:0;font-size:12px;color:#404040;white-space:pre;">per person / month, billed yearly</p>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:9px 22px;background:linear-gradient(180deg, #ffffff 52%, #c4c4c8 100%);border:1px solid #000000;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+                <p style="position:relative;flex-shrink:0;font-size:15px;font-weight:500;color:#111111;white-space:pre;">get team</p>
+              </div>
+            </div>
+            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:11px;padding:18px 20px 22px 20px;border-top:1px solid #e4e4e8;">
+              <p style="position:relative;flex-shrink:0;font-size:13px;color:#86868b;white-space:pre;">everything in pro, plus</p>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                  <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                </div>
+                <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">shared design system</p>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                  <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                </div>
+                <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">review + approve design PRs</p>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                  <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                </div>
+                <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">admin controls and SSO</p>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                  <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                </div>
+                <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">usage insights</p>
+              </div>
+              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;">
+                <div style="position:relative;width:18px;height:18px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#111111;border-radius:999px;">
+                  <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:800;color:#fff;white-space:pre;">✓</p>
+                </div>
+                <p style="position:relative;flex-shrink:0;font-size:14px;color:#111111;white-space:pre;">onboarding call</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;width:1040px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#ffffff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:0 18px 40px rgba(17,24,39,0.14), 0 2px 6px rgba(17,24,39,0.08);overflow:hidden;">
+        <div style="position:relative;align-self:stretch;height:28px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 10px;background:#2a2a30;border-bottom:1px solid #3a3a40;">
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;">
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#ff5f57;border-radius:50%;"></div>
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#febc2e;border-radius:50%;"></div>
+            <div style="position:relative;width:10px;height:10px;flex-shrink:0;background:#28c840;border-radius:50%;"></div>
+          </div>
+          <p style="position:relative;flex-shrink:0;font-size:11px;font-weight:500;color:#86868b;white-space:pre;">terminal</p>
+          <div style="position:relative;width:42px;height:4px;flex-shrink:0;"></div>
+        </div>
+        <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:24px;padding:24px 28px;background:#141418;">
+          <div style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;">
+            <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:18px;font-weight:500;color:#f2f2f2;white-space:pre;">&lt; student discount &gt;</p>
+            <p style="position:relative;flex-shrink:0;font-family:monospace;font-size:14px;line-height:1.5;color:#a8a8ad;white-space:pre;">show us a school email or student id and get 50% off pro for your first 3 months *</p>
+          </div>
+          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:9px 18px;background:linear-gradient(180deg, #ffffff 52%, #c4c4c8 100%);border:1px solid #000000;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+            <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:500;color:#111111;white-space:pre;">reach out to us</p>
+          </div>
+        </div>
+      </div>
+      <p style="position:relative;flex-shrink:0;font-size:12px;color:#ffffff;white-space:pre;">* open to new and existing subscribers.</p>
+    </div>
+    <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:44px;padding:90px 0px 60px 0px;">
+      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;">
+        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:5px 12px;background:#ffffff;border:1px solid #d4d4d9;border-radius:999px;">
+          <p style="position:relative;flex-shrink:0;font-size:10px;font-weight:600;letter-spacing:0.08em;color:#6e6e73;white-space:pre;">FAQ</p>
+        </div>
+        <p style="position:relative;flex-shrink:0;font-size:56px;font-weight:600;line-height:1.05;letter-spacing:-0.03em;color:#111111;text-align:center;white-space:pre;">frequently asked questions</p>
+        <p style="position:relative;flex-shrink:0;font-size:18px;color:#3e3d3d;text-align:center;white-space:pre;">what to know about gitfri, privacy and getting started.</p>
+      </div>
+      <div style="position:relative;width:740px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;">
+        <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:14px 16px;background:#ffffff;border-radius:6px;box-shadow:var(--shadows-sm);">
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;">
+            <p style="position:relative;flex-shrink:0;font-size:16px;font-weight:500;color:#111111;white-space:pre;">what is gitfri?</p>
+            <p style="position:relative;flex-shrink:0;font-size:20px;color:#333;white-space:pre;">×</p>
+          </div>
+          <p style="position:relative;width:560px;flex-shrink:0;font-size:14px;line-height:1.5;color:#6e6e73;white-space:pre-wrap;overflow-wrap:break-word;">a design canvas that lives on top of your repo. every frame is real code, so designers and engineers edit the same thing, live.</p>
+        </div>
+        <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:14px 16px;background:#ffffff;border-radius:6px;box-shadow:var(--shadows-sm);">
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;">
+            <p style="position:relative;flex-shrink:0;font-size:16px;font-weight:500;color:#111111;white-space:pre;">do i need to know how to code?</p>
+            <p style="position:relative;flex-shrink:0;font-size:20px;color:#333;white-space:pre;">+</p>
+          </div>
+        </div>
+        <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:14px 16px;background:#ffffff;border-radius:6px;box-shadow:var(--shadows-sm);">
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;">
+            <p style="position:relative;flex-shrink:0;font-size:16px;font-weight:500;color:#111111;white-space:pre;">which frameworks does it work with?</p>
+            <p style="position:relative;flex-shrink:0;font-size:20px;color:#333;white-space:pre;">+</p>
+          </div>
+        </div>
+        <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:14px 16px;background:#ffffff;border-radius:6px;box-shadow:var(--shadows-sm);">
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;">
+            <p style="position:relative;flex-shrink:0;font-size:16px;font-weight:500;color:#111111;white-space:pre;">is my code private?</p>
+            <p style="position:relative;flex-shrink:0;font-size:20px;color:#333;white-space:pre;">+</p>
+          </div>
+        </div>
+        <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:14px 16px;background:#ffffff;border-radius:6px;box-shadow:var(--shadows-sm);">
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;">
+            <p style="position:relative;flex-shrink:0;font-size:16px;font-weight:500;color:#111111;white-space:pre;">how do agents work?</p>
+            <p style="position:relative;flex-shrink:0;font-size:20px;color:#333;white-space:pre;">+</p>
+          </div>
+        </div>
+        <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:14px 16px;background:#ffffff;border-radius:6px;box-shadow:var(--shadows-sm);">
+          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;">
+            <p style="position:relative;flex-shrink:0;font-size:16px;font-weight:500;color:#111111;white-space:pre;">is it free?</p>
+            <p style="position:relative;flex-shrink:0;font-size:20px;color:#333;white-space:pre;">+</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:40px;padding:60px 0px 30px 0px;">
+      <div style="position:relative;width:1000px;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:30px;">
+        <div style="position:relative;width:220px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;">
+          <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:600;color:#111111;white-space:pre;">product</p>
+          <p style="position:relative;flex-shrink:0;font-size:14px;color:#6e6e73;white-space:pre;">features</p>
+          <p style="position:relative;flex-shrink:0;font-size:14px;color:#6e6e73;white-space:pre;">pricing</p>
+          <p style="position:relative;flex-shrink:0;font-size:14px;color:#6e6e73;white-space:pre;">for mac</p>
+          <p style="position:relative;flex-shrink:0;font-size:14px;color:#6e6e73;white-space:pre;">for windows</p>
+        </div>
+        <div style="position:relative;width:220px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;">
+          <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:600;color:#111111;white-space:pre;">resources</p>
+          <p style="position:relative;flex-shrink:0;font-size:14px;color:#6e6e73;white-space:pre;">docs</p>
+          <p style="position:relative;flex-shrink:0;font-size:14px;color:#6e6e73;white-space:pre;">privacy</p>
+          <p style="position:relative;flex-shrink:0;font-size:14px;color:#6e6e73;white-space:pre;">terms</p>
+          <p style="position:relative;flex-shrink:0;font-size:14px;color:#6e6e73;white-space:pre;">support</p>
+        </div>
+        <div style="position:relative;width:220px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;">
+          <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:600;color:#111111;white-space:pre;">connect</p>
+          <p style="position:relative;flex-shrink:0;font-size:14px;color:#6e6e73;white-space:pre;">x (twitter)</p>
+          <p style="position:relative;flex-shrink:0;font-size:14px;color:#6e6e73;white-space:pre;">github</p>
+          <p style="position:relative;flex-shrink:0;font-size:14px;color:#6e6e73;white-space:pre;">linkedin</p>
+          <p style="position:relative;flex-shrink:0;font-size:14px;color:#6e6e73;white-space:pre;">youtube</p>
+        </div>
+        <div style="position:relative;width:220px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;">
+          <p style="position:relative;flex-shrink:0;font-size:14px;font-weight:600;color:#111111;white-space:pre;">disclaimer</p>
+          <p style="position:relative;width:220px;flex-shrink:0;font-size:13px;line-height:1.5;color:#6e6e73;white-space:pre-wrap;overflow-wrap:break-word;">*gitfri only reads the repos you connect. your code is never used for training.*</p>
+        </div>
+      </div>
+      <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:center;gap:40px;">
+        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
+          <div style="position:relative;width:28px;height:9px;flex-shrink:0;background:#5aa9f5;border-radius:2px;"></div>
+          <div style="position:relative;width:64px;height:47px;flex-shrink:0;background:linear-gradient(180deg,#8cc8ff,#5aa9f5);border-radius:4px;"></div>
+        </div>
+        <p style="position:relative;flex-shrink:0;font-size:340px;font-weight:800;line-height:1.15;letter-spacing:-0.05em;color:#8cc4ff;white-space:pre;">gitfri</p>
+        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
+          <div style="position:relative;width:32px;height:11px;flex-shrink:0;background:#5aa9f5;border-radius:2px;"></div>
+          <div style="position:relative;width:73px;height:54px;flex-shrink:0;background:linear-gradient(180deg,#8cc8ff,#5aa9f5);border-radius:4px;"></div>
+        </div>
+      </div>
+      <p style="position:relative;flex-shrink:0;font-size:12px;color:#86868b;white-space:pre;">© gitfri 2026</p>
+    </div>
+  </div>
+
+</body>
+</html>
