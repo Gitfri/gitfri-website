@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, '..', '..', 'site', 'img')
+OUT = os.path.join(HERE, '..', '..', 'img')
 CSS = open(os.path.join(HERE, 'ui.css')).read()
 
 ICON_HOME = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 7.5 8 3l5.5 4.5V13a.5.5 0 0 1-.5.5H9.5V10h-3v3.5H3a.5.5 0 0 1-.5-.5z"/></svg>'
