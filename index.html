@@ -275,10 +275,129 @@ footer{padding:60px 20px 30px;display:flex;flex-direction:column;align-items:cen
   .f-links .disc-col{grid-column:1/-1}
   .wordmark .cursor{display:none}
 }
+
+/* ================= MOTION & INTERACTION ================= */
+.progress{position:fixed;inset:0 0 auto;height:3px;z-index:40;pointer-events:none}
+.progress span{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#8cc3ff,var(--blue))}
+.nav{transition:box-shadow .3s,background .3s}
+.nav.scrolled{box-shadow:0 6px 24px rgba(17,24,39,.08)}
+.nav-left a:not(.brand),.nav-cta,.f-links a{position:relative}
+.nav-left a:not(.brand)::after,.nav-cta::after,.f-links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav-left a:hover::after,.nav-cta:hover::after,.f-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.logo{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover{transform:rotate(-12deg) scale(1.08)}
+.avatars span{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.avatars span:hover{transform:translateY(-4px) scale(1.12);z-index:2}
+.live::before{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(40,200,64,.55)}70%,100%{box-shadow:0 0 0 7px rgba(40,200,64,0)}}
+
+/* hero intro */
+.title-sel h1 .ch{display:inline-block;transform:translateY(.5em) rotate(6deg);opacity:0;animation:rise .8s cubic-bezier(.2,.9,.25,1.15) forwards;animation-delay:calc(var(--i)*60ms + 150ms)}
+@keyframes rise{to{transform:none;opacity:1}}
+.title-sel::before{clip-path:inset(0 100% 100% 0);animation:draw .7s cubic-bezier(.6,0,.2,1) .75s forwards}
+@keyframes draw{to{clip-path:inset(0 0 0 0)}}
+.title-sel i,.sel-label{opacity:0;transform:scale(.3);animation:pop .4s cubic-bezier(.3,1.7,.5,1) forwards;animation-delay:calc(1.25s + var(--d,0s))}
+.title-sel i:nth-of-type(2){--d:.05s}.title-sel i:nth-of-type(3){--d:.1s}.title-sel i:nth-of-type(4){--d:.15s}
+@keyframes pop{to{opacity:1;transform:none}}
+.hero-copy>*:not(.title-sel){opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+.tagline{animation-delay:.9s!important}.waitlist{animation-delay:1.05s!important}
+.prompt,.status{opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.8,.2,1) 1.2s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.cursor-fri{transition:transform .9s cubic-bezier(.45,0,.2,1)}
+.title-sel h1.bump{animation:bump .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes bump{40%{letter-spacing:-.03em;transform:scale(1.035)}}
+.prompt .ph::after{content:"";display:inline-block;width:1.5px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--fri);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.prompt .go{transition:transform .2s,background .2s}
+.prompt.sent .go{transform:scale(.85);background:var(--fri)}
+.panels img{will-change:transform;transition:filter .3s}
+.panels img:hover{filter:drop-shadow(0 10px 24px rgba(47,123,255,.18))}
+.c-maya.roam{position:absolute;left:0;top:0;transform:translate(300px,520px);z-index:3;pointer-events:none;will-change:transform}
+.you{position:fixed;left:0;top:0;z-index:50;pointer-events:none;display:flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#fff;opacity:0;transition:opacity .25s}
+.you b{color:#16a34a;font-size:16px;transform:scaleX(-1) rotate(-30deg)}
+.you span{background:#16a34a;padding:3px 9px;border-radius:999px}
+.you.on{opacity:1}
+
+/* buttons */
+.btn{will-change:transform}
+.btn:active{transform:scale(.96)!important}
+.btn-blue{background-size:100% 140%;background-position:0 0;transition:transform .2s,box-shadow .2s,background-position .4s}
+.btn-blue:hover{background-position:0 100%;box-shadow:0 10px 24px rgba(41,151,255,.35)}
+.wl-form.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0s)}
+.rv.in{opacity:1;transform:none}
+.rv.shot{transform:perspective(1200px) translateY(60px) rotateX(14deg) scale(.96)}
+.rv.shot.in{transform:none}
+.tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tilt.hovering{transition:transform .08s linear}
+
+/* feature cues */
+.graph i,.graph s{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.graph s{transform:scaleX(0);transform-origin:left}
+.graph.in i,.graph.in s{transform:none}
+.graph .m,.graph .b{opacity:0;transition:opacity .4s .9s}.graph.in .m,.graph.in .b{opacity:1}
+.bubble{transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.bubble:hover{transform:translateY(-3px) rotate(-1deg)}
+.bubble.pr.merged-now{background:#f3ecff;border-color:var(--purple);color:#5a32a3;box-shadow:0 8px 22px rgba(130,80,223,.22)}
+.crumb em,.lbl,.frip{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.cue:hover em,.cue:hover .lbl,.cue:hover .frip{transform:scale(1.12)}
+
+/* cards */
+.card,.post,.plan,.cap,details{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover,.post:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(17,24,39,.12)}
+.plan{position:relative}
+.plan::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(47,123,255,.12),transparent 45%)}
+.plan:hover{transform:translateY(-6px)}
+.plan:hover::after{opacity:1}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.merged{cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1);font-family:inherit}
+.merged:hover{transform:rotate(-4deg) scale(1.06)}
+.confetti{position:fixed;z-index:60;width:8px;height:12px;border-radius:2px;pointer-events:none}
+.readme mark{background:linear-gradient(#fff3a8,#fff3a8) no-repeat 0 0/0% 100%;transition:background-size 1s cubic-bezier(.6,0,.2,1) .3s}
+.readme.in mark{background-size:100% 100%}
+
+/* pricing toggle */
+.toggle{position:relative;padding:4px;gap:0}
+.toggle button{position:relative;z-index:1;border:0;background:none;font:500 14px Inter,sans-serif;color:#fff;padding:8px 16px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:color .3s}
+.toggle button:not(.on){text-shadow:0 1px 8px rgba(20,70,150,.7);font-weight:600}
+.toggle button.on{color:var(--ink);font-weight:600}
+.toggle .knob{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;border-radius:999px;background:#fff;box-shadow:var(--shadow-sm);transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1)}
+.toggle b{display:none}
+.price b{display:inline-block;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.price b.flip{transform:translateY(-14px);opacity:0}
+.price .save{transition:opacity .3s,transform .3s}
+.monthly .price .save{display:none}
+
+/* faq */
+details{overflow:hidden}
+details:hover{transform:translateX(4px)}
+details p{animation:none}
+details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}}
+
+/* footer wordmark */
+.wm .ch{display:inline-block;transition:transform .45s cubic-bezier(.3,1.6,.5,1),color .3s}
+.wm .ch:hover{transform:translateY(-6%) rotate(-4deg);color:#5aa9ff}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,140%);background:var(--ink);color:#fff;font-size:14px;font-weight:500;padding:12px 18px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s,visibility .3s;white-space:nowrap}
+.toast:empty{display:none}
+.toast{visibility:hidden;opacity:0}
+.toast.show{transform:translate(-50%,0);visibility:visible;opacity:1}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+@media (hover:none){.you,.c-maya.roam{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
+  .rv,.rv.shot{opacity:1;transform:none}
+  .c-maya.roam,.you{display:none}
+}
 </style>
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"><span></span></div>
 <header class="nav">
   <div class="wrap">
     <nav class="nav-left">
@@ -323,6 +442,7 @@ footer{padding:60px 20px 30px;display:flex;flex-direction:column;align-items:cen
     <span class="spark">✦</span><span class="ph">ask fri for anything. it won’t judge…</span><span class="tag">@hero</span><span class="go">↵</span>
   </div>
   <p class="status">fri is editing 3 layers · maya is watching</p>
+  <div class="cursor c-maya roam" aria-hidden="true"><b>➤</b><span>maya</span></div>
   <div class="panels" aria-hidden="true">
     <img class="p-layers" src="img/panel-layers.webp" alt="" width="302" height="295">
     <img class="p-fri" src="img/panel-fri.webp" alt="" width="342" height="301">
@@ -346,7 +466,7 @@ footer{padding:60px 20px 30px;display:flex;flex-direction:column;align-items:cen
   <div class="feat flip">
     <div class="feat-copy">
       <div class="cue graph"><i class="main"></i><span class="m">main</span><s class="long"></s><i></i><s></s><i></i><s></s><i></i><span class="b">canvas/landing</span></div>
-      <span class="bubble pr">⑂ PR #24 · canvas/landing → main</span>
+      <span class="bubble pr" data-pr>⑂ PR #24 · canvas/landing → main</span>
       <div><h3>save is a commit. ship is a PR. git happens.</h3>
       <p>gitfri works on its own branch and never touches main, so nobody gets a 2am surprise. save commits every changed file at once. when it’s ready, publish it live or open a pull request and let someone else press merge.</p></div>
     </div>
@@ -420,7 +540,7 @@ footer{padding:60px 20px 30px;display:flex;flex-direction:column;align-items:cen
       <span>fresh out of the oven</span><span>fresh out of the oven</span><span>fresh out of the oven</span>
     </div>
   </div>
-  <span class="merged">⑂ merged</span>
+  <button class="merged" type="button" data-confetti>⑂ merged</button>
   <div class="posts">
     <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
       <div class="body"><div class="head"><span>gitfri<small>fri chat</small></span></div>
@@ -442,7 +562,7 @@ footer{padding:60px 20px 30px;display:flex;flex-direction:column;align-items:cen
     <h2>gitfri, your way</h2>
     <p>planned pricing. waitlisters get first dibs.</p>
   </div>
-  <div class="toggle" aria-hidden="true"><b>yearly <span class="save">-20%</span></b>monthly</div>
+  <div class="toggle" role="group" aria-label="billing period"><button type="button" class="on" data-bill="yearly" aria-pressed="true">yearly <span class="save">-20%</span></button><button type="button" data-bill="monthly" aria-pressed="false">monthly</button><i class="knob" aria-hidden="true"></i></div>
   <div class="plans">
     <div class="plan">
       <div class="titlebar">▢ Plan / free</div>
@@ -456,7 +576,7 @@ footer{padding:60px 20px 30px;display:flex;flex-direction:column;align-items:cen
       <div class="plan pop">
         <div class="titlebar">▢ Plan / pro</div>
         <div class="plan-head"><h3>pro</h3><div><p class="tl">design and ship all day. snacks not included.</p><p class="best">best for solo makers</p></div>
-          <div><div class="price"><b>$12</b><span class="save">save $3/mo</span></div><p class="per">per month, billed yearly</p></div>
+          <div><div class="price"><b data-y="12" data-m="15">$12</b><span class="save">save $3/mo</span></div><p class="per" data-y="per month, billed yearly" data-m="per month, billed monthly">per month, billed yearly</p></div>
           <a class="btn btn-blue" href="#join">join the waitlist</a></div>
         <ul><li class="inc">everything in free, plus</li><li>unlimited repos</li><li>fri chat on every layer and page</li><li>publish live or open pull requests</li><li>the gitfri mac app</li><li>priority support</li></ul>
       </div>
@@ -464,7 +584,7 @@ footer{padding:60px 20px 30px;display:flex;flex-direction:column;align-items:cen
     <div class="plan">
       <div class="titlebar">▢ Plan / team</div>
       <div class="plan-head"><h3>team</h3><div><p class="tl">one canvas. zero “final_v7_REAL”.</p><p class="best">best for teams of 3+</p></div>
-        <div><div class="price"><b>$24</b><span class="save">save $6/mo</span></div><p class="per">per person / month, billed yearly</p></div>
+        <div><div class="price"><b data-y="24" data-m="30">$24</b><span class="save">save $6/mo</span></div><p class="per" data-y="per person / month, billed yearly" data-m="per person / month, billed monthly">per person / month, billed yearly</p></div>
         <a class="btn btn-grey" href="#join">join the waitlist</a></div>
       <ul><li class="inc">everything in pro, plus</li><li>shared projects for the team</li><li>review design PRs together</li><li>admin controls</li><li>one bill for the whole team</li><li>an onboarding call (we’re nice)</li></ul>
     </div>
@@ -504,21 +624,145 @@ footer{padding:60px 20px 30px;display:flex;flex-direction:column;align-items:cen
   </div>
   <div class="wordmark">
     <div class="cursor c-maya" aria-hidden="true"><b>➤</b><span>maya</span></div>
-    <h2>gitfri</h2>
+    <h2 class="wm" aria-label="gitfri">gitfri</h2>
     <div class="cursor c-fri" aria-hidden="true"><b>➤</b><span>fri</span></div>
   </div>
+  <div class="toast" role="status" aria-live="polite"></div>
   <p class="copy">© gitfri 2026 · made with too much coffee</p>
 </footer>
 <script>
 {
-  // Waitlist backend isn't connected yet: stop the page from reloading and say so honestly.
-  // Replace this with the real signup call (e.g. a Supabase `waitlist` insert) before launch.
-  const form = document.querySelector('[data-waitlist]');
-  const note = document.querySelector('.wl-note');
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    note.textContent = 'thanks! (signups aren’t connected yet in this preview, so nothing was saved.)';
-  });
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const $ = (q, el=document) => el.querySelector(q), $$ = (q, el=document) => [...el.querySelectorAll(q)];
+
+/* split letters for the hero and footer wordmarks */
+const split = el => { const t = el.textContent; el.textContent = ''; [...t].forEach((c,i) => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i); s.textContent = c; s.setAttribute('aria-hidden','true'); el.append(s); }); };
+split($('.title-sel h1')); $('.title-sel h1').setAttribute('aria-label','gitfri'); split($('.wm'));
+
+/* scroll progress + nav shadow */
+const nav = $('.nav'), bar = $('.progress');
+const onScroll = () => { const h = document.documentElement; const p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+  bar.style.setProperty('--p', p.toFixed(4)); nav.classList.toggle('scrolled', h.scrollTop > 8); };
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* toast */
+const toast = $('.toast'); let tt;
+const say = msg => { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2600); };
+
+/* scroll reveals */
+const groups = [['.sec-title',0],['.feat-copy',0],['.card',.08],['.cap',.08],['.post',.08],['.plan-wrap,.plans>.plan',.08],['.term',0],['details',.05],['.statbar',0],['.f-links>div',.06],['.readme',0],['.chip',0]];
+groups.forEach(([q,step]) => $$(q).forEach((el,i) => { el.classList.add('rv'); el.style.setProperty('--rd', (i % 3 * step) + 's'); }));
+$$('.feat-shot,.big-shot').forEach(el => el.classList.add('rv','shot'));
+$$('.graph').forEach(el => el.classList.add('gr'));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15, rootMargin:'0px 0px -8% 0px'});
+$$('.rv,.graph').forEach(el => io.observe(el));
+$$('.graph i, .graph s').forEach((el,i) => el.style.transitionDelay = (i*80)+'ms');
+
+/* hero: fri types prompts, the title reacts */
+const ph = $('.prompt .ph'), prompt = $('.prompt'), h1 = $('.title-sel h1'), friCur = $('.cursor-fri');
+const lines = ['make the hero pop. but, like, tastefully','make the hero bigger. no, bigger','tighten the letter-spacing a smidge','make pricing work on my mum’s phone','give the buttons more bounce','open a PR when you’re done'];
+let li = 0;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function typeLoop(){
+  await sleep(2200);
+  while (true) {
+    const t = lines[li++ % lines.length];
+    for (let i = 0; i <= t.length; i++) { ph.textContent = t.slice(0,i); await sleep(32 + Math.random()*40); }
+    await sleep(500); prompt.classList.add('sent');
+    if (friCur) friCur.style.transform = `translate(${-40 + Math.random()*30}px, ${-18 + Math.random()*40}px)`;
+    h1.classList.remove('bump'); void h1.offsetWidth; h1.classList.add('bump');
+    await sleep(350); prompt.classList.remove('sent'); await sleep(1700);
+    for (let i = t.length; i >= 0; i -= 2) { ph.textContent = t.slice(0,i); await sleep(12); }
+    ph.textContent = ''; await sleep(400);
+  }
+}
+if (!reduce) typeLoop(); else ph.textContent = lines[0];
+
+/* hero: floating panels follow the pointer a little */
+const hero = $('.hero'), panels = $$('.panels img');
+if (fine && !reduce) {
+  let mx = 0, my = 0, cx = 0, cy = 0, t0 = performance.now();
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left)/r.width - .5; my = (e.clientY - r.top)/r.height - .5; });
+  hero.addEventListener('pointerleave', () => { mx = my = 0; });
+  const depth = [14, 22, 18, 26];
+  (function float(now){
+    cx += (mx - cx) * .06; cy += (my - cy) * .06; const t = (now - t0)/1000;
+    panels.forEach((p,i) => { if (getComputedStyle(p).position !== 'absolute') { p.style.transform = ''; return; }
+      p.style.transform = `translate3d(${-cx*depth[i]}px, ${-cy*depth[i] + Math.sin(t*.9 + i*1.7)*4}px, 0)`; });
+    requestAnimationFrame(float);
+  })(t0);
+}
+
+/* hero: maya wanders around, and you get your own cursor */
+const maya = $('.c-maya.roam');
+if (maya && fine && !reduce) {
+  let x = 300, y = 520, tx = x, ty = y;
+  const pick = () => { const w = hero.clientWidth; tx = w*.25 + Math.random()*w*.5; ty = 380 + Math.random()*260; };
+  pick(); setInterval(pick, 2600);
+  (function walk(){ x += (tx - x)*.025; y += (ty - y)*.025; maya.style.transform = `translate3d(${x}px,${y}px,0)`; requestAnimationFrame(walk); })();
+} else if (maya) maya.remove();
+if (fine && !reduce) {
+  const you = document.createElement('div'); you.className = 'you'; you.innerHTML = '<b>➤</b><span>you</span>'; document.body.append(you);
+  let ux = 0, uy = 0, px = 0, py = 0;
+  hero.addEventListener('pointerenter', () => you.classList.add('on'));
+  hero.addEventListener('pointerleave', () => you.classList.remove('on'));
+  addEventListener('pointermove', e => { px = e.clientX + 14; py = e.clientY + 12; }, {passive:true});
+  (function follow(){ ux += (px-ux)*.22; uy += (py-uy)*.22; you.style.transform = `translate3d(${ux}px,${uy}px,0)`; requestAnimationFrame(follow); })();
+}
+
+/* 3D tilt on mockups */
+if (fine && !reduce) $$('.feat-shot').forEach(el => {
+  el.classList.add('tilt');
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); const x = (e.clientX-r.left)/r.width - .5, y = (e.clientY-r.top)/r.height - .5;
+    el.classList.add('hovering'); el.style.transform = `perspective(1100px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateZ(10px)`; });
+  el.addEventListener('pointerleave', () => { el.classList.remove('hovering'); el.style.transform = ''; });
+});
+
+/* magnetic buttons */
+if (fine && !reduce) $$('.btn, .nav-cta, .statbar a').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.18}px, ${(e.clientY-r.top-r.height/2)*.28}px)`; });
+  b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+});
+
+/* pricing spotlight follows the pointer */
+$$('.plan').forEach(p => p.addEventListener('pointermove', e => { const r = p.getBoundingClientRect(); p.style.setProperty('--mx', (e.clientX-r.left)+'px'); p.style.setProperty('--my', (e.clientY-r.top)+'px'); }));
+
+/* working yearly / monthly toggle */
+const tg = $('.toggle'), knob = $('.knob', tg), pricing = $('.pricing');
+const place = btn => { knob.style.width = btn.offsetWidth + 'px'; knob.style.transform = `translateX(${btn.offsetLeft - 4}px)`; };
+const setBill = mode => {
+  $$('button', tg).forEach(b => { const on = b.dataset.bill === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on) place(b); });
+  pricing.classList.toggle('monthly', mode === 'monthly');
+  $$('.price b[data-y]').forEach(b => { b.classList.add('flip'); setTimeout(() => { b.textContent = '$' + b.dataset[mode === 'monthly' ? 'm' : 'y']; b.classList.remove('flip'); }, 180); });
+  $$('.per[data-y]').forEach(p => p.textContent = p.dataset[mode === 'monthly' ? 'm' : 'y']);
+};
+$$('button', tg).forEach(b => b.addEventListener('click', () => setBill(b.dataset.bill)));
+requestAnimationFrame(() => place($('button.on', tg))); addEventListener('resize', () => place($('button.on', tg)));
+
+/* ⑂ merged: confetti, and the PR pill turns purple */
+const colors = ['#2f7bff','#8250df','#28c840','#febc2e','#ff5f57','#8cc3ff'];
+const burst = (x, y) => { if (reduce) return; for (let i = 0; i < 36; i++) {
+  const c = document.createElement('i'); c.className = 'confetti'; c.style.background = colors[i % colors.length]; c.style.left = x+'px'; c.style.top = y+'px'; document.body.append(c);
+  const a = Math.random()*Math.PI*2, v = 120 + Math.random()*220;
+  c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v + 220}px) rotate(${Math.random()*720}deg)`,opacity:0}], {duration:1100 + Math.random()*500, easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish = () => c.remove(); } };
+$('[data-confetti]').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2); say('⑂ merged into main. ship it.'); });
+const pr = $('[data-pr]');
+if (pr) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { setTimeout(() => { pr.classList.add('merged-now'); pr.textContent = '⑂ PR #24 merged into main ✓'; }, 1800); o.disconnect(); } }, {threshold:1}).observe(pr);
+
+/* faq: one open at a time */
+$$('details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('details').forEach(o => o !== d && (o.open = false)); }));
+
+/* ⌘K easter egg */
+addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#email').focus({preventScroll:false}); $('#join').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); say('✦ fri isn’t here yet. join the waitlist and it will be.'); } });
+
+/* waitlist (backend not connected yet: say so honestly) */
+const form = $('[data-waitlist]'), note = $('.wl-note'), input = $('#email');
+form.addEventListener('submit', e => { e.preventDefault();
+  if (!input.checkValidity()) { form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); return; }
+  const r = $('.btn', form).getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2);
+  note.textContent = 'thanks! (signups aren’t connected yet in this preview, so nothing was saved.)'; });
+input.addEventListener('invalid', e => { e.preventDefault(); form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); });
 }
 </script>
 </body>
