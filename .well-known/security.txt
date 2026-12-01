@@ -1,0 +1,5 @@
+Contact: mailto:hello@gitfri.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.gitfri.com/.well-known/security.txt
+Policy: https://www.gitfri.com/support

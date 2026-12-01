@@ -6,8 +6,13 @@ The gitfri.com landing page: one static page, responsive for desktop, tablet and
 - `img/`: the images it uses.
 - `tools/mockups/`: re-draws the product shots in `img/` when the gitfri UI changes.
 
-## Before launch
-- The waitlist form isn't connected yet. Find `data-waitlist` in `index.html` and replace the placeholder script at the bottom with the real signup call.
+- `privacy.html`, `terms.html`, `support.html` (+ `legal.css`): served as /privacy, /terms, /support.
+- `fonts/`: Inter, self-hosted so no visitor data goes to Google.
+- `vercel.json`: clean URLs and security headers (CSP, HSTS, no framing, etc.). If you add a script, image or API from another domain, add it to the Content-Security-Policy there or the browser will block it.
+
+## Waitlist
+The form posts to the `waitlist` table in the gitfri Supabase project (canvas-code). Visitors can only insert an email; they can't read, change or delete anything (RLS + column grants). The publishable key in `index.html` is meant to be public.
+See signups in Supabase → Table Editor → `waitlist`, or export with `select email, created_at from waitlist order by created_at;`.
 
 ## Deploy
-Import this repo in Vercel (framework preset: Other, no build command, root directory left as the repo root), then add `gitfri.com` and `www.gitfri.com` under Settings → Domains.
+Import this repo in Vercel (framework preset: Other, no build command, root directory left as the repo root), then add `gitfri.com` and `www.gitfri.com` under Settings → Domains. (Live on Vercel project `zunidesign/gitfri-website`; `main` deploys automatically.)
