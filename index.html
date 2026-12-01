@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gitfri: design on your real code</title>
+<meta name="description" content="gitfri is a design canvas on your GitHub repo. design on your real pages and components, let fri do the busywork, and ship it as a pull request. join the waitlist.">
+<meta property="og:title" content="gitfri: design on your real code">
+<meta property="og:description" content="skip the handoff. ship a pull request. join the waitlist.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gitfri.com">
+<meta name="theme-color" content="#f3f3f5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#f3f3f5; --ink:#111111; --ink-2:#3e3d3d; --muted:#6e6e73; --muted-2:#86868b;
+  --line:#d4d4d9; --blue:#2f7bff; --fri:#3b82f6; --green:#1e8e3e; --purple:#8250df;
+  --shadow-win:0 18px 40px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08);
+  --shadow-sm:0 1px 2px rgba(17,24,39,.06),0 1px 3px rgba(17,24,39,.08);
+  --shadow-md:0 8px 24px rgba(17,24,39,.08),0 2px 6px rgba(17,24,39,.06);
+  --btn-blue:linear-gradient(180deg,#fff 14%,#fff 32%,#2997ff 100%);
+  --btn-grey:linear-gradient(180deg,#fff 52%,#c4c4c8 100%);
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 28px}
+.chip{display:inline-block;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:999px;font:600 16px/1 Inter,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,.14)}
+.btn-blue{background:var(--btn-blue);border:2px solid #001657}
+.btn-grey{background:var(--btn-grey);border:1.5px solid #000}
+.sec-title{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:0 20px}
+.sec-title h2{font-size:clamp(36px,5.2vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.sec-title p{font-size:clamp(16px,1.6vw,18px);color:var(--ink-2);max-width:760px;line-height:1.45}
+.shot{margin:0 auto}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(245,245,247,.85);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #e3e3e8}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-left{display:flex;align-items:center;gap:20px;font-size:14px;color:#555}
+.nav-left .brand{font-weight:700;font-size:15px;color:var(--ink)}
+.logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(180deg,#b8eaff 0%,#0058cc 66%);color:#fff;display:grid;place-items:center;font-weight:500;font-size:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.nav-right{display:flex;align-items:center;gap:16px;font-size:12px;color:#555}
+.branch{font-family:var(--mono);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:#333}
+.avatars{display:flex}
+.avatars span{width:24px;height:24px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;margin-left:-4px}
+.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#28c840;margin-right:5px;vertical-align:1px}
+.nav-cta{font-weight:600;font-size:14px;color:var(--blue)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;max-width:1440px;margin:0 auto;min-height:720px;padding:150px 20px 40px}
+.hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}
+.frame-tag{font-size:11px;font-weight:600;color:var(--blue)}
+.title-sel{position:relative;display:inline-block;padding:0 6px}
+.title-sel h1{font-size:clamp(84px,11vw,128px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.title-sel::before{content:"";position:absolute;inset:-6px -8px;border:1.5px solid var(--blue);background:rgba(47,123,255,.04);pointer-events:none}
+.title-sel i{position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid var(--blue);border-radius:2px}
+.title-sel i:nth-of-type(1){left:-12px;top:-10px}.title-sel i:nth-of-type(2){right:-12px;top:-10px}
+.title-sel i:nth-of-type(3){left:-12px;bottom:-10px}.title-sel i:nth-of-type(4){right:-12px;bottom:-10px}
+.sel-label{position:absolute;left:-8px;top:-30px;background:var(--blue);color:#fff;font-size:10px;font-weight:600;padding:3px 7px;border-radius:4px;white-space:nowrap}
+.cursor{position:absolute;display:flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap}
+.cursor b{font-size:18px}
+.cursor span{padding:3px 9px;border-radius:999px}
+.cursor-fri{right:-110px;top:58px}
+.cursor-fri b{color:var(--fri)}.cursor-fri span{background:linear-gradient(180deg,#8cc3ff,#2f6fe0)}
+.tagline{font-size:clamp(17px,2vw,22px);color:var(--ink-2);max-width:700px;line-height:1.4}
+.waitlist{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.wl-form{display:flex;align-items:center;gap:10px;width:100%;max-width:500px;padding:6px 6px 6px 22px;background:#fff;border:1.5px solid #c9c9cf;border-radius:999px;box-shadow:0 10px 28px rgba(17,24,39,.10),0 2px 6px rgba(17,24,39,.06)}
+.wl-form:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,123,255,.15),0 10px 28px rgba(17,24,39,.10)}
+.wl-form input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:16px Inter,sans-serif;color:var(--ink)}
+.wl-form input::placeholder{color:#9a9aa0}
+.wl-note{font-size:12px;color:var(--muted-2)}
+.prompt{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;margin:56px auto 0;padding:10px 10px 10px 18px;background:#fff;border:1.5px solid #bcd7ff;border-radius:999px;box-shadow:0 10px 30px rgba(59,130,246,.16),0 2px 6px rgba(17,24,39,.06)}
+.prompt .spark{color:var(--fri);font-weight:700}
+.prompt .ph{flex:1;font-size:15px;color:var(--muted-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.prompt .tag{font-size:11px;font-weight:600;color:var(--blue);background:#eaf2ff;padding:3px 8px;border-radius:6px}
+.prompt .go{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px}
+.status{margin-top:12px;font-size:11px;font-weight:500;color:var(--muted);text-align:center}
+.status::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fri);margin-right:6px;vertical-align:1px}
+.panels img{position:absolute;z-index:1}
+.p-layers{left:4px;top:4px;width:302px}
+.p-fri{left:4px;top:294px;width:342px}
+.p-design{right:4px;top:4px;width:302px}
+.p-commit{right:4px;top:364px;width:322px}
+
+/* ---------- features ---------- */
+.features{display:flex;flex-direction:column;gap:60px;padding:60px 0}
+.feat{display:flex;align-items:center;justify-content:center;gap:90px;padding:40px 0}
+.feat.flip{flex-direction:row-reverse}
+.feat-copy{width:340px;flex-shrink:0;display:flex;flex-direction:column;gap:30px}
+.feat-copy h3{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.feat-copy p{font-size:15px;color:#55555a;line-height:1.5;margin-top:10px}
+.feat-shot{width:712px;max-width:100%;margin:-36px}
+.cue{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.crumb{font-family:var(--mono);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;color:#55555a;display:inline-flex;gap:8px;align-items:center}
+.crumb em{font-style:normal;background:var(--blue);color:#fff;border-radius:4px;padding:1px 6px;font-weight:700}
+.graph{display:flex;align-items:center;gap:6px;font-family:var(--mono)}
+.graph i{width:10px;height:10px;border-radius:50%;background:var(--blue);display:inline-block}
+.graph i.main{background:#8e8e93}.graph s{display:inline-block;height:2px;width:14px;background:var(--blue)}.graph s.long{width:34px;background:#c7c7cc}
+.graph .b{color:var(--blue);font-weight:600}.graph .m{color:var(--muted)}
+.lbl{background:var(--blue);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px}
+.frip{background:var(--fri);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.bubble{display:inline-block;align-self:flex-start;font-size:18px;font-weight:500;padding:10px 18px;border-radius:999px;background:#fff;border:1.5px solid #d9d0ff;box-shadow:0 8px 22px rgba(124,92,255,.18)}
+.bubble.pr{background:#effaf2;border-color:var(--green);color:#1e6b34;box-shadow:0 8px 22px rgba(30,142,62,.16)}
+
+/* ---------- fri + design ---------- */
+.big{padding:100px 0 40px;display:flex;flex-direction:column;align-items:center;gap:40px}
+.big-shot{width:1272px;max-width:calc(100% + 40px);margin:-36px -20px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;max-width:1200px}
+.card{background:#fff;border-radius:12px;border:1px solid #e4e4e8;box-shadow:var(--shadow-sm);padding:22px 24px}
+.card h4,.cap h4{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
+.card p,.cap p{font-size:14px;color:#55555a;line-height:1.5}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;width:100%;max-width:1200px}
+
+/* ---------- why ---------- */
+.why{position:relative;max-width:1440px;margin:0 auto;padding:60px 20px 100px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.why .deco-files{position:absolute;left:100px;top:110px;width:185px}
+.why .deco-frames{position:absolute;right:84px;top:66px;width:242px}
+.win{background:#fff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:var(--shadow-win);overflow:hidden}
+.titlebar{height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-bottom:1px solid var(--line);font-size:11px;font-weight:500;color:var(--muted-2)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.titlebar::after{content:"";width:42px}
+.readme{width:100%;max-width:560px}
+.readme .titlebar{background:#f5efd9}
+.readme .body{padding:24px 28px;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.55;color:#55555a}
+.readme .lead{color:var(--ink);font-weight:500}
+.readme mark{background:#fff3a8;color:var(--ink);font-weight:600;padding:0 4px}
+.sign{display:flex;align-items:center;justify-content:space-between;padding-top:12px}
+.sign .who{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.sign .who small{display:block;font-size:12px;font-weight:400;color:var(--muted-2)}
+.sign .who::before{content:"";width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#8cc8ff,#2f7bff)}
+.sign .sig{font-size:30px;font-weight:700;font-style:italic;letter-spacing:-.04em;color:var(--ink)}
+
+/* ---------- what's new ---------- */
+.news{border-top:1px solid #e0e0e5;padding:40px 0 80px;display:flex;flex-direction:column;align-items:center;gap:36px}
+.ticker{width:100%;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;gap:40px;animation:tick 28s linear infinite}
+.ticker-track span{font-size:clamp(40px,6vw,64px);font-weight:600;letter-spacing:-.03em;color:#c9c9ce}
+.ticker-track span:nth-child(3n+2){color:var(--ink)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+.merged{margin-top:-14px;background:var(--purple);border:2px solid #5a32a3;color:#fff;font-weight:800;font-size:20px;padding:10px 18px;border-radius:999px}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;max-width:1000px}
+.post .titlebar{background:#dff3e4}.post:nth-child(2) .titlebar{background:#dbe7ff}.post:nth-child(3) .titlebar{background:#ffe1e1}
+.post .body{padding:16px;display:flex;flex-direction:column;gap:12px}
+.post .head{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.post .head::before{content:"";width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#bfe0ff,#2f6fe0);flex-shrink:0}
+.post .head small{display:block;font-weight:400;font-size:12px;color:var(--muted-2)}
+.post p{font-size:14px;color:#55555a;line-height:1.45}
+.post time{font-size:11px;color:var(--muted-2)}
+.statbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;text-align:center;background:#fff;border:1px solid #e3e3e8;border-radius:10px;box-shadow:var(--shadow-md);padding:20px 28px;font-size:18px;font-weight:500;margin:0 20px}
+.statbar a{color:var(--blue);font-weight:600}
+
+/* ---------- pricing ---------- */
+.pricing{max-width:1200px;margin:0 auto;border-radius:16px;overflow:hidden;padding:80px 20px 70px;display:flex;flex-direction:column;align-items:center;gap:32px;color:#fff;
+  background:
+   radial-gradient(60% 35% at 18% 22%,rgba(255,255,255,.55),transparent 70%),
+   radial-gradient(45% 28% at 82% 14%,rgba(255,255,255,.45),transparent 70%),
+   radial-gradient(70% 30% at 60% 88%,rgba(255,255,255,.35),transparent 70%),
+   linear-gradient(180deg,#3d86e6 0%,#69a8f0 55%,#a9cdf6 100%)}
+.pricing .sec-title p{color:#fff}
+.toggle{display:flex;align-items:center;gap:14px;padding:4px 16px 4px 4px;border-radius:999px;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.6);font-size:14px;font-weight:500}
+.toggle b{display:flex;align-items:center;gap:6px;background:#fff;color:var(--ink);padding:8px 16px;border-radius:999px;box-shadow:var(--shadow-sm);font-weight:600}
+.save{font-size:11px;font-weight:600;color:var(--green);background:#dff5e3;padding:2px 6px;border-radius:6px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;width:100%;max-width:1040px;align-items:end;color:var(--ink)}
+.plan{background:#fff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:var(--shadow-win);overflow:hidden}
+.plan.pop{border:2px solid var(--blue)}
+.plan-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.badge{background:var(--blue);color:#fff;font-size:11px;font-weight:600;padding:4px 12px;border-radius:999px}
+.plan .titlebar{background:#fff;border-color:#e4e4e8;color:var(--blue);font-weight:600}
+.plan.pop .titlebar{background:#eaf2ff}
+.plan .titlebar::after{display:none}
+.plan-head{display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 16px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.96) 40%,rgba(240,242,247,.94) 100%)}
+.plan-head h3{font-size:24px;font-weight:600}
+.plan-head .tl{font-size:16px}.plan-head .best{font-size:11px;color:var(--muted-2);margin-top:4px}
+.price{display:flex;align-items:center;gap:8px;justify-content:center}
+.price b{font-size:56px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.per{font-size:12px;color:#404040}
+.plan .btn{font-size:15px;padding:9px 22px}
+.plan ul{list-style:none;padding:18px 20px 22px;border-top:1px solid #e4e4e8;display:flex;flex-direction:column;gap:11px;font-size:14px;background:rgba(240,242,247,.94)}
+.plan li{display:flex;align-items:center;gap:10px}
+.plan li::before{content:"✓";width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.plan li.inc{color:var(--muted-2);font-size:13px}.plan li.inc::before{display:none}
+.term{width:100%;max-width:1040px;border-color:#3a3a40;color:#f2f2f2}
+.term .titlebar{background:#2a2a30;border-color:#3a3a40}
+.term .body{background:#141418;display:flex;align-items:center;gap:24px;padding:24px 28px;font-family:var(--mono)}
+.term .body div{flex:1}
+.term .cmd{font-size:18px}.term .out{font-size:14px;color:#a8a8ad;line-height:1.5;margin-top:10px}
+.fine{font-size:12px}
+
+/* ---------- faq ---------- */
+.faq{padding:90px 20px 60px;display:flex;flex-direction:column;align-items:center;gap:44px}
+.faq-list{width:100%;max-width:740px;display:flex;flex-direction:column;gap:10px}
+details{background:#fff;border-radius:6px;box-shadow:var(--shadow-sm);padding:14px 16px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:16px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;font-weight:400;color:#333;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:8px;font-size:14px;line-height:1.5;color:var(--muted);max-width:560px}
+
+/* ---------- footer ---------- */
+footer{padding:60px 20px 30px;display:flex;flex-direction:column;align-items:center;gap:40px}
+.f-links{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;width:100%;max-width:1000px;font-size:14px}
+.f-links div{display:flex;flex-direction:column;gap:12px;color:var(--muted)}
+.f-links b{color:var(--ink);font-weight:600}
+.f-links .disc{font-size:13px;line-height:1.5}
+.wordmark{display:flex;align-items:flex-end;justify-content:center;gap:40px;width:100%}
+.wordmark h2{font-size:clamp(110px,23.6vw,340px);font-weight:800;letter-spacing:-.05em;line-height:1.15;color:#1a88ff}
+.wordmark .cursor{position:static;margin-bottom:5%}
+.c-maya b{color:#ff8a00}.c-maya span{background:#ff8a00}
+.c-fri b{color:var(--fri)}.c-fri span{background:linear-gradient(180deg,#8cc3ff,#2f6fe0)}
+.copy{font-size:12px;color:var(--muted-2);text-align:center}
+
+/* =========================================================
+   TABLET  (≤ 1180px)
+   ========================================================= */
+@media (max-width:1180px){
+  .nav-right .branch,.nav-right .avatars,.nav-right .live{display:none}
+  .hero{min-height:0;padding:110px 24px 30px}
+  .panels{display:flex;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .panels img{position:static}
+  .p-layers,.p-design{display:none!important}
+  .p-fri{width:342px}.p-commit{width:322px;align-self:flex-start}
+  .feat,.feat.flip{flex-direction:column;gap:20px;padding:20px 24px}
+  .feat-copy{width:100%;max-width:640px}
+  .feat-shot{margin:-20px auto -36px}
+  .big-shot{max-width:100%;margin:-24px auto;padding:0 8px}
+  .why .deco-files,.why .deco-frames{display:none}
+  .cards3,.caps{grid-template-columns:1fr;max-width:640px;gap:14px;padding:0 24px}
+  .caps{gap:24px}
+  .big{padding-top:70px}
+  .plans{grid-template-columns:1fr;max-width:440px}
+  .plan-wrap{order:-1}
+  .posts{grid-template-columns:1fr;max-width:560px;padding:0 24px}
+  .f-links{grid-template-columns:repeat(2,1fr);max-width:560px}
+  .pricing{margin:0 16px}
+}
+/* =========================================================
+   MOBILE  (≤ 640px)
+   ========================================================= */
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .nav .wrap{height:56px}
+  .nav-left a:not(.brand){display:none}
+  .logo{display:none}
+  .hero{padding:84px 16px 20px}
+  .hero-copy{gap:22px}
+  .cursor-fri{display:none}
+  .title-sel::before{inset:-4px -6px}
+  .wl-form{flex-direction:column;align-items:stretch;padding:8px;border-radius:22px;gap:8px}
+  .wl-form input{padding:10px 12px;font-size:16px}
+  .wl-form .btn{width:100%}
+  .prompt{margin-top:40px}
+  .prompt .tag{display:none}
+  .p-commit{display:none!important}
+  .p-fri{width:100%;max-width:342px}
+  .features{gap:20px;padding:30px 0}
+  .feat,.feat.flip{padding:20px 16px}
+  .feat-copy{gap:22px}
+  .bubble{font-size:16px;max-width:100%;white-space:normal}
+  .feat-shot{margin:-14px -16px -30px;max-width:calc(100% + 32px)}
+  .big{gap:28px}
+  .big-shot{overflow-x:auto;margin:-24px 0;max-width:100%;padding:0 4px}
+  .big-shot img{width:880px;max-width:none}
+  .cards3,.caps,.posts{padding:0 16px}
+  .readme .body{padding:20px;font-size:16px}
+  .sign .sig{font-size:24px}
+  .pricing{margin:0 10px;padding:60px 14px 50px;border-radius:14px}
+  .term .body{flex-direction:column;align-items:flex-start;padding:20px}
+  .term .cmd{font-size:16px}
+  .f-links{gap:24px 16px}
+  .f-links .disc-col{grid-column:1/-1}
+  .wordmark .cursor{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <nav class="nav-left">
+      <a class="brand" href="#">gitfri</a>
+      <a href="#features">features</a>
+      <a href="#pricing">pricing</a>
+      <a href="#fri">meet fri</a>
+      <a href="#faq">docs</a>
+    </nav>
+    <div class="logo" aria-hidden="true">/&gt;</div>
+    <div class="nav-right">
+      <span class="branch">⑂ canvas/landing</span>
+      <span class="avatars" aria-hidden="true"><span style="background:#2f7bff">T</span><span style="background:#ff8a00">M</span><span style="background:#3b82f6">✦</span></span>
+      <span class="live">3 live</span>
+      <a class="nav-cta" href="#join">join the waitlist</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="join">
+  <div class="hero-copy">
+    <div class="title-sel">
+      <span class="sel-label">H1 · gitfri</span>
+      <h1>gitfri</h1>
+      <i></i><i></i><i></i><i></i>
+      <div class="cursor cursor-fri" aria-hidden="true"><b>➤</b><span>fri</span></div>
+    </div>
+    <p class="tagline">design on your real code. skip the handoff. ship a pull request.</p>
+    <div class="waitlist">
+      <!-- TODO: connect to the waitlist backend (e.g. a Supabase `waitlist` table) before launch -->
+      <form class="wl-form" data-waitlist action="#" method="post">
+        <label for="email" class="sr" hidden>email</label>
+        <input id="email" type="email" name="email" placeholder="you@work.com" autocomplete="email" required>
+        <button class="btn btn-blue" type="submit">join the waitlist</button>
+      </form>
+      <p class="wl-note">be first in line. one email when it’s ready. zero spam, pinky promise.</p>
+    </div>
+  </div>
+  <div class="prompt" aria-hidden="true">
+    <span class="spark">✦</span><span class="ph">ask fri for anything. it won’t judge…</span><span class="tag">@hero</span><span class="go">↵</span>
+  </div>
+  <p class="status">fri is editing 3 layers · maya is watching</p>
+  <div class="panels" aria-hidden="true">
+    <img class="p-layers" src="img/panel-layers.webp" alt="" width="302" height="295">
+    <img class="p-fri" src="img/panel-fri.webp" alt="" width="342" height="301">
+    <img class="p-design" src="img/panel-design.webp" alt="" width="302" height="312">
+    <img class="p-commit" src="img/panel-commit.webp" alt="" width="322" height="183">
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features" id="features">
+  <div class="feat">
+    <div class="feat-copy">
+      <div class="cue"><span class="crumb">app/page.tsx <span>›</span> Hero <span>›</span> <em>h1</em></span></div>
+      <span class="bubble">✦ make the hero bigger. no, bigger</span>
+      <div><h3>your real site. not a picture of it.</h3>
+      <p>connect a repo and every page shows up as a live frame: html, react + tailwind, even flutter. click anything, nudge it in the inspector, and gitfri rewrites that exact line of code. your developer will think you learned to code overnight.</p></div>
+    </div>
+    <img class="feat-shot" src="img/win-twoviews.webp" alt="the same hero shown as code and as a design, side by side" width="712" height="472" loading="lazy">
+  </div>
+
+  <div class="feat flip">
+    <div class="feat-copy">
+      <div class="cue graph"><i class="main"></i><span class="m">main</span><s class="long"></s><i></i><s></s><i></i><s></s><i></i><span class="b">canvas/landing</span></div>
+      <span class="bubble pr">⑂ PR #24 · canvas/landing → main</span>
+      <div><h3>save is a commit. ship is a PR. git happens.</h3>
+      <p>gitfri works on its own branch and never touches main, so nobody gets a 2am surprise. save commits every changed file at once. when it’s ready, publish it live or open a pull request and let someone else press merge.</p></div>
+    </div>
+    <img class="feat-shot" src="img/win-history.webp" alt="commit history on the canvas/landing branch" width="712" height="472" loading="lazy">
+  </div>
+
+  <div class="feat">
+    <div class="feat-copy">
+      <div class="cue"><span class="lbl">▢ Pricing</span><span style="color:var(--muted)">3 layers selected</span><span class="frip">✦ fri</span></div>
+      <span class="bubble">✦ make pricing work on my mum’s phone</span>
+      <div><h3>meet fri, the coworker who never says “quick sync?”</h3>
+      <p>select anything, hit ⌘K and tell fri what you want. it edits the design and the code while your team watches, and every change is one undo away. fri runs on your own claude, so your work stays yours.</p></div>
+    </div>
+    <img class="feat-shot" src="img/win-fri-chat.webp" alt="fri restyling the pricing section on request" width="712" height="472" loading="lazy">
+  </div>
+</section>
+
+<!-- ================= MEET FRI ================= -->
+<section class="big" id="fri">
+  <div class="sec-title">
+    <span class="chip">meet fri</span>
+    <h2>fri actually reads the brief</h2>
+    <p>select anything, press ⌘K, say what you want. fri does the rest, right on your canvas.</p>
+  </div>
+  <div class="big-shot"><img src="img/win-fri-editor.webp" alt="fri restyling a project inside the gitfri editor, with its chat open beside the canvas" width="1272" height="692" loading="lazy"></div>
+  <div class="cards3">
+    <div class="card"><h4>chat right next to your work</h4><p>add your claude api key once. fri opens beside your design, remembers the whole conversation (unlike most of us) and works on whatever you select: layers or real pages.</p></div>
+    <div class="card"><h4>no key? no problem</h4><p>fri hands your request to claude.ai or the claude app, and claude edits through the gitfri connector. the changes still land here, live. it’s like magic, but with an api.</p></div>
+    <div class="card"><h4>regret is just ⌘Z away</h4><p>watch each step land on the canvas. keep it, ask for another pass, or undo the whole run with ⌘Z. fri doesn’t hold grudges.</p></div>
+  </div>
+</section>
+
+<!-- ================= DESIGN ================= -->
+<section class="big">
+  <div class="sec-title">
+    <span class="chip">design</span>
+    <h2>a real design tool, not a jpeg</h2>
+    <p>frames, auto layout, components, prototypes and comments. all the usual suspects, except here they turn into code.</p>
+  </div>
+  <div class="big-shot"><img src="img/win-design-editor.webp" alt="the gitfri editor with layers, canvas and design panel" width="1272" height="792" loading="lazy"></div>
+  <div class="caps">
+    <div class="cap"><h4>auto layout and grids</h4><p>frames resize like flexbox and css grid, because that’s secretly what they are.</p></div>
+    <div class="cap"><h4>components and styles</h4><p>build a component once, reuse it everywhere. save your colours and text styles so nobody invents a 47th shade of blue.</p></div>
+    <div class="cap"><h4>prototypes, zero handoff</h4><p>link frames into clickable flows. there’s nothing to hand off, because the design already is the code. go home early.</p></div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="why">
+  <img class="deco-files" src="img/deco-files.webp" alt="" width="185" height="218" aria-hidden="true">
+  <img class="deco-frames" src="img/deco-frames.webp" alt="" width="242" height="370" aria-hidden="true">
+  <span class="chip">why gitfri</span>
+  <article class="win readme">
+    <div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>README.md</div>
+    <div class="body">
+      <p class="lead">design tools and code have been in a long-distance relationship for way too long.</p>
+      <p>designers redraw what engineers already built. engineers rebuild what designers already drew. everyone pretends the handoff went fine.</p>
+      <p><mark>we think the canvas should just be the code.</mark></p>
+      <p>gitfri is our first step there. it’s early, so poke it, break it and tell us what happened.</p>
+      <div class="sign"><span class="who"><span>the gitfri team<small>builders, mostly caffeinated</small></span></span><span class="sig">gitfri</span></div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= WHAT'S NEW ================= -->
+<section class="news">
+  <span class="chip">what’s new</span>
+  <div class="ticker" aria-label="fresh out of the oven">
+    <div class="ticker-track" aria-hidden="true">
+      <span>fresh out of the oven</span><span>fresh out of the oven</span><span>fresh out of the oven</span>
+      <span>fresh out of the oven</span><span>fresh out of the oven</span><span>fresh out of the oven</span>
+    </div>
+  </div>
+  <span class="merged">⑂ merged</span>
+  <div class="posts">
+    <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
+      <div class="body"><div class="head"><span>gitfri<small>fri chat</small></span></div>
+      <p>fri now chats right next to your canvas. add your claude key, press ⌘K and talk it through. turns out it’s a great listener.</p><time>nov 30</time></div></article>
+    <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
+      <div class="body"><div class="head"><span>gitfri<small>page sizes</small></span></div>
+      <p>one page, every size. see desktop, tablet and phone side by side, and drag the edge to find the exact pixel where things fall apart.</p><time>nov 30</time></div></article>
+    <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
+      <div class="body"><div class="head"><span>gitfri<small>paste to replace</small></span></div>
+      <p>copy a layer, select another, press ⇧⌘R and it swaps right in. hold ⌥ while resizing to grow from the centre, like a tiny flower.</p><time>dec 1</time></div></article>
+  </div>
+  <p class="statbar">be one of the first. bragging rights included. <a href="#join">join the waitlist →</a></p>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="pricing" id="pricing">
+  <div class="sec-title">
+    <span class="chip">pricing</span>
+    <h2>gitfri, your way</h2>
+    <p>planned pricing. waitlisters get first dibs.</p>
+  </div>
+  <div class="toggle" aria-hidden="true"><b>yearly <span class="save">-20%</span></b>monthly</div>
+  <div class="plans">
+    <div class="plan">
+      <div class="titlebar">▢ Plan / free</div>
+      <div class="plan-head"><h3>free</h3><div><p class="tl">date one repo before you commit.</p><p class="best">best for the curious</p></div>
+        <div><div class="price"><b>$0</b></div><p class="per">free forever, no card needed</p></div>
+        <a class="btn btn-grey" href="#join">join the waitlist</a></div>
+      <ul><li class="inc">includes</li><li>1 repo, 2 collaborators</li><li>canvas + code editor, side by side</li><li>live cursors and edits</li><li>save to a working branch</li><li>fri, with your own claude</li></ul>
+    </div>
+    <div class="plan-wrap">
+      <span class="badge">popular</span>
+      <div class="plan pop">
+        <div class="titlebar">▢ Plan / pro</div>
+        <div class="plan-head"><h3>pro</h3><div><p class="tl">design and ship all day. snacks not included.</p><p class="best">best for solo makers</p></div>
+          <div><div class="price"><b>$12</b><span class="save">save $3/mo</span></div><p class="per">per month, billed yearly</p></div>
+          <a class="btn btn-blue" href="#join">join the waitlist</a></div>
+        <ul><li class="inc">everything in free, plus</li><li>unlimited repos</li><li>fri chat on every layer and page</li><li>publish live or open pull requests</li><li>the gitfri mac app</li><li>priority support</li></ul>
+      </div>
+    </div>
+    <div class="plan">
+      <div class="titlebar">▢ Plan / team</div>
+      <div class="plan-head"><h3>team</h3><div><p class="tl">one canvas. zero “final_v7_REAL”.</p><p class="best">best for teams of 3+</p></div>
+        <div><div class="price"><b>$24</b><span class="save">save $6/mo</span></div><p class="per">per person / month, billed yearly</p></div>
+        <a class="btn btn-grey" href="#join">join the waitlist</a></div>
+      <ul><li class="inc">everything in pro, plus</li><li>shared projects for the team</li><li>review design PRs together</li><li>admin controls</li><li>one bill for the whole team</li><li>an onboarding call (we’re nice)</li></ul>
+    </div>
+  </div>
+  <div class="win term">
+    <div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>terminal</div>
+    <div class="body"><div><p class="cmd">$ gitfri apply --student</p><p class="out">→ show us a school email or student id and get 50% off pro for your first 3 months. ramen budget approved *</p></div>
+      <a class="btn btn-grey" href="#join" style="font-family:Inter,sans-serif;font-size:14px;padding:9px 18px">reach out to us</a></div>
+  </div>
+  <p class="fine">* open to new and existing subscribers.</p>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="sec-title">
+    <span class="chip">faq</span>
+    <h2>frequently asked questions</h2>
+    <p>the stuff people ask us, plus a few things we wish they would.</p>
+  </div>
+  <div class="faq-list">
+    <details open><summary>what is gitfri?</summary><p>a design canvas that lives on your github repo. your real pages and components show up on it, and every change you make edits the code, live, with your whole team. saves go to gitfri’s own branch, so nothing goes live until you say so.</p></details>
+    <details><summary>do i need to know how to code?</summary><p>nope. you design with frames, text and auto layout like in any design tool, and gitfri writes the code for you. developers see every change as a normal commit and can jump to the exact line. everyone’s happy. mostly.</p></details>
+    <details><summary>which frameworks does it work with?</summary><p>plain html sites, react + tailwind and flutter apps. any project also works as a plain design canvas, and frames you design can become real html pages in your repo.</p></details>
+    <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you publish or merge. only people you invite get in.</p></details>
+    <details><summary>how does fri work?</summary><p>select something and press ⌘K. with your claude api key, fri chats right beside your canvas and makes the changes while you watch. no key? fri passes your request to claude, which edits through the gitfri connector. either way it’s your claude, and every change is one undo away.</p></details>
+    <details><summary>is it free? and when can i use it?</summary><p>there will be a free plan, free forever: one repo, two collaborators, no card, no catch. pro and team will add unlimited repos, more people and the mac app. we’re letting people in from the waitlist first, so hop on it.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="f-links">
+    <div><b>product</b><a href="#features">features</a><a href="#pricing">pricing</a><span>mac app</span><span>web app</span></div>
+    <div><b>resources</b><a href="#faq">docs</a><span>privacy</span><span>terms</span><span>support</span></div>
+    <div><b>connect</b><span>x (twitter)</span><span>github</span><span>linkedin</span><span>youtube</span></div>
+    <div class="disc-col"><b>disclaimer</b><span class="disc">*gitfri only works on the repos you connect, on its own branch. it never pushes to main. it’s polite like that.*</span></div>
+  </div>
+  <div class="wordmark">
+    <div class="cursor c-maya" aria-hidden="true"><b>➤</b><span>maya</span></div>
+    <h2>gitfri</h2>
+    <div class="cursor c-fri" aria-hidden="true"><b>➤</b><span>fri</span></div>
+  </div>
+  <p class="copy">© gitfri 2026 · made with too much coffee</p>
+</footer>
+<script>
+{
+  // Waitlist backend isn't connected yet: stop the page from reloading and say so honestly.
+  // Replace this with the real signup call (e.g. a Supabase `waitlist` insert) before launch.
+  const form = document.querySelector('[data-waitlist]');
+  const note = document.querySelector('.wl-note');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    note.textContent = 'thanks! (signups aren’t connected yet in this preview, so nothing was saved.)';
+  });
+}
+</script>
+</body>
+</html>
