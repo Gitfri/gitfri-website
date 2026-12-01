@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gitfri: design on your real code</title>
+<meta name="description" content="gitfri is a design canvas on your GitHub repo. design on your real pages and components, let fri do the busywork, and ship it as a pull request. join the waitlist.">
+<meta property="og:title" content="gitfri: design on your real code">
+<meta property="og:description" content="skip the handoff. ship a pull request. join the waitlist.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gitfri.com">
+<meta name="theme-color" content="#f3f3f5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#f3f3f5; --ink:#111111; --ink-2:#3e3d3d; --muted:#6e6e73; --muted-2:#86868b;
+  --line:#d4d4d9; --blue:#2f7bff; --fri:#3b82f6; --green:#1e8e3e; --purple:#8250df;
+  --shadow-win:0 18px 40px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08);
+  --shadow-sm:0 1px 2px rgba(17,24,39,.06),0 1px 3px rgba(17,24,39,.08);
+  --shadow-md:0 8px 24px rgba(17,24,39,.08),0 2px 6px rgba(17,24,39,.06);
+  --btn-blue:linear-gradient(180deg,#fff 14%,#fff 32%,#2997ff 100%);
+  --btn-grey:linear-gradient(180deg,#fff 52%,#c4c4c8 100%);
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 28px}
+.chip{display:inline-block;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:999px;font:600 16px/1 Inter,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,.14)}
+.btn-blue{background:var(--btn-blue);border:2px solid #001657}
+.btn-grey{background:var(--btn-grey);border:1.5px solid #000}
+.sec-title{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:0 20px}
+.sec-title h2{font-size:clamp(36px,5.2vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.sec-title p{font-size:clamp(16px,1.6vw,18px);color:var(--ink-2);max-width:760px;line-height:1.45}
+.shot{margin:0 auto}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(245,245,247,.85);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #e3e3e8}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-left{display:flex;align-items:center;gap:20px;font-size:14px;color:#555}
+.nav-left .brand{font-weight:700;font-size:15px;color:var(--ink)}
+.logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(180deg,#b8eaff 0%,#0058cc 66%);color:#fff;display:grid;place-items:center;font-weight:500;font-size:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.nav-right{display:flex;align-items:center;gap:16px;font-size:12px;color:#555}
+.branch{font-family:var(--mono);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:#333}
+.avatars{display:flex}
+.avatars span{width:24px;height:24px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;margin-left:-4px}
+.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#28c840;margin-right:5px;vertical-align:1px}
+.nav-cta{font-weight:600;font-size:14px;color:var(--blue)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;max-width:1440px;margin:0 auto;min-height:720px;padding:150px 20px 40px}
+.hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}
+.frame-tag{font-size:11px;font-weight:600;color:var(--blue)}
+.title-sel{position:relative;display:inline-block;padding:0 6px}
+.title-sel h1{font-size:clamp(84px,11vw,128px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.title-sel::before{content:"";position:absolute;inset:-6px -8px;border:1.5px solid var(--blue);background:rgba(47,123,255,.04);pointer-events:none}
+.title-sel i{position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid var(--blue);border-radius:2px}
+.title-sel i:nth-of-type(1){left:-12px;top:-10px}.title-sel i:nth-of-type(2){right:-12px;top:-10px}
+.title-sel i:nth-of-type(3){left:-12px;bottom:-10px}.title-sel i:nth-of-type(4){right:-12px;bottom:-10px}
+.sel-label{position:absolute;left:-8px;top:-30px;background:var(--blue);color:#fff;font-size:10px;font-weight:600;padding:3px 7px;border-radius:4px;white-space:nowrap}
+.cursor{position:absolute;display:flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap}
+.cursor b{font-size:18px}
+.cursor span{padding:3px 9px;border-radius:999px}
+.cursor-fri{right:-110px;top:58px}
+.cursor-fri b{color:var(--fri)}.cursor-fri span{background:linear-gradient(180deg,#8cc3ff,#2f6fe0)}
+.tagline{font-size:clamp(17px,2vw,22px);color:var(--ink-2);max-width:700px;line-height:1.4}
+.waitlist{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.wl-form{display:flex;align-items:center;gap:10px;width:100%;max-width:500px;padding:6px 6px 6px 22px;background:#fff;border:1.5px solid #c9c9cf;border-radius:999px;box-shadow:0 10px 28px rgba(17,24,39,.10),0 2px 6px rgba(17,24,39,.06)}
+.wl-form:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,123,255,.15),0 10px 28px rgba(17,24,39,.10)}
+.wl-form input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:16px Inter,sans-serif;color:var(--ink)}
+.wl-form input::placeholder{color:#9a9aa0}
+.wl-note{font-size:12px;color:var(--muted-2)}
+.prompt{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;margin:56px auto 0;padding:10px 10px 10px 18px;background:#fff;border:1.5px solid #bcd7ff;border-radius:999px;box-shadow:0 10px 30px rgba(59,130,246,.16),0 2px 6px rgba(17,24,39,.06)}
+.prompt .spark{color:var(--fri);font-weight:700}
+.prompt .ph{flex:1;font-size:15px;color:var(--muted-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.prompt .tag{font-size:11px;font-weight:600;color:var(--blue);background:#eaf2ff;padding:3px 8px;border-radius:6px}
+.prompt .go{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px}
+.status{margin-top:12px;font-size:11px;font-weight:500;color:var(--muted);text-align:center}
+.status::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fri);margin-right:6px;vertical-align:1px}
+.panels img{position:absolute;z-index:1}
+.p-layers{left:4px;top:4px;width:302px}
+.p-fri{left:4px;top:294px;width:342px}
+.p-design{right:4px;top:4px;width:302px}
+.p-commit{right:4px;top:364px;width:322px}
+
+/* ---------- features ---------- */
+.features{display:flex;flex-direction:column;gap:60px;padding:60px 0}
+.feat{display:flex;align-items:center;justify-content:center;gap:90px;padding:40px 0}
+.feat.flip{flex-direction:row-reverse}
+.feat-copy{width:340px;flex-shrink:0;display:flex;flex-direction:column;gap:30px}
+.feat-copy h3{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.feat-copy p{font-size:15px;color:#55555a;line-height:1.5;margin-top:10px}
+.feat-shot{width:712px;max-width:100%;margin:-36px}
+.cue{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.crumb{font-family:var(--mono);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;color:#55555a;display:inline-flex;gap:8px;align-items:center}
+.crumb em{font-style:normal;background:var(--blue);color:#fff;border-radius:4px;padding:1px 6px;font-weight:700}
+.graph{display:flex;align-items:center;gap:6px;font-family:var(--mono)}
+.graph i{width:10px;height:10px;border-radius:50%;background:var(--blue);display:inline-block}
+.graph i.main{background:#8e8e93}.graph s{display:inline-block;height:2px;width:14px;background:var(--blue)}.graph s.long{width:34px;background:#c7c7cc}
+.graph .b{color:var(--blue);font-weight:600}.graph .m{color:var(--muted)}
+.lbl{background:var(--blue);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px}
+.frip{background:var(--fri);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.bubble{display:inline-block;align-self:flex-start;font-size:18px;font-weight:500;padding:10px 18px;border-radius:999px;background:#fff;border:1.5px solid #d9d0ff;box-shadow:0 8px 22px rgba(124,92,255,.18)}
+.bubble.pr{background:#effaf2;border-color:var(--green);color:#1e6b34;box-shadow:0 8px 22px rgba(30,142,62,.16)}
+
+/* ---------- fri + design ---------- */
+.big{padding:100px 0 40px;display:flex;flex-direction:column;align-items:center;gap:40px}
+.big-shot{width:1272px;max-width:calc(100% + 40px);margin:-36px -20px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;max-width:1200px}
+.card{background:#fff;border-radius:12px;border:1px solid #e4e4e8;box-shadow:var(--shadow-sm);padding:22px 24px}
+.card h4,.cap h4{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
+.card p,.cap p{font-size:14px;color:#55555a;line-height:1.5}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;width:100%;max-width:1200px}
+
+/* ---------- why ---------- */
+.why{position:relative;max-width:1440px;margin:0 auto;padding:60px 20px 100px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.why .deco-files{position:absolute;left:100px;top:110px;width:185px}
+.why .deco-frames{position:absolute;right:84px;top:66px;width:242px}
+.win{background:#fff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:var(--shadow-win);overflow:hidden}
+.titlebar{height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-bottom:1px solid var(--line);font-size:11px;font-weight:500;color:var(--muted-2)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.titlebar::after{content:"";width:42px}
+.readme{width:100%;max-width:560px}
+.readme .titlebar{background:#f5efd9}
+.readme .body{padding:24px 28px;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.55;color:#55555a}
+.readme .lead{color:var(--ink);font-weight:500}
+.readme mark{background:#fff3a8;color:var(--ink);font-weight:600;padding:0 4px}
+.sign{display:flex;align-items:center;justify-content:space-between;padding-top:12px}
+.sign .who{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.sign .who small{display:block;font-size:12px;font-weight:400;color:var(--muted-2)}
+.sign .who::before{content:"";width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#8cc8ff,#2f7bff)}
+.sign .sig{font-size:30px;font-weight:700;font-style:italic;letter-spacing:-.04em;color:var(--ink)}
+
+/* ---------- what's new ---------- */
+.news{border-top:1px solid #e0e0e5;padding:40px 0 80px;display:flex;flex-direction:column;align-items:center;gap:36px}
+.ticker{width:100%;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;gap:40px;animation:tick 28s linear infinite}
+.ticker-track span{font-size:clamp(40px,6vw,64px);font-weight:600;letter-spacing:-.03em;color:#c9c9ce}
+.ticker-track span:nth-child(3n+2){color:var(--ink)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+.merged{margin-top:-14px;background:var(--purple);border:2px solid #5a32a3;color:#fff;font-weight:800;font-size:20px;padding:10px 18px;border-radius:999px}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;max-width:1000px}
+.post .titlebar{background:#dff3e4}.post:nth-child(2) .titlebar{background:#dbe7ff}.post:nth-child(3) .titlebar{background:#ffe1e1}
+.post .body{padding:16px;display:flex;flex-direction:column;gap:12px}
+.post .head{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.post .head::before{content:"";width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#bfe0ff,#2f6fe0);flex-shrink:0}
+.post .head small{display:block;font-weight:400;font-size:12px;color:var(--muted-2)}
+.post p{font-size:14px;color:#55555a;line-height:1.45}
+.post time{font-size:11px;color:var(--muted-2)}
+.statbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;text-align:center;background:#fff;border:1px solid #e3e3e8;border-radius:10px;box-shadow:var(--shadow-md);padding:20px 28px;font-size:18px;font-weight:500;margin:0 20px}
+.statbar a{color:var(--blue);font-weight:600}
+
+/* ---------- pricing ---------- */
+.pricing{max-width:1200px;margin:0 auto;border-radius:16px;overflow:hidden;padding:80px 20px 70px;display:flex;flex-direction:column;align-items:center;gap:32px;color:#fff;
+  background:linear-gradient(180deg,rgba(40,110,210,.35),rgba(40,110,210,.05) 40%,rgba(255,255,255,0) 100%),url(img/sky.webp) center top/cover no-repeat,#3d7fd6}
+.pricing .sec-title h2,.pricing .sec-title p,.pricing .fine{text-shadow:0 1px 12px rgba(20,70,150,.45)}
+.pricing .sec-title p{color:#fff;font-weight:500}
+.toggle{display:flex;align-items:center;gap:14px;padding:4px 16px 4px 4px;border-radius:999px;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.6);font-size:14px;font-weight:500}
+.toggle b{display:flex;align-items:center;gap:6px;background:#fff;color:var(--ink);padding:8px 16px;border-radius:999px;box-shadow:var(--shadow-sm);font-weight:600}
+.save{font-size:11px;font-weight:600;color:var(--green);background:#dff5e3;padding:2px 6px;border-radius:6px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;width:100%;max-width:1040px;align-items:end;color:var(--ink)}
+.plan{background:#fff;border:1px solid #c9c9cf;border-radius:10px;box-shadow:var(--shadow-win);overflow:hidden}
+.plan.pop{border:2px solid var(--blue)}
+.plan-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.badge{background:var(--blue);color:#fff;font-size:11px;font-weight:600;padding:4px 12px;border-radius:999px}
+.plan .titlebar{background:#fff;border-color:#e4e4e8;color:var(--blue);font-weight:600}
+.plan.pop .titlebar{background:#eaf2ff}
+.plan .titlebar::after{display:none}
+.plan-head{display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 16px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.96) 40%,rgba(240,242,247,.94) 100%)}
+.plan-head h3{font-size:24px;font-weight:600}
+.plan-head .tl{font-size:16px}.plan-head .best{font-size:11px;color:var(--muted-2);margin-top:4px}
+.price{display:flex;align-items:center;gap:8px;justify-content:center}
+.price b{font-size:56px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.per{font-size:12px;color:#404040}
+.plan .btn{font-size:15px;padding:9px 22px}
+.plan ul{list-style:none;padding:18px 20px 22px;border-top:1px solid #e4e4e8;display:flex;flex-direction:column;gap:11px;font-size:14px;background:rgba(240,242,247,.94)}
+.plan li{display:flex;align-items:center;gap:10px}
+.plan li::before{content:"✓";width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.plan li.inc{color:var(--muted-2);font-size:13px}.plan li.inc::before{display:none}
+.term{width:100%;max-width:1040px;border-color:#3a3a40;color:#f2f2f2}
+.term .titlebar{background:#2a2a30;border-color:#3a3a40}
+.term .body{background:#141418;display:flex;align-items:center;gap:24px;padding:24px 28px;font-family:var(--mono)}
+.term .body div{flex:1}
+.term .cmd{font-size:18px}.term .out{font-size:14px;color:#a8a8ad;line-height:1.5;margin-top:10px}
+.fine{font-size:12px}
+
+/* ---------- faq ---------- */
+.faq{padding:90px 20px 60px;display:flex;flex-direction:column;align-items:center;gap:44px}
+.faq-list{width:100%;max-width:740px;display:flex;flex-direction:column;gap:10px}
+details{background:#fff;border-radius:6px;box-shadow:var(--shadow-sm);padding:14px 16px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:16px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;font-weight:400;color:#333;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:8px;font-size:14px;line-height:1.5;color:var(--muted);max-width:560px}
+
+/* ---------- footer ---------- */
+footer{padding:60px 20px 30px;display:flex;flex-direction:column;align-items:center;gap:40px}
+.f-links{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;width:100%;max-width:1000px;font-size:14px}
+.f-links div{display:flex;flex-direction:column;gap:12px;color:var(--muted)}
+.f-links b{color:var(--ink);font-weight:600}
+.f-links .disc{font-size:13px;line-height:1.5}
+.wordmark{display:flex;align-items:flex-end;justify-content:center;gap:40px;width:100%}
+.wordmark h2{font-size:clamp(110px,23.6vw,340px);font-weight:800;letter-spacing:-.05em;line-height:1.15;color:#1a88ff}
+.wordmark .cursor{position:static;margin-bottom:5%}
+.c-maya b{color:#ff8a00}.c-maya span{background:#ff8a00}
+.c-fri b{color:var(--fri)}.c-fri span{background:linear-gradient(180deg,#8cc3ff,#2f6fe0)}
+.copy{font-size:12px;color:var(--muted-2);text-align:center}
+
+/* =========================================================
+   TABLET  (≤ 1180px)
+   ========================================================= */
+@media (max-width:1180px){
+  .nav-right .branch,.nav-right .avatars,.nav-right .live{display:none}
+  .hero{min-height:0;padding:110px 24px 30px}
+  .panels{display:flex;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .panels img{position:static}
+  .p-layers,.p-design{display:none!important}
+  .p-fri{width:342px}.p-commit{width:322px;align-self:flex-start}
+  .feat,.feat.flip{flex-direction:column;gap:20px;padding:20px 24px}
+  .feat-copy{width:100%;max-width:640px}
+  .feat-shot{margin:-20px auto -36px}
+  .big-shot{max-width:100%;margin:-24px auto;padding:0 8px}
+  .why .deco-files,.why .deco-frames{display:none}
+  .cards3,.caps{grid-template-columns:1fr;max-width:640px;gap:14px;padding:0 24px}
+  .caps{gap:24px}
+  .big{padding-top:70px}
+  .plans{grid-template-columns:1fr;max-width:440px}
+  .plan-wrap{order:-1}
+  .posts{grid-template-columns:1fr;max-width:560px;padding:0 24px}
+  .f-links{grid-template-columns:repeat(2,1fr);max-width:560px}
+  .pricing{margin:0 16px}
+}
+/* =========================================================
+   MOBILE  (≤ 640px)
+   ========================================================= */
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .nav .wrap{height:56px}
+  .nav-left a:not(.brand){display:none}
+  .logo{display:none}
+  .hero{padding:84px 16px 20px}
+  .hero-copy{gap:22px}
+  .cursor-fri{display:none}
+  .title-sel::before{inset:-4px -6px}
+  .wl-form{flex-direction:column;align-items:stretch;padding:8px;border-radius:22px;gap:8px}
+  .wl-form input{padding:10px 12px;font-size:16px}
+  .wl-form .btn{width:100%}
+  .prompt{margin-top:40px}
+  .prompt .tag{display:none}
+  .p-commit{display:none!important}
+  .p-fri{width:100%;max-width:342px}
+  .features{gap:20px;padding:30px 0}
+  .feat,.feat.flip{padding:20px 16px}
+  .feat-copy{gap:22px}
+  .bubble{font-size:16px;max-width:100%;white-space:normal}
+  .feat-shot{margin:-14px -16px -30px;max-width:calc(100% + 32px)}
+  .big{gap:28px}
+  .big-shot{overflow-x:auto;margin:-24px 0;max-width:100%;padding:0 4px}
+  .big-shot img{width:880px;max-width:none}
+  .cards3,.caps,.posts{padding:0 16px}
+  .readme .body{padding:20px;font-size:16px}
+  .sign .sig{font-size:24px}
+  .pricing{margin:0 10px;padding:60px 14px 50px;border-radius:14px}
+  .term .body{flex-direction:column;align-items:flex-start;padding:20px}
+  .term .cmd{font-size:16px}
+  .f-links{gap:24px 16px}
+  .f-links .disc-col{grid-column:1/-1}
+  .wordmark .cursor{display:none}
+}
+
+/* ================= MOTION & INTERACTION ================= */
+.progress{position:fixed;inset:0 0 auto;height:3px;z-index:40;pointer-events:none}
+.progress span{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#8cc3ff,var(--blue))}
+.nav{transition:box-shadow .3s,background .3s}
+.nav.scrolled{box-shadow:0 6px 24px rgba(17,24,39,.08)}
+.nav-left a:not(.brand),.nav-cta,.f-links a{position:relative}
+.nav-left a:not(.brand)::after,.nav-cta::after,.f-links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav-left a:hover::after,.nav-cta:hover::after,.f-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.logo{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover{transform:rotate(-12deg) scale(1.08)}
+.avatars span{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.avatars span:hover{transform:translateY(-4px) scale(1.12);z-index:2}
+.live::before{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(40,200,64,.55)}70%,100%{box-shadow:0 0 0 7px rgba(40,200,64,0)}}
+
+/* hero intro */
+.title-sel h1 .ch{display:inline-block;transform:translateY(.5em) rotate(6deg);opacity:0;animation:rise .8s cubic-bezier(.2,.9,.25,1.15) forwards;animation-delay:calc(var(--i)*60ms + 150ms)}
+@keyframes rise{to{transform:none;opacity:1}}
+.title-sel::before{clip-path:inset(0 100% 100% 0);animation:draw .7s cubic-bezier(.6,0,.2,1) .75s forwards}
+@keyframes draw{to{clip-path:inset(0 0 0 0)}}
+.title-sel i,.sel-label{opacity:0;transform:scale(.3);animation:pop .4s cubic-bezier(.3,1.7,.5,1) forwards;animation-delay:calc(1.25s + var(--d,0s))}
+.title-sel i:nth-of-type(2){--d:.05s}.title-sel i:nth-of-type(3){--d:.1s}.title-sel i:nth-of-type(4){--d:.15s}
+@keyframes pop{to{opacity:1;transform:none}}
+.hero-copy>*:not(.title-sel){opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+.tagline{animation-delay:.9s!important}.waitlist{animation-delay:1.05s!important}
+.prompt,.status{opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.8,.2,1) 1.2s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.cursor-fri{transition:transform .9s cubic-bezier(.45,0,.2,1)}
+.title-sel h1.bump{animation:bump .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes bump{40%{letter-spacing:-.03em;transform:scale(1.035)}}
+.prompt .ph::after{content:"";display:inline-block;width:1.5px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--fri);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.prompt .go{transition:transform .2s,background .2s}
+.prompt.sent .go{transform:scale(.85);background:var(--fri)}
+.panels img{will-change:transform;transition:filter .3s}
+.panels img:hover{filter:drop-shadow(0 10px 24px rgba(47,123,255,.18))}
+.c-maya.roam{position:absolute;left:0;top:0;transform:translate(300px,520px);z-index:3;pointer-events:none;will-change:transform}
+.you{position:fixed;left:0;top:0;z-index:50;pointer-events:none;display:flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#fff;opacity:0;transition:opacity .25s}
+.you b{color:#16a34a;font-size:16px;transform:scaleX(-1) rotate(-30deg)}
+.you span{background:#16a34a;padding:3px 9px;border-radius:999px}
+.you.on{opacity:1}
+
+/* buttons */
+.btn{will-change:transform}
+.btn:active{transform:scale(.96)!important}
+.btn-blue{background-size:100% 140%;background-position:0 0;transition:transform .2s,box-shadow .2s,background-position .4s}
+.btn-blue:hover{background-position:0 100%;box-shadow:0 10px 24px rgba(41,151,255,.35)}
+.wl-form.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0s)}
+.rv.in{opacity:1;transform:none}
+.rv.shot{transform:perspective(1200px) translateY(60px) rotateX(14deg) scale(.96)}
+.rv.shot.in{transform:none}
+.tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tilt.hovering{transition:transform .08s linear}
+
+/* feature cues */
+.graph i,.graph s{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.graph s{transform:scaleX(0);transform-origin:left}
+.graph.in i,.graph.in s{transform:none}
+.graph .m,.graph .b{opacity:0;transition:opacity .4s .9s}.graph.in .m,.graph.in .b{opacity:1}
+.bubble{transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.bubble:hover{transform:translateY(-3px) rotate(-1deg)}
+.bubble.pr.merged-now{background:#f3ecff;border-color:var(--purple);color:#5a32a3;box-shadow:0 8px 22px rgba(130,80,223,.22)}
+.crumb em,.lbl,.frip{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.cue:hover em,.cue:hover .lbl,.cue:hover .frip{transform:scale(1.12)}
+
+/* cards */
+.card,.post,.plan,.cap,details{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover,.post:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(17,24,39,.12)}
+.plan{position:relative}
+.plan::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(47,123,255,.12),transparent 45%)}
+.plan:hover{transform:translateY(-6px)}
+.plan:hover::after{opacity:1}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.merged{cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1);font-family:inherit}
+.merged:hover{transform:rotate(-4deg) scale(1.06)}
+.confetti{position:fixed;z-index:60;width:8px;height:12px;border-radius:2px;pointer-events:none}
+.readme mark{background:linear-gradient(#fff3a8,#fff3a8) no-repeat 0 0/0% 100%;transition:background-size 1s cubic-bezier(.6,0,.2,1) .3s}
+.readme.in mark{background-size:100% 100%}
+
+/* pricing toggle */
+.toggle{position:relative;padding:4px;gap:0}
+.toggle button{position:relative;z-index:1;border:0;background:none;font:500 14px Inter,sans-serif;color:#fff;padding:8px 16px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:color .3s}
+.toggle button:not(.on){text-shadow:0 1px 8px rgba(20,70,150,.7);font-weight:600}
+.toggle button.on{color:var(--ink);font-weight:600}
+.toggle .knob{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;border-radius:999px;background:#fff;box-shadow:var(--shadow-sm);transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1)}
+.toggle b{display:none}
+.price b{display:inline-block;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.price b.flip{transform:translateY(-14px);opacity:0}
+.price .save{transition:opacity .3s,transform .3s}
+.monthly .price .save{display:none}
+
+/* faq */
+details{overflow:hidden}
+details:hover{transform:translateX(4px)}
+details p{animation:none}
+details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}}
+
+/* footer wordmark */
+.wm .ch{display:inline-block;transition:transform .45s cubic-bezier(.3,1.6,.5,1),color .3s}
+.wm .ch:hover{transform:translateY(-6%) rotate(-4deg);color:#5aa9ff}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,140%);background:var(--ink);color:#fff;font-size:14px;font-weight:500;padding:12px 18px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s,visibility .3s;white-space:nowrap}
+.toast:empty{display:none}
+.toast{visibility:hidden;opacity:0}
+.toast.show{transform:translate(-50%,0);visibility:visible;opacity:1}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+@media (hover:none){.you,.c-maya.roam{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
+  .rv,.rv.shot{opacity:1;transform:none}
+  .c-maya.roam,.you{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span></span></div>
+<header class="nav">
+  <div class="wrap">
+    <nav class="nav-left">
+      <a class="brand" href="#">gitfri</a>
+      <a href="#features">features</a>
+      <a href="#pricing">pricing</a>
+      <a href="#fri">meet fri</a>
+      <a href="#faq">docs</a>
+    </nav>
+    <div class="logo" aria-hidden="true">/&gt;</div>
+    <div class="nav-right">
+      <span class="branch">⑂ canvas/landing</span>
+      <span class="avatars" aria-hidden="true"><span style="background:#2f7bff">T</span><span style="background:#ff8a00">M</span><span style="background:#3b82f6">✦</span></span>
+      <span class="live">3 live</span>
+      <a class="nav-cta" href="#join">join the waitlist</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="join">
+  <div class="hero-copy">
+    <div class="title-sel">
+      <span class="sel-label">H1 · gitfri</span>
+      <h1>gitfri</h1>
+      <i></i><i></i><i></i><i></i>
+      <div class="cursor cursor-fri" aria-hidden="true"><b>➤</b><span>fri</span></div>
+    </div>
+    <p class="tagline">design on your real code. skip the handoff. ship a pull request.</p>
+    <div class="waitlist">
+      <!-- TODO: connect to the waitlist backend (e.g. a Supabase `waitlist` table) before launch -->
+      <form class="wl-form" data-waitlist action="#" method="post">
+        <label for="email" class="sr" hidden>email</label>
+        <input id="email" type="email" name="email" placeholder="you@work.com" autocomplete="email" required>
+        <button class="btn btn-blue" type="submit">join the waitlist</button>
+      </form>
+      <p class="wl-note">be first in line. one email when it’s ready. zero spam, pinky promise.</p>
+    </div>
+  </div>
+  <div class="prompt" aria-hidden="true">
+    <span class="spark">✦</span><span class="ph">ask fri for anything. it won’t judge…</span><span class="tag">@hero</span><span class="go">↵</span>
+  </div>
+  <p class="status">fri is editing 3 layers · maya is watching</p>
+  <div class="cursor c-maya roam" aria-hidden="true"><b>➤</b><span>maya</span></div>
+  <div class="panels" aria-hidden="true">
+    <img class="p-layers" src="img/panel-layers.webp" alt="" width="302" height="295">
+    <img class="p-fri" src="img/panel-fri.webp" alt="" width="342" height="301">
+    <img class="p-design" src="img/panel-design.webp" alt="" width="302" height="312">
+    <img class="p-commit" src="img/panel-commit.webp" alt="" width="322" height="183">
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features" id="features">
+  <div class="feat">
+    <div class="feat-copy">
+      <div class="cue"><span class="crumb">app/page.tsx <span>›</span> Hero <span>›</span> <em>h1</em></span></div>
+      <span class="bubble">✦ make the hero bigger. no, bigger</span>
+      <div><h3>your real site. not a picture of it.</h3>
+      <p>connect a repo and every page shows up as a live frame: html, react + tailwind, even flutter. click anything, nudge it in the inspector, and gitfri rewrites that exact line of code. your developer will think you learned to code overnight.</p></div>
+    </div>
+    <img class="feat-shot" src="img/win-twoviews.webp" alt="the same hero shown as code and as a design, side by side" width="712" height="472" loading="lazy">
+  </div>
+
+  <div class="feat flip">
+    <div class="feat-copy">
+      <div class="cue graph"><i class="main"></i><span class="m">main</span><s class="long"></s><i></i><s></s><i></i><s></s><i></i><span class="b">canvas/landing</span></div>
+      <span class="bubble pr" data-pr>⑂ PR #24 · canvas/landing → main</span>
+      <div><h3>save is a commit. ship is a PR. git happens.</h3>
+      <p>gitfri works on its own branch and never touches main, so nobody gets a 2am surprise. save commits every changed file at once. when it’s ready, publish it live or open a pull request and let someone else press merge.</p></div>
+    </div>
+    <img class="feat-shot" src="img/win-history.webp" alt="commit history on the canvas/landing branch" width="712" height="472" loading="lazy">
+  </div>
+
+  <div class="feat">
+    <div class="feat-copy">
+      <div class="cue"><span class="lbl">▢ Pricing</span><span style="color:var(--muted)">3 layers selected</span><span class="frip">✦ fri</span></div>
+      <span class="bubble">✦ make pricing work on my mum’s phone</span>
+      <div><h3>meet fri, the coworker who never says “quick sync?”</h3>
+      <p>select anything, hit ⌘K and tell fri what you want. it edits the design and the code while your team watches, and every change is one undo away. fri runs on your own claude, so your work stays yours.</p></div>
+    </div>
+    <img class="feat-shot" src="img/win-fri-chat.webp" alt="fri restyling the pricing section on request" width="712" height="472" loading="lazy">
+  </div>
+</section>
+
+<!-- ================= MEET FRI ================= -->
+<section class="big" id="fri">
+  <div class="sec-title">
+    <span class="chip">meet fri</span>
+    <h2>fri actually reads the brief</h2>
+    <p>select anything, press ⌘K, say what you want. fri does the rest, right on your canvas.</p>
+  </div>
+  <div class="big-shot"><img src="img/win-fri-editor.webp" alt="fri restyling a project inside the gitfri editor, with its chat open beside the canvas" width="1272" height="692" loading="lazy"></div>
+  <div class="cards3">
+    <div class="card"><h4>chat right next to your work</h4><p>add your claude api key once. fri opens beside your design, remembers the whole conversation (unlike most of us) and works on whatever you select: layers or real pages.</p></div>
+    <div class="card"><h4>no key? no problem</h4><p>fri hands your request to claude.ai or the claude app, and claude edits through the gitfri connector. the changes still land here, live. it’s like magic, but with an api.</p></div>
+    <div class="card"><h4>regret is just ⌘Z away</h4><p>watch each step land on the canvas. keep it, ask for another pass, or undo the whole run with ⌘Z. fri doesn’t hold grudges.</p></div>
+  </div>
+</section>
+
+<!-- ================= DESIGN ================= -->
+<section class="big">
+  <div class="sec-title">
+    <span class="chip">design</span>
+    <h2>a real design tool, not a jpeg</h2>
+    <p>frames, auto layout, components, prototypes and comments. all the usual suspects, except here they turn into code.</p>
+  </div>
+  <div class="big-shot"><img src="img/win-design-editor.webp" alt="the gitfri editor with layers, canvas and design panel" width="1272" height="792" loading="lazy"></div>
+  <div class="caps">
+    <div class="cap"><h4>auto layout and grids</h4><p>frames resize like flexbox and css grid, because that’s secretly what they are.</p></div>
+    <div class="cap"><h4>components and styles</h4><p>build a component once, reuse it everywhere. save your colours and text styles so nobody invents a 47th shade of blue.</p></div>
+    <div class="cap"><h4>prototypes, zero handoff</h4><p>link frames into clickable flows. there’s nothing to hand off, because the design already is the code. go home early.</p></div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="why">
+  <img class="deco-files" src="img/deco-files.webp" alt="" width="185" height="218" aria-hidden="true">
+  <img class="deco-frames" src="img/deco-frames.webp" alt="" width="242" height="370" aria-hidden="true">
+  <span class="chip">why gitfri</span>
+  <article class="win readme">
+    <div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>README.md</div>
+    <div class="body">
+      <p class="lead">design tools and code have been in a long-distance relationship for way too long.</p>
+      <p>designers redraw what engineers already built. engineers rebuild what designers already drew. everyone pretends the handoff went fine.</p>
+      <p><mark>we think the canvas should just be the code.</mark></p>
+      <p>gitfri is our first step there. it’s early, so poke it, break it and tell us what happened.</p>
+      <div class="sign"><span class="who"><span>the gitfri team<small>builders, mostly caffeinated</small></span></span><span class="sig">gitfri</span></div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= WHAT'S NEW ================= -->
+<section class="news">
+  <span class="chip">what’s new</span>
+  <div class="ticker" aria-label="fresh out of the oven">
+    <div class="ticker-track" aria-hidden="true">
+      <span>fresh out of the oven</span><span>fresh out of the oven</span><span>fresh out of the oven</span>
+      <span>fresh out of the oven</span><span>fresh out of the oven</span><span>fresh out of the oven</span>
+    </div>
+  </div>
+  <button class="merged" type="button" data-confetti>⑂ merged</button>
+  <div class="posts">
+    <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
+      <div class="body"><div class="head"><span>gitfri<small>fri chat</small></span></div>
+      <p>fri now chats right next to your canvas. add your claude key, press ⌘K and talk it through. turns out it’s a great listener.</p><time>nov 30</time></div></article>
+    <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
+      <div class="body"><div class="head"><span>gitfri<small>page sizes</small></span></div>
+      <p>one page, every size. see desktop, tablet and phone side by side, and drag the edge to find the exact pixel where things fall apart.</p><time>nov 30</time></div></article>
+    <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
+      <div class="body"><div class="head"><span>gitfri<small>paste to replace</small></span></div>
+      <p>copy a layer, select another, press ⇧⌘R and it swaps right in. hold ⌥ while resizing to grow from the centre, like a tiny flower.</p><time>dec 1</time></div></article>
+  </div>
+  <p class="statbar">be one of the first. bragging rights included. <a href="#join">join the waitlist →</a></p>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="pricing" id="pricing">
+  <div class="sec-title">
+    <span class="chip">pricing</span>
+    <h2>gitfri, your way</h2>
+    <p>planned pricing. waitlisters get first dibs.</p>
+  </div>
+  <div class="toggle" role="group" aria-label="billing period"><button type="button" class="on" data-bill="yearly" aria-pressed="true">yearly <span class="save">-20%</span></button><button type="button" data-bill="monthly" aria-pressed="false">monthly</button><i class="knob" aria-hidden="true"></i></div>
+  <div class="plans">
+    <div class="plan">
+      <div class="titlebar">▢ Plan / free</div>
+      <div class="plan-head"><h3>free</h3><div><p class="tl">date one repo before you commit.</p><p class="best">best for the curious</p></div>
+        <div><div class="price"><b>$0</b></div><p class="per">free forever, no card needed</p></div>
+        <a class="btn btn-grey" href="#join">join the waitlist</a></div>
+      <ul><li class="inc">includes</li><li>1 repo, 2 collaborators</li><li>canvas + code editor, side by side</li><li>live cursors and edits</li><li>save to a working branch</li><li>fri, with your own claude</li></ul>
+    </div>
+    <div class="plan-wrap">
+      <span class="badge">popular</span>
+      <div class="plan pop">
+        <div class="titlebar">▢ Plan / pro</div>
+        <div class="plan-head"><h3>pro</h3><div><p class="tl">design and ship all day. snacks not included.</p><p class="best">best for solo makers</p></div>
+          <div><div class="price"><b data-y="12" data-m="15">$12</b><span class="save">save $3/mo</span></div><p class="per" data-y="per month, billed yearly" data-m="per month, billed monthly">per month, billed yearly</p></div>
+          <a class="btn btn-blue" href="#join">join the waitlist</a></div>
+        <ul><li class="inc">everything in free, plus</li><li>unlimited repos</li><li>fri chat on every layer and page</li><li>publish live or open pull requests</li><li>the gitfri mac app</li><li>priority support</li></ul>
+      </div>
+    </div>
+    <div class="plan">
+      <div class="titlebar">▢ Plan / team</div>
+      <div class="plan-head"><h3>team</h3><div><p class="tl">one canvas. zero “final_v7_REAL”.</p><p class="best">best for teams of 3+</p></div>
+        <div><div class="price"><b data-y="24" data-m="30">$24</b><span class="save">save $6/mo</span></div><p class="per" data-y="per person / month, billed yearly" data-m="per person / month, billed monthly">per person / month, billed yearly</p></div>
+        <a class="btn btn-grey" href="#join">join the waitlist</a></div>
+      <ul><li class="inc">everything in pro, plus</li><li>shared projects for the team</li><li>review design PRs together</li><li>admin controls</li><li>one bill for the whole team</li><li>an onboarding call (we’re nice)</li></ul>
+    </div>
+  </div>
+  <div class="win term">
+    <div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>terminal</div>
+    <div class="body"><div><p class="cmd">$ gitfri apply --student</p><p class="out">→ show us a school email or student id and get 50% off pro for your first 3 months. ramen budget approved *</p></div>
+      <a class="btn btn-grey" href="#join" style="font-family:Inter,sans-serif;font-size:14px;padding:9px 18px">reach out to us</a></div>
+  </div>
+  <p class="fine">* open to new and existing subscribers.</p>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="sec-title">
+    <span class="chip">faq</span>
+    <h2>frequently asked questions</h2>
+    <p>the stuff people ask us, plus a few things we wish they would.</p>
+  </div>
+  <div class="faq-list">
+    <details open><summary>what is gitfri?</summary><p>a design canvas that lives on your github repo. your real pages and components show up on it, and every change you make edits the code, live, with your whole team. saves go to gitfri’s own branch, so nothing goes live until you say so.</p></details>
+    <details><summary>do i need to know how to code?</summary><p>nope. you design with frames, text and auto layout like in any design tool, and gitfri writes the code for you. developers see every change as a normal commit and can jump to the exact line. everyone’s happy. mostly.</p></details>
+    <details><summary>which frameworks does it work with?</summary><p>plain html sites, react + tailwind and flutter apps. any project also works as a plain design canvas, and frames you design can become real html pages in your repo.</p></details>
+    <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you publish or merge. only people you invite get in.</p></details>
+    <details><summary>how does fri work?</summary><p>select something and press ⌘K. with your claude api key, fri chats right beside your canvas and makes the changes while you watch. no key? fri passes your request to claude, which edits through the gitfri connector. either way it’s your claude, and every change is one undo away.</p></details>
+    <details><summary>is it free? and when can i use it?</summary><p>there will be a free plan, free forever: one repo, two collaborators, no card, no catch. pro and team will add unlimited repos, more people and the mac app. we’re letting people in from the waitlist first, so hop on it.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="f-links">
+    <div><b>product</b><a href="#features">features</a><a href="#pricing">pricing</a><span>mac app</span><span>web app</span></div>
+    <div><b>resources</b><a href="#faq">docs</a><span>privacy</span><span>terms</span><span>support</span></div>
+    <div><b>connect</b><span>x (twitter)</span><span>github</span><span>linkedin</span><span>youtube</span></div>
+    <div class="disc-col"><b>disclaimer</b><span class="disc">*gitfri only works on the repos you connect, on its own branch. it never pushes to main. it’s polite like that.*</span></div>
+  </div>
+  <div class="wordmark">
+    <div class="cursor c-maya" aria-hidden="true"><b>➤</b><span>maya</span></div>
+    <h2 class="wm" aria-label="gitfri">gitfri</h2>
+    <div class="cursor c-fri" aria-hidden="true"><b>➤</b><span>fri</span></div>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <p class="copy">© gitfri 2026 · made with too much coffee</p>
+</footer>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const $ = (q, el=document) => el.querySelector(q), $$ = (q, el=document) => [...el.querySelectorAll(q)];
+
+/* split letters for the hero and footer wordmarks */
+const split = el => { const t = el.textContent; el.textContent = ''; [...t].forEach((c,i) => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i); s.textContent = c; s.setAttribute('aria-hidden','true'); el.append(s); }); };
+split($('.title-sel h1')); $('.title-sel h1').setAttribute('aria-label','gitfri'); split($('.wm'));
+
+/* scroll progress + nav shadow */
+const nav = $('.nav'), bar = $('.progress');
+const onScroll = () => { const h = document.documentElement; const p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+  bar.style.setProperty('--p', p.toFixed(4)); nav.classList.toggle('scrolled', h.scrollTop > 8); };
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* toast */
+const toast = $('.toast'); let tt;
+const say = msg => { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2600); };
+
+/* scroll reveals */
+const groups = [['.sec-title',0],['.feat-copy',0],['.card',.08],['.cap',.08],['.post',.08],['.plan-wrap,.plans>.plan',.08],['.term',0],['details',.05],['.statbar',0],['.f-links>div',.06],['.readme',0],['.chip',0]];
+groups.forEach(([q,step]) => $$(q).forEach((el,i) => { el.classList.add('rv'); el.style.setProperty('--rd', (i % 3 * step) + 's'); }));
+$$('.feat-shot,.big-shot').forEach(el => el.classList.add('rv','shot'));
+$$('.graph').forEach(el => el.classList.add('gr'));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15, rootMargin:'0px 0px -8% 0px'});
+$$('.rv,.graph').forEach(el => io.observe(el));
+$$('.graph i, .graph s').forEach((el,i) => el.style.transitionDelay = (i*80)+'ms');
+
+/* hero: fri types prompts, the title reacts */
+const ph = $('.prompt .ph'), prompt = $('.prompt'), h1 = $('.title-sel h1'), friCur = $('.cursor-fri');
+const lines = ['make the hero pop. but, like, tastefully','make the hero bigger. no, bigger','tighten the letter-spacing a smidge','make pricing work on my mum’s phone','give the buttons more bounce','open a PR when you’re done'];
+let li = 0;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function typeLoop(){
+  await sleep(2200);
+  while (true) {
+    const t = lines[li++ % lines.length];
+    for (let i = 0; i <= t.length; i++) { ph.textContent = t.slice(0,i); await sleep(32 + Math.random()*40); }
+    await sleep(500); prompt.classList.add('sent');
+    if (friCur) friCur.style.transform = `translate(${-40 + Math.random()*30}px, ${-18 + Math.random()*40}px)`;
+    h1.classList.remove('bump'); void h1.offsetWidth; h1.classList.add('bump');
+    await sleep(350); prompt.classList.remove('sent'); await sleep(1700);
+    for (let i = t.length; i >= 0; i -= 2) { ph.textContent = t.slice(0,i); await sleep(12); }
+    ph.textContent = ''; await sleep(400);
+  }
+}
+if (!reduce) typeLoop(); else ph.textContent = lines[0];
+
+/* hero: floating panels follow the pointer a little */
+const hero = $('.hero'), panels = $$('.panels img');
+if (fine && !reduce) {
+  let mx = 0, my = 0, cx = 0, cy = 0, t0 = performance.now();
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left)/r.width - .5; my = (e.clientY - r.top)/r.height - .5; });
+  hero.addEventListener('pointerleave', () => { mx = my = 0; });
+  const depth = [14, 22, 18, 26];
+  (function float(now){
+    cx += (mx - cx) * .06; cy += (my - cy) * .06; const t = (now - t0)/1000;
+    panels.forEach((p,i) => { if (getComputedStyle(p).position !== 'absolute') { p.style.transform = ''; return; }
+      p.style.transform = `translate3d(${-cx*depth[i]}px, ${-cy*depth[i] + Math.sin(t*.9 + i*1.7)*4}px, 0)`; });
+    requestAnimationFrame(float);
+  })(t0);
+}
+
+/* hero: maya wanders around, and you get your own cursor */
+const maya = $('.c-maya.roam');
+if (maya && fine && !reduce) {
+  let x = 300, y = 520, tx = x, ty = y;
+  const pick = () => { const w = hero.clientWidth; tx = w*.25 + Math.random()*w*.5; ty = 380 + Math.random()*260; };
+  pick(); setInterval(pick, 2600);
+  (function walk(){ x += (tx - x)*.025; y += (ty - y)*.025; maya.style.transform = `translate3d(${x}px,${y}px,0)`; requestAnimationFrame(walk); })();
+} else if (maya) maya.remove();
+if (fine && !reduce) {
+  const you = document.createElement('div'); you.className = 'you'; you.innerHTML = '<b>➤</b><span>you</span>'; document.body.append(you);
+  let ux = 0, uy = 0, px = 0, py = 0;
+  hero.addEventListener('pointerenter', () => you.classList.add('on'));
+  hero.addEventListener('pointerleave', () => you.classList.remove('on'));
+  addEventListener('pointermove', e => { px = e.clientX + 14; py = e.clientY + 12; }, {passive:true});
+  (function follow(){ ux += (px-ux)*.22; uy += (py-uy)*.22; you.style.transform = `translate3d(${ux}px,${uy}px,0)`; requestAnimationFrame(follow); })();
+}
+
+/* 3D tilt on mockups */
+if (fine && !reduce) $$('.feat-shot').forEach(el => {
+  el.classList.add('tilt');
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); const x = (e.clientX-r.left)/r.width - .5, y = (e.clientY-r.top)/r.height - .5;
+    el.classList.add('hovering'); el.style.transform = `perspective(1100px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateZ(10px)`; });
+  el.addEventListener('pointerleave', () => { el.classList.remove('hovering'); el.style.transform = ''; });
+});
+
+/* magnetic buttons */
+if (fine && !reduce) $$('.btn, .nav-cta, .statbar a').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.18}px, ${(e.clientY-r.top-r.height/2)*.28}px)`; });
+  b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+});
+
+/* pricing spotlight follows the pointer */
+$$('.plan').forEach(p => p.addEventListener('pointermove', e => { const r = p.getBoundingClientRect(); p.style.setProperty('--mx', (e.clientX-r.left)+'px'); p.style.setProperty('--my', (e.clientY-r.top)+'px'); }));
+
+/* working yearly / monthly toggle */
+const tg = $('.toggle'), knob = $('.knob', tg), pricing = $('.pricing');
+const place = btn => { knob.style.width = btn.offsetWidth + 'px'; knob.style.transform = `translateX(${btn.offsetLeft - 4}px)`; };
+const setBill = mode => {
+  $$('button', tg).forEach(b => { const on = b.dataset.bill === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on) place(b); });
+  pricing.classList.toggle('monthly', mode === 'monthly');
+  $$('.price b[data-y]').forEach(b => { b.classList.add('flip'); setTimeout(() => { b.textContent = '$' + b.dataset[mode === 'monthly' ? 'm' : 'y']; b.classList.remove('flip'); }, 180); });
+  $$('.per[data-y]').forEach(p => p.textContent = p.dataset[mode === 'monthly' ? 'm' : 'y']);
+};
+$$('button', tg).forEach(b => b.addEventListener('click', () => setBill(b.dataset.bill)));
+requestAnimationFrame(() => place($('button.on', tg))); addEventListener('resize', () => place($('button.on', tg)));
+
+/* ⑂ merged: confetti, and the PR pill turns purple */
+const colors = ['#2f7bff','#8250df','#28c840','#febc2e','#ff5f57','#8cc3ff'];
+const burst = (x, y) => { if (reduce) return; for (let i = 0; i < 36; i++) {
+  const c = document.createElement('i'); c.className = 'confetti'; c.style.background = colors[i % colors.length]; c.style.left = x+'px'; c.style.top = y+'px'; document.body.append(c);
+  const a = Math.random()*Math.PI*2, v = 120 + Math.random()*220;
+  c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v + 220}px) rotate(${Math.random()*720}deg)`,opacity:0}], {duration:1100 + Math.random()*500, easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish = () => c.remove(); } };
+$('[data-confetti]').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2); say('⑂ merged into main. ship it.'); });
+const pr = $('[data-pr]');
+if (pr) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { setTimeout(() => { pr.classList.add('merged-now'); pr.textContent = '⑂ PR #24 merged into main ✓'; }, 1800); o.disconnect(); } }, {threshold:1}).observe(pr);
+
+/* faq: one open at a time */
+$$('details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('details').forEach(o => o !== d && (o.open = false)); }));
+
+/* ⌘K easter egg */
+addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#email').focus({preventScroll:false}); $('#join').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); say('✦ fri isn’t here yet. join the waitlist and it will be.'); } });
+
+/* waitlist (backend not connected yet: say so honestly) */
+const form = $('[data-waitlist]'), note = $('.wl-note'), input = $('#email');
+form.addEventListener('submit', e => { e.preventDefault();
+  if (!input.checkValidity()) { form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); return; }
+  const r = $('.btn', form).getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2);
+  note.textContent = 'thanks! (signups aren’t connected yet in this preview, so nothing was saved.)'; });
+input.addEventListener('invalid', e => { e.preventDefault(); form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); });
+}
+</script>
+</body>
+</html>
