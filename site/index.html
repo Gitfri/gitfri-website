@@ -184,11 +184,6 @@ a{color:inherit;text-decoration:none}
 .plan li{display:flex;align-items:center;gap:10px}
 .plan li::before{content:"✓";width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
 .plan li.inc{color:var(--muted-2);font-size:13px}.plan li.inc::before{display:none}
-.term{width:100%;max-width:1040px;border-color:#3a3a40;color:#f2f2f2}
-.term .titlebar{background:#2a2a30;border-color:#3a3a40}
-.term .body{background:#141418;display:flex;align-items:center;gap:24px;padding:24px 28px;font-family:var(--mono)}
-.term .body div{flex:1}
-.term .cmd{font-size:18px}.term .out{font-size:14px;color:#a8a8ad;line-height:1.5;margin-top:10px}
 .fine{font-size:12px}
 
 /* ---------- faq ---------- */
@@ -269,8 +264,6 @@ footer{padding:60px 20px 30px;display:flex;flex-direction:column;align-items:cen
   .readme .body{padding:20px;font-size:16px}
   .sign .sig{font-size:24px}
   .pricing{margin:0 10px;padding:60px 14px 50px;border-radius:14px}
-  .term .body{flex-direction:column;align-items:flex-start;padding:20px}
-  .term .cmd{font-size:16px}
   .f-links{gap:24px 16px}
   .f-links .disc-col{grid-column:1/-1}
   .wordmark .cursor{display:none}
@@ -460,7 +453,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <div><h3>your real site. not a picture of it.</h3>
       <p>connect a repo and every page shows up as a live frame: html, react + tailwind, even flutter. click anything, nudge it in the inspector, and gitfri rewrites that exact line of code. your developer will think you learned to code overnight.</p></div>
     </div>
-    <img class="feat-shot" src="img/win-twoviews.webp" alt="the same hero shown as code and as a design, side by side" width="712" height="472" loading="lazy">
+    <img class="feat-shot" src="img/win-twoviews.webp" alt="split view: the hero on the canvas next to its html" width="712" height="472" loading="lazy">
   </div>
 
   <div class="feat flip">
@@ -468,9 +461,9 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <div class="cue graph"><i class="main"></i><span class="m">main</span><s class="long"></s><i></i><s></s><i></i><s></s><i></i><span class="b">canvas/landing</span></div>
       <span class="bubble pr" data-pr>⑂ PR #24 · canvas/landing → main</span>
       <div><h3>save is a commit. ship is a PR. git happens.</h3>
-      <p>gitfri works on its own branch and never touches main, so nobody gets a 2am surprise. save commits every changed file at once. when it’s ready, publish it live or open a pull request and let someone else press merge.</p></div>
+      <p>gitfri works on its own branch and never touches main, so nobody gets a 2am surprise. save commits every changed file at once. when it’s ready, hit go live or open a pull request and let someone else press merge.</p></div>
     </div>
-    <img class="feat-shot" src="img/win-history.webp" alt="commit history on the canvas/landing branch" width="712" height="472" loading="lazy">
+    <img class="feat-shot" src="img/win-history.webp" alt="version history on the canvas/landing branch, with saved versions and the last go live" width="712" height="472" loading="lazy">
   </div>
 
   <div class="feat">
@@ -480,7 +473,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <div><h3>meet fri, the coworker who never says “quick sync?”</h3>
       <p>select anything, hit ⌘K and tell fri what you want. it edits the design and the code while your team watches, and every change is one undo away. fri runs on your own claude, so your work stays yours.</p></div>
     </div>
-    <img class="feat-shot" src="img/win-fri-chat.webp" alt="fri restyling the pricing section on request" width="712" height="472" loading="lazy">
+    <img class="feat-shot" src="img/win-fri-chat.webp" alt="fri restacking the pricing plans for phones on request" width="712" height="472" loading="lazy">
   </div>
 </section>
 
@@ -578,7 +571,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
         <div class="plan-head"><h3>pro</h3><div><p class="tl">design and ship all day. snacks not included.</p><p class="best">best for solo makers</p></div>
           <div><div class="price"><b data-y="12" data-m="15">$12</b><span class="save">save $3/mo</span></div><p class="per" data-y="per month, billed yearly" data-m="per month, billed monthly">per month, billed yearly</p></div>
           <a class="btn btn-blue" href="#join">join the waitlist</a></div>
-        <ul><li class="inc">everything in free, plus</li><li>unlimited repos</li><li>fri chat on every layer and page</li><li>publish live or open pull requests</li><li>the gitfri mac app</li><li>priority support</li></ul>
+        <ul><li class="inc">everything in free, plus</li><li>unlimited repos</li><li>fri chat on every layer and page</li><li>go live or open pull requests</li><li>the gitfri mac app</li><li>priority support</li></ul>
       </div>
     </div>
     <div class="plan">
@@ -589,12 +582,6 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <ul><li class="inc">everything in pro, plus</li><li>shared projects for the team</li><li>review design PRs together</li><li>admin controls</li><li>one bill for the whole team</li><li>an onboarding call (we’re nice)</li></ul>
     </div>
   </div>
-  <div class="win term">
-    <div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>terminal</div>
-    <div class="body"><div><p class="cmd">$ gitfri apply --student</p><p class="out">→ show us a school email or student id and get 50% off pro for your first 3 months. ramen budget approved *</p></div>
-      <a class="btn btn-grey" href="#join" style="font-family:Inter,sans-serif;font-size:14px;padding:9px 18px">reach out to us</a></div>
-  </div>
-  <p class="fine">* open to new and existing subscribers.</p>
 </section>
 
 <!-- ================= FAQ ================= -->
@@ -608,7 +595,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
     <details open><summary>what is gitfri?</summary><p>a design canvas that lives on your github repo. your real pages and components show up on it, and every change you make edits the code, live, with your whole team. saves go to gitfri’s own branch, so nothing goes live until you say so.</p></details>
     <details><summary>do i need to know how to code?</summary><p>nope. you design with frames, text and auto layout like in any design tool, and gitfri writes the code for you. developers see every change as a normal commit and can jump to the exact line. everyone’s happy. mostly.</p></details>
     <details><summary>which frameworks does it work with?</summary><p>plain html sites, react + tailwind and flutter apps. any project also works as a plain design canvas, and frames you design can become real html pages in your repo.</p></details>
-    <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you publish or merge. only people you invite get in.</p></details>
+    <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge. only people you invite get in.</p></details>
     <details><summary>how does fri work?</summary><p>select something and press ⌘K. with your claude api key, fri chats right beside your canvas and makes the changes while you watch. no key? fri passes your request to claude, which edits through the gitfri connector. either way it’s your claude, and every change is one undo away.</p></details>
     <details><summary>is it free? and when can i use it?</summary><p>there will be a free plan, free forever: one repo, two collaborators, no card, no catch. pro and team will add unlimited repos, more people and the mac app. we’re letting people in from the waitlist first, so hop on it.</p></details>
   </div>
@@ -651,7 +638,7 @@ const toast = $('.toast'); let tt;
 const say = msg => { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2600); };
 
 /* scroll reveals */
-const groups = [['.sec-title',0],['.feat-copy',0],['.card',.08],['.cap',.08],['.post',.08],['.plan-wrap,.plans>.plan',.08],['.term',0],['details',.05],['.statbar',0],['.f-links>div',.06],['.readme',0],['.chip',0]];
+const groups = [['.sec-title',0],['.feat-copy',0],['.card',.08],['.cap',.08],['.post',.08],['.plan-wrap,.plans>.plan',.08],['details',.05],['.statbar',0],['.f-links>div',.06],['.readme',0],['.chip',0]];
 groups.forEach(([q,step]) => $$(q).forEach((el,i) => { el.classList.add('rv'); el.style.setProperty('--rd', (i % 3 * step) + 's'); }));
 $$('.feat-shot,.big-shot').forEach(el => el.classList.add('rv','shot'));
 $$('.graph').forEach(el => el.classList.add('gr'));
