@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gitfri: design on your real code</title>
-<meta name="description" content="gitfri is a design canvas on your GitHub repo. design on your real pages and components, let fri do the busywork, and ship it as a pull request. join the waitlist.">
-<meta property="og:title" content="gitfri: design on your real code">
-<meta property="og:description" content="skip the handoff. ship a pull request. join the waitlist.">
+<title>gitfri: design your real website</title>
+<meta name="description" content="gitfri is a design canvas for your website, right on your GitHub repo. design on your real pages, let fri do the busywork, track every change from asked to live, and go live in one click. join the waitlist.">
+<meta property="og:title" content="gitfri: design your real website">
+<meta property="og:description" content="design your real website. skip the handoff. go live in one click. join the waitlist.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.gitfri.com">
 <meta property="og:image" content="https://www.gitfri.com/brand/og.png">
@@ -124,6 +124,10 @@ a{color:inherit;text-decoration:none}
 .big{padding:100px 0 40px;display:flex;flex-direction:column;align-items:center;gap:40px}
 .big-shot{width:1272px;max-width:calc(100% + 40px);margin:-36px -20px}
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;max-width:1200px}
+.cards4{grid-template-columns:repeat(4,1fr)}
+.card .when{display:inline-block;margin-bottom:10px;padding:3px 9px;border-radius:999px;background:#f1f1f4;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.card.now{border-color:var(--blue)}
+.card.now .when{background:var(--blue);color:#fff}
 .card{background:#fff;border-radius:12px;border:1px solid #e4e4e8;box-shadow:var(--shadow-sm);padding:22px 24px}
 .card h4,.cap h4{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
 .card p,.cap p{font-size:14px;color:#55555a;line-height:1.5}
@@ -460,7 +464,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <i></i><i></i><i></i><i></i>
       <div class="cursor cursor-fri" aria-hidden="true"><b>➤</b><span>fri</span></div>
     </div>
-    <p class="tagline">design on your real code. skip the handoff. ship a pull request.</p>
+    <p class="tagline">design your real website. skip the handoff. go live in one click.</p>
     <div class="waitlist">
       <form class="wl-form" data-waitlist action="#" method="post" novalidate>
         <label for="email" class="sr" hidden>email</label>
@@ -488,22 +492,22 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
 <section class="features" id="features">
   <div class="feat">
     <div class="feat-copy">
-      <div class="cue"><span class="crumb">app/page.tsx <span>›</span> Hero <span>›</span> <em>h1</em></span></div>
+      <div class="cue"><span class="crumb">index.html <span>›</span> header <span>›</span> <em>h1</em></span></div>
       <span class="bubble">✦ make the hero bigger. no, bigger</span>
       <div><h3>your real site. not a picture of it.</h3>
-      <p>connect a repo and every page shows up as a live frame: html, react + tailwind, even flutter. click anything, nudge it in the inspector, and gitfri rewrites that exact line of code. your developer will think you learned to code overnight.</p></div>
+      <p>connect your website’s repo and every page shows up as a live frame, at desktop, tablet and phone side by side. click anything, nudge it in the inspector, and gitfri rewrites that exact line of html. no site yet? design one here and it becomes real pages in your repo. your developer will think you learned to code overnight.</p></div>
     </div>
     <img class="feat-shot" src="img/win-twoviews.webp" alt="split view: the hero on the canvas next to its html" width="712" height="472" loading="lazy">
   </div>
 
   <div class="feat flip">
     <div class="feat-copy">
-      <div class="cue graph"><i class="main"></i><span class="m">main</span><s class="long"></s><i></i><s></s><i></i><s></s><i></i><span class="b">canvas/landing</span></div>
-      <span class="bubble pr" data-pr>⑂ PR #24 · canvas/landing → main</span>
-      <div><h3>save is a commit. ship is a PR. git happens.</h3>
-      <p>gitfri works on its own branch and never touches main, so nobody gets a 2am surprise. save commits every changed file at once. when it’s ready, hit go live or open a pull request and let someone else press merge.</p></div>
+      <div class="cue"><span class="lbl">asked</span><span style="color:var(--muted)">→</span><span class="lbl">in progress</span><span style="color:var(--muted)">→</span><span class="lbl">review</span><span style="color:var(--muted)">→</span><span class="frip" style="background:#1f9d55">live</span></div>
+      <span class="bubble pr" data-pr>⑂ PR #31 · warmer hero headline</span>
+      <div><h3>every change, from “can we…” to live.</h3>
+      <p>the changes tab is one board for the whole team: what someone asked for, what fri, claude or a teammate is working on, what’s ready to review and what’s already on your site. hand a request to fri, claude or claude code in one click, and the pull request finds its way back to the card.</p></div>
     </div>
-    <img class="feat-shot" src="img/win-history.webp" alt="version history on the canvas/landing branch, with saved versions and the last go live" width="712" height="472" loading="lazy">
+    <img class="feat-shot" src="img/win-changes.webp" alt="the changes tab: requests move from asked to in progress, ready to review and live" width="712" height="472" loading="lazy">
   </div>
 
   <div class="feat">
@@ -511,7 +515,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <div class="cue"><span class="lbl">▢ Pricing</span><span style="color:var(--muted)">3 layers selected</span><span class="frip">✦ fri</span></div>
       <span class="bubble">✦ make pricing work on my mum’s phone</span>
       <div><h3>meet fri, the coworker who never says “quick sync?”</h3>
-      <p>select anything, hit ⌘K and tell fri what you want. it edits the design and the code while your team watches, and every change is one undo away. fri runs on your own claude, so your work stays yours.</p></div>
+      <p>select anything, hit ⌘K and tell fri what you want. it edits the design and the code while your team watches, and every change is one undo away. drop in a screenshot, an svg or a pdf and fri works from it. fri runs on your own claude, so your work stays yours.</p></div>
     </div>
     <img class="feat-shot" src="img/win-fri-chat.webp" alt="fri restacking the pricing plans for phones on request" width="712" height="472" loading="lazy">
   </div>
@@ -537,13 +541,13 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   <div class="sec-title">
     <span class="chip">design</span>
     <h2>a real design tool, not a jpeg</h2>
-    <p>frames, auto layout, components, prototypes and comments. all the usual suspects, except here they turn into code.</p>
+    <p>frames, auto layout, components, prototypes and comments. all the usual suspects, except here every screen turns into a real page of your site.</p>
   </div>
   <div class="big-shot"><img src="img/win-design-editor.webp" alt="the gitfri editor with layers, canvas and design panel" width="1272" height="792" loading="lazy"></div>
   <div class="caps">
     <div class="cap"><h4>auto layout and grids</h4><p>frames resize like flexbox and css grid, because that’s secretly what they are.</p></div>
     <div class="cap"><h4>components and styles</h4><p>build a component once, reuse it everywhere. save your colours and text styles so nobody invents a 47th shade of blue.</p></div>
-    <div class="cap"><h4>prototypes, zero handoff</h4><p>link frames into clickable flows. there’s nothing to hand off, because the design already is the code. go home early.</p></div>
+    <div class="cap"><h4>prototypes, zero handoff</h4><p>link frames into clickable flows. there’s nothing to hand off, because the design already is the website. go home early.</p></div>
   </div>
 </section>
 
@@ -576,16 +580,31 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   <button class="merged" type="button" data-confetti>⑂ merged</button>
   <div class="posts">
     <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
-      <div class="body"><div class="head"><span>gitfri<small>fri chat</small></span></div>
-      <p>fri now chats right next to your canvas. add your claude key, press ⌘K and talk it through. turns out it’s a great listener.</p><time>nov 30</time></div></article>
+      <div class="body"><div class="head"><span>gitfri<small>changes tab</small></span></div>
+      <p>one board for every change: asked, in progress, ready to review, live. send a request to fri, claude or claude code, and its pull request lands back on the card.</p><time>dec 1</time></div></article>
     <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
-      <div class="body"><div class="head"><span>gitfri<small>page sizes</small></span></div>
-      <p>one page, every size. see desktop, tablet and phone side by side, and drag the edge to find the exact pixel where things fall apart.</p><time>nov 30</time></div></article>
+      <div class="body"><div class="head"><span>gitfri<small>review in gitfri</small></span></div>
+      <p>open pull requests show up under go live. see each page before and after side by side, then merge and go live without opening github. it also picks up commits from github by itself.</p><time>dec 1</time></div></article>
     <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
-      <div class="body"><div class="head"><span>gitfri<small>paste to replace</small></span></div>
-      <p>copy a layer, select another, press ⇧⌘R and it swaps right in. hold ⌥ while resizing to grow from the centre, like a tiny flower.</p><time>dec 1</time></div></article>
+      <div class="body"><div class="head"><span>gitfri<small>fri reads files</small></span></div>
+      <p>drop a screenshot, an svg or a pdf into fri’s chat. it looks, reads and places it right on your canvas. also new: one design is one page file, every screen size inside.</p><time>dec 1</time></div></article>
   </div>
   <p class="statbar">be one of the first. bragging rights included. <a href="#join">join the waitlist →</a></p>
+</section>
+
+<!-- ================= WHAT'S NEXT ================= -->
+<section class="big" id="next">
+  <div class="sec-title">
+    <span class="chip">what’s next</span>
+    <h2>websites today. apps next.</h2>
+    <p>we’re starting with websites and doing them properly. here’s where gitfri goes after that.</p>
+  </div>
+  <div class="cards3 cards4">
+    <div class="card now"><span class="when">now</span><h4>websites</h4><p>any html + css site on github, or one you design here. edit visually, review, go live.</p></div>
+    <div class="card"><span class="when">next</span><h4>react + next.js</h4><p>your components live on the canvas, with tailwind edits written straight into the jsx.</p></div>
+    <div class="card"><span class="when">then</span><h4>flutter + iphone apps</h4><p>every screen of your app on the canvas, built from your repo on each save.</p></div>
+    <div class="card"><span class="when">later</span><h4>live app previews</h4><p>the mac app runs your app’s previews live next to the canvas. click a view, land on its line.</p></div>
+  </div>
 </section>
 
 <!-- ================= PRICING ================= -->
@@ -632,10 +651,10 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
     <p>the stuff people ask us, plus a few things we wish they would.</p>
   </div>
   <div class="faq-list">
-    <details open><summary>what is gitfri?</summary><p>a design canvas that lives on your github repo. your real pages and components show up on it, and every change you make edits the code, live, with your whole team. saves go to gitfri’s own branch, so nothing goes live until you say so.</p></details>
+    <details open><summary>what is gitfri?</summary><p>a design canvas for your website that lives on your github repo. your real pages show up on it, and every change you make edits the html, live, with your whole team. gitfri saves to its own branch as you go, the changes tab shows what’s asked, in progress, ready and live, and nothing reaches your site until you press go live.</p></details>
     <details><summary>do i need to know how to code?</summary><p>nope. you design with frames, text and auto layout like in any design tool, and gitfri writes the code for you. developers see every change as a normal commit and can jump to the exact line. everyone’s happy. mostly.</p></details>
-    <details><summary>which frameworks does it work with?</summary><p>plain html sites, react + tailwind and flutter apps. any project also works as a plain design canvas, and frames you design can become real html pages in your repo.</p></details>
-    <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge. only people you invite get in.</p></details>
+    <details><summary>what can i build with it today?</summary><p>today: websites. any html + css site in a github repo, or one you design in gitfri, which becomes real html pages in your repo. next up: react and next.js apps, then flutter and iphone apps. some of it already works in early preview, and waitlisters help us pick the order.</p></details>
+    <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request, which you can review right inside gitfri. only people you invite get in.</p></details>
     <details><summary>how does fri work?</summary><p>select something and press ⌘K. with your claude api key, fri chats right beside your canvas and makes the changes while you watch. no key? fri passes your request to claude, which edits through the gitfri connector. either way it’s your claude, and every change is one undo away.</p></details>
     <details><summary>is it free? and when can i use it?</summary><p>there will be a free plan, free forever: one repo, two collaborators, no card, no catch. pro and team will add unlimited repos, more people and the mac app. we’re letting people in from the waitlist first, so hop on it.</p></details>
   </div>
@@ -792,7 +811,7 @@ const burst = (x, y, host = document.body) => { if (reduce) return; for (let i =
   c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v + 220}px) rotate(${Math.random()*720}deg)`,opacity:0}], {duration:1100 + Math.random()*500, easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish = () => c.remove(); } };
 $('[data-confetti]').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2); say('⑂ merged into main. ship it.'); });
 const pr = $('[data-pr]');
-if (pr) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { setTimeout(() => { pr.classList.add('merged-now'); pr.textContent = '⑂ PR #24 merged into main ✓'; }, 1800); o.disconnect(); } }, {threshold:1}).observe(pr);
+if (pr) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { setTimeout(() => { pr.classList.add('merged-now'); pr.textContent = '⑂ PR #31 merged · it’s live ✓'; }, 1800); o.disconnect(); } }, {threshold:1}).observe(pr);
 
 /* faq: one open at a time */
 $$('details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('details').forEach(o => o !== d && (o.open = false)); }));
