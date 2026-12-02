@@ -183,6 +183,27 @@ S['win-fri-chat'] = ed(640, 400, top('Canvas', 9, status='Fri is editing', compa
 {cursor(318, 222, 'fri', '#3b82f6')}</div>
 {fri_chat(268)}</div>''')
 
+
+# feature 4: claude (claude.ai, the app, chrome, claude code) editing through the gitfri connector
+CLAUDE = '#d97757'
+def claude_chat(w):
+    tool = lambda name, what: f'<div class="step" style="color:#cfcac1"><i style="color:{CLAUDE}">⚒</i><span><b style="color:#e8e3d9;font-weight:500">gitfri</b> · {name} <span style="color:#8d887f">{what}</span></span></div>'
+    return f'''<div class="pnl" style="width:{w}px"><div class="ph"><span style="width:16px;height:16px;border-radius:50%;background:{CLAUDE};display:inline-block;margin-right:8px;flex:none"></span>Claude<span class="x" style="font-size:10px">gitfri connected</span></div>
+<div style="flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden">
+<div class="bub">add pickup times under the moonbake hero, warm and simple</div>
+<div>{tool('open_link', 'moonbake · index.html')}{tool('get_page', 'header, hero')}{tool('edit_page', 'insert after hero')}</div>
+<div class="rep">Done. I added a <b style="color:#e8e3d9">Pickup times</b> strip under the hero in your colours. It’s on the canvas now, saved to the working branch, not live yet.</div></div>
+<div class="on-sel">claude.ai · Claude app · Chrome · Claude Code</div><div class="msg">Reply to Claude…<span class="send" style="background:{CLAUDE}">↑</span></div></div>'''
+
+S['win-claude'] = ed(640, 400, top('Canvas', 7, compact=True) + f'''<div class="body">
+<div class="canvas">{mode()}
+{flabel(24, 66, 330, 'index.html', 1280, right=False)}
+<div class="frame" style="left:24px;top:66px;width:330px;height:300px">{site(330, 300, fs=30, img=False)}
+<div style="position:absolute;left:18px;right:18px;top:196px;height:54px;border-radius:10px;background:#f4e7d6;display:flex;align-items:center;justify-content:space-around;font:600 9.5px/1.3 system-ui;color:#5b3a1e;outline:1.5px dashed {CLAUDE};outline-offset:3px">
+<span>Mon–Fri<br><b style="font-size:12px">7–11</b></span><span>Sat<br><b style="font-size:12px">8–13</b></span><span>Sun<br><b style="font-size:12px">closed</b></span></div></div>
+{cursor(300, 236, 'Claude', CLAUDE)}</div>
+{claude_chat(268)}</div>''')
+
 # big: fri editor, full layout
 S['win-fri-editor'] = ed(1200, 620, top('Canvas', 3) + f'''<div class="body">{left('Hero')}
 <div class="canvas">{mode()}
@@ -222,7 +243,10 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(**({'executable_path': os.environ['CHROME']} if os.environ.get('CHROME') else {}))
         pg = await b.new_page(device_scale_factor=2, viewport={'width': 1400, 'height': 900})
+        only = os.environ.get('ONLY')
         for name, html in S.items():
+            if only and name not in only.split(','):
+                continue
             await pg.set_content(f'<html><head><style>{CSS}</style></head><body>{html}</body></html>')
             await pg.wait_for_timeout(150)
             png = f'/tmp/ui_{name}.png'
