@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../../fonts/inter-latin.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:Inter,sans-serif;background:#f3f3f5;color:#111;position:relative;-webkit-font-smoothing:antialiased}
+.copy{position:absolute;left:72px;top:64px;width:500px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img.mark{width:56px;height:56px}
+.brand img.word{height:46px}
+h1{margin-top:58px;font-size:66px;line-height:1.02;letter-spacing:-.035em;font-weight:650}
+h1 em{font-style:normal;color:#2f7bff}
+p{margin-top:24px;font-size:27px;line-height:1.32;color:#3e3d3d;letter-spacing:-.01em}
+.url{position:absolute;left:72px;bottom:54px;font-size:21px;color:#6e6e73;font-weight:500}
+
+/* the canvas */
+.canvas{position:absolute;right:-40px;top:44px;width:620px;height:542px;border-radius:30px;overflow:hidden;
+  background:url(../../img/sky.webp) center/cover;box-shadow:0 30px 70px -30px rgba(20,40,90,.45)}
+.canvas::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.12))}
+.page{position:absolute;left:46px;top:44px;width:430px;height:288px;background:#fffaf1;border-radius:14px;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.35);overflow:hidden;z-index:1}
+.page .nav{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #eee3d3}
+.page .logo{font:600 15px Georgia,serif;color:#b45309}
+.page .links{display:flex;gap:12px}.page .links i{width:30px;height:6px;border-radius:3px;background:#d9cbb6}
+.page .hero{padding:24px 18px;display:flex;gap:18px}
+.page .t1{width:170px;height:16px;border-radius:5px;background:#2a2622;margin-bottom:9px}
+.page .t2{width:130px;height:16px;border-radius:5px;background:#2a2622;margin-bottom:16px}
+.page .l{width:190px;height:7px;border-radius:4px;background:#d9cbb6;margin-bottom:7px}
+.page .btn{margin-top:14px;width:92px;height:24px;border-radius:12px;background:#b45309}
+.page .img{flex:1;height:150px;border-radius:12px;background:#fde68a;position:relative}
+.page .img::after{content:"";position:absolute;left:50%;top:50%;width:92px;height:64px;margin:-32px 0 0 -46px;border-radius:50%;background:#b45309}
+.sel{position:absolute;border:2px solid var(--c);border-radius:6px;z-index:2}
+.sel b{position:absolute;left:-2px;top:-24px;background:var(--c);color:#fff;font-size:12.5px;font-weight:600;padding:3px 7px;border-radius:5px 5px 5px 0;white-space:nowrap}
+.cur{position:absolute;z-index:3;display:flex;align-items:flex-start;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
+.cur span{margin:18px 0 0 -4px;background:var(--c);color:#fff;font-size:15px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.cur span img{width:15px;height:15px;vertical-align:-2px;margin-right:5px;border-radius:4px}
+
+/* what happened, asked → live */
+.feed{position:absolute;left:46px;top:356px;width:520px;z-index:4;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-radius:14px;padding:11px 14px;
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.35);font-size:17px;font-weight:500;color:#111}
+.row .who{color:#6e6e73;font-weight:450;margin-left:auto;font-size:15px;white-space:nowrap}
+.tag{font-size:13px;font-weight:650;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.asked{background:#eef0f4;color:#3e3d3d}.prog{background:#e7f0ff;color:#1d5fd6}.live{background:#e3f4e8;color:#1e8e3e}
+</style></head><body>
+<div class="copy">
+  <div class="brand"><img class="mark" src="../../brand/gitfri-logomark.svg"><img class="word" src="../../brand/gitfri-wordmark-dark.svg"></div>
+  <h1>your whole team on <em>one canvas.</em></h1>
+  <p>see what got designed, what got built and what went live, all in one place.</p>
+</div>
+<div class="url">gitfri.com</div>
+
+<div class="canvas">
+  <div class="page">
+    <div class="nav"><div class="logo">Loaf &amp; Co</div><div class="links"><i></i><i></i><i></i></div></div>
+    <div class="hero">
+      <div><div class="t1"></div><div class="t2"></div><div class="l"></div><div class="l" style="width:160px"></div><div class="btn"></div></div>
+      <div class="img"></div>
+    </div>
+  </div>
+  <div class="sel" style="--c:#8250df;left:58px;top:96px;width:186px;height:54px"></div>
+  <div class="sel" style="--c:#3b82f6;left:266px;top:98px;width:198px;height:158px"></div>
+
+  <div class="cur" style="--c:#8250df;left:226px;top:136px"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2l17 9-7.5 2L8 21z" fill="#8250df" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><span>maya · design</span></div>
+  <div class="cur" style="--c:#1e8e3e;left:136px;top:208px"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2l17 9-7.5 2L8 21z" fill="#1e8e3e" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><span>bartek · code</span></div>
+  <div class="cur" style="--c:#2f7bff;left:446px;top:236px"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2l17 9-7.5 2L8 21z" fill="#2f7bff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><span><img src="../../brand/gitfri-logomark.svg">Fri</span></div>
+
+  <div class="feed">
+    <div class="row"><span class="tag asked">asked</span>warmer hero headline<span class="who">@tural</span></div>
+    <div class="row"><span class="tag prog">building</span>new pricing page<span class="who">Fri + @bartek</span></div>
+    <div class="row"><span class="tag live">● live</span>opening hours in the footer<span class="who">2h ago</span></div>
+  </div>
+</div>
+</body></html>
