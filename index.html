@@ -85,6 +85,7 @@ a{color:inherit;text-decoration:none}
 .cursor span{padding:3px 9px;border-radius:999px}
 .cursor-fri{right:-110px;top:58px}
 .cursor-fri b{color:var(--fri)}.cursor-fri span{background:linear-gradient(180deg,#8cc3ff,#2f6fe0)}
+@media (max-width:640px){.br-wide{display:none}}
 .tagline{font-size:clamp(17px,2vw,22px);color:var(--ink-2);max-width:700px;line-height:1.4}
 .waitlist{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
 .wl-form{display:flex;align-items:center;gap:10px;width:100%;max-width:500px;padding:6px 6px 6px 22px;background:#fff;border:1.5px solid #c9c9cf;border-radius:999px;box-shadow:0 10px 28px rgba(17,24,39,.10),0 2px 6px rgba(17,24,39,.06)}
@@ -469,7 +470,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <i></i><i></i><i></i><i></i>
       <div class="cursor cursor-fri" aria-hidden="true"><b>➤</b><span>fri</span></div>
     </div>
-    <p class="tagline">design your real website. skip the handoff. go live in one click.</p>
+    <p class="tagline">your whole team on one canvas.<br class="br-wide"> see what got designed, what got built and what went live.</p>
     <div class="waitlist">
       <form class="wl-form" data-waitlist action="#" method="post" novalidate>
         <label for="email" class="sr" hidden>email</label>
@@ -601,12 +602,12 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
 <section class="big" id="next">
   <div class="sec-title">
     <span class="chip">what’s next</span>
-    <h2>websites today. apps next.</h2>
+    <h2>websites and next.js today. apps next.</h2>
     <p>we’re starting with websites and doing them properly. here’s where gitfri goes after that.</p>
   </div>
   <div class="cards3 cards4">
     <div class="card now"><span class="when">now</span><h4>websites</h4><p>any html + css site on github, or one you design here. edit visually, review, go live.</p></div>
-    <div class="card"><span class="when">next</span><h4>react + next.js</h4><p>your components live on the canvas, with tailwind edits written straight into the jsx.</p></div>
+    <div class="card now"><span class="when">now</span><h4>react + next.js</h4><p>every page of your next.js site on the canvas. click, restyle, type: edits land in the right .tsx file.</p></div>
     <div class="card"><span class="when">then</span><h4>flutter + iphone apps</h4><p>every screen of your app on the canvas, built from your repo on each save.</p></div>
     <div class="card"><span class="when">later</span><h4>live app previews</h4><p>the mac app runs your app’s previews live next to the canvas. click a view, land on its line.</p></div>
   </div>
@@ -658,7 +659,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   <div class="faq-list">
     <details open><summary>what is gitfri?</summary><p>a design canvas for your website that lives on your github repo. your real pages show up on it, and every change you make edits the html, live, with your whole team. gitfri saves to its own branch as you go, the changes tab shows what’s asked, in progress, ready and live, and nothing reaches your site until you press go live.</p></details>
     <details><summary>do i need to know how to code?</summary><p>nope. you design with frames, text and auto layout like in any design tool, and gitfri writes the code for you. developers see every change as a normal commit and can jump to the exact line. everyone’s happy. mostly.</p></details>
-    <details><summary>what can i build with it today?</summary><p>today: websites. any html + css site in a github repo, or one you design in gitfri, which becomes real html pages in your repo. next up: react and next.js apps, then flutter and iphone apps. some of it already works in early preview, and waitlisters help us pick the order.</p></details>
+    <details><summary>what can i build with it today?</summary><p>today: websites. any html + css site in a github repo, a next.js + react site (every page on the canvas, edits written into your .tsx files), or one you design in gitfri, which becomes real html pages in your repo. next up: flutter and iphone apps. some of it already works in early preview, and waitlisters help us pick the order.</p></details>
     <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request, which you can review right inside gitfri. only people you invite get in.</p></details>
     <details><summary>how does fri work?</summary><p>select something and press ⌘K. with your claude api key, fri chats right beside your canvas and makes the changes while you watch. no key? fri passes your request to claude, which edits through the gitfri connector. either way it’s your claude, and every change is one undo away.</p></details>
     <details><summary>is it free? and when can i use it?</summary><p>there will be a free plan, free forever: one repo, two collaborators, no card, no catch. pro and team will add unlimited repos, more people and the mac app. we’re letting people in from the waitlist first, so hop on it.</p></details>
