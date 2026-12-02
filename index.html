@@ -819,9 +819,7 @@ $$('details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('
 /* ⌘K easter egg */
 addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#email').focus({preventScroll:false}); $('#join').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); say('✦ fri isn’t here yet. join the waitlist and it will be.'); } });
 
-/* waitlist: saves to the gitfri Supabase `waitlist` table (visitors can only add, never read) */
-const WL_URL = 'https://gsvcbbgcuxeujmyehddv.supabase.co/rest/v1/waitlist';
-const WL_KEY = 'sb_publishable_70ioJLbS3k7MU3PFk-LiTA_XXpsnGi1'; // public by design; the table is insert-only
+/* waitlist: /api/waitlist saves the email (Supabase `waitlist` table) and sends the welcome email */
 const form = $('[data-waitlist]'), note = $('.wl-note'), input = $('#email');
 const shake = () => { form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); };
 form.addEventListener('submit', async e => { e.preventDefault();
@@ -832,8 +830,9 @@ form.addEventListener('submit', async e => { e.preventDefault();
   form.classList.add('busy'); note.textContent = 'saving your spot…';
   let status = 0;
   try {
-    const r = await fetch(WL_URL, { method: 'POST', headers: { apikey: WL_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ email, source: 'gitfri.com' }) });
-    status = r.status;
+    const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+    const d = await r.json().catch(() => ({}));
+    status = d.ok ? (d.status === 'already' ? 409 : 201) : r.status;
   } catch (err) { status = 0; }
   form.classList.remove('busy');
   if (status === 201 || status === 409) {
