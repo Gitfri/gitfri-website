@@ -6,7 +6,7 @@
 <title>gitfri: design websites and apps in their real code</title>
 <meta name="description" content="gitfri puts designers, developers and fri on one canvas, right on your github repo. design websites, web apps and iphone and android apps in their real code, see every change from asked to live, and go live in one click. join the waitlist.">
 <meta property="og:title" content="gitfri: design websites and apps in their real code">
-<meta property="og:description" content="websites, web apps and phone apps, designed in their real code by your whole team and fri. see what got designed, built and went live, all in one place.">
+<meta property="og:description" content="websites, web apps and phone apps, designed in their real code by your whole team, with your own claude doing the heavy lifting. see what got designed, built and went live, all in one place.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gitfri">
 <meta property="og:url" content="https://www.gitfri.com">
@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="gitfri: your whole team on one canvas. A website on a shared canvas with a designer, a developer and fri working on it, and a list of changes from asked to live.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="gitfri: design websites and apps in their real code">
-<meta name="twitter:description" content="websites, web apps and phone apps, designed in their real code by your whole team and fri. see what got designed, built and went live, all in one place.">
+<meta name="twitter:description" content="websites, web apps and phone apps, designed in their real code by your whole team, with your own claude doing the heavy lifting. see what got designed, built and went live, all in one place.">
 <meta name="twitter:image" content="https://www.gitfri.com/brand/og-canvas.png">
 <meta name="theme-color" content="#f3f3f5">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 
 :root{
   --bg:#f3f3f5; --ink:#111111; --ink-2:#3e3d3d; --muted:#6e6e73; --muted-2:#86868b;
-  --line:#d4d4d9; --blue:#2f7bff; --fri:#3b82f6; --green:#1e8e3e; --purple:#8250df;
+  --line:#d4d4d9; --blue:#2f7bff; --fri:#3b82f6; --claude:#d97757; --green:#1e8e3e; --purple:#8250df;
   --shadow-win:0 18px 40px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08);
   --shadow-sm:0 1px 2px rgba(17,24,39,.06),0 1px 3px rgba(17,24,39,.08);
   --shadow-md:0 8px 24px rgba(17,24,39,.08),0 2px 6px rgba(17,24,39,.06);
@@ -84,7 +84,7 @@ a{color:inherit;text-decoration:none}
 .cursor b{font-size:18px}
 .cursor span{padding:3px 9px;border-radius:999px}
 .cursor-fri{right:-110px;top:58px}
-.cursor-fri b{color:var(--fri)}.cursor-fri span{background:linear-gradient(180deg,#8cc3ff,#2f6fe0)}
+.cursor-fri b{color:var(--claude)}.cursor-fri span{background:linear-gradient(180deg,#eb9a7a,#c8613d)}
 @media (max-width:640px){.br-wide{display:none}}
 .tagline{font-size:clamp(17px,2vw,22px);color:var(--ink-2);max-width:700px;line-height:1.4}
 .waitlist{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
@@ -102,7 +102,7 @@ a{color:inherit;text-decoration:none}
 .status::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fri);margin-right:6px;vertical-align:1px}
 .panels img{position:absolute;z-index:1}
 .p-layers{left:4px;top:4px;width:240px}
-.p-fri{left:4px;top:264px;width:342px}
+.p-fri{left:4px;top:264px;width:342px;height:auto}
 .p-design{right:4px;top:4px;width:276px}
 .p-commit{right:4px;top:364px;width:322px}
 
@@ -126,7 +126,7 @@ a{color:inherit;text-decoration:none}
 .bubble{display:inline-block;align-self:flex-start;font-size:18px;font-weight:500;padding:10px 18px;border-radius:999px;background:#fff;border:1.5px solid #d9d0ff;box-shadow:0 8px 22px rgba(124,92,255,.18)}
 .bubble.pr{background:#effaf2;border-color:var(--green);color:#1e6b34;box-shadow:0 8px 22px rgba(30,142,62,.16)}
 
-/* ---------- fri + design ---------- */
+/* ---------- claude + design ---------- */
 .big{padding:100px 0 40px;display:flex;flex-direction:column;align-items:center;gap:40px}
 .big-shot{width:1272px;max-width:calc(100% + 40px);margin:-36px -20px}
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;max-width:1200px}
@@ -228,7 +228,7 @@ footer{padding:60px 20px 30px;display:flex;flex-direction:column;align-items:cen
 .wordmark h2{font-size:clamp(110px,23.6vw,340px);line-height:1;color:#171717}
 .wordmark .cursor{position:static;margin-bottom:5%}
 .c-maya b{color:#ff8a00}.c-maya span{background:#ff8a00}
-.c-fri b{color:var(--fri)}.c-fri span{background:linear-gradient(180deg,#8cc3ff,#2f6fe0)}
+.c-fri b{color:var(--claude)}.c-fri span{background:linear-gradient(180deg,#eb9a7a,#c8613d)}
 .copy{font-size:12px;color:var(--muted-2);text-align:center}
 
 /* =========================================================
@@ -448,12 +448,12 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-dark.svg" alt="gitfri" width="85" height="26"></a>
       <a href="#features">features</a>
       <a href="#pricing">pricing</a>
-      <a href="#fri">meet fri</a>
+      <a href="#claude">with claude</a>
       <a href="#faq">docs</a>
     </nav>
         <div class="nav-right">
       <span class="branch">⑂ canvas/landing</span>
-      <span class="avatars" aria-hidden="true"><span style="background:#2f7bff">T</span><span style="background:#ff8a00">M</span><span style="background:#3b82f6">✦</span></span>
+      <span class="avatars" aria-hidden="true"><span style="background:#2f7bff">T</span><span style="background:#ff8a00">M</span><span style="background:#d97757">✳</span></span>
       <span class="live">3 live</span>
       <a class="nav-cta" href="#join">join the waitlist</a>
     </div>
@@ -468,9 +468,9 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <span class="sel-label">H1 · gitfri</span>
       <h1 aria-label="gitfri"><svg class="wmsvg" viewBox="0 0 321 157" aria-hidden="true" focusable="false"><g class="ch" style="--i:0"><path d="M72.5732 49.3821L74.3953 34.8049H86.1565V115.145C86.1565 139.496 73.2357 153.411 44.2469 153.411C22.7124 153.411 7.63821 143.306 5.48476 124.753H19.3994C21.7185 135.355 31.1606 141.318 45.2408 141.318C62.9654 141.318 72.5732 133.036 72.5732 114.648V104.709C66.941 114.317 57.8303 120.28 43.5843 120.28C20.2276 120.28 3 104.544 3 77.0457C3 51.2043 20.2276 33.811 43.5843 33.811C57.8303 33.811 67.2723 39.94 72.5732 49.3821ZM44.9095 108.188C61.4746 108.188 72.7388 95.4329 72.7388 77.377C72.7388 58.8242 61.4746 45.9035 44.9095 45.9035C28.1789 45.9035 16.9146 58.6585 16.9146 77.0457C16.9146 95.4329 28.1789 108.188 44.9095 108.188Z"/></g><g class="ch" style="--i:1"><path d="M111.617 20.5589C106.648 20.5589 102.838 16.9146 102.838 11.7795C102.838 6.64431 106.648 3 111.617 3C116.587 3 120.397 6.64431 120.397 11.7795C120.397 16.9146 116.587 20.5589 111.617 20.5589ZM104.66 119.287V34.8049H118.243V119.287H104.66Z"/></g><g class="ch" style="--i:2"><path d="M143.146 97.2551V47.2287H127.906V34.8049H143.146V11.1169H156.729V34.8049H178.595V47.2287H156.729V97.0894C156.729 104.212 159.214 106.863 166.503 106.863H179.92V119.287H165.178C148.944 119.287 143.146 112.164 143.146 97.2551Z"/></g><g class="ch" style="--i:3"><path d="M184.363 47.2286V34.8049H199.603V25.3628C199.603 10.4543 205.898 3.3313 221.635 3.3313H237.04V15.7551H222.463C215.671 15.7551 213.186 18.5711 213.186 25.0315V34.8049H237.04V47.2286H213.186V119.287H199.603V47.2286H184.363Z"/></g><g class="ch" style="--i:4"><path d="M285.947 34.8049H289.757V48.0569H282.965C265.241 48.0569 260.437 62.7998 260.437 76.2175V119.287H246.854V34.8049H258.615L260.437 47.56C264.412 41.0996 270.873 34.8049 285.947 34.8049Z"/></g><g class="ch" style="--i:5"><path d="M308.488 20.5589C303.519 20.5589 299.709 16.9146 299.709 11.7795C299.709 6.64431 303.519 3 308.488 3C313.458 3 317.268 6.64431 317.268 11.7795C317.268 16.9146 313.458 20.5589 308.488 20.5589ZM301.531 119.287V34.8049H315.114V119.287H301.531Z"/></g></svg></h1>
       <i></i><i></i><i></i><i></i>
-      <div class="cursor cursor-fri" aria-hidden="true"><b>➤</b><span>fri</span></div>
+      <div class="cursor cursor-fri" aria-hidden="true"><b>➤</b><span>claude</span></div>
     </div>
-    <p class="tagline">design websites and apps in their real code.<br class="br-wide"> your whole team and fri, on one canvas.</p>
+    <p class="tagline">design websites and apps in their real code.<br class="br-wide"> your whole team on one canvas, and your claude on call.</p>
     <div class="waitlist">
       <form class="wl-form" data-waitlist action="#" method="post" novalidate>
         <label for="email" class="sr" hidden>email</label>
@@ -483,12 +483,12 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
     </div>
   </div>
   <div class="prompt" aria-hidden="true" style="display: none !important">
-    <span class="spark">✦</span><span class="ph">ask fri for anything. it won’t judge…</span><span class="tag">@hero</span><span class="go">↵</span>
+    <span class="spark">✦</span><span class="ph">ask claude for anything. it won’t judge…</span><span class="tag">@hero</span><span class="go">↵</span>
   </div>
   <div class="cursor c-maya roam" aria-hidden="true"><b>➤</b><span>maya</span></div>
   <div class="panels" aria-hidden="true">
     <img class="p-layers" src="img/panel-layers.webp" alt="" width="240" height="239">
-    <img class="p-fri" src="img/panel-fri.webp" alt="" width="342" height="333">
+    <img class="p-fri" src="img/panel-claude.webp" alt="" width="342" height="318">
     <img class="p-design" src="img/panel-design.webp" alt="" width="276" height="284">
     <img class="p-commit" src="img/panel-commit.webp" alt="" width="322" height="233">
   </div>
@@ -499,9 +499,9 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   <div class="feat">
     <div class="feat-copy">
       <div class="cue"><span class="crumb">index.html <span>›</span> header <span>›</span> <em>h1</em></span></div>
-      <span class="bubble">✦ make the hero bigger. no, bigger</span>
+      <span class="bubble">✳ make the hero bigger. no, bigger</span>
       <div><h3>your real site or app. not a picture of it.</h3>
-      <p>connect a repo and every page or screen shows up live on the canvas: html and next.js sites, react native, swiftui and flutter apps. click anything, nudge it in the inspector, and gitfri rewrites that exact line of code. want room to play? make a design copy of any page, go wild, then merge it back into the code. starting from scratch? tell gitfri what you’re making, design it here, and turn each screen into real code with one click. your developer will think you learned to code overnight.</p></div>
+      <p>connect a repo and every page or screen shows up live on the canvas: html and next.js sites, react native, swiftui and flutter apps. click anything, nudge it in the inspector, and gitfri rewrites that exact line of code. want room to play? flip any page to design, go wild, then put your changes back in the code with one click. starting from scratch? tell gitfri what you’re making, design it here, and press build it with claude to turn each screen into real code in your repo. your developer will think you learned to code overnight.</p></div>
     </div>
     <img class="feat-shot" src="img/win-twoviews.webp" alt="the gitfri editor in split view: the moonbake hero selected on the canvas, its line highlighted in the code and its type in the panel" width="712" height="496" loading="lazy">
   </div>
@@ -511,31 +511,21 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <div class="cue"><span class="lbl">asked</span><span style="color:var(--muted)">→</span><span class="lbl">in progress</span><span style="color:var(--muted)">→</span><span class="lbl">review</span><span style="color:var(--muted)">→</span><span class="frip" style="background:#1f9d55">live</span></div>
       <span class="bubble pr" data-pr>⑂ PR #31 · warmer hero headline</span>
       <div><h3>every change, from “can we…” to live.</h3>
-      <p>the changes tab is one board for the whole team: what someone asked for, what fri, claude or a teammate is working on, what’s ready to review and what’s already on your site. hand a request to fri, claude or claude code in one click, and the pull request finds its way back to the card.</p></div>
+      <p>the changes tab is one board for the whole team: what someone asked for, what claude or a teammate is working on, what’s ready to review and what’s already on your site. hand a request to claude or claude code in one click, and the pull request finds its way back to the card.</p></div>
     </div>
     <img class="feat-shot" src="img/win-changes.webp" alt="the gitfri changes tab: requests, pull requests, edits waiting to go live and what’s already live, in four columns" width="712" height="496" loading="lazy">
   </div>
 
   <div class="feat">
     <div class="feat-copy">
-      <div class="cue"><span class="lbl">▢ Pricing</span><span style="color:var(--muted)">3 layers selected</span><span class="frip">✦ fri</span></div>
-      <span class="bubble">✦ make pricing work on my mum’s phone</span>
-      <div><h3>meet fri, the coworker who never says “quick sync?”</h3>
-      <p>select anything, hit ⌘K and tell fri what you want. it edits the design and the code while your team watches, and every change is one undo away. drop in a screenshot, an svg or a pdf and fri works from it. fri runs on your own claude, so your work stays yours, and every answer shows what it cost. no surprise bills.</p></div>
-    </div>
-    <img class="feat-shot" src="img/win-fri-chat.webp" alt="fri in gitfri: asked to make the bread club page work on a phone, it made a phone version with the plans stacked" width="712" height="496" loading="lazy">
-  </div>
-
-  <div class="feat flip">
-    <div class="feat-copy">
       <div class="cue"><span class="crumb">claude.ai <span>·</span> chrome <span>·</span> code</span><span class="frip" style="background:#d97757">claude</span></div>
       <span class="bubble">✳ lay out the bread club plans</span>
-      <div><h3>already living in claude? bring gitfri along.</h3>
-      <p>add gitfri as a connector and ask claude from wherever you already work: claude.ai, the claude app, claude in chrome or claude code. paste a gitfri link and claude reads your designs, pages and screens, then edits them live on your canvas while your team watches its cursor. or press the claude button next to share and it starts a chat about whatever you’ve selected. changes land as drafts until someone presses go live. no extra api key: it’s just your claude.</p></div>
+      <div><h3>watch claude work, right where your team is.</h3>
+      <p>ask claude from wherever you already work: claude.ai, the claude app, claude in chrome or claude code. it reads your designs, pages and screens through the gitfri connector and edits them live, while your team watches its orange cursor build things in. everything lands as a draft, nothing goes live until someone presses go live, and there’s no extra api key or bill. it’s just your claude.</p></div>
     </div>
     <img class="feat-shot" src="img/win-claude.webp" alt="claude laying out the bread club plans through the gitfri connector, its orange cursor building the cards live on the canvas" width="712" height="496" loading="lazy">
   </div>
-  <div class="feat">
+  <div class="feat flip">
     <div class="feat-copy">
       <div class="cue"><span class="crumb">team chat <span>·</span> sticky notes</span><span class="frip" style="background:#8250df">maya</span></div>
       <span class="bubble">💬 bigger photo here?</span>
@@ -546,18 +536,24 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   </div>
 </section>
 
-<!-- ================= MEET FRI ================= -->
-<section class="big" id="fri">
+<!-- ================= WITH CLAUDE ================= -->
+<section class="big" id="claude">
   <div class="sec-title">
-    <span class="chip">meet fri</span>
-    <h2>fri actually reads the brief</h2>
-    <p>select anything, press ⌘K, say what you want. fri does the rest, right on your canvas.</p>
+    <span class="chip">works with claude</span>
+    <h2>gitfri is the canvas. your claude does the heavy lifting.</h2>
+    <p>gitfri doesn’t ship its own ai. you bring the claude you already pay for, and it works on your real designs and code while your team watches. here’s the whole dance.</p>
   </div>
-  <div class="big-shot"><img src="img/win-fri-editor.webp" alt="the gitfri editor at night: fri has made a phone version of the bread club page, its chat floating over the canvas" width="1272" height="725" loading="lazy"></div>
+  <div class="big-shot"><img src="img/win-ask-claude.webp" alt="ask claude in gitfri: the bread club plans selected, a request typed in, and a copy link for claude button" width="1272" height="725" loading="lazy"></div>
+  <div class="cards3 cards4">
+    <div class="card"><span class="when">step 1</span><h4>connect claude once</h4><p>add gitfri as a connector in claude and sign in. gitfri walks you through it in about a minute, and ticks itself off when it works.</p></div>
+    <div class="card"><span class="when">step 2</span><h4>select it, ask for it</h4><p>pick a layer, a screen or a whole page and press ⌘K. say what you want, and gitfri copies a link that carries your request and points at that exact spot.</p></div>
+    <div class="card"><span class="when">step 3</span><h4>paste it in claude</h4><p>claude opens the link, reads the design and the code, and makes the change. it shows up on your canvas live, orange cursor and all.</p></div>
+    <div class="card now"><span class="when">step 4</span><h4>review, then go live</h4><p>claude only ever writes drafts. look it over, undo what you don’t love, and press go live when the team is happy.</p></div>
+  </div>
   <div class="cards3">
-    <div class="card"><h4>chat right next to your work</h4><p>add your claude api key once. fri opens beside your design, remembers the whole conversation (unlike most of us) and works on whatever you select: layers or real pages.</p></div>
-    <div class="card"><h4>no key? no problem</h4><p>fri hands your request to claude.ai or the claude app, and claude edits through the gitfri connector. the changes still land here, live. it’s like magic, but with an api.</p></div>
-    <div class="card"><h4>regret is just ⌘Z away</h4><p>watch each step land on the canvas. keep it, ask for another pass, or undo the whole run with ⌘Z. fri doesn’t hold grudges.</p></div>
+    <div class="card"><h4>build it with claude</h4><p>designed a screen? one button hands it to claude with the right file, your styles and your other screens, and it writes the real next.js, expo, swiftui or flutter code.</p></div>
+    <div class="card"><h4>claude code, too</h4><p>prefer the terminal? copy the request for claude code. its pull request finds its way back to the card on the changes tab.</p></div>
+    <div class="card"><h4>your claude, your rules</h4><p>no extra api key, no extra bill, no mystery model. claude only sees the projects you share with it, and nothing reaches your live site without a human pressing go live.</p></div>
   </div>
 </section>
 
@@ -605,14 +601,14 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   <button class="merged" type="button" data-confetti>⑂ merged</button>
   <div class="posts">
     <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
+      <div class="body"><div class="head"><span>gitfri<small>all in on claude</small></span></div>
+      <p>⌘K now asks your own claude, anywhere on the canvas. build it with claude turns a designed screen into real code in your repo. no keys, no extra bills.</p><time>dec 3</time></div></article>
+    <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
+      <div class="body"><div class="head"><span>gitfri<small>design | code</small></span></div>
+      <p>every code page has a design | code switch. play with the design right on the screen, then put your changes in the code with one click.</p><time>dec 3</time></div></article>
+    <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
       <div class="body"><div class="head"><span>gitfri<small>team chat</small></span></div>
       <p>a chat for every project, in a floating glass panel. six themes, pictures and files, @mentions, and a little swoosh when you hit send. sticky notes joined the party too.</p><time>dec 3</time></div></article>
-    <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
-      <div class="body"><div class="head"><span>gitfri<small>pages + design copies</small></span></div>
-      <p>the canvas has pages now: one for your live site, more for exploring. turn any code page into a design copy, play, then merge it back into the code.</p><time>dec 2</time></div></article>
-    <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
-      <div class="body"><div class="head"><span>gitfri<small>grids</small></span></div>
-      <p>grid auto layout and layout guides, the real css grid kind. turn into code carries it into your next.js, expo, swiftui and flutter code.</p><time>dec 2</time></div></article>
   </div>
   <p class="statbar">be one of the first. bragging rights included. <a href="#join">join the waitlist →</a></p>
 </section>
@@ -646,7 +642,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <div class="plan-head"><h3>free</h3><div><p class="tl">date one repo before you commit.</p><p class="best">best for the curious</p></div>
         <div><div class="price"><b>$0</b></div><p class="per">free forever, no card needed</p></div>
         <a class="btn btn-grey" href="#join">join the waitlist</a></div>
-      <ul><li class="inc">includes</li><li>1 repo, 2 collaborators</li><li>canvas + code editor, side by side</li><li>live cursors and edits</li><li>save to a working branch</li><li>fri, with your own claude</li></ul>
+      <ul><li class="inc">includes</li><li>1 repo, 2 collaborators</li><li>canvas + code editor, side by side</li><li>live cursors and edits</li><li>save to a working branch</li><li>works with your own claude</li></ul>
     </div>
     <div class="plan-wrap">
       <span class="badge">popular</span>
@@ -655,7 +651,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
         <div class="plan-head"><h3>pro</h3><div><p class="tl">design and ship all day. snacks not included.</p><p class="best">best for solo makers</p></div>
           <div><div class="price"><b data-y="12" data-m="15">$12</b><span class="save">save $3/mo</span></div><p class="per" data-y="per month, billed yearly" data-m="per month, billed monthly">per month, billed yearly</p></div>
           <a class="btn btn-blue" href="#join">join the waitlist</a></div>
-        <ul><li class="inc">everything in free, plus</li><li>unlimited repos</li><li>fri chat on every layer and page</li><li>go live or open pull requests</li><li>early access to new features</li><li>priority support</li></ul>
+        <ul><li class="inc">everything in free, plus</li><li>unlimited repos</li><li>build it with claude, on every screen</li><li>go live or open pull requests</li><li>early access to new features</li><li>priority support</li></ul>
       </div>
     </div>
     <div class="plan">
@@ -679,10 +675,10 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
     <details open><summary>what is gitfri?</summary><p>a design canvas for your websites and apps that lives on your github repo. your real pages and app screens show up on it, and every change you make edits the code, live, with your whole team. gitfri keeps your work safe as you go and saves it to its own branch when you’re ready, the changes tab shows what’s asked, in progress, ready and live, and nothing goes live until you press go live.</p></details>
     <details><summary>do i need to know how to code?</summary><p>nope. you design with frames, text and auto layout like in any design tool, and gitfri writes the code for you: html, react, react native, swiftui or flutter. developers see every change as a normal commit and can jump to the exact line. everyone’s happy. mostly.</p></details>
     <details><summary>what can i build with it today?</summary><p>websites: any html + css site in a github repo, or one you design in gitfri, which becomes real pages. web apps: a next.js + react site, every page on the canvas, edits written into your .tsx files. phone apps: react native (expo), swiftui and flutter, every screen on the canvas, or drawn here and turned into code. new projects start with a small working app in your own repo. it’s early, so waitlisters help us pick what to polish first.</p></details>
-    <details><summary>can i use gitfri from claude?</summary><p>yes. add gitfri as a custom connector in claude (account menu → claude &amp; fri in gitfri gives you the address), sign in once, and claude.ai, the claude app, claude in chrome or claude code can open your projects, read designs and pages, and edit them live on the canvas. paste any gitfri link to point claude at a screen or an element. it works on drafts only, so nothing goes live without you.</p></details>
+    <details><summary>can i use gitfri from claude?</summary><p>yes. add gitfri as a custom connector in claude (account menu → claude in gitfri walks you through it), sign in once, and claude.ai, the claude app, claude in chrome or claude code can open your projects, read designs and pages, and edit them live on the canvas. paste any gitfri link to point claude at a screen or an element. it works on drafts only, so nothing goes live without you.</p></details>
     <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request, which you can review right inside gitfri. only people you invite get in.</p></details>
-    <details><summary>how does fri work?</summary><p>select something and press ⌘K. with your claude api key, fri chats right beside your canvas and makes the changes while you watch. no key? fri passes your request to claude, which edits through the gitfri connector. either way it’s your claude, and every change is one undo away.</p></details>
-    <details><summary>is it free? and when can i use it?</summary><p>there will be a free plan, free forever: one repo, two collaborators, no card, no catch. pro and team will add unlimited repos, more people and fri everywhere. we’re letting people in from the waitlist first, so hop on it.</p></details>
+    <details><summary>does gitfri have its own ai?</summary><p>no, on purpose. gitfri is where your team designs, talks and ships; claude does the ai part. select anything, press ⌘K, say what you want and paste the link into claude. it edits through the gitfri connector, live on your canvas, and every change is one undo away. you use the claude plan you already have, so there’s nothing extra to pay us for ai.</p></details>
+    <details><summary>is it free? and when can i use it?</summary><p>there will be a free plan, free forever: one repo, two collaborators, no card, no catch. pro and team will add unlimited repos and more people. we’re letting people in from the waitlist first, so hop on it.</p></details>
   </div>
 </section>
 </main>
@@ -715,7 +711,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   <div class="wordmark">
     <div class="cursor c-maya" aria-hidden="true"><b>➤</b><span>maya</span></div>
     <h2 class="wm" aria-label="gitfri"><svg class="wmsvg" viewBox="0 0 321 157" aria-hidden="true" focusable="false"><g class="ch" style="--i:0"><path d="M72.5732 49.3821L74.3953 34.8049H86.1565V115.145C86.1565 139.496 73.2357 153.411 44.2469 153.411C22.7124 153.411 7.63821 143.306 5.48476 124.753H19.3994C21.7185 135.355 31.1606 141.318 45.2408 141.318C62.9654 141.318 72.5732 133.036 72.5732 114.648V104.709C66.941 114.317 57.8303 120.28 43.5843 120.28C20.2276 120.28 3 104.544 3 77.0457C3 51.2043 20.2276 33.811 43.5843 33.811C57.8303 33.811 67.2723 39.94 72.5732 49.3821ZM44.9095 108.188C61.4746 108.188 72.7388 95.4329 72.7388 77.377C72.7388 58.8242 61.4746 45.9035 44.9095 45.9035C28.1789 45.9035 16.9146 58.6585 16.9146 77.0457C16.9146 95.4329 28.1789 108.188 44.9095 108.188Z"/></g><g class="ch" style="--i:1"><path d="M111.617 20.5589C106.648 20.5589 102.838 16.9146 102.838 11.7795C102.838 6.64431 106.648 3 111.617 3C116.587 3 120.397 6.64431 120.397 11.7795C120.397 16.9146 116.587 20.5589 111.617 20.5589ZM104.66 119.287V34.8049H118.243V119.287H104.66Z"/></g><g class="ch" style="--i:2"><path d="M143.146 97.2551V47.2287H127.906V34.8049H143.146V11.1169H156.729V34.8049H178.595V47.2287H156.729V97.0894C156.729 104.212 159.214 106.863 166.503 106.863H179.92V119.287H165.178C148.944 119.287 143.146 112.164 143.146 97.2551Z"/></g><g class="ch" style="--i:3"><path d="M184.363 47.2286V34.8049H199.603V25.3628C199.603 10.4543 205.898 3.3313 221.635 3.3313H237.04V15.7551H222.463C215.671 15.7551 213.186 18.5711 213.186 25.0315V34.8049H237.04V47.2286H213.186V119.287H199.603V47.2286H184.363Z"/></g><g class="ch" style="--i:4"><path d="M285.947 34.8049H289.757V48.0569H282.965C265.241 48.0569 260.437 62.7998 260.437 76.2175V119.287H246.854V34.8049H258.615L260.437 47.56C264.412 41.0996 270.873 34.8049 285.947 34.8049Z"/></g><g class="ch" style="--i:5"><path d="M308.488 20.5589C303.519 20.5589 299.709 16.9146 299.709 11.7795C299.709 6.64431 303.519 3 308.488 3C313.458 3 317.268 6.64431 317.268 11.7795C317.268 16.9146 313.458 20.5589 308.488 20.5589ZM301.531 119.287V34.8049H315.114V119.287H301.531Z"/></g></svg></h2>
-    <div class="cursor c-fri" aria-hidden="true"><b>➤</b><span>fri</span></div>
+    <div class="cursor c-fri" aria-hidden="true"><b>➤</b><span>claude</span></div>
   </div>
   <div class="toast" role="status" aria-live="polite"></div>
   <p class="copy">© gitfri 2026 · made with too much coffee</p>
@@ -748,7 +744,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$('.rv,.graph').forEach(el => io.observe(el));
 $$('.graph i, .graph s').forEach((el,i) => el.style.transitionDelay = (i*80)+'ms');
 
-/* hero: fri types prompts, the title reacts */
+/* hero: claude types prompts, the title reacts */
 const ph = $('.prompt .ph'), prompt = $('.prompt'), h1 = $('.title-sel h1'), friCur = $('.cursor-fri');
 const lines = ['make the hero pop. but, like, tastefully','make the hero bigger. no, bigger','tighten the letter-spacing a smidge','make pricing work on my mum’s phone','give the buttons more bounce','open a PR when you’re done'];
 let li = 0;
@@ -843,7 +839,7 @@ if (pr) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { setTimeou
 $$('details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('details').forEach(o => o !== d && (o.open = false)); }));
 
 /* ⌘K easter egg */
-addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#email').focus({preventScroll:false}); $('#join').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); say('✦ fri isn’t here yet. join the waitlist and it will be.'); } });
+addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#email').focus({preventScroll:false}); $('#join').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); say('✳ claude can’t reach this page yet. join the waitlist and it will.'); } });
 
 /* waitlist: /api/waitlist saves the email (Supabase `waitlist` table) and sends the welcome email */
 const form = $('[data-waitlist]'), note = $('.wl-note'), input = $('#email');

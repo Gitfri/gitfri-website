@@ -27,10 +27,10 @@ class Run:
     async def __aexit__(self, *a):
         await self.b.close(); await self.p.stop()
     async def ctx(self, w, h, theme="light", extra=""):
-        ctx = await self.b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2)
+        ctx = await self.b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36")
         await ctx.add_init_script(f"try{{localStorage.setItem('cc.theme','{theme}');localStorage.setItem('cc.tips.v1','1');localStorage.setItem('cc.tips.v2','1')}}catch(e){{}}" + extra)
         await ctx.add_init_script(FAKES)
-        for f in ['seed.js','club.js']: await ctx.add_init_script(path=os.path.join(TOOLS, f))
+        for f in ["club.js"]: await ctx.add_init_script(path=os.path.join(TOOLS, f))
         await ctx.route("**/api/p/*/file*", file_route)
         await ctx.route("https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/**", monaco_route)
         return ctx
@@ -44,14 +44,7 @@ class Run:
 async def shot(pg, path):
     await pg.evaluate("window.scrollTo(0,0);document.scrollingElement.scrollTop=0")
     await pg.screenshot(path=path)
-async def fri(pg, request, turns, wait=5000):
-    await pg.evaluate("t => { window.__turns = eval(t) }", turns)
-    await pg.keyboard.press("Control+k"); await pg.wait_for_timeout(700)
-    await pg.keyboard.type(request); await pg.keyboard.press("Enter")
-    await pg.wait_for_timeout(wait)
 FIT = 'window.dispatchEvent(new KeyboardEvent("keydown", { code: "Digit1", key: "!", shiftKey: true }))'
-T1="[[__say('On it.'),__edit('Adding the bread club page',__clubOps)],[__say('Added the bread club page. The middle plan gets the dark card, since it is the one to pick.')],[__say('Added the bread club page. The middle plan gets the dark card, since it is the one to pick.')]]"
-T2="[[__say('Making a phone version.'),__edit('Making the phone version',__phoneOps)],[__say('Done. On a phone the plans stack, the family table goes first and the type is a bit smaller, so nothing needs pinching.')],[__say('Done. On a phone the plans stack, the family table goes first and the type is a bit smaller, so nothing needs pinching.')]]"
 async def new_page(pg, name="Ideas"):
     await pg.locator("[data-add-page]").first.click(); await pg.wait_for_timeout(600)
     if not await pg.locator("[data-page-name-input]").count():
@@ -59,17 +52,11 @@ async def new_page(pg, name="Ideas"):
     if await pg.locator("[data-page-name-input]").count():
         await pg.locator("[data-page-name-input]").first.fill(name); await pg.keyboard.press("Enter")
     await pg.wait_for_timeout(500)
-async def reopen(pg):
-    await pg.evaluate(FIT); await pg.wait_for_timeout(1200)
-    if await pg.locator("[data-fri-pill-open]").count(): await pg.locator("[data-fri-pill-open]").first.click(); await pg.wait_for_timeout(800)
-async def seed(pg, phone=True, newchat=True):
+async def seed(pg, phone=True):
     await new_page(pg)
-    await fri(pg, "add a bread club page with three plans", T1, 9000)
-    if phone:
-        if newchat and await pg.locator("[data-fri-chat-new]").count(): await pg.locator("[data-fri-chat-new]").first.click(); await pg.wait_for_timeout(400)
-        await pg.evaluate("t => { window.__turns = eval(t) }", T2)
-        await pg.locator("[data-fri-chat-input]").first.fill("make it work on my mum's phone")
-        await pg.keyboard.press("Enter"); await pg.wait_for_timeout(10000)
-async def close_fri(pg):
-    if await pg.locator("[data-fri-chat-close]").count(): await pg.locator("[data-fri-chat-close]").first.click(); await pg.wait_for_timeout(400)
+    await pg.evaluate("window.__ccOps(window.__clubOps)"); await pg.wait_for_timeout(800)
+    if phone: await pg.evaluate("window.__ccOps(window.__phoneOps)"); await pg.wait_for_timeout(800)
+async def close_card(pg):
+    await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
 HIDE_LAYERS = 'window.dispatchEvent(new KeyboardEvent("keydown", { code: "Digit1", key: "¡", altKey: true }))'
+HOST = "document.querySelectorAll('[data-share-link] *').forEach(e => { for (const n of e.childNodes) if (n.nodeType === 3 && n.data.includes('localhost:3005')) n.data = n.data.replace('localhost:3005', 'app.gitfri.com') })"
