@@ -26,12 +26,12 @@ if __name__ == "__main__":
     S = "/tmp/shots/"; O = "/tmp/out/"
     k = 2880/2000  # design/golive scale (1440 wide shots)
     j = 2560/2000  # 1280 wide shots
-    for name in ["split:win-twoviews", "changes:win-changes", "fri-chat:win-fri-chat", "claude:win-claude", "team:win-team-chat"]:
+    for name in ["split:win-twoviews", "changes:win-changes", "claude:win-claude", "team:win-team-chat"]:
         a, b = name.split(":"); print(b, frame(S+a+".png", O+b+".webp", 1280, 72, 22))
-    print("win-fri-editor", frame(S+"fri-editor.png", O+"win-fri-editor.webp", 2400, 72, 28))
+    print("win-ask-claude", frame(S+"ask.png", O+"win-ask-claude.webp", 2400, 72, 28))
     print("win-design-editor", frame(S+"design.png", O+"win-design-editor.webp", 2400, 72, 28))
     c = lambda x0,y0,x1,y1,s: (round(x0*s),round(y0*s),round(x1*s),round(y1*s))
     print("panel-layers", frame(S+"design.png", O+"panel-layers.webp", 432, 24, 18, crop=c(0,128,332,458,k)))
     print("panel-design", frame(S+"design.png", O+"panel-design.webp", 504, 24, 18, crop=c(1612,70,2000,470,k)))
     print("panel-commit", frame(S+"golive.png", O+"panel-commit.webp", 596, 24, 18, crop=c(1429,72,1926,420,k)))
-    print("panel-fri", frame(S+"fri-crop.png", O+"panel-fri.webp", 636, 24, 30))
+    print("panel-claude", frame(S+"ask-light.png", O+"panel-claude.webp", 636, 24, 30, crop=(960,226,1920,1112)))
