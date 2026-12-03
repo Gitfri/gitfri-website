@@ -14,7 +14,7 @@ window.__clubOps = [{ op: "create", parent: "canvas", node: { ref: "club", type:
     plan("p2", "Family table", "$19", "per week", ["Three loaves + six buns", "Skip a week any time", "First pick of specials"], true),
     plan("p3", "Office drop", "$45", "per week", ["Delivered by 9am", "Pastries for twelve"]),
   ] } ] } }];
-window.__phoneOps = [{ op: "create", parent: "canvas", node: { type: "frame", name: "Bread club — Phone", width: 390, height: "hug", x: 1360, y: 1100, fill: "#faf8f5", layout: "column", gap: 24, padding: [40, 20], children: [
+window.__phoneOps = [{ op: "create", parent: "canvas", node: { type: "frame", name: "Bread club — Phone", width: 402, height: 874, clip: true, device: "iphone-16-pro", deviceFinish: "desert", x: 1400, y: 1100, fill: "#faf8f5", layout: "column", gap: 24, padding: [72, 20, 40], children: [
   { type: "text", text: "The bread club", fontSize: 44, fontFamily: "DM Serif Display", color: "#1d1c1a", width: "fill" },
   { type: "text", text: "Fresh loaves every week, saved for you before the doors open.", fontSize: 17, fontFamily: "Inter", color: "#5d5951", width: "fill" },
   { type: "frame", name: "Plans", layout: "column", gap: 14, width: "fill", height: "hug", children: [

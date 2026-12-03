@@ -1,15 +1,16 @@
 diff --git a/app/p/[slug]/editor/Editor.tsx b/app/p/[slug]/editor/Editor.tsx
-index 2fc528b..dfb4a03 100644
+index 0419b9f..88ec508 100644
 --- a/app/p/[slug]/editor/Editor.tsx
 +++ b/app/p/[slug]/editor/Editor.tsx
-@@ -1,5 +1,6 @@
+@@ -1,5 +1,7 @@
  "use client";
  
 +import { applyOperations } from "@/lib/design/operations";
- import { ClaudeIcon } from "@/components/ClaudeIcon";
- import dynamic from "next/dynamic";
++
+ import { useRouter } from "next/navigation";
  
-@@ -1302,6 +1303,12 @@ export function Editor(props: Props) {
+ import { ClaudeIcon } from "@/components/ClaudeIcon";
+@@ -1331,6 +1333,12 @@ export function Editor(props: Props) {
      }
    }, [flash]);
  

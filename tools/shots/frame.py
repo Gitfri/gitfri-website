@@ -29,9 +29,9 @@ if __name__ == "__main__":
     for name in ["split:win-twoviews", "changes:win-changes", "claude:win-claude", "team:win-team-chat"]:
         a, b = name.split(":"); print(b, frame(S+a+".png", O+b+".webp", 1280, 72, 22))
     print("win-ask-claude", frame(S+"ask.png", O+"win-ask-claude.webp", 2400, 72, 28))
-    print("win-design-editor", frame(S+"design.png", O+"win-design-editor.webp", 2400, 72, 28))
     c = lambda x0,y0,x1,y1,s: (round(x0*s),round(y0*s),round(x1*s),round(y1*s))
     print("panel-layers", frame(S+"design.png", O+"panel-layers.webp", 432, 24, 18, crop=c(0,128,332,458,k)))
     print("panel-design", frame(S+"design.png", O+"panel-design.webp", 504, 24, 18, crop=c(1612,70,2000,470,k)))
     print("panel-commit", frame(S+"golive.png", O+"panel-commit.webp", 596, 24, 18, crop=c(1429,72,1926,420,k)))
-    print("panel-claude", frame(S+"ask-light.png", O+"panel-claude.webp", 636, 24, 30, crop=(960,226,1920,1112)))
+    print("win-devices", frame(S+"device.png", O+"win-devices.webp", 2400, 72, 28))
+    print("panel-claude", frame(S+"ask-copied-light.png", O+"panel-claude.webp", 684, 24, 34, crop=(1000,564,1880,1004)))
