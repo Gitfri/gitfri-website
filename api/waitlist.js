@@ -7,8 +7,10 @@
 //   WAITLIST_FROM    optional, default "gitfri <hello@gitfri.com>" (domain must be verified in Resend)
 //   WAITLIST_NOTIFY  optional, who hears about new signups
 //   WAITLIST_REPLY_TO optional reply-to for the welcome email
+//   APP_URL          optional, default https://app.gitfri.com (asked to send the access link at once)
 
 const SUPABASE_URL = 'https://gsvcbbgcuxeujmyehddv.supabase.co/rest/v1/waitlist';
+const APP_URL = (process.env.APP_URL || 'https://app.gitfri.com').replace(/\/+$/, '');
 const SUPABASE_KEY = 'sb_publishable_70ioJLbS3k7MU3PFk-LiTA_XXpsnGi1'; // public; the table is insert-only
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -109,17 +111,30 @@ module.exports = async (req, res) => {
   if (status === 409) return res.status(200).json({ ok: true, status: 'already' });
   if (status !== 201) return res.status(502).json({ ok: false, error: 'save' });
 
+  // Ask the app to send the access link straight away (it does while fewer than 20 went out in the last day).
+  // When it did, that email is the welcome: skip the "you're on the list" one.
+  let invited = false;
+  try {
+    const r = await fetch(`${APP_URL}/api/waitlist/send`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+      signal: AbortSignal.timeout(8000),
+    });
+    invited = r.ok && (await r.json()).invited === true;
+  } catch (e) { console.error('app invite', e); }
+
   const key = process.env.RESEND_API_KEY;
-  let emailed = false;
+  let emailed = invited;
   if (key) {
     const from = process.env.WAITLIST_FROM || 'gitfri <hello@gitfri.com>';
     const replyTo = process.env.WAITLIST_REPLY_TO;
-    const jobs = [send(key, { from, to: [email], subject: 'you’re in 🎉 welcome to the gitfri waitlist', html: welcomeHtml(), text: welcomeText, ...(replyTo ? { reply_to: replyTo } : {}) })];
+    const jobs = invited ? [Promise.resolve(true)] : [send(key, { from, to: [email], subject: 'you’re in 🎉 welcome to the gitfri waitlist', html: welcomeHtml(), text: welcomeText, ...(replyTo ? { reply_to: replyTo } : {}) })];
     const notify = (process.env.WAITLIST_NOTIFY || '').split(',').map(s => s.trim()).filter(Boolean);
-    if (notify.length) jobs.push(send(key, { from, to: notify, subject: `new waitlist signup: ${email}`, text: `${email} just joined the gitfri waitlist.\n\nsee everyone: Supabase → Table Editor → waitlist` }));
+    if (notify.length) jobs.push(send(key, { from, to: notify, subject: `new waitlist signup: ${email}`, text: `${email} just joined the gitfri waitlist${invited ? ' and got their app link right away' : ' (today’s 20 links are used up, so their link goes out with the next daily batch)'}.\n\nsee everyone: Supabase → Table Editor → waitlist` }));
     try { emailed = (await Promise.all(jobs))[0]; } catch (e) { console.error('resend', e); }
   } else {
     console.warn('RESEND_API_KEY is not set: signup saved, no emails sent');
   }
-  return res.status(200).json({ ok: true, status: 'added', emailed });
+  return res.status(200).json({ ok: true, status: 'added', emailed, invited });
 };

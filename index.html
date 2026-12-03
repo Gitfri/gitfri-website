@@ -850,26 +850,28 @@ form.addEventListener('submit', async e => { e.preventDefault();
   if ($('.hp', form).value) return; // bots fill hidden fields
   if (form.classList.contains('busy')) return;
   form.classList.add('busy'); note.textContent = 'saving your spot…';
-  let status = 0;
+  let status = 0, invited = false;
   try {
     const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
     const d = await r.json().catch(() => ({}));
     status = d.ok ? (d.status === 'already' ? 409 : 201) : r.status;
+    invited = d.invited === true;
   } catch (err) { status = 0; }
   form.classList.remove('busy');
   if (status === 201 || status === 409) {
-    note.textContent = status === 201 ? 'you’re in! we’ll email you when it’s ready. 🎉' : 'you’re already on the list. we haven’t forgotten you.';
+    note.textContent = status === 409 ? 'you’re already on the list. we haven’t forgotten you.' : invited ? 'you’re in! your gitfri link is on its way. 🎉' : 'you’re in! we’ll email you when it’s ready. 🎉';
     input.value = '';
-    celebrate(email, status === 409);
+    celebrate(email, status === 409, invited);
   } else { shake(); note.textContent = 'hmm, that didn’t save. try again in a moment?'; }
 });
 input.addEventListener('invalid', e => { e.preventDefault(); shake(); });
 /* success dialog */
 const dlg = $('.wl-dialog');
-const celebrate = (email, already) => {
+const celebrate = (email, already, invited) => {
   $('[data-email]', dlg).textContent = email;
   $('#wl-title', dlg).textContent = already ? 'you’re already in 🙌' : 'you’re in! 🎉';
-  $('#wl-msg', dlg).firstChild.textContent = already ? 'good news: your spot is still saved. we’ll send one email to ' : 'we saved your spot. we’ll send one email to ';
+  $('#wl-msg', dlg).firstChild.textContent = already ? 'good news: your spot is still saved. we’ll send one email to ' : invited ? 'no waiting today: your link to gitfri just flew to ' : 'we saved your spot. we’ll send one email to ';
+  $('#wl-msg', dlg).lastChild.textContent = invited ? '. open it to sign in.' : ' when gitfri is ready for you.';
   $('[data-perks]', dlg).hidden = already;
   const sb = $('[data-share]', dlg); sb.textContent = 'tell a friend';
   if (typeof dlg.showModal !== 'function') return; // very old browsers: the note under the form is enough
