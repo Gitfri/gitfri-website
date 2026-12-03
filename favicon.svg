@@ -1,24 +1,8 @@
 <svg role="img" aria-label="gitfri" width="150" height="150" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_86_885)">
-<rect width="150" height="150" rx="37.8788" fill="url(#paint0_linear_86_885)"/>
-<g filter="url(#filter0_f_86_885)">
-<circle cx="35.803" cy="-18.4022" r="92.803" fill="#D6F0FF"/>
-</g>
-<path d="M67.2786 28.0303L32.2041 122.178H20.8643L55.9387 28.0303H67.2786Z" fill="white"/>
-<path d="M67.3066 96.9481L117.017 76.2463L67.3066 52.6435V42.3585L129.412 73.3454V79.9383L67.3066 107.233V96.9481Z" fill="white"/>
-</g>
+<rect width="150" height="150" rx="33" fill="url(#gf-blue)"/>
+<path d="M66.42 28.83H77.01L42.34 115.15H31.93Z" fill="white"/>
+<path d="M71.72 52.19L119.53 70.26V86.13L71.72 104.56V92.52L110.4 78.1L71.72 63.87Z" fill="white"/>
 <defs>
-<filter id="filter0_f_86_885" x="-158.515" y="-212.72" width="388.637" height="388.636" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="50.7576" result="effect1_foregroundBlur_86_885"/>
-</filter>
-<linearGradient id="paint0_linear_86_885" x1="30.9349" y1="3.41797e-06" x2="119.065" y2="150" gradientUnits="userSpaceOnUse">
-<stop stop-color="#006EFF"/>
-<stop offset="1" stop-color="#0068F2"/>
-</linearGradient>
-<clipPath id="clip0_86_885">
-<rect width="150" height="150" rx="37.8788" fill="white"/>
-</clipPath>
+<linearGradient id="gf-blue" x1="75" y1="0" x2="75" y2="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#93D8FF"/><stop offset="0.22" stop-color="#90D6FF"/><stop offset="0.29" stop-color="#84CCFE"/><stop offset="0.365" stop-color="#6AB5FB"/><stop offset="0.44" stop-color="#4A9AF8"/><stop offset="0.51" stop-color="#2D82F6"/><stop offset="0.585" stop-color="#1D75F5"/><stop offset="0.66" stop-color="#1670F4"/><stop offset="0.73" stop-color="#146EF4"/></linearGradient>
 </defs>
 </svg>

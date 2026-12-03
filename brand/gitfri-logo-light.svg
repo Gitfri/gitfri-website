@@ -1,11 +1,8 @@
 <svg role="img" aria-label="gitfri" width="512" height="157" viewBox="0 0 512 157" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_86_941)">
-<rect y="3.20526" width="150" height="150" rx="37.8788" fill="url(#paint0_linear_86_941)"/>
-<g filter="url(#filter0_f_86_941)">
-<circle cx="35.803" cy="-15.197" r="92.803" fill="#D6F0FF"/>
-</g>
-<path d="M67.2786 31.2356L32.2041 125.383H20.8643L55.9387 31.2356H67.2786Z" fill="white"/>
-<path d="M67.3066 100.153L117.017 79.4515L67.3066 55.8487V45.5637L129.412 76.5506V83.1435L67.3066 110.438V100.153Z" fill="white"/>
+<g transform="translate(0 3.20526)">
+<rect width="150" height="150" rx="33" fill="url(#paint0_linear_86_941)"/>
+<path d="M66.42 28.83H77.01L42.34 115.15H31.93Z" fill="white"/>
+<path d="M71.72 52.19L119.53 70.26V86.13L71.72 104.56V92.52L110.4 78.1L71.72 63.87Z" fill="white"/>
 </g>
 <path d="M263.573 49.3821L265.395 34.8049H277.156V115.145C277.156 139.496 264.236 153.411 235.247 153.411C213.712 153.411 198.638 143.306 196.485 124.753H210.399C212.718 135.355 222.161 141.318 236.241 141.318C253.965 141.318 263.573 133.036 263.573 114.648V104.709C257.941 114.317 248.83 120.28 234.584 120.28C211.228 120.28 194 104.544 194 77.0457C194 51.2043 211.228 33.811 234.584 33.811C248.83 33.811 258.272 39.94 263.573 49.3821ZM235.91 108.188C252.475 108.188 263.739 95.4329 263.739 77.377C263.739 58.8242 252.475 45.9035 235.91 45.9035C219.179 45.9035 207.915 58.6585 207.915 77.0457C207.915 95.4329 219.179 108.188 235.91 108.188Z" fill="white" stroke="white" stroke-width="6"/>
 <path d="M302.617 20.5589C297.648 20.5589 293.838 16.9146 293.838 11.7795C293.838 6.64431 297.648 3 302.617 3C307.587 3 311.397 6.64431 311.397 11.7795C311.397 16.9146 307.587 20.5589 302.617 20.5589ZM295.66 119.287V34.8049H309.243V119.287H295.66Z" fill="white" stroke="white" stroke-width="6"/>
@@ -14,17 +11,6 @@
 <path d="M476.947 34.8049H480.757V48.0569H473.965C456.241 48.0569 451.437 62.7998 451.437 76.2175V119.287H437.854V34.8049H449.615L451.437 47.56C455.412 41.0996 461.873 34.8049 476.947 34.8049Z" fill="white" stroke="white" stroke-width="6"/>
 <path d="M499.488 20.5589C494.519 20.5589 490.709 16.9146 490.709 11.7795C490.709 6.64431 494.519 3 499.488 3C504.458 3 508.268 6.64431 508.268 11.7795C508.268 16.9146 504.458 20.5589 499.488 20.5589ZM492.531 119.287V34.8049H506.114V119.287H492.531Z" fill="white" stroke="white" stroke-width="6"/>
 <defs>
-<filter id="filter0_f_86_941" x="-158.515" y="-209.515" width="388.637" height="388.636" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="50.7576" result="effect1_foregroundBlur_86_941"/>
-</filter>
-<linearGradient id="paint0_linear_86_941" x1="30.9349" y1="3.20526" x2="119.065" y2="153.205" gradientUnits="userSpaceOnUse">
-<stop stop-color="#006EFF"/>
-<stop offset="1" stop-color="#0068F2"/>
-</linearGradient>
-<clipPath id="clip0_86_941">
-<rect y="3.20526" width="150" height="150" rx="37.8788" fill="white"/>
-</clipPath>
+<linearGradient id="paint0_linear_86_941" x1="75" y1="0" x2="75" y2="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#93D8FF"/><stop offset="0.22" stop-color="#90D6FF"/><stop offset="0.29" stop-color="#84CCFE"/><stop offset="0.365" stop-color="#6AB5FB"/><stop offset="0.44" stop-color="#4A9AF8"/><stop offset="0.51" stop-color="#2D82F6"/><stop offset="0.585" stop-color="#1D75F5"/><stop offset="0.66" stop-color="#1670F4"/><stop offset="0.73" stop-color="#146EF4"/></linearGradient>
 </defs>
 </svg>
