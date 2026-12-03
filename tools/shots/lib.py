@@ -29,6 +29,7 @@ class Run:
     async def ctx(self, w, h, theme="light", extra=""):
         ctx = await self.b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36")
         await ctx.add_init_script(f"try{{localStorage.setItem('cc.theme','{theme}');localStorage.setItem('cc.tips.v1','1');localStorage.setItem('cc.tips.v2','1')}}catch(e){{}}" + extra)
+        await ctx.add_init_script("Object.defineProperty(Navigator.prototype,'platform',{get:()=>'MacIntel'})")
         await ctx.add_init_script(FAKES)
         for f in ["club.js"]: await ctx.add_init_script(path=os.path.join(TOOLS, f))
         await ctx.route("**/api/p/*/file*", file_route)

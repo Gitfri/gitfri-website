@@ -61,6 +61,12 @@ async def main():
             await away(pg); await shot(pg, "/tmp/shots/design.png")
             await pg.locator("[data-publish-button]").first.click(); await pg.wait_for_timeout(1200)
             await shot(pg, "/tmp/shots/golive.png"); await c.close()
+        if 'device' in which:
+            c = await r.ctx(1440, 896); pg = await r.page(c)
+            await seed(pg)
+            await pg.mouse.click(900, 140); await pg.evaluate(FIT); await pg.wait_for_timeout(1200)
+            await pg.get_by_text("Bread club — Phone").first.click(); await pg.wait_for_timeout(1000)
+            await away(pg); await shot(pg, "/tmp/shots/device.png"); await c.close()
         if 'team' in which:
             c = await r.ctx(W,H)
             pg = await r.page(c); mp = await r.page(c, me="maya", wait=5000)
