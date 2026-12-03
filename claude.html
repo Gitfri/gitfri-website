@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gitfri + claude · gitfri</title>
+<meta name="description" content="connect your claude to gitfri and design websites and apps together, in their real code.">
+<link rel="canonical" href="https://www.gitfri.com/claude">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/legal.css">
+<style>
+.addr{display:block;margin-top:10px;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);font:500 15px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);word-break:break-all}
+.claude{background:linear-gradient(#e58a6b,#d97757);box-shadow:0 4px 12px rgba(217,119,87,.3)}
+ol{padding-left:22px;margin-top:8px}ol li+li{margin-top:6px}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.tools td:first-child{white-space:nowrap}
+</style>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-dark.svg" alt="gitfri" width="78" height="24"></a><a class="cta" href="https://app.gitfri.com">open gitfri</a></header>
+<main>
+<span class="chip">works with claude</span>
+<h1>gitfri + your claude</h1>
+<p class="lead">connect the claude you already have, and it designs and builds in your gitfri projects while your team watches on the canvas. every change edits the real code, and nothing goes live until someone presses go live.</p>
+<p class="updated">you’ll need a gitfri account. gitfri is invite-only for now: <a href="/#join">join the waitlist</a> if you’re not in yet.</p>
+
+<h2>the quickest way: claude desktop</h2>
+<ol>
+<li>download the gitfri extension and open it.</li>
+<li>claude shows gitfri: click <b>install</b>.</li>
+<li>the first time claude uses gitfri, a gitfri page opens in your browser. sign in if asked, then click <b>allow</b>.</li>
+</ol>
+<a class="mail claude" href="https://app.gitfri.com/gitfri.mcpb" download>download for claude desktop</a>
+
+<h2>claude on the web, phone and desktop</h2>
+<p>add gitfri as a connector once, and it works everywhere you use claude.</p>
+<ol>
+<li>copy gitfri’s address:<span class="addr">https://app.gitfri.com/api/mcp</span></li>
+<li>in claude, open <b>customize → connectors</b> and click <b>add custom connector</b>. on a team or enterprise plan, an owner adds it once under <b>organization settings → connectors</b>.</li>
+<li>name it “gitfri”, paste the address, then click <b>continue</b> and <b>add</b>.</li>
+<li>click <b>connect</b>, sign in to gitfri if asked, and click <b>allow</b>.</li>
+</ol>
+<a class="mail claude" href="https://claude.ai/customize/connectors" rel="noreferrer">open claude’s connectors</a>
+
+<h2>claude code</h2>
+<p>run this in your terminal, then <code>/mcp</code> in claude code to sign in:</p>
+<span class="addr">claude mcp add --transport http gitfri https://app.gitfri.com/api/mcp</span>
+
+<h2>things to ask</h2>
+<div class="grid">
+<div class="card"><h3>look around</h3><p>“list my gitfri projects and tell me what’s in each.”</p></div>
+<div class="card"><h3>design something</h3><p>“in my bakery project, add a pricing section with three plans, matching the existing style.”</p></div>
+<div class="card"><h3>point at one thing</h3><p>in gitfri, pick a screen or element and press <b>ask claude</b> to copy its link. paste it into claude: “make this button friendlier.”</p></div>
+<div class="card"><h3>start fresh</h3><p>“make a new gitfri project with a landing page for a neighbourhood bakery.”</p></div>
+</div>
+
+<h2>what claude can do</h2>
+<table class="tools">
+<tr><th>tool</th><th>what it does</th></tr>
+<tr><td>list_projects</td><td>lists the gitfri projects you’re in</td></tr>
+<tr><td>open_link</td><td>opens a pasted gitfri link: a project, a screen or one element</td></tr>
+<tr><td>get_design · get_frame_html</td><td>reads a project’s design layers, or a screen as html</td></tr>
+<tr><td>get_page · list_files · read_file</td><td>reads website pages and other files from the project’s repo</td></tr>
+<tr><td>create_project</td><td>makes a new design project</td></tr>
+<tr><td>edit_design · edit_page · edit_file</td><td>changes designs, pages and code, saved as drafts your team sees live</td></tr>
+</table>
+<p>claude never publishes: edits wait as drafts until someone on your team presses go live. it can only open projects you’re a member of, and gitfri refuses secret files like <code>.env</code>.</p>
+
+<h2>your data</h2>
+<p>gitfri never sees your claude conversations, only the requests claude makes to gitfri. disconnect any time from “claude…” in the app. the <a href="/privacy#claude">privacy policy</a> has the details.</p>
+
+<h2>stuck?</h2>
+<p>email <a href="mailto:hello@gitfri.com?subject=claude">hello@gitfri.com</a>. a real person answers, usually within two working days.</p>
+</main>
+<footer><a href="/">home</a><a href="/claude">claude</a><a href="/privacy">privacy</a><a href="/terms">terms</a><a href="/support">support</a></footer>
+</body>
+</html>

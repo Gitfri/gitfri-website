@@ -20,11 +20,11 @@
 <main>
 <h1>privacy policy</h1>
 <p class="lead">short version: we only keep the email you give us for the waitlist, and we count visits anonymously. no cookies, no ad trackers, and we never sell anything.</p>
-<p class="updated">last updated: 1 December 2026</p>
+<p class="updated">last updated: 3 December 2026</p>
 
 <h2>who we are</h2>
 <p>gitfri.com is run by Tural, an individual and the founder of gitfri, who is responsible (the “controller”) for the personal data described here. you can reach us any time at <a href="mailto:hello@gitfri.com">hello@gitfri.com</a>.</p>
-<p>this policy covers this website and the waitlist. the gitfri app will have its own privacy policy when it launches.</p>
+<p>this policy covers this website, the waitlist, and the gitfri app at app.gitfri.com, including connecting gitfri to Claude. the app has its <a href="#app">own section below</a>.</p>
 
 <h2>what we collect</h2>
 <table>
@@ -35,12 +35,39 @@
 </table>
 <p>that’s it. the site sets no cookies and uses no advertising or cross-site trackers. visit statistics come from Vercel Web Analytics, which works without cookies and doesn’t build a profile of you or follow you to other sites: we only ever see totals, never who you are. fonts load from our own server, so visiting doesn’t tell google or anyone else about you.</p>
 
+<h2 id="app">the gitfri app</h2>
+<p>when you sign in to app.gitfri.com we keep what we need to run your projects:</p>
+<table>
+<tr><th>what</th><th>why</th><th>legal basis (GDPR)</th></tr>
+<tr><td>your account: name, username, email address and picture from the GitHub or Google account you sign in with</td><td>to sign you in, show your teammates who you are, and email you invites and mentions</td><td>our contract with you, Art. 6(1)(b)</td></tr>
+<tr><td>your projects: designs, comments, chat messages, files you upload, and who is in each project</td><td>this is the product: keeping your work and sharing it with the people you invite</td><td>our contract with you, Art. 6(1)(b)</td></tr>
+<tr><td>files from GitHub repos you connect, read and written through the gitfri GitHub app with your permission</td><td>to show your real pages and screens and save your changes to a working branch</td><td>our contract with you, Art. 6(1)(b)</td></tr>
+<tr><td>your GitHub sign-in key, kept in a secure cookie in your browser (the long-lived renewal key is encrypted)</td><td>so you stay signed in to GitHub while you work</td><td>our contract with you, Art. 6(1)(b)</td></tr>
+</table>
+<p>we only touch repos you connect, and only the parts gitfri needs. we never change your live branch unless someone in your project presses Go live or merges a pull request.</p>
+
+<h2 id="claude">connecting gitfri to Claude</h2>
+<p>you can connect your own Claude (on claude.ai, the Claude apps, Claude Code, or the gitfri extension for Claude desktop) so Claude can work in your projects. here’s what that means for your data:</p>
+<ul>
+<li><b>you choose.</b> nothing connects until you press Allow on gitfri’s own page, and you can disconnect any time from “Claude…” in the app. disconnecting deletes the connection straight away.</li>
+<li><b>what we store.</b> for each connection, the name of the app that asked (for example “Claude”) and the sign-in tokens it uses. we only keep a fingerprint (hash) of each token, never the token itself. access tokens stop working after 1 hour, refresh tokens after 30 days.</li>
+<li><b>what Claude can reach.</b> only the gitfri projects you’re a member of, through gitfri’s tools: listing projects, reading designs, pages and repo files, and making changes. changes are saved as drafts your team can see, never published. we refuse secret files such as <code>.env</code> and keys.</li>
+<li><b>what we don’t see.</b> your conversations with Claude stay between you and Anthropic. gitfri only receives the requests Claude makes to gitfri’s tools and what those requests contain. Anthropic’s own privacy policy covers your chats.</li>
+<li><b>what we don’t do.</b> we don’t use your projects or Claude’s requests to train any AI model, and we don’t sell or share them.</li>
+</ul>
+
+<h2>how long we keep app data</h2>
+<p>your account and projects stay until you delete them. “Delete account” in the app removes your account, the projects you own (with their pictures and files) and your Claude connections at once; your GitHub repos are yours and stay untouched. projects other people own keep what you added to them. older automatic versions and draft snapshots are cleared as newer ones arrive.</p>
+
 <h2>who processes it for us</h2>
 <ul>
-<li><b>Supabase</b> stores the waitlist, on servers in Frankfurt, Germany.</li>
+<li><b>Supabase</b> stores the waitlist and the app’s data (accounts, projects, connections), on servers in Frankfurt, Germany.</li>
+<li><b>GitHub</b> holds the repos you connect, and the gitfri GitHub app reads and writes them for you.</li>
+<li><b>Resend</b> sends our emails: waitlist access, invites and mentions.</li>
+<li><b>Anthropic</b> answers one optional question in the app (“what are you making?”, to suggest a starting setup) when you type a description there.</li>
 <li><b>Vercel</b> hosts the website, handles the request logs and provides the anonymous visit statistics. Vercel is a US company and may process request data outside the EU, covered by the EU–US Data Privacy Framework and/or the European Commission’s standard contractual clauses.</li>
 </ul>
-<p>both act only on our instructions under data processing agreements. we don’t share your email with anyone else, and we will never sell it.</p>
+<p>they act only on our instructions under data processing agreements, and some are US companies covered by the EU–US Data Privacy Framework and/or standard contractual clauses. we don’t share your email with anyone else, and we will never sell it.</p>
 
 <h2>how long we keep it</h2>
 <p>we keep your email until you ask us to remove it, unsubscribe from a waitlist email, or we close the waitlist, whichever comes first. when gitfri launches and you’ve had your invite, we delete waitlist entries that didn’t turn into accounts within 12 months.</p>
