@@ -101,9 +101,9 @@ a{color:inherit;text-decoration:none}
 .status{margin-top:12px;font-size:11px;font-weight:500;color:var(--muted);text-align:center}
 .status::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fri);margin-right:6px;vertical-align:1px}
 .panels img{position:absolute;z-index:1}
-.p-layers{left:4px;top:4px;width:302px}
-.p-fri{left:4px;top:294px;width:342px}
-.p-design{right:4px;top:4px;width:302px}
+.p-layers{left:4px;top:4px;width:240px}
+.p-fri{left:4px;top:264px;width:342px}
+.p-design{right:4px;top:4px;width:276px}
 .p-commit{right:4px;top:364px;width:322px}
 
 /* ---------- features ---------- */
@@ -487,10 +487,10 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   </div>
   <div class="cursor c-maya roam" aria-hidden="true"><b>➤</b><span>maya</span></div>
   <div class="panels" aria-hidden="true">
-    <img class="p-layers" src="img/panel-layers.webp" alt="" width="302" height="295">
-    <img class="p-fri" src="img/panel-fri.webp" alt="" width="342" height="301">
-    <img class="p-design" src="img/panel-design.webp" alt="" width="302" height="312">
-    <img class="p-commit" src="img/panel-commit.webp" alt="" width="322" height="183">
+    <img class="p-layers" src="img/panel-layers.webp" alt="" width="240" height="239">
+    <img class="p-fri" src="img/panel-fri.webp" alt="" width="342" height="333">
+    <img class="p-design" src="img/panel-design.webp" alt="" width="276" height="284">
+    <img class="p-commit" src="img/panel-commit.webp" alt="" width="322" height="233">
   </div>
 </section>
 
@@ -501,9 +501,9 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <div class="cue"><span class="crumb">index.html <span>›</span> header <span>›</span> <em>h1</em></span></div>
       <span class="bubble">✦ make the hero bigger. no, bigger</span>
       <div><h3>your real site or app. not a picture of it.</h3>
-      <p>connect a repo and every page or screen shows up live on the canvas: html and next.js sites, react native, swiftui and flutter apps. click anything, nudge it in the inspector, and gitfri rewrites that exact line of code. starting from scratch? tell gitfri what you’re making, design it here, and turn each screen into real code with one click. your developer will think you learned to code overnight.</p></div>
+      <p>connect a repo and every page or screen shows up live on the canvas: html and next.js sites, react native, swiftui and flutter apps. click anything, nudge it in the inspector, and gitfri rewrites that exact line of code. want room to play? make a design copy of any page, go wild, then merge it back into the code. starting from scratch? tell gitfri what you’re making, design it here, and turn each screen into real code with one click. your developer will think you learned to code overnight.</p></div>
     </div>
-    <img class="feat-shot" src="img/win-twoviews.webp" alt="split view: the hero on the canvas next to its html" width="712" height="472" loading="lazy">
+    <img class="feat-shot" src="img/win-twoviews.webp" alt="the gitfri editor in split view: the moonbake hero selected on the canvas, its line highlighted in the code and its type in the panel" width="712" height="496" loading="lazy">
   </div>
 
   <div class="feat flip">
@@ -513,7 +513,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <div><h3>every change, from “can we…” to live.</h3>
       <p>the changes tab is one board for the whole team: what someone asked for, what fri, claude or a teammate is working on, what’s ready to review and what’s already on your site. hand a request to fri, claude or claude code in one click, and the pull request finds its way back to the card.</p></div>
     </div>
-    <img class="feat-shot" src="img/win-changes.webp" alt="the changes tab: requests move from asked to in progress, ready to review and live" width="712" height="472" loading="lazy">
+    <img class="feat-shot" src="img/win-changes.webp" alt="the gitfri changes tab: requests, pull requests, edits waiting to go live and what’s already live, in four columns" width="712" height="496" loading="lazy">
   </div>
 
   <div class="feat">
@@ -521,19 +521,28 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <div class="cue"><span class="lbl">▢ Pricing</span><span style="color:var(--muted)">3 layers selected</span><span class="frip">✦ fri</span></div>
       <span class="bubble">✦ make pricing work on my mum’s phone</span>
       <div><h3>meet fri, the coworker who never says “quick sync?”</h3>
-      <p>select anything, hit ⌘K and tell fri what you want. it edits the design and the code while your team watches, and every change is one undo away. drop in a screenshot, an svg or a pdf and fri works from it. fri runs on your own claude, so your work stays yours.</p></div>
+      <p>select anything, hit ⌘K and tell fri what you want. it edits the design and the code while your team watches, and every change is one undo away. drop in a screenshot, an svg or a pdf and fri works from it. fri runs on your own claude, so your work stays yours, and every answer shows what it cost. no surprise bills.</p></div>
     </div>
-    <img class="feat-shot" src="img/win-fri-chat.webp" alt="fri restacking the pricing plans for phones on request" width="712" height="472" loading="lazy">
+    <img class="feat-shot" src="img/win-fri-chat.webp" alt="fri in gitfri: asked to make the bread club page work on a phone, it made a phone version with the plans stacked" width="712" height="496" loading="lazy">
   </div>
 
   <div class="feat flip">
     <div class="feat-copy">
       <div class="cue"><span class="crumb">claude.ai <span>·</span> chrome <span>·</span> code</span><span class="frip" style="background:#d97757">claude</span></div>
-      <span class="bubble">✳ add pickup times under the hero</span>
+      <span class="bubble">✳ lay out the bread club plans</span>
       <div><h3>already living in claude? bring gitfri along.</h3>
-      <p>add gitfri as a connector and ask claude from wherever you already work: claude.ai, the claude app, claude in chrome or claude code. paste a gitfri link and claude reads your designs, pages and screens, then edits them live on your canvas while your team watches its cursor. changes land as drafts until someone presses go live. no extra api key: it’s just your claude.</p></div>
+      <p>add gitfri as a connector and ask claude from wherever you already work: claude.ai, the claude app, claude in chrome or claude code. paste a gitfri link and claude reads your designs, pages and screens, then edits them live on your canvas while your team watches its cursor. or press the claude button next to share and it starts a chat about whatever you’ve selected. changes land as drafts until someone presses go live. no extra api key: it’s just your claude.</p></div>
     </div>
-    <img class="feat-shot" src="img/win-claude.webp" alt="claude adding a pickup times section to the moonbake homepage through the gitfri connector, live on the canvas" width="712" height="472" loading="lazy">
+    <img class="feat-shot" src="img/win-claude.webp" alt="claude laying out the bread club plans through the gitfri connector, its orange cursor building the cards live on the canvas" width="712" height="496" loading="lazy">
+  </div>
+  <div class="feat">
+    <div class="feat-copy">
+      <div class="cue"><span class="crumb">team chat <span>·</span> sticky notes</span><span class="frip" style="background:#8250df">maya</span></div>
+      <span class="bubble">💬 bigger photo here?</span>
+      <div><h3>talk it through, right on the canvas.</h3>
+      <p>every project has its own team chat, right next to the work: name it, pick a theme (y2k aqua gel, anyone?), drop in pictures and files, and @mention whoever needs to see it. or stick a note on the page itself, mac os 9 note pad style. you see everyone’s cursors and edits live, so “did you see my message?” is officially retired.</p></div>
+    </div>
+    <img class="feat-shot" src="img/win-team-chat.webp" alt="gitfri’s team chat open beside the moonbake homepage, with maya’s sticky note on the hero and her cursor on the canvas" width="712" height="496" loading="lazy">
   </div>
 </section>
 
@@ -544,7 +553,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
     <h2>fri actually reads the brief</h2>
     <p>select anything, press ⌘K, say what you want. fri does the rest, right on your canvas.</p>
   </div>
-  <div class="big-shot"><img src="img/win-fri-editor.webp" alt="fri restyling a project inside the gitfri editor, with its chat open beside the canvas" width="1272" height="692" loading="lazy"></div>
+  <div class="big-shot"><img src="img/win-fri-editor.webp" alt="the gitfri editor at night: fri has made a phone version of the bread club page, its chat floating over the canvas" width="1272" height="725" loading="lazy"></div>
   <div class="cards3">
     <div class="card"><h4>chat right next to your work</h4><p>add your claude api key once. fri opens beside your design, remembers the whole conversation (unlike most of us) and works on whatever you select: layers or real pages.</p></div>
     <div class="card"><h4>no key? no problem</h4><p>fri hands your request to claude.ai or the claude app, and claude edits through the gitfri connector. the changes still land here, live. it’s like magic, but with an api.</p></div>
@@ -557,12 +566,12 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   <div class="sec-title">
     <span class="chip">design</span>
     <h2>a real design tool, not a jpeg</h2>
-    <p>frames, auto layout, components, prototypes and comments. all the usual suspects, except here every screen turns into real code: a page of your site or a screen of your app.</p>
+    <p>frames, auto layout, grids, components, blurs, prototypes and comments. all the usual suspects, except here every screen turns into real code: a page of your site or a screen of your app.</p>
   </div>
-  <div class="big-shot"><img src="img/win-design-editor.webp" alt="the gitfri editor with layers, canvas and design panel" width="1272" height="792" loading="lazy"></div>
+  <div class="big-shot"><img src="img/win-design-editor.webp" alt="the gitfri editor: the bread club page on the canvas, its plans grid selected, with columns and gaps in the design panel" width="1272" height="819" loading="lazy"></div>
   <div class="caps">
-    <div class="cap"><h4>auto layout and grids</h4><p>frames resize like flexbox and css grid, because that’s secretly what they are.</p></div>
-    <div class="cap"><h4>components and styles</h4><p>build a component once, reuse it everywhere. save your colours and text styles so nobody invents a 47th shade of blue.</p></div>
+    <div class="cap"><h4>auto layout and grids</h4><p>rows, columns or a real grid, plus layout guides to snap to. frames resize like flexbox and css grid, because that’s secretly what they are.</p></div>
+    <div class="cap"><h4>components, variants and styles</h4><p>build a component once, give it variants, reuse it everywhere. colours get light and dark values in one variables table, so nobody invents a 47th shade of blue.</p></div>
     <div class="cap"><h4>prototypes, zero handoff</h4><p>link frames into clickable flows. there’s nothing to hand off, because the design already is the code. go home early.</p></div>
   </div>
 </section>
@@ -596,14 +605,14 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   <button class="merged" type="button" data-confetti>⑂ merged</button>
   <div class="posts">
     <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
-      <div class="body"><div class="head"><span>gitfri<small>phone apps</small></span></div>
-      <p>react native, swiftui and flutter apps now show up as iphone screens on the canvas. click a button, change its colour or text in the panel, and gitfri edits the right line of code.</p><time>dec 2</time></div></article>
+      <div class="body"><div class="head"><span>gitfri<small>team chat</small></span></div>
+      <p>a chat for every project, in a floating glass panel. six themes, pictures and files, @mentions, and a little swoosh when you hit send. sticky notes joined the party too.</p><time>dec 3</time></div></article>
     <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
-      <div class="body"><div class="head"><span>gitfri<small>turn into code</small></span></div>
-      <p>draw a screen, press turn into code, and it’s a next.js page, an expo screen, a swiftui view or a flutter screen in your repo. polish with fri makes it read like a developer wrote it.</p><time>dec 2</time></div></article>
+      <div class="body"><div class="head"><span>gitfri<small>pages + design copies</small></span></div>
+      <p>the canvas has pages now: one for your live site, more for exploring. turn any code page into a design copy, play, then merge it back into the code.</p><time>dec 2</time></div></article>
     <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
-      <div class="body"><div class="head"><span>gitfri<small>what are you making?</small></span></div>
-      <p>new projects ask: a website, a web app or a phone app. describe it and fri suggests one, then gitfri starts you with a small working app in your own repo.</p><time>dec 2</time></div></article>
+      <div class="body"><div class="head"><span>gitfri<small>grids</small></span></div>
+      <p>grid auto layout and layout guides, the real css grid kind. turn into code carries it into your next.js, expo, swiftui and flutter code.</p><time>dec 2</time></div></article>
   </div>
   <p class="statbar">be one of the first. bragging rights included. <a href="#join">join the waitlist →</a></p>
 </section>
@@ -667,13 +676,13 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
     <p>the stuff people ask us, plus a few things we wish they would.</p>
   </div>
   <div class="faq-list">
-    <details open><summary>what is gitfri?</summary><p>a design canvas for your websites and apps that lives on your github repo. your real pages and app screens show up on it, and every change you make edits the code, live, with your whole team. gitfri saves to its own branch as you go, the changes tab shows what’s asked, in progress, ready and live, and nothing goes live until you press go live.</p></details>
+    <details open><summary>what is gitfri?</summary><p>a design canvas for your websites and apps that lives on your github repo. your real pages and app screens show up on it, and every change you make edits the code, live, with your whole team. gitfri keeps your work safe as you go and saves it to its own branch when you’re ready, the changes tab shows what’s asked, in progress, ready and live, and nothing goes live until you press go live.</p></details>
     <details><summary>do i need to know how to code?</summary><p>nope. you design with frames, text and auto layout like in any design tool, and gitfri writes the code for you: html, react, react native, swiftui or flutter. developers see every change as a normal commit and can jump to the exact line. everyone’s happy. mostly.</p></details>
     <details><summary>what can i build with it today?</summary><p>websites: any html + css site in a github repo, or one you design in gitfri, which becomes real pages. web apps: a next.js + react site, every page on the canvas, edits written into your .tsx files. phone apps: react native (expo), swiftui and flutter, every screen on the canvas, or drawn here and turned into code. new projects start with a small working app in your own repo. it’s early, so waitlisters help us pick what to polish first.</p></details>
     <details><summary>can i use gitfri from claude?</summary><p>yes. add gitfri as a custom connector in claude (account menu → claude &amp; fri in gitfri gives you the address), sign in once, and claude.ai, the claude app, claude in chrome or claude code can open your projects, read designs and pages, and edit them live on the canvas. paste any gitfri link to point claude at a screen or an element. it works on drafts only, so nothing goes live without you.</p></details>
     <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request, which you can review right inside gitfri. only people you invite get in.</p></details>
     <details><summary>how does fri work?</summary><p>select something and press ⌘K. with your claude api key, fri chats right beside your canvas and makes the changes while you watch. no key? fri passes your request to claude, which edits through the gitfri connector. either way it’s your claude, and every change is one undo away.</p></details>
-    <details><summary>is it free? and when can i use it?</summary><p>there will be a free plan, free forever: one repo, two collaborators, no card, no catch. pro and team will add unlimited repos, more people and the mac app. we’re letting people in from the waitlist first, so hop on it.</p></details>
+    <details><summary>is it free? and when can i use it?</summary><p>there will be a free plan, free forever: one repo, two collaborators, no card, no catch. pro and team will add unlimited repos, more people and fri everywhere. we’re letting people in from the waitlist first, so hop on it.</p></details>
   </div>
 </section>
 </main>

@@ -1,0 +1,24 @@
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,-apple-system,system-ui,sans-serif;background:#faf8f5;color:#1d1c1a}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:28px 56px;border-bottom:1px solid #ece7df}
+.logo{font-weight:700;font-size:30px;color:#1d1c1a;text-decoration:none;letter-spacing:-.5px}
+.nav nav{display:flex;gap:22px;align-items:center}
+.nav nav a{color:#3d3a35;text-decoration:none;font-size:22px}
+.nav nav a.order{background:#1d1c1a;color:#fff;padding:8px 18px;border-radius:99px}
+.hero{padding:64px 56px 40px}
+.title{font-family:"New York",Georgia,serif;font-weight:400;font-size:88px;line-height:1.02;letter-spacing:-2px}
+.title em{color:#c0612f}
+.sub{font-size:26px;line-height:1.5;color:#5d5951;margin-top:24px;max-width:640px}
+.btns{display:flex;gap:12px;margin-top:32px}
+.btn{font-size:22px;padding:16px 32px;border-radius:99px;text-decoration:none}
+.btn.dark{background:#1d1c1a;color:#fff}.btn.soft{background:#efe9e0;color:#1d1c1a}
+.image{margin-top:40px;height:420px;border-radius:18px;background:radial-gradient(circle at 30% 40%,#f3bd72,#de8a4a 45%,#a4532c)}
+.menu{padding:40px 56px 64px}
+.menu h2{font-family:Georgia,serif;font-weight:400;font-size:48px;margin-bottom:24px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border-radius:16px;padding:16px;border:1px solid #eee7dd}
+.pic{height:200px;border-radius:12px;margin-bottom:14px}
+.p1{background:linear-gradient(135deg,#e9b77f,#b9713e)}.p2{background:linear-gradient(135deg,#f1d3a8,#c98d55)}.p3{background:linear-gradient(135deg,#8a6a4f,#4b3627)}
+.card h3{font-size:22px}.card p{color:#6b665d;margin:6px 0 10px;font-size:17px}.card b{font-size:18px}
+.foot{padding:32px 56px;color:#8a857b;border-top:1px solid #ece7df;font-size:16px}
+@media (max-width:700px){.nav{padding:20px}.hero,.menu{padding:28px 20px}.title{font-size:52px}.cards{grid-template-columns:1fr}}
