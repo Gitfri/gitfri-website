@@ -212,14 +212,26 @@
     },
     {
       "slug": "agents",
-      "title": "Codex, Nano Banana and drawing an area",
+      "title": "Codex, Gemini, Nano Banana and drawing an area",
       "blurb": "Pick your main AI helper, or draw a box and say what should change there.",
       "category": "Claude",
       "minutes": 3,
       "steps": [
         {
+          "title": "Every agent in the dock",
+          "body": "Claude, Codex, Gemini and Nano Banana sit side by side at the end of the tool dock. Select something and click the one you want to ask. Right-click has them too, under Ask another AI."
+        },
+        {
           "title": "Pick your main AI agent",
-          "body": "Press the ▾ on the Ask button at the top (or hover the Ask button in the tool dock) and choose Claude, Codex or Nano Banana. ⌘K and every Ask button follow your choice."
+          "body": "Right-click Claude, Codex, Gemini or Nano Banana in the tool dock at the bottom to make it your main one. ⌘K and the frame labels follow your choice.",
+          "keys": [
+            "⌘",
+            "K"
+          ]
+        },
+        {
+          "title": "Codex and Gemini",
+          "body": "Both work in your terminal with the gitfri connector. The first time, gitfri shows the one line that adds it (for Gemini, then type /mcp auth gitfri to sign in). After that, paste what gitfri copies and watch the canvas change."
         },
         {
           "title": "Draw an area",
@@ -519,7 +531,7 @@
         },
         {
           "title": "Check the contrast",
-          "body": "Open a text's colour: the picker shows its contrast with what's behind it, whether it passes AA and AAA, and dots over the colours that wouldn't. Pick Hex, RGB, HSL or CMYK under the sliders to type a colour in."
+          "body": "Open a text's colour: the picker shows its contrast with what's behind it, whether it passes AA and AAA, and dots over the colours that wouldn't. A frame's fill checks against the texts on it, and strokes and icons against what's behind them (they need 3:1). Pick Hex, RGB, HSL or CMYK under the sliders to type a colour in."
         },
         {
           "title": "From your code",
@@ -694,7 +706,7 @@
     },
     {
       "slug": "effects",
-      "title": "Shadows, blurs, looks and shaders",
+      "title": "Fills, shadows, blurs, looks and shaders",
       "blurb": "Depth, frosted glass, print textures and moving colour.",
       "category": "Pictures and effects",
       "minutes": 3,
@@ -714,6 +726,10 @@
         {
           "title": "Shader fills",
           "body": "In Fill, pick Shader for moving mesh gradients, waves, swirls or rays. Change its colours, speed and grain, or pause it."
+        },
+        {
+          "title": "Picture, video and pattern fills",
+          "body": "A frame or a rectangle can fill with a picture (Fill, Fit, Stretch or Tile), a looping silent video that plays under what's inside it, or a pattern: dots, grid, lines, checks, waves and more, in your two colours. Pick them from the icons at the top of Fill."
         },
         {
           "title": "Masks",
@@ -845,6 +861,14 @@
           ]
         },
         {
+          "title": "Comments stay in view",
+          "body": "Open comments stay on the canvas while you work. Click one to read and reply. Press ⇧C to hide them all, and again to bring them back.",
+          "keys": [
+            "⇧",
+            "C"
+          ]
+        },
+        {
           "title": "Mention someone",
           "body": "Type @ to mention a teammate. They see it at once if they're in, or get an email if they're not."
         },
@@ -854,7 +878,7 @@
         },
         {
           "title": "Sticky notes",
-          "body": "Press S for a note in the middle of your view. Pick its colour in the panel.",
+          "body": "Press S for a note in the middle of your view. The bar under it adds an emoji or a picture; you can also paste a screenshot or drop a picture on it. Pick its colour in the panel.",
           "keys": [
             "S"
           ]
