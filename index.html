@@ -28,7 +28,7 @@
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 :root{
-  --bg:#0e0e0d; --surface:#171716; --ink:#f4f3ef; --muted:#a3a19a; --faint:#6f6e69; --line:#2a2927; --accent:#ff4f1f;
+  --bg:#0e0e0d; --surface:#171716; --ink:#f4f3ef; --muted:#a3a19a; --faint:#6f6e69; --line:#2a2927; --accent:#1f9aff;
   --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
   --frame-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3);
 }
@@ -50,27 +50,29 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn-line:hover{border-color:#4a4845}
 .btn-white{background:#fff;color:#141413}
 .btn-white:hover{background:#efeee9}
-.btn-sm{padding:10px 18px;font-size:15px}
+.btn-sm{padding:10px 18px;font-size:15px;letter-spacing:-.5px}
 
 /* eyebrow: an orange dot and a label */
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--muted)}
-.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;letter-spacing:-.5px;color:var(--muted)}
+
 
 /* nav */
 .nav{position:sticky;top:0;z-index:30;background:rgba(14,14,13,.8);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
 .nav.scrolled{border-bottom-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
 .nav .brand img{height:26px;width:auto}
-.nav-links{display:flex;gap:32px;font-size:15px;font-weight:500;color:var(--muted)}
+.nav-links{display:flex;gap:32px;font-size:15px;font-weight:300;letter-spacing:-.5px;color:var(--muted)}
 .nav-links a:hover{color:var(--ink)}
 .nav-right{display:flex;align-items:center;gap:20px;font-size:15px;font-weight:500}
 
 /* hero */
-.hero{padding:96px 0 0;text-align:center}
+.hero{position:relative;isolation:isolate;padding:96px 0 0;text-align:center}
+.dots{position:absolute;inset:0 0 auto;height:min(820px,100%);z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.dots canvas{display:block;width:100%;height:100%}
 .hero .inner{display:flex;flex-direction:column;align-items:center;gap:28px}
-.news-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;transition:border-color .2s}
-.news-pill:hover{border-color:#c9c6bd}
-.news-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.news-pill{display:inline-flex;align-items:center;font-size:14px;font-weight:400;transition:color .2s}
+.news-pill:hover{color:var(--muted)}
+
 .hero h1{font-size:clamp(56px,7.8vw,112px);font-weight:500;line-height:1;letter-spacing:-.045em}
 .hero .sub{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.027em;color:var(--muted);line-height:1.25}
 .hero .lede{max-width:620px;font-size:18px;line-height:1.55;color:var(--muted)}
@@ -113,7 +115,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* demos */
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}
-.tabs button{position:relative;overflow:hidden;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:15px;font-weight:500;color:var(--muted);transition:color .2s,border-color .2s}
+.tabs button{position:relative;overflow:hidden;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:15px;font-weight:500;letter-spacing:-.5px;color:var(--muted);transition:color .2s,border-color .2s}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
 .tabs button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0)*100%);background:var(--accent)}
@@ -124,8 +126,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* why */
 .why{padding:140px 0 60px}
-.why-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-height:520px;padding:64px clamp(24px,8vw,120px);border-radius:24px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 50%,#ff4f1f 0%,#1c1b19 72%);border:1px solid var(--line);overflow:hidden}
-.why-card .label{font-size:15px;font-weight:500;color:rgba(255,255,255,.7)}
+.why-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-height:520px;padding:64px clamp(24px,8vw,120px);border-radius:24px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 50%,#363636 0%,#1c1b19 72%);border:1px solid var(--line);overflow:hidden;position:relative;isolation:isolate}
+.why-card::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(closest-side at 50% 55%,#36d7ff 0%,#00acff 22%,#3b5bff 48%,transparent 72%);mix-blend-mode:screen;opacity:.45;animation:glow 14s ease-in-out infinite alternate}
+.why-card::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes glow{0%{transform:translate(-6%,4%) scale(1)}50%{transform:translate(4%,-3%) scale(1.12)}100%{transform:translate(7%,5%) scale(.94)}}
+.why-card .label{font-size:15px;font-weight:500;letter-spacing:-.5px;color:rgba(255,255,255,.7)}
 .why-card h2{text-wrap:balance;font-size:clamp(32px,3.6vw,52px);font-weight:500;line-height:1.06;letter-spacing:-.04em;max-width:900px}
 .why-card p{max-width:600px;font-size:19px;line-height:1.55;color:rgba(255,255,255,.75)}
 
@@ -153,11 +158,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .plan{display:flex;flex-direction:column;gap:18px;padding:32px;background:var(--surface);border:1px solid var(--line);border-radius:20px}
 .plan .top{display:flex;align-items:center;justify-content:space-between}
 .plan h3{font-size:20px;font-weight:500}
-.plan .tl{font-size:15px;color:var(--muted)}
+.plan .tl{font-size:15px;letter-spacing:-.5px;color:var(--muted)}
 .plan .price{font-size:56px;font-weight:500;letter-spacing:-2px;line-height:1.1}
 .plan .per{font-size:14px;color:var(--muted);margin-top:-12px}
-.plan .btn{width:100%;padding:13px 20px;font-size:15px}
-.plan ul{list-style:none;font-size:15px;line-height:1.9}
+.plan .btn{width:100%;padding:13px 20px;font-size:15px;letter-spacing:-.5px}
+.plan ul{list-style:none;font-size:15px;line-height:1.9;letter-spacing:-.5px}
 .plan li:first-child{color:var(--muted)}
 .plan.pop{background:#f4f3ef;border-color:#f4f3ef;color:#141413}
 .plan.pop .tl,.plan.pop .per,.plan.pop li:first-child{color:#6f6e69}
@@ -249,6 +254,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none;transition:none}
+  .why-card::before{animation:none}
 }
 </style>
 <!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
@@ -268,7 +274,6 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
       <a href="#faq">docs</a>
     </nav>
     <div class="nav-right">
-      <a class="signin" href="https://app.gitfri.com">sign in</a>
       <a class="btn btn-ink btn-sm" href="#join">join the waitlist →</a>
     </div>
   </div>
@@ -277,6 +282,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 <main>
 <!-- hero -->
 <section class="hero" id="join">
+  <div class="dots" aria-hidden="true"><canvas></canvas></div>
   <div class="wrap"><div class="inner">
     <a class="news-pill" href="#news">new: agents in the terminal, right over the canvas →</a>
     <h1>design in your<br>real code</h1>
@@ -629,6 +635,55 @@ if (sx) {
     t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick((j + d + tabs.length) % tabs.length, true); } }); });
 }
 }
+
+// hero dot grid: dots near the pointer brighten, grow and drift outward, then ease back (static on touch / reduced motion)
+(() => {
+  const box = document.querySelector('.dots'); if (!box) return;
+  const cv = box.querySelector('canvas'), cx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const STEP = 64, R = 200, live = !reduce && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let w = 0, h = 0, dpr = 1, dots = [], mx = -1e4, my = -1e4, on = 0, target = 0, raf = 0, seen = true;
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); w = box.clientWidth; h = box.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr; dots = [];
+    const ox = (w / 2) % STEP;
+    for (let y = STEP / 2; y < h; y += STEP) for (let x = ox; x < w; x += STEP) dots.push({ x, y, k: 0 });
+    draw();
+  };
+  const draw = () => {
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
+    cx.strokeStyle = 'rgba(255,255,255,.012)'; cx.lineWidth = 1; cx.beginPath();
+    const ox = (w / 2) % STEP - STEP / 2;
+    for (let x = ox; x < w; x += STEP) { cx.moveTo(x + .5, 0); cx.lineTo(x + .5, h); }
+    for (let y = 0; y < h; y += STEP) { cx.moveTo(0, y + .5); cx.lineTo(w, y + .5); }
+    cx.stroke();
+    if (on > .01) {
+      const g = cx.createRadialGradient(mx, my, 0, mx, my, 240);
+      g.addColorStop(0, `rgba(140,180,255,${.07 * on})`); g.addColorStop(1, 'rgba(140,180,255,0)');
+      cx.fillStyle = g; cx.fillRect(mx - 240, my - 240, 480, 480);
+    }
+    let busy = false;
+    for (const d of dots) {
+      const dx = d.x - mx, dy = d.y - my, dist = Math.hypot(dx, dy);
+      const want = dist < R ? (1 - dist / R) ** 1.4 * target : 0;
+      d.k += (want - d.k) * (want > d.k ? .25 : .09);
+      if (Math.abs(want - d.k) > .002) busy = true;
+      const k = d.k, push = 16 * k, n = dist || 1;
+      const x = d.x + dx / n * push, y = d.y + dy / n * push, r = 1 + 1.5 * k;
+      cx.fillStyle = `rgba(255,255,255,${.2 + .65 * k})`;
+      cx.beginPath(); cx.arc(x, y, r, 0, 6.2832); cx.fill();
+    }
+    on += (target - on) * .1; if (Math.abs(target - on) > .005) busy = true;
+    raf = busy && seen ? requestAnimationFrame(draw) : 0;
+  };
+  const kick = () => { if (!raf && seen) raf = requestAnimationFrame(draw); };
+  size(); new ResizeObserver(size).observe(box);
+  if (!live) return;
+  const hero = box.parentElement;
+  hero.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; target = 1; kick(); });
+  hero.addEventListener('pointerleave', () => { target = 0; kick(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) kick(); }).observe(box);
+})();
 </script>
 </body>
 </html>
