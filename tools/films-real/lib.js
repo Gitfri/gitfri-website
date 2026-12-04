@@ -17,7 +17,7 @@ const pos = new WeakMap();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const MIME = { '.js': 'application/javascript', '.css': 'text/css', '.ttf': 'font/ttf', '.json': 'application/json' };
 async function launch() { return chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'] }); }
-async function ctx(b, { w = 1440, h = 810, theme = 'light', dsf = 4 / 3, extra = '' } = {}) {
+async function ctx(b, { w = 1440, h = 810, theme = process.env.THEME || 'light', dsf = 4 / 3, extra = '' } = {}) {
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' });
   await c.addInitScript(`try{localStorage.setItem('cc.theme','${theme}');localStorage.setItem('cc.tips.v1','1');localStorage.setItem('cc.tips.v2','1')}catch(e){}` + extra);
   await c.addInitScript("Object.defineProperty(Navigator.prototype,'platform',{get:()=>'MacIntel'})");

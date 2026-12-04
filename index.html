@@ -17,7 +17,8 @@
 <meta name="twitter:title" content="gitfri: design in your real code">
 <meta name="twitter:description" content="the shared canvas for teams shipping with agents. your real website or app on one canvas, backed by your github repo.">
 <meta name="twitter:image" content="https://www.gitfri.com/brand/og-canvas.png">
-<meta name="theme-color" content="#f4f3ef">
+<meta name="theme-color" content="#0e0e0d">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -27,9 +28,9 @@
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 :root{
-  --bg:#f4f3ef; --surface:#fff; --ink:#141413; --muted:#6f6e69; --faint:#9c9a93; --line:#e2e0d9; --accent:#ff4f1f;
+  --bg:#0e0e0d; --surface:#171716; --ink:#f4f3ef; --muted:#a3a19a; --faint:#6f6e69; --line:#2a2927; --accent:#ff4f1f;
   --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
-  --frame-shadow:0 40px 80px -30px rgba(20,20,19,.25),0 2px 6px rgba(20,20,19,.06);
+  --frame-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
@@ -43,11 +44,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:999px;font-size:16px;font-weight:500;line-height:1;white-space:nowrap;transition:background .2s,border-color .2s,transform .15s}
 .btn:active{transform:scale(.98)}
-.btn-ink{background:var(--ink);color:#fff}
-.btn-ink:hover{background:#2c2b29}
+.btn-ink{background:var(--ink);color:#0e0e0d}
+.btn-ink:hover{background:#fff}
 .btn-line{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
-.btn-line:hover{border-color:#c9c6bd}
-.btn-white{background:#fff;color:var(--ink)}
+.btn-line:hover{border-color:#4a4845}
+.btn-white{background:#fff;color:#141413}
 .btn-white:hover{background:#efeee9}
 .btn-sm{padding:10px 18px;font-size:15px}
 
@@ -56,7 +57,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:30;background:rgba(244,243,239,.86);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav{position:sticky;top:0;z-index:30;background:rgba(14,14,13,.8);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
 .nav.scrolled{border-bottom-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
 .nav .brand img{height:26px;width:auto}
@@ -75,7 +76,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero .lede{max-width:620px;font-size:18px;line-height:1.55;color:var(--muted)}
 .cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding-top:8px}
 .wl-form{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 22px;background:var(--surface);border:1px solid var(--line);border-radius:999px;width:460px;max-width:100%;transition:border-color .2s,box-shadow .2s}
-.wl-form:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgba(20,20,19,.06)}
+.wl-form:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgba(244,243,239,.08)}
 .wl-form input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:16px Inter,sans-serif;color:var(--ink)}
 .wl-form input::placeholder{color:var(--faint)}
 .wl-form .btn{padding:13px 22px}
@@ -123,7 +124,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* why */
 .why{padding:140px 0 60px}
-.why-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-height:520px;padding:64px clamp(24px,8vw,120px);border-radius:24px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 50%,#ff4f1f 0%,#141413 70%);overflow:hidden}
+.why-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-height:520px;padding:64px clamp(24px,8vw,120px);border-radius:24px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 50%,#ff4f1f 0%,#1c1b19 72%);border:1px solid var(--line);overflow:hidden}
 .why-card .label{font-size:15px;font-weight:500;color:rgba(255,255,255,.7)}
 .why-card h2{text-wrap:balance;font-size:clamp(32px,3.6vw,52px);font-weight:500;line-height:1.06;letter-spacing:-.04em;max-width:900px}
 .why-card p{max-width:600px;font-size:19px;line-height:1.55;color:rgba(255,255,255,.75)}
@@ -145,7 +146,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pricing > .inner > p{margin-top:20px;font-size:19px;color:var(--muted)}
 .bill{display:inline-flex;gap:4px;margin-top:28px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
 .bill button{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted)}
-.bill button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bill button[aria-pressed=true]{background:var(--ink);color:#0e0e0d}
 .bill .save{color:var(--accent);margin-left:4px}
 .bill button[aria-pressed=true] .save{color:#ffb39e}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:28px;text-align:left}
@@ -158,8 +159,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .plan .btn{width:100%;padding:13px 20px;font-size:15px}
 .plan ul{list-style:none;font-size:15px;line-height:1.9}
 .plan li:first-child{color:var(--muted)}
-.plan.pop{background:var(--ink);border-color:var(--ink);color:#fff}
-.plan.pop .tl,.plan.pop .per,.plan.pop li:first-child{color:rgba(255,255,255,.6)}
+.plan.pop{background:#f4f3ef;border-color:#f4f3ef;color:#141413}
+.plan.pop .tl,.plan.pop .per,.plan.pop li:first-child{color:#6f6e69}
+.plan.pop .btn-white{background:#141413;color:#fff}
+.plan.pop .btn-white:hover{background:#2c2b29}
 .tag{padding:4px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:600}
 
 /* faq */
@@ -190,7 +193,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 
 /* waitlist dialog */
 .wl-dialog{margin:auto;border:0;padding:0;background:transparent;max-width:min(440px,calc(100% - 32px))}
-.wl-dialog::backdrop{background:rgba(20,20,19,.4);backdrop-filter:blur(4px)}
+.wl-dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
 .wl-dialog .in{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:40px 32px 28px;background:var(--surface);border:1px solid var(--line);border-radius:20px;text-align:center}
 .wl-dialog .mark{width:56px;height:56px}
 .wl-dialog h2{font-size:26px;font-weight:500;letter-spacing:-.03em}
@@ -256,7 +259,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-dark.svg" alt="gitfri" width="85" height="26"></a>
+    <a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="85" height="26"></a>
     <nav class="nav-links" aria-label="main">
       <a href="#features">features</a>
       <a href="#demos">demos</a>
@@ -316,7 +319,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
       <h2>your real site or app,<br>not a picture of it</h2>
       <p>connect a repo and your pages or screens show up live on the canvas. click any element, change it in the inspector, and gitfri rewrites that exact line of code.</p>
     </div>
-    <div class="frame rv"><img src="/img/app-twoviews.webp" alt="the gitfri editor in split view: a page selected on the canvas, its line highlighted in the code and its type in the panel" width="1276" height="844" loading="lazy"></div>
+    <div class="frame rv"><img src="/img/app-twoviews.webp" alt="the gitfri editor in split view: a page selected on the canvas, its line highlighted in the code and its type in the panel" width="2880" height="1800" loading="lazy"></div>
     <div class="cols rv">
       <div><h3>websites and native apps</h3><p>html and next.js sites, plus react native, swiftui and flutter screens. all from the repo you already have.</p></div>
       <div><h3>design mode, one click away</h3><p>flip any page into design mode, explore freely, then put it back into code with one click. new projects start from a brief.</p></div>
@@ -332,7 +335,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
       <h2>watch your agent work,<br>right where your team is</h2>
       <p>bring the claude, codex or gemini plan you already have. gitfri is the canvas; your agents do the heavy lifting. no extra api key, no extra bill.</p>
     </div>
-    <div class="frame rv"><img src="/img/app-claude.webp" alt="claude laying out plan cards through the gitfri connector, its cursor building them live on the canvas" width="1276" height="844" loading="lazy"></div>
+    <div class="frame rv"><img src="/img/app-claude.webp" alt="claude laying out plan cards through the gitfri connector, its cursor building them live on the canvas" width="2880" height="1800" loading="lazy"></div>
     <div class="cols rv">
       <div><h3>press m, draw, pick an agent</h3><p>mark the area you want changed and hand it to claude, codex, or nano banana for pictures. the team watches it happen live.</p></div>
       <div><h3>stay in control</h3><p>every step lands in the agent log and undoes with ⌘z. nothing goes live until a person presses go live.</p></div>
@@ -348,7 +351,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
       <h2>every change, from<br>“can we…” to live</h2>
       <p>one shared board for the whole team. hand a request to claude or claude code in one click, and the pull request comes right back to the card.</p>
     </div>
-    <div class="frame rv"><img src="/img/app-changes.webp" alt="the gitfri changes board: requests, pull requests, edits waiting to go live and what’s already live, in four columns" width="1276" height="844" loading="lazy"></div>
+    <div class="frame rv"><img src="/img/app-changes.webp" alt="the gitfri changes board: requests, pull requests, edits waiting to go live and what’s already live, in four columns" width="2880" height="1800" loading="lazy"></div>
     <div class="cols rv">
       <div><h3>talk it through on the canvas</h3><p>each project gets its own team chat with @mentions and attachments, plus sticky notes right on the page.</p></div>
       <div><h3>everyone, live</h3><p>see every cursor and every edit as it happens. no more “final_v7_REAL” files flying around.</p></div>
@@ -364,7 +367,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
       <h2>frames, auto layout, components<br>and effects that move</h2>
       <p>everything you expect from a design tool: grids, masks, prototypes and comments, plus shader fills. and every screen can become real code.</p>
     </div>
-    <div class="frame rv"><img src="/img/app-devices.webp" alt="the gitfri editor: a page next to its phone version, shown inside an iphone, with the device picker in the design panel" width="2396" height="1489" loading="lazy"></div>
+    <div class="frame rv"><img src="/img/app-devices.webp" alt="the gitfri editor: a page next to its phone version, shown inside an iphone, with the device picker in the design panel" width="2880" height="1800" loading="lazy"></div>
     <div class="cols rv">
       <div><h3>effects that move</h3><p>halftone, grain, duotone, fluted glass, glow, and ten moving shader fills on any layer.</p></div>
       <div><h3>show it on a real device</h3><p>drop any frame into an iphone, pixel, galaxy, ipad, macbook or imac and present it the way people will use it.</p></div>
@@ -506,7 +509,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
     <div class="rule"></div>
     <div class="foot">
       <div>
-        <a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-dark.svg" alt="gitfri" width="85" height="26"></a>
+        <a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="85" height="26"></a>
         <p class="about">gitfri works only on repos you connect, on its own branch. it never pushes to main.</p>
       </div>
       <div class="foot-cols">

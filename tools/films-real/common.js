@@ -1,5 +1,5 @@
 const L = require('./lib'), Y = require('./layers');
-exports.setup = async (name, { theme = 'light', extra = '' } = {}) => {
+exports.setup = async (name, { theme = process.env.THEME || 'light', extra = '' } = {}) => {
   const b = await L.launch(); const c = await L.ctx(b, { theme, extra });
   await c.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'http://localhost:3005' });
   const pg = await L.page(c, { wait: 9000 });
