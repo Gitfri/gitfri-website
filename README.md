@@ -8,6 +8,7 @@ The gitfri.com landing page: one static page, responsive for desktop, tablet and
 - `tools/mockups/`: re-draws the product shots in `img/` when the gitfri UI changes.
 
 - `privacy.html`, `terms.html`, `support.html` (+ `legal.css`): served as /privacy, /terms, /support.
+- `help/` (+ `help.css`): the help center at /help, one page per guide, generated from the app's Learn guides. How to update it is in `tools/help/README.md`.
 - `brand/`: the gitfri logos (logomark, logo and wordmark, dark and light), a 512px PNG and the social share image. `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png` sit at the root.
 - `fonts/`: Inter, self-hosted so no visitor data goes to Google.
 - `vercel.json`: clean URLs and security headers (CSP, HSTS, no framing, etc.). If you add a script, image or API from another domain, add it to the Content-Security-Policy there or the browser will block it.
