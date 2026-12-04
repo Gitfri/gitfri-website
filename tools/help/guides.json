@@ -1,0 +1,890 @@
+{
+  "categories": [
+    "Getting started",
+    "Claude",
+    "Designing",
+    "Pictures and effects",
+    "Code and GitHub",
+    "Teams",
+    "Apps"
+  ],
+  "guides": [
+    {
+      "slug": "start",
+      "title": "gitfri in five minutes",
+      "blurb": "Make a project, design a screen, ask Claude for help and put it live.",
+      "category": "Getting started",
+      "minutes": 5,
+      "steps": [
+        {
+          "title": "Make a project",
+          "body": "Press New on Home. Say what you're making: a website, a web app or a phone app. gitfri makes a private GitHub repo for it, so your work is safe from the first minute."
+        },
+        {
+          "title": "Start from a template or a frame",
+          "body": "Pick a template, or press F and choose a size like iPhone 16 or Desktop. Everything on the canvas is real layers you can click and change.",
+          "keys": [
+            "F"
+          ]
+        },
+        {
+          "title": "Make it yours",
+          "body": "Click any text to change it. Use the panel on the right for colours, fonts, spacing and corners. Drag things around; they snap into place."
+        },
+        {
+          "title": "Ask Claude",
+          "body": "Select something and press ⌘K. Say what you want, copy the link and paste it into Claude. Claude changes the design while you watch. In the Mac app, Claude Code starts right in gitfri's terminal instead.",
+          "keys": [
+            "⌘",
+            "K"
+          ]
+        },
+        {
+          "title": "Go live",
+          "body": "When it looks right, press Go live. Your site updates in one step, and nothing goes live before that."
+        }
+      ]
+    },
+    {
+      "slug": "home",
+      "title": "Find your way around Home",
+      "blurb": "Recents, starred projects, search and everything a project's ⋯ menu can do.",
+      "category": "Getting started",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Recents and All projects",
+          "body": "Recents lists what you opened lately in this browser. All projects lists everything you own or that's shared with you. Shared with me shows up once someone shares a project."
+        },
+        {
+          "title": "Star the ones you use most",
+          "body": "Open a project's ⋯ menu and press Add to starred, or use the project name's ▾ menu inside a project. Starred projects sit in the sidebar, one click away. Hover one and press its star to take it off."
+        },
+        {
+          "title": "Search",
+          "body": "Press ⌘K or / and type part of a name or repo. Enter opens the first match.",
+          "keys": [
+            "⌘",
+            "K"
+          ]
+        },
+        {
+          "title": "Sort and filter",
+          "body": "Above the list, pick what to show (designs, projects on GitHub or one repo), sort by opened, edited or name, and switch between cards and a list."
+        },
+        {
+          "title": "Who's in right now",
+          "body": "A green Live badge with faces means teammates are inside that project at this moment. Jump in and you'll see their cursors."
+        }
+      ]
+    },
+    {
+      "slug": "mac-app",
+      "title": "The gitfri Mac app",
+      "blurb": "Tabs for your projects, and a terminal where Claude Code works on the canvas.",
+      "category": "Getting started",
+      "minutes": 3,
+      "steps": [
+        {
+          "title": "A tab per project",
+          "body": "Every project opens in its own tab, next to Home. ⌘N starts a new project, ⌘W closes a tab, ⌃Tab moves between them. Your tabs come back next time.",
+          "keys": [
+            "⌘",
+            "N"
+          ]
+        },
+        {
+          "title": "Open the terminal",
+          "body": "Press ⌃` in a project. The first time, choose where the code lives: gitfri can get a copy for you, or you can pick a folder you already have.",
+          "keys": [
+            "⌃",
+            "`"
+          ]
+        },
+        {
+          "title": "Ask Claude, right there",
+          "body": "In the Mac app, ⌘K and every Ask Claude button start Claude Code (or Codex) in the terminal, already pointed at what you selected. Type what you want and watch the canvas change.",
+          "keys": [
+            "⌘",
+            "K"
+          ]
+        },
+        {
+          "title": "It knows what's selected",
+          "body": "Select something else and just keep typing: “make this red” works on whatever is selected now."
+        },
+        {
+          "title": "Screenshots and files",
+          "body": "Paste a screenshot (⌘V) or drop files on the terminal and the agent can read them. Pick a look for the terminal with its palette button."
+        }
+      ]
+    },
+    {
+      "slug": "versions",
+      "title": "Version history",
+      "blurb": "Go back to any earlier version of a design, or just look at one.",
+      "category": "Getting started",
+      "minutes": 1,
+      "steps": [
+        {
+          "title": "Open it",
+          "body": "Click the project name's ▾ at the top left and choose Show version history."
+        },
+        {
+          "title": "Versions save themselves",
+          "body": "gitfri keeps a version every 10 minutes while people work. Press Save version to keep one with a name, like “Before the redesign”."
+        },
+        {
+          "title": "Look before you go back",
+          "body": "Press ▶ on a version to click through its screens without changing anything."
+        },
+        {
+          "title": "Restore",
+          "body": "Restore puts the whole design back the way it was. Changed your mind? ⌘Z undoes the restore in one step.",
+          "keys": [
+            "⌘",
+            "Z"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "connect-claude",
+      "title": "Connect your Claude",
+      "blurb": "Use the Claude you already have to design and build in your projects.",
+      "category": "Claude",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Using the Claude desktop app?",
+          "body": "Open Claude… from your account menu on Home and press Download for Claude desktop. Open the file, click Install in Claude, then Allow on the gitfri page that opens. That's it: skip to Try it."
+        },
+        {
+          "title": "Or copy gitfri's address",
+          "body": "For claude.ai on the web and your phone, copy the address the same guide shows."
+        },
+        {
+          "title": "Add it in Claude",
+          "body": "In Claude, go to Customize → Connectors → Add custom connector and paste it. On a Team or Enterprise plan, an owner adds it once for everyone."
+        },
+        {
+          "title": "Connect and allow",
+          "body": "Press Connect, sign in to gitfri if asked, and allow it. The guide in gitfri ticks itself when it's done."
+        },
+        {
+          "title": "Try it",
+          "body": "Ask Claude to “make a pricing page in my gitfri project”. It works in the project while your team watches."
+        }
+      ]
+    },
+    {
+      "slug": "ask-claude",
+      "title": "Ask Claude about anything on the canvas",
+      "blurb": "Point at a screen, a button or a page and say what should change.",
+      "category": "Claude",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Select what you mean",
+          "body": "Click a screen, a layer or an element on a page. With nothing selected, Claude gets the whole project."
+        },
+        {
+          "title": "Press ⌘K",
+          "body": "Or use the orange Claude button, or right-click → Ask Claude about this.",
+          "keys": [
+            "⌘",
+            "K"
+          ]
+        },
+        {
+          "title": "Say what you want",
+          "body": "Write it like you'd tell a teammate: “make this calmer”, “add a phone version”, “turn this into a real page”."
+        },
+        {
+          "title": "Copy the link into Claude",
+          "body": "The link carries your request and points at exactly what you selected. Paste it into a Claude chat and watch the canvas change."
+        },
+        {
+          "title": "Or put it on the Changes board",
+          "body": "Not now? Add it to the Changes board so anyone on the team can pick it up later."
+        }
+      ]
+    },
+    {
+      "slug": "agents",
+      "title": "Codex, Nano Banana and drawing an area",
+      "blurb": "Pick your main AI helper, or draw a box and say what should change there.",
+      "category": "Claude",
+      "minutes": 3,
+      "steps": [
+        {
+          "title": "Pick your main AI agent",
+          "body": "Press the ▾ on the Ask button at the top (or hover the Ask button in the tool dock) and choose Claude, Codex or Nano Banana. ⌘K and every Ask button follow your choice."
+        },
+        {
+          "title": "Draw an area",
+          "body": "Press M and drag a box over the part you want to change. Say what should change and send it.",
+          "keys": [
+            "M"
+          ]
+        },
+        {
+          "title": "Nano Banana for pictures",
+          "body": "With Nano Banana, gitfri copies a picture of the area and opens Gemini. Paste the picture it makes back into gitfri (⌘V) and it lands exactly over the area.",
+          "keys": [
+            "⌘",
+            "V"
+          ]
+        },
+        {
+          "title": "See who did what",
+          "body": "While an agent works, it shows on the canvas in its own colour. The robot button opens the Agent log with every change it made."
+        },
+        {
+          "title": "Take it back",
+          "body": "⌘Z undoes an agent's last change too, and each change in the Agent log has its own Undo.",
+          "keys": [
+            "⌘",
+            "Z"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "changes-board",
+      "title": "The Changes board",
+      "blurb": "Every change in one place, from asked to live.",
+      "category": "Claude",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Open it",
+          "body": "Press Changes at the top of a project, next to Canvas and Code."
+        },
+        {
+          "title": "Ask for a change",
+          "body": "Write what should change. Select something first and the request points at it, so whoever picks it up lands in the right place."
+        },
+        {
+          "title": "Hand it to Claude",
+          "body": "Each request has Ask Claude and Claude Code buttons. The card moves along as the work happens."
+        },
+        {
+          "title": "Review before it goes live",
+          "body": "Ready to review shows pull requests side by side, before and after. Merge and go live, or close it, right there."
+        },
+        {
+          "title": "Comments become requests",
+          "body": "In a comment, press Make it a request → to put it on the board."
+        }
+      ]
+    },
+    {
+      "slug": "frames",
+      "title": "Frames, sizes and templates",
+      "blurb": "Phones, tablets, desktops, social posts and slides, ready to go.",
+      "category": "Designing",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Press F",
+          "body": "The panel lists ready sizes: iPhone, iPad, MacBook, Instagram posts and stories, slides and paper. Click one and the frame appears next to your work.",
+          "keys": [
+            "F"
+          ]
+        },
+        {
+          "title": "Or drag any size",
+          "body": "With F on, drag on the canvas to draw a frame exactly as big as you want. Draw it around layers to put them inside."
+        },
+        {
+          "title": "Change a frame's size later",
+          "body": "Select it and pick another size in the panel, or flip it between portrait and landscape."
+        },
+        {
+          "title": "Templates",
+          "body": "Sign in, dashboard, blog article, portfolio, waitlist, app welcome, app settings and more. Find them in the F panel or the command palette (⌘/)."
+        }
+      ]
+    },
+    {
+      "slug": "layers-pages",
+      "title": "Layers, pages and finding things",
+      "blurb": "Keep a big design tidy with pages, the Layers list and search.",
+      "category": "Designing",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "The Layers list",
+          "body": "It's on the left (⌥1 shows or hides it). Drag rows to reorder them, or onto a frame to put them inside. The eye hides a layer, the lock stops it moving.",
+          "keys": [
+            "⌥",
+            "1"
+          ]
+        },
+        {
+          "title": "Pages",
+          "body": "At the top of the Layers tab: + adds a page, double-click renames it. Right-click a layer → Arrange → Move to page to send it to another one."
+        },
+        {
+          "title": "The Code page",
+          "body": "When your project is on GitHub, its real pages and app screens live on the Code page, running for real."
+        },
+        {
+          "title": "Find any layer",
+          "body": "Press ⌘F and type a name or some text. Enter selects everything that matches.",
+          "keys": [
+            "⌘",
+            "F"
+          ]
+        },
+        {
+          "title": "Click deeper",
+          "body": "A click picks a whole card or group. Double-click steps inside it, or hold ⌘ to pick the exact layer under the pointer."
+        }
+      ]
+    },
+    {
+      "slug": "auto-layout",
+      "title": "Auto layout and grids",
+      "blurb": "Rows, columns and grids that space themselves and grow with their content.",
+      "category": "Designing",
+      "minutes": 3,
+      "steps": [
+        {
+          "title": "Turn it on",
+          "body": "Select a frame and press ⇧A. gitfri reads how its layers sit and keeps them where they are. On loose layers, ⇧A wraps them in a new auto layout frame.",
+          "keys": [
+            "⇧",
+            "A"
+          ]
+        },
+        {
+          "title": "Gap and padding",
+          "body": "Set the gap between layers and the padding around them in the panel. Spacing can also be Space between, around or evenly."
+        },
+        {
+          "title": "Reorder by dragging",
+          "body": "Drag a layer inside an auto layout: a blue line shows where it will land. Drag it out and it's free again."
+        },
+        {
+          "title": "Grids",
+          "body": "Pick Grid in Auto layout and set columns and rows. Layers fill the cells, and can span more than one."
+        },
+        {
+          "title": "Layout guides",
+          "body": "Add column or row guides to a screen from the panel. Layers snap to them, ⌃G hides them, and Lay out on these columns turns them into a real grid.",
+          "keys": [
+            "⌃",
+            "G"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "text",
+      "title": "Working with text",
+      "blurb": "Typing, sizing, lists and styling a few words differently.",
+      "category": "Designing",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Add text",
+          "body": "Press T and click. With T on, clicking on a text that's already there types into it instead.",
+          "keys": [
+            "T"
+          ]
+        },
+        {
+          "title": "How it resizes",
+          "body": "In the Text section: Auto width grows sideways, Auto height wraps lines at its width, Fixed keeps the box you set."
+        },
+        {
+          "title": "Lists",
+          "body": "⇧⌘8 makes a bulleted list and ⇧⌘7 a numbered one. Every line becomes an item.",
+          "keys": [
+            "⇧",
+            "⌘",
+            "8"
+          ]
+        },
+        {
+          "title": "Style a few words",
+          "body": "While typing, pick some words and change their colour, font or size in the panel. ⌘B, ⌘I and ⌘U work too.",
+          "keys": [
+            "⌘",
+            "B"
+          ]
+        },
+        {
+          "title": "Outline text",
+          "body": "Right-click → Shape → Outline text (⌥⌘O) turns letters into shapes, for logos and masks.",
+          "keys": [
+            "⌥",
+            "⌘",
+            "O"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "shapes",
+      "title": "Cut and combine shapes",
+      "blurb": "Half circles, rings, cut-outs and custom shapes in a few clicks.",
+      "category": "Designing",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Half circles and rings",
+          "body": "Draw an ellipse (O) and press Half, Quarter, Ring or Half ring in the panel. Start, Sweep and Hole fine-tune it.",
+          "keys": [
+            "O"
+          ]
+        },
+        {
+          "title": "Cut one shape out of another",
+          "body": "Put the shape to cut on top, select both and press Subtract. Half a rectangle is a rectangle with another one subtracted.",
+          "keys": [
+            "⌥",
+            "⇧",
+            "S"
+          ]
+        },
+        {
+          "title": "Union, Intersect, Exclude",
+          "body": "Union joins shapes into one, Intersect keeps only where they overlap, Exclude keeps everything but the overlap. They're in the panel and in the right-click menu under Shape."
+        },
+        {
+          "title": "Flatten",
+          "body": "Right-click → Shape → Flatten turns a star, polygon or arc into a plain outline you can combine further."
+        }
+      ]
+    },
+    {
+      "slug": "components",
+      "title": "Components and variants",
+      "blurb": "Make a button once and use it everywhere. Change it once, it changes everywhere.",
+      "category": "Designing",
+      "minutes": 3,
+      "steps": [
+        {
+          "title": "Make a component",
+          "body": "Select a frame and press ⌥⌘K. It turns purple: that's the main one.",
+          "keys": [
+            "⌥",
+            "⌘",
+            "K"
+          ]
+        },
+        {
+          "title": "Place copies",
+          "body": "Click it in the Assets tab, or drag it onto the canvas. Copies follow the main one, and you can still change their texts."
+        },
+        {
+          "title": "Add variants",
+          "body": "In the panel, add a variant like Secondary or Large. Copies switch between them from a menu."
+        },
+        {
+          "title": "Properties",
+          "body": "Let copies show or hide an icon, change a label or swap a nested component, without breaking the link."
+        }
+      ]
+    },
+    {
+      "slug": "theme",
+      "title": "Colours, text styles and the Theme tab",
+      "blurb": "One place for the colours, type and sizes your whole design uses.",
+      "category": "Designing",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Open the Theme tab",
+          "body": "It sits next to Layers and Assets. Click a colour to use it on the selection, or a text style to apply it."
+        },
+        {
+          "title": "Make a style from the panel",
+          "body": "The four-dots button on Fill, Stroke, Text, Corner radius, Gap, Padding and Effects (shadows) lists the styles that fit, also with several layers selected. Save as style… names the value you have and links the layer, then offers to link every other layer using the same value. A linked value shows its style's name; the broken-link button detaches it. Your code uses the same names."
+        },
+        {
+          "title": "Style a few words",
+          "body": "Double-click a text and pick some of its words. The panel then changes just those: colour, font, weight, size. ⌘B, ⌘I and ⌘U work too.",
+          "keys": [
+            "⌘",
+            "B"
+          ]
+        },
+        {
+          "title": "Light and dark",
+          "body": "Double-click a colour to give it a dark value. Switch a screen to Dark in its panel to see it."
+        },
+        {
+          "title": "Check the contrast",
+          "body": "Open a text's colour: the picker shows its contrast with what's behind it, whether it passes AA and AAA, and dots over the colours that wouldn't. Pick Hex, RGB, HSL or CMYK under the sliders to type a colour in."
+        },
+        {
+          "title": "From your code",
+          "body": "If your repo already has a theme, gitfri finds it and offers to bring it in, named the way your code names it."
+        },
+        {
+          "title": "The full table",
+          "body": "Variables opens every style in one table, with collections like Primitives and Styles, like Figma."
+        }
+      ]
+    },
+    {
+      "slug": "prototype",
+      "title": "Prototype and play",
+      "blurb": "Link your screens, then click through them like a real app.",
+      "category": "Designing",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Switch to Prototype",
+          "body": "Use the Design | Prototype switch at the top left. You need at least two screens; the panel can add a second one."
+        },
+        {
+          "title": "Link a button to a screen",
+          "body": "Select a layer and choose a screen under On click. Pick how it moves: instant, dissolve or slide. Blue arrows show your links."
+        },
+        {
+          "title": "Play",
+          "body": "Press ▶ (⌥⌘↵). Click through like a visitor would. ← goes back, R starts again, Esc closes.",
+          "keys": [
+            "⌥",
+            "⌘",
+            "↵"
+          ]
+        },
+        {
+          "title": "Share it",
+          "body": "In Share, turn on the view-only link. Anyone with it can click through your screens without signing in."
+        }
+      ]
+    },
+    {
+      "slug": "devices-export",
+      "title": "Device mockups and exports",
+      "blurb": "Show screens inside a real-looking phone or laptop, then save them as pictures.",
+      "category": "Designing",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Put a screen in a device",
+          "body": "Select a screen and press + next to Device. Pick an iPhone, Pixel, iPad, MacBook, iMac or Apple Watch and its colour."
+        },
+        {
+          "title": "Export",
+          "body": "Open More: export at the bottom of the panel. Choose PNG, JPG, SVG or PDF and the size. ⇧⌘E repeats your last export.",
+          "keys": [
+            "⇧",
+            "⌘",
+            "E"
+          ]
+        },
+        {
+          "title": "With or without the device",
+          "body": "Exports include the device unless you untick Include the device."
+        },
+        {
+          "title": "Copy as a picture",
+          "body": "⇧⌘C copies the selection as a PNG, ready to paste into Slack or a deck.",
+          "keys": [
+            "⇧",
+            "⌘",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "shortcuts",
+      "title": "Shortcuts worth knowing",
+      "blurb": "The handful of keys that make gitfri feel fast.",
+      "category": "Designing",
+      "minutes": 1,
+      "steps": [
+        {
+          "title": "Tools",
+          "body": "V select, F frame, R rectangle, O ellipse, T text, P pen, S sticky note, C comment.",
+          "keys": [
+            "V",
+            "F",
+            "R",
+            "T"
+          ]
+        },
+        {
+          "title": "Arrange",
+          "body": "⌘G group, ⇧A auto layout, ⌘D duplicate, ] and [ to bring forward or send back.",
+          "keys": [
+            "⌘",
+            "G"
+          ]
+        },
+        {
+          "title": "Look around",
+          "body": "⇧1 fits everything, ⇧2 zooms to the selection, ⇧0 is 100%.",
+          "keys": [
+            "⇧",
+            "1"
+          ]
+        },
+        {
+          "title": "Ask and change",
+          "body": "⌘K asks your AI agent about the selection, M draws an area to change, K scales a layer with everything inside it, I picks a colour from the screen.",
+          "keys": [
+            "⌘",
+            "K"
+          ]
+        },
+        {
+          "title": "Undo anything",
+          "body": "⌘Z undoes your last step, or an agent's. ⇧⌘Z brings it back.",
+          "keys": [
+            "⌘",
+            "Z"
+          ]
+        },
+        {
+          "title": "Everything else",
+          "body": "⌘/ opens the command palette with every action and its key.",
+          "keys": [
+            "⌘",
+            "/"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pictures",
+      "title": "Pictures: crop, cut out and adjust",
+      "blurb": "Everything you can do to a photo without leaving gitfri.",
+      "category": "Pictures and effects",
+      "minutes": 3,
+      "steps": [
+        {
+          "title": "Bring pictures in",
+          "body": "Paste them (⌘V), drop files on the canvas, or press ⇧⌘K to pick one.",
+          "keys": [
+            "⇧",
+            "⌘",
+            "K"
+          ]
+        },
+        {
+          "title": "Crop",
+          "body": "Hold ⌘ and drag an edge or corner of a picture: the box moves, the picture stays. Or press Crop in the panel.",
+          "keys": [
+            "⌘"
+          ]
+        },
+        {
+          "title": "Remove the background",
+          "body": "Press Remove background in the picture panel. It runs on your computer; nothing is uploaded anywhere."
+        },
+        {
+          "title": "Adjust",
+          "body": "Open Adjust under the picture for exposure, contrast, saturation, temperature, highlights, shadows and a vignette. Double-click a slider's name to reset it."
+        },
+        {
+          "title": "Filters and vectorize",
+          "body": "Add a filter like grain, halftone or duotone from Effects. Vectorize turns a picture into shapes you can recolour."
+        }
+      ]
+    },
+    {
+      "slug": "effects",
+      "title": "Shadows, blurs, looks and shaders",
+      "blurb": "Depth, frosted glass, print textures and moving colour.",
+      "category": "Pictures and effects",
+      "minutes": 3,
+      "steps": [
+        {
+          "title": "Add an effect",
+          "body": "Press + in Effects. Shadow presets gives you ready shadows; click a row to fine-tune it."
+        },
+        {
+          "title": "Frosted glass",
+          "body": "Add a background blur to a layer that sits over something busy, like a menu bar over a photo."
+        },
+        {
+          "title": "Looks",
+          "body": "Noise, paper, halftone, dither, duotone, fluted glass, glow and more work on any layer, text included."
+        },
+        {
+          "title": "Shader fills",
+          "body": "In Fill, pick Shader for moving mesh gradients, waves, swirls or rays. Change its colours, speed and grain, or pause it."
+        },
+        {
+          "title": "Masks",
+          "body": "Put a shape under other layers and press ⌃⌘M: everything above it shows only inside the shape.",
+          "keys": [
+            "⌃",
+            "⌘",
+            "M"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "go-live",
+      "title": "How saving and Go live work",
+      "blurb": "Your work is saved for the team all the time. Nothing goes live until you say so.",
+      "category": "Code and GitHub",
+      "minutes": 3,
+      "steps": [
+        {
+          "title": "Everything is shared as you work",
+          "body": "Teammates see changes live, and gitfri keeps a copy even when you're offline."
+        },
+        {
+          "title": "Save to GitHub",
+          "body": "Press Save to GitHub (⌘S) to put your changes in the project's repo. gitfri also saves after 30 quiet minutes.",
+          "keys": [
+            "⌘",
+            "S"
+          ]
+        },
+        {
+          "title": "Go live",
+          "body": "Go live puts what's saved onto your live site in one step. It's the only button that changes what visitors see."
+        },
+        {
+          "title": "Or ask for a review first",
+          "body": "Ask a teammate to review first opens a review you can look through, side by side, before it goes live."
+        }
+      ]
+    },
+    {
+      "slug": "design-and-code",
+      "title": "Design and code, side by side",
+      "blurb": "Your real pages and app screens are on the canvas. Edit them like a design.",
+      "category": "Code and GitHub",
+      "minutes": 3,
+      "steps": [
+        {
+          "title": "Connect a repo",
+          "body": "Your pages and screens show on the Code page of the canvas, running for real."
+        },
+        {
+          "title": "Click and change",
+          "body": "Select any element and use the panel. gitfri edits the real code: Tailwind classes, CSS, SwiftUI modifiers or Flutter widgets."
+        },
+        {
+          "title": "Switch a screen to Design",
+          "body": "Use the Design | Code switch on a screen to work on it freely, then put your changes back in the code."
+        },
+        {
+          "title": "Turn into code",
+          "body": "A screen you designed can become real code: press Turn into code with Claude in its panel."
+        }
+      ]
+    },
+    {
+      "slug": "teams",
+      "title": "Work as a team",
+      "blurb": "Make a team, invite people and share every project in it at once.",
+      "category": "Teams",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Make a team",
+          "body": "On Home, press + next to Teams and give it a name. You own it."
+        },
+        {
+          "title": "Invite people",
+          "body": "Add teammates by GitHub username. People who aren't on gitfri yet get an email and join when they first sign in."
+        },
+        {
+          "title": "Put projects in it",
+          "body": "New projects made on the team's page belong to it. Move an older one with its ⋯ menu → Move to team."
+        },
+        {
+          "title": "Everyone's in",
+          "body": "Everyone in the team can open and edit its projects, chat, comment and follow each other around the canvas."
+        }
+      ]
+    },
+    {
+      "slug": "share-roles",
+      "title": "Share a project and choose who can edit",
+      "blurb": "Invite people by name or with a link, and decide what each person can do.",
+      "category": "Teams",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Add people",
+          "body": "Press Share and type a GitHub username. People who aren't on gitfri yet get an email."
+        },
+        {
+          "title": "Pick a role",
+          "body": "Can view only looks and plays the prototype. Can edit changes things. Full access can also invite people."
+        },
+        {
+          "title": "Invite link",
+          "body": "Turn on the invite link and send it. People who open it ask to join, and you let them in from Share. Reset the link any time."
+        },
+        {
+          "title": "A link for clients",
+          "body": "The view-only link lets anyone click through your screens without an account. Turn it off and old links stop working."
+        }
+      ]
+    },
+    {
+      "slug": "comments-chat",
+      "title": "Comments, chat and sticky notes",
+      "blurb": "Talk about the work right where it is.",
+      "category": "Teams",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Comment on anything",
+          "body": "Press C and click. Comments stick to the screen or the element you clicked, and follow it when it moves.",
+          "keys": [
+            "C"
+          ]
+        },
+        {
+          "title": "Mention someone",
+          "body": "Type @ to mention a teammate. They see it at once if they're in, or get an email if they're not."
+        },
+        {
+          "title": "Team chat",
+          "body": "The chat button at the top opens the project's chat. Send pictures, files and emoji, rename it and pick a theme."
+        },
+        {
+          "title": "Sticky notes",
+          "body": "Press S for a note in the middle of your view. Pick its colour in the panel.",
+          "keys": [
+            "S"
+          ]
+        },
+        {
+          "title": "Follow a teammate",
+          "body": "Click someone's face at the top to see what they see. Scroll or press Esc to stop."
+        }
+      ]
+    },
+    {
+      "slug": "apps",
+      "title": "Design iPhone and Android apps",
+      "blurb": "SwiftUI, React Native and Flutter apps, drawn as phone screens you can edit.",
+      "category": "Apps",
+      "minutes": 3,
+      "steps": [
+        {
+          "title": "Start an app",
+          "body": "Choose a phone app when you make a project, and pick Flutter, React Native or SwiftUI. You get a small working app in your repo."
+        },
+        {
+          "title": "See every screen",
+          "body": "Each screen shows as an iPhone on the canvas. Click anything to change its text, colours, spacing and fonts."
+        },
+        {
+          "title": "Design new screens",
+          "body": "Pick an iPhone frame (F), design freely, then press Turn into code with Claude to make it real app code."
+        }
+      ]
+    }
+  ]
+}

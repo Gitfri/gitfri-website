@@ -1,0 +1,185 @@
+{
+  "_readme": "website-only additions to the app's guides. all lowercase, website voice. 'more' = the good-to-know list under the steps. 'video' = { src, poster, label, voice } with files under /video (voice: true once it has narration). 'links' = extra reading [label, href].",
+  "categories": {
+    "Getting started": "your first project, finding your way around, and the mac app.",
+    "Claude": "point at anything, say what should change, and watch it happen.",
+    "Designing": "frames, layers, text, components and the keys that make it fast.",
+    "Pictures and effects": "photos, shadows, frosted glass and things that move.",
+    "Code and GitHub": "how saving, go live and real code fit together.",
+    "Teams": "inviting people, roles, comments and chat.",
+    "Apps": "iphone and android apps, drawn as screens you can edit."
+  },
+  "guides": {
+    "start": {
+      "video": { "src": "/video/hero.mp4", "poster": "/video/hero.jpg", "label": "a team connects its github repo, edits the real page and its code on the gitfri canvas, asks claude code for a change, and presses go live" },
+      "more": [
+        "no repo yet? that’s fine. start a sketch with no repo and connect one later.",
+        "stuck on a name? new projects come with a fun one already filled in. press the dice for another.",
+        "gitfri saves for you as you go. your live site only changes when someone presses <b>go live</b>."
+      ]
+    },
+    "home": {
+      "more": [
+        "starred projects are remembered per browser, so your laptop and the mac app can have different favourites.",
+        "each card shows a live picture of the project’s canvas, or its start page if there are no designs yet.",
+        "looking at home doesn’t show you as “in” a project. only opening it does."
+      ]
+    },
+    "mac-app": {
+      "video": { "src": "/video/terminal.mp4", "poster": "/video/terminal.jpg", "label": "typing claude in the gitfri mac app’s terminal, and claude code making the selected headline warmer, live on the canvas" },
+      "more": [
+        "⇧⌘O takes you back to home from any project.",
+        "file → open recent remembers your last ten projects.",
+        "the app keeps itself up to date. no downloads, no “please update” nags."
+      ]
+    },
+    "versions": {
+      "more": [
+        "restoring changes the design for everyone in the project, so maybe say hi in the chat first.",
+        "looking at an old version with ▶ changes nothing. look all you like.",
+        "named versions are easier to find later than “10 minutes ago”. future you says thanks."
+      ]
+    },
+    "connect-claude": {
+      "more": [
+        "claude only ever edits drafts. nothing goes live until a person presses <b>go live</b>.",
+        "claude can only open projects you’re a member of, and gitfri refuses secret files like <code>.env</code>.",
+        "using claude code? one line in your terminal does it. the full setup is on the <a href=\"/claude\">connect claude</a> page."
+      ],
+      "links": [["connect claude, step by step", "/claude"]]
+    },
+    "ask-claude": {
+      "more": [
+        "claude’s orange cursor shows on the canvas while it works, so everyone can see what it’s touching.",
+        "the more specific the selection, the better the result. a button beats “the whole page”.",
+        "didn’t like it? ⌘Z takes the change back."
+      ]
+    },
+    "agents": {
+      "video": { "src": "/video/agents.mp4", "poster": "/video/agents.jpg", "label": "drawing an area on the canvas, asking claude code for three plan cards, watching it build them live, then undoing and redoing its change from the agent log" },
+      "more": [
+        "every agent gets its own colour on the canvas, so you always know who’s doing what.",
+        "the agent log lists every change with its own undo: keep the good bits, drop the rest."
+      ]
+    },
+    "changes-board": {
+      "more": [
+        "cards move along on their own: asked → in progress → ready to review → live.",
+        "when claude code opens a review for a card, it finds its way back to that card.",
+        "nothing on the board goes live by itself. someone still presses the button."
+      ]
+    },
+    "frames": {
+      "more": [
+        "website-sized frames become real pages when you turn them into code.",
+        "phone and tablet versions of the same screen merge into one responsive page."
+      ]
+    },
+    "layers-pages": {
+      "more": [
+        "on a real page, ⌘-click a link to jump to the frame of the page it points to.",
+        "hidden and locked layers stay that way for everyone in the project."
+      ]
+    },
+    "auto-layout": {
+      "more": [
+        "⇧A reads the spacing that’s already there, so a messy row usually comes out right the first time.",
+        "padding can be different on each side, for when the top needs a little more room."
+      ]
+    },
+    "text": {
+      "more": [
+        "every google font is there, plus the fonts on your own computer.",
+        "gitfri only offers the weights a font actually has, so no fake bold."
+      ]
+    },
+    "shapes": {
+      "more": [
+        "outline text (⌥⌘O) turns letters into shapes, and those combine like any other shape.",
+        "everything here is in the right-click menu under <b>shape</b>, if you forget where the buttons are."
+      ]
+    },
+    "components": {
+      "more": [
+        "team libraries: publish a project’s components and styles, use them in other projects, and get “update” when they change.",
+        "main components are purple, so you can spot them from across the canvas."
+      ]
+    },
+    "theme": {
+      "more": [
+        "turn into code writes your styles as a theme file for your framework, so screens say <code>bg-primary</code> instead of a hex code.",
+        "it’s how you stop anyone inventing a 47th shade of blue."
+      ]
+    },
+    "prototype": {
+      "more": [
+        "turn the view-only link off and old links stop working at once.",
+        "people with the view-only link can click through, but they can’t change a thing."
+      ]
+    },
+    "devices-export": {
+      "more": [
+        "screens set to dark export in dark, devices and all.",
+        "⇧⌘C is the fastest way to get a screen into a slack message or a deck."
+      ]
+    },
+    "shortcuts": {
+      "more": [
+        "can’t remember one? ⌘/ opens the command palette: search by name, and it shows the key next to it.",
+        "on a mac app tab, ⌘N starts a new project and ⌘W closes the tab."
+      ]
+    },
+    "pictures": {
+      "more": [
+        "remove background runs on your own computer. the picture never leaves it.",
+        "paste to replace (⇧⌘R) swaps the selection for what’s on your clipboard."
+      ]
+    },
+    "effects": {
+      "video": { "src": "/video/effects.mp4", "poster": "/video/effects.jpg", "label": "adding a halftone effect to a card, switching its fill to a moving shader and speeding it up" },
+      "more": [
+        "frosted glass looks best over something busy: a photo, a gradient or a shader.",
+        "looks work on text too. a little grain on a big headline goes a long way."
+      ]
+    },
+    "go-live": {
+      "more": [
+        "two people saving at once won’t wipe each other out: every open tab merges the newest copy before it saves.",
+        "changes a developer pushes to github show up on the canvas within seconds.",
+        "if saving hits a snag you’ll see “not saved · retry”. press it. nothing is lost.",
+        "gitfri never puts anything live on its own. it’s always a person pressing <b>go live</b>."
+      ]
+    },
+    "design-and-code": {
+      "video": { "src": "/video/design.mp4", "poster": "/video/design.jpg", "label": "drawing a frame, typing a heading, adding a button, turning on auto layout and turning the screen into next.js code" },
+      "more": [
+        "works with html sites, next.js, react native, swiftui and flutter.",
+        "once someone edits the code by hand, gitfri stops overwriting it and keeps your design as a sketch. no fights."
+      ]
+    },
+    "teams": {
+      "more": [
+        "everyone in a team sees all of its projects, so client work may want a team of its own.",
+        "people who aren’t on gitfri yet get an email and join when they first sign in with github."
+      ]
+    },
+    "share-roles": {
+      "more": [
+        "if an invite link ends up somewhere it shouldn’t, reset it. the old one stops working.",
+        "can view only is perfect for clients and bosses who like to look but not touch."
+      ]
+    },
+    "comments-chat": {
+      "more": [
+        "on real pages, comments stick to the element itself, so they don’t drift when the layout changes.",
+        "in a comment, <b>make it a request →</b> puts it on the changes board."
+      ]
+    },
+    "apps": {
+      "more": [
+        "flutter screens are built on github, so give them a moment the first time.",
+        "every change in the panel lands in the right line of swift, dart or tsx."
+      ]
+    }
+  }
+}
