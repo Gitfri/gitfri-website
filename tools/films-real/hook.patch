@@ -1,0 +1,28 @@
+diff --git a/app/p/[slug]/editor/Editor.tsx b/app/p/[slug]/editor/Editor.tsx
+index ce2597c..b2bc050 100644
+--- a/app/p/[slug]/editor/Editor.tsx
++++ b/app/p/[slug]/editor/Editor.tsx
+@@ -1,5 +1,7 @@
+ "use client";
+ 
++import { applyOperations } from "@/lib/design/operations";
++
+ import { maskedBy } from "@/lib/design/mask";
+ import { addArea, AGENTS, agentPrompt, coverOf, layersIn, updateArea, type AgentId, type Rect } from "@/lib/design/areas";
+ import { AreaAsk, type AreaSent } from "./AreaAsk";
+@@ -1557,6 +1559,15 @@ export function Editor(props: Props) {
+     }
+   }, [flash]);
+ 
++  // SCREENSHOT HOOK (website mockups only, never committed)
++  useEffect(() => {
++    if (props.collab !== "local") return;
++    (window as unknown as { __ccOps?: unknown }).__ccOps = (operations: unknown[]) => {
++      let out: unknown = null;
++      designTx((o) => { ensurePageNode(o, pageRef.current); if (o.tokens.size === 0) o.setTokens(STARTER_TOKENS); out = applyOperations(o, operations as never, pageRef.current); });
++      return out;
++    };
++  });
+   /** Before layers go on the canvas: the Designs page, the page showing (the Code page is made on first use), styles. */
+   const ensureDesignPage = (ops: DocOps) => {
+     ensurePageNode(ops, pageRef.current);

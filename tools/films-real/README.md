@@ -1,0 +1,23 @@
+# the site's videos, recorded in the real editor
+
+`video/*.mp4` are screen recordings of the real gitfri editor (TuralJ/canvas-code) in its local
+test mode, working on the made-up bakery in `tools/shots/demo-site/` (photos in `img/`, fonts in
+`fonts/`). Nothing touches Supabase or GitHub: `tools/shots/fakes.js` stands in for GitHub and the
+connector. "Claude" edits are played through the editor's own test hooks (`__ccOps` lays out layers
+the way the connector's edit_design does, `__ccAgent` shows the agent pill), and the terminal is the
+Mac app's real terminal panel (`desktop/terminal.html`) with `term-fake.js` standing in for Electron.
+
+To record again:
+
+1. Set up the editor as in `tools/shots/README.md`, but apply `hook.patch` here instead of the
+   screenshot hook (same hook, it also returns the created ids). Don't commit either.
+2. Serve the demo site (`python3 tools/shots/serve.py tools/shots/demo-site`).
+3. Unpack `monaco-editor@0.55.1` to `/tmp/monaco` and `@xterm/xterm@6.0.0`, `@xterm/addon-fit@0.11.0`,
+   `@xterm/addon-web-links@0.12.0` into `/tmp/term/node_modules/@xterm/…`, and copy
+   `desktop/terminal.html` + `terminal-ui.js` into `/tmp/term`.
+4. `cd tools/films-real && node hero.js` (and `agents.js`, `terminal.js`, `effects.js`,
+   `design.js`). Each writes `/tmp/out/<name>.mp4` + a poster `.jpg`; copy them into `video/`.
+   `SHOT=1` takes stills instead of recording.
+
+Recording is the Chrome DevTools screencast at 1440×810 (×4/3 = 1920×1080), in real time; the
+pointer is drawn into the page, since a headless browser has none.

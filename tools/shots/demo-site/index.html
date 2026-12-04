@@ -3,28 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>moonbake</title>
+<title>moonbake · sourdough bakery</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="notice">Order by 8pm for tomorrow’s pickup · Free delivery on Saturdays</div>
 <header class="nav">
+  <nav class="left"><a href="menu.html">Shop</a><a href="#club">Bread club</a><a href="#journal">Journal</a></nav>
   <a class="logo" href="index.html">moonbake</a>
-  <nav><a href="menu.html">Menu</a><a href="#visit">Visit</a><a class="order" href="#order">Order</a></nav>
+  <nav class="right"><a href="#visit">Visit</a><a href="#account">Account</a><a href="#bag">Bag (2)</a></nav>
 </header>
 <section class="hero">
-  <h1 class="title">Bread worth <em>waking up for.</em></h1>
-  <p class="sub">Sourdough, baked at 4am by people who love it. Pick up on your way to anywhere.</p>
-  <div class="btns"><a class="btn dark" href="#order">Order for pickup</a><a class="btn soft" href="menu.html">See the menu</a></div>
-  <div class="image"></div>
-</section>
-<section class="menu">
-  <h2>This morning</h2>
-  <div class="cards">
-    <div class="card"><div class="pic p1"></div><h3>Country loaf</h3><p>Slow, sour, crackly crust.</p><b>$9</b></div>
-    <div class="card"><div class="pic p2"></div><h3>Cardamom bun</h3><p>Knotted, sticky, gone by ten.</p><b>$4</b></div>
-    <div class="card"><div class="pic p3"></div><h3>Rye &amp; seeds</h3><p>Dense, dark, good with butter.</p><b>$8</b></div>
+  <img src="img/hero.jpg" alt="Loaves cooling on a rack at dawn">
+  <div class="shade"></div>
+  <div class="copy">
+    <h1 class="title">Bread worth <em>waking up</em> for.</h1>
+    <div class="side"><p>Naturally leavened, shaped by hand and baked at 4am on Mill Lane. Out of the oven by seven.</p><a class="btn" href="menu.html">Shop this morning’s bake</a></div>
   </div>
 </section>
-<footer class="foot">moonbake · 12 Mill Lane · open 7–2</footer>
+<section class="statement">
+  <div class="eyebrow">Since 2019 · 12 Mill Lane</div>
+  <p>A small bakery with a <em>long</em> ferment: flour from one farm, water, salt, and <em>forty-eight hours</em> of patience.</p>
+</section>
+<section class="section">
+  <div class="head"><h2>This morning’s bake</h2><a href="menu.html">Shop all 18</a></div>
+  <div class="grid">
+    <a class="product" href="menu.html"><div class="ph"><img src="img/loaf.jpg" alt="Country loaf"></div><h3>Country loaf</h3><div class="row"><span>Slow, sour, crackly crust</span><b>$9</b></div><span class="tag">Bestseller</span></a>
+    <a class="product" href="menu.html"><div class="ph"><img src="img/bun.jpg" alt="Seeded tin loaf"></div><h3>Seeded tin loaf</h3><div class="row"><span>Sesame crust, soft middle</span><b>$8.50</b></div><span class="tag">Sells out early</span></a>
+    <a class="product" href="menu.html"><div class="ph"><img src="img/rye.jpg" alt="Scored bâtard"></div><h3>Scored bâtard</h3><div class="row"><span>Long, open, flour-dusted</span><b>$10</b></div></a>
+    <a class="product" href="menu.html"><div class="ph"><img src="img/croissant.jpg" alt="Stone-milled flour"></div><h3>Stone-milled flour</h3><div class="row"><span>The flour we bake with, 1kg</span><b>$6</b></div></a>
+  </div>
+</section>
+<section class="feature" id="club">
+  <div class="ph"><img src="img/hands.jpg" alt="Shaping dough by hand"></div>
+  <div class="text">
+    <div class="eyebrow">The bread club</div>
+    <h2>A loaf every <em>Saturday</em>, kept for you.</h2>
+    <p>Pick a plan, choose your loaf the night before, and skip the queue. Pause whenever you’re away.</p>
+    <div class="plans"><div><b>$9</b>a week</div><div><b>$16</b>two loaves</div><div><b>$28</b>family table</div></div>
+    <div><a class="btn dark" href="#join">Join the club</a></div>
+  </div>
+</section>
+<section class="section">
+  <div class="index">
+    <div><div class="head"><h2>The index</h2></div>
+      <ul><li>Sourdough<span>06</span></li><li>Pastries<span>05</span></li><li>Rye &amp; seeds<span>03</span></li><li>Focaccia<span>02</span></li><li>Pantry<span>02</span></li></ul>
+    </div>
+    <div class="ph"><img src="img/counter.jpg" alt="The counter on Mill Lane"></div>
+  </div>
+</section>
+<section class="section" id="journal" style="padding-top:0">
+  <div class="journal">
+    <div class="ph"><img src="img/focaccia.jpg" alt="Flour, wheat and a loaf"></div>
+    <div><div class="eyebrow">Journal · No. 04</div><h3>What forty-eight hours does to <em>flour</em>.</h3><p>Why we let the dough sit for two days, and what it means for the crust, the crumb and your stomach.</p><a class="btn dark" href="#journal">Read more</a></div>
+  </div>
+</section>
+<section class="letter">
+  <h2>Fresh out of the oven, in your inbox.</h2>
+  <p>New bakes, the Saturday special and 10% off your first order.</p>
+  <form><input placeholder="Your email"><button type="button">SUBSCRIBE</button></form>
+</section>
+<footer class="foot" id="visit">
+  <div><a class="logo" href="index.html">moonbake</a><p style="color:var(--soft);margin-top:10px">Baked in small batches.<br>12 Mill Lane · open 7–2, Tue–Sun</p></div>
+  <div><h4>Shop</h4><ul><li>Sourdough</li><li>Pastries</li><li>Gift cards</li></ul></div>
+  <div><h4>Discover</h4><ul><li>Bread club</li><li>Journal</li><li>Workshops</li></ul></div>
+  <div><h4>Help</h4><ul><li>Pickup &amp; delivery</li><li>Allergens</li><li>Contact</li></ul></div>
+</footer>
+<div class="legal"><span>© 2026 moonbake</span><span>Terms · Privacy</span></div>
 </body>
 </html>
