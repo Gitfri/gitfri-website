@@ -1,19 +1,6 @@
-const LC = require('./learn-common');
-const STEPS = [
-  { title: 'Press F', body: 'The panel lists ready sizes: iPhone, iPad, MacBook, Instagram posts and stories, slides and paper. Click one and the frame appears next to your work.' },
-  { title: 'Or drag any size', body: 'With F on, drag on the canvas to draw a frame exactly as big as you want.' },
-  { title: "Change a frame's size later", body: 'Select it and pick another size in the panel, or flip it between portrait and landscape.' },
-  { title: 'Templates', body: 'Sign in, dashboard, portfolio, waitlist and more. Find them in the F panel or the command palette (⌘/).' },
-];
-(async () => {
-  const S = await LC.setup('learn-frames', STEPS); const { pg, snap, L, b } = S;
-  await L.newPage(pg, 'Ideas'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(400);
-  await pg.evaluate(L.HIDE_LAYERS); await pg.waitForTimeout(400);
-  await pg.keyboard.press('Escape'); await pg.mouse.click(700, 450); await pg.keyboard.press('Escape'); await pg.waitForTimeout(400);
-  await L.glide(pg, 720, 460, 2);
-  await S.title('Learn gitfri', 'Frames, sizes and templates', 'Every screen starts as a frame. Here are the quick ways to make one.');
-  const rec = await S.start(); await pg.waitForTimeout(2600); await snap();
-  await S.title(); await pg.waitForTimeout(700);
+module.exports = {
+  async run(S) {
+    const { pg, snap, L } = S;
   // 1
   await S.step(1, 900);
   await S.key('f', ['F']); await pg.waitForTimeout(1300); await snap();
@@ -46,7 +33,5 @@ const STEPS = [
   if (await tpl.count()) { await tpl.scrollIntoViewIfNeeded(); await pg.waitForTimeout(500); await L.clickLoc(pg, tpl, 40); } else console.log('no tpl');
   await pg.waitForTimeout(2500); await snap();
   await pg.evaluate(L.FIT); await pg.waitForTimeout(2200); await snap();
-  await S.step(0); await pg.waitForTimeout(500);
-  if (rec) await rec.stop();
-  await b.close();
-})();
+  },
+};

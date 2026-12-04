@@ -16,6 +16,9 @@ const OVERLAY = `if (window.top === window) document.addEventListener('DOMConten
     box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 3px 0 rgba(0,0,0,.12),0 10px 30px rgba(0,0,0,.18)}
   #__title{position:fixed;inset:0;z-index:2147483642;pointer-events:none;display:flex;align-items:center;justify-content:center;background:rgba(243,242,238,.82);backdrop-filter:blur(14px);opacity:0;transition:opacity .6s;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
   #__title.on{opacity:1}
+  html.dark #__title{background:rgba(24,24,23,.84)} html.dark #__title h1{color:#f5f5f2} html.dark #__title p{color:#b8b4ac}
+  html.dark #__tut{background:rgba(58,58,60,.9);box-shadow:0 0 0 .5px rgba(255,255,255,.18),0 12px 40px rgba(0,0,0,.5)}
+  html.dark #__keys span{background:#3a3a3c;color:#fff;box-shadow:0 0 0 .5px rgba(255,255,255,.2),0 3px 0 rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.4)}
   #__title .c{text-align:center;transform:translateY(8px);transition:transform .8s cubic-bezier(.2,.9,.3,1)}
   #__title.on .c{transform:none}
   #__title .k{font-size:15px;font-weight:600;color:#006EFF;margin-bottom:12px;display:flex;align-items:center;gap:10px;justify-content:center}
