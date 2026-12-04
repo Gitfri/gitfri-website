@@ -1,5 +1,5 @@
 diff --git a/app/p/[slug]/editor/Editor.tsx b/app/p/[slug]/editor/Editor.tsx
-index ce2597c..b2bc050 100644
+index e68db49..9ccdb16 100644
 --- a/app/p/[slug]/editor/Editor.tsx
 +++ b/app/p/[slug]/editor/Editor.tsx
 @@ -1,5 +1,7 @@
@@ -8,9 +8,9 @@ index ce2597c..b2bc050 100644
 +import { applyOperations } from "@/lib/design/operations";
 +
  import { maskedBy } from "@/lib/design/mask";
- import { addArea, AGENTS, agentPrompt, coverOf, layersIn, updateArea, type AgentId, type Rect } from "@/lib/design/areas";
+ import { addArea, AGENTS, agentPrompt, coverOf, layersIn, terminalName, updateArea, type AgentId, type Rect } from "@/lib/design/areas";
  import { AreaAsk, type AreaSent } from "./AreaAsk";
-@@ -1557,6 +1559,15 @@ export function Editor(props: Props) {
+@@ -1616,6 +1618,15 @@ export function Editor(props: Props) {
      }
    }, [flash]);
  
