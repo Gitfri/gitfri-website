@@ -6,7 +6,7 @@
 <title>gitfri: design websites and apps in their real code</title>
 <meta name="description" content="gitfri puts designers, developers and fri on one canvas, right on your github repo. design websites, web apps and iphone and android apps in their real code, see every change from asked to live, and go live in one click. join the waitlist.">
 <meta property="og:title" content="gitfri: design websites and apps in their real code">
-<meta property="og:description" content="websites, web apps and phone apps, designed in their real code by your whole team, with your own claude doing the heavy lifting. see what got designed, built and went live, all in one place.">
+<meta property="og:description" content="websites, web apps and phone apps, designed in their real code by your whole team, with your own claude, codex or gemini doing the heavy lifting. see what got designed, built and went live, all in one place.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gitfri">
 <meta property="og:url" content="https://www.gitfri.com">
@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="gitfri: your whole team on one canvas. A website on a shared canvas with a designer, a developer and fri working on it, and a list of changes from asked to live.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="gitfri: design websites and apps in their real code">
-<meta name="twitter:description" content="websites, web apps and phone apps, designed in their real code by your whole team, with your own claude doing the heavy lifting. see what got designed, built and went live, all in one place.">
+<meta name="twitter:description" content="websites, web apps and phone apps, designed in their real code by your whole team, with your own claude, codex or gemini doing the heavy lifting. see what got designed, built and went live, all in one place.">
 <meta name="twitter:image" content="https://www.gitfri.com/brand/og-canvas.png">
 <meta name="theme-color" content="#f3f3f5">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -138,6 +138,7 @@ a{color:inherit;text-decoration:none}
 .card h4,.cap h4{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
 .card p,.cap p{font-size:14px;color:#55555a;line-height:1.5}
 .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;width:100%;max-width:1200px}
+.caps4{grid-template-columns:repeat(4,1fr);gap:32px}
 
 /* ---------- why ---------- */
 .why{position:relative;max-width:1440px;margin:0 auto;padding:60px 20px 100px;display:flex;flex-direction:column;align-items:center;gap:24px}
@@ -435,252 +436,33 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   .c-maya.roam,.you{display:none}
 }
 
-/* ---------- see it move (animated showcases) ---------- */
-.show{padding:100px 0 40px;display:flex;flex-direction:column;align-items:center;gap:30px}
+/* ---------- hero film + see it move (videos made from tools/films) ---------- */
+.film{position:relative;width:min(1180px,100%);margin:56px auto 0;z-index:2}
+.film video,.sx-stage video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--bg)}
+.vplay{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.9);backdrop-filter:blur(8px);font:600 12px/1 Inter,sans-serif;color:var(--ink);cursor:pointer;box-shadow:var(--shadow-sm);opacity:.0;transition:opacity .25s}
+.film:hover .vplay,.sx-stage:hover .vplay,.vplay:focus-visible,.vplay[aria-pressed=false]{opacity:1}
+@media (hover:none){.vplay{opacity:1}}
+.show{padding:100px 0 40px;display:flex;flex-direction:column;align-items:center;gap:26px}
 .sx-tabs{display:flex;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm);max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none}
 .sx-tabs::-webkit-scrollbar{display:none}
 .sx-tabs button{position:relative;overflow:hidden;border:0;background:transparent;font:600 14px/1 Inter,sans-serif;color:var(--muted);padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .sx-tabs button span{position:relative}
-.sx-tabs button::before{content:"";position:absolute;inset:0;background:#eaf2ff;border-radius:inherit;transform:scaleX(0);transform-origin:left}
+.sx-tabs button::before{content:"";position:absolute;inset:0;background:#eaf2ff;border-radius:inherit;transform:scaleX(var(--p,0));transform-origin:left}
 .sx-tabs button:hover{color:var(--ink)}
 .sx-tabs button[aria-selected=true]{color:var(--blue)}
-.sx-tabs button[aria-selected=true]::before{transform:scaleX(1)}
-.sx-tabs.playing button[aria-selected=true]::before{transform:scaleX(0);animation:sxfill var(--dur,12s) linear forwards}
-@keyframes sxfill{to{transform:scaleX(1)}}
-.sx-frame{width:min(1120px,calc(100% - 40px));display:flex;flex-direction:column;align-items:center;gap:18px}
-.sx-stage{position:relative;width:100%;aspect-ratio:1120/660;border-radius:14px;overflow:hidden;background:#f1efea;border:1px solid #c9c9cf;box-shadow:var(--shadow-win)}
-.sx-cap{min-height:1.45em;max-width:720px;padding:0 16px;font-size:clamp(15px,1.5vw,17px);line-height:1.45;color:var(--ink-2);text-align:center;transition:opacity .25s}
-.sx-cap.out{opacity:0}
-
-/* the scaled app inside the stage (drawn at 1120 × 660, scaled to fit) */
-.sx-scale{position:absolute;left:0;top:0;width:1120px;height:660px;transform-origin:0 0;transform:scale(var(--s,1));font:13px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,sans-serif;color:#18181b;text-align:left;user-select:none;-webkit-user-select:none}
-.sx-scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;overflow:hidden}
-.sx-scene.on{opacity:1;visibility:visible;transition:opacity .4s}
-.sx-scene svg{display:block}
-.sx-top{position:absolute;left:0;right:0;top:0;height:46px;background:#fff;border-bottom:1px solid #e4e4e7;display:flex;align-items:center;gap:10px;padding:0 12px;z-index:5}
-.sx-top .dots{margin-right:8px}
-.sx-proj{font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px}
-.sx-proj svg{width:14px;height:14px;color:#71717a}
-.sx-seg{display:flex;background:#f4f4f5;border-radius:8px;padding:2px}
-.sx-seg b{font-weight:500;padding:5px 10px;border-radius:6px;color:#71717a;font-size:12px;transition:background .25s,color .25s,box-shadow .25s}
-.sx-seg b.on{background:#fff;color:#18181b;box-shadow:0 1px 2px rgba(0,0,0,.1)}
-.sx-sp{flex:1}
-.sx-ppl{display:flex;margin-right:4px}
-.sx-ppl i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-6px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;font-style:normal}
-.sx-pill{padding:7px 12px;border-radius:999px;background:#f4f4f5;font-weight:500;font-size:12px;display:flex;align-items:center;gap:6px;white-space:nowrap}
-.sx-pill.cl{background:#fbe9e1;color:#a5482a}
-.sx-ib{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f4f4f5;color:#3f3f46;position:relative;transition:background .25s,color .25s}
-.sx-ib svg{width:16px;height:16px}
-.sx-ib.on{background:#18181b;color:#fff}
-.sx-ib .pdot{position:absolute;right:1px;top:1px;width:8px;height:8px;border-radius:50%;background:#e8623a;border:1.5px solid #fff;opacity:0;transition:opacity .3s}
-.sx-ib .pdot.on{opacity:1;animation:pulse 1.6s ease-out infinite}
-.sx-go{padding:8px 14px;border-radius:999px;background:#18181b;color:#fff;font-weight:600;font-size:12px;white-space:nowrap}
-.sx-saving{font-size:12px;color:#71717a;opacity:0;transition:opacity .3s}
-.sx-saving.on{opacity:1}
-.sx-canvas{position:absolute;left:0;right:0;top:46px;bottom:0;background:#f1efea;overflow:hidden}
-.sx-panel{position:absolute;top:46px;right:0;bottom:0;width:250px;background:#fff;border-left:1px solid #e4e4e7;overflow:hidden}
-.sx-sec{padding:12px 14px;border-bottom:1px solid #f0f0f2}
-.sx-sec h5{font-size:12px;font-weight:600;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#18181b}
-.sx-sec h5 small{font-weight:400;color:#a1a1aa;font-size:11px}
-.sx-sec h5 .pl{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:16px;font-weight:400;color:#3f3f46;transition:background .2s}
-.sx-sec h5 .pl.hot{background:#e6f0ff;color:#0a84ff}
-.sx-row{display:flex;gap:6px;align-items:center}
-.sx-row+.sx-row{margin-top:6px}
-.sx-field{flex:1;background:#f4f4f5;border-radius:6px;padding:6px 8px;font-size:12px;color:#3f3f46;display:flex;justify-content:space-between;align-items:center;gap:6px;white-space:nowrap}
-.sx-field i{font-style:normal;color:#a1a1aa}
-.sx-seg4{display:grid;grid-template-columns:repeat(4,1fr);background:#f4f4f5;border-radius:7px;padding:2px;font-size:11.5px;text-align:center;color:#71717a}
-.sx-seg4 b{font-weight:500;padding:5px 0;border-radius:5px;transition:background .25s,color .25s,box-shadow .25s}
-.sx-seg4 b.on{background:#fff;color:#18181b;box-shadow:0 1px 2px rgba(0,0,0,.1)}
-.sx-dock{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:5px;background:rgba(255,255,255,.94);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.05);z-index:4}
-.sx-dock i{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#3f3f46;font-style:normal;font-weight:600;font-size:15px;transition:background .2s,color .2s}
-.sx-dock i.on{background:#0a84ff;color:#fff}
-.sx-dock i.cl{color:#d97757;font-size:18px}
-.sx-dock hr{width:1px;height:20px;border:0;background:#e4e4e7;margin:0 3px}
-.sx-dock svg{width:17px;height:17px}
-.sx-sel{position:absolute;inset:-1px;border:1.5px solid #0a84ff;pointer-events:none;opacity:0;transition:opacity .15s;z-index:3}
-.sx-sel.on{opacity:1}
-.sx-sel em{position:absolute;width:8px;height:8px;background:#fff;border:1.5px solid #0a84ff;border-radius:2px}
-.sx-sel em:nth-of-type(1){left:-5px;top:-5px}.sx-sel em:nth-of-type(2){right:-5px;top:-5px}.sx-sel em:nth-of-type(3){left:-5px;bottom:-5px}.sx-sel em:nth-of-type(4){right:-5px;bottom:-5px}
-.sx-size{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);background:#0a84ff;color:#fff;font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:4px;white-space:nowrap;font-style:normal}
-.sx-tag{position:absolute;left:-1px;top:-20px;background:#0a84ff;color:#fff;font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px 4px 4px 0;white-space:nowrap;font-style:normal}
-.sx-flabel{position:absolute;font-size:11px;color:#71717a;white-space:nowrap}
-.sx-cur{position:absolute;left:0;top:0;z-index:40;display:flex;align-items:flex-start;pointer-events:none;will-change:transform;opacity:0;transition:opacity .25s}
-.sx-cur.on{opacity:1}
-.sx-cur svg{width:20px;height:20px;margin:-2px 0 0 -2px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));transition:transform .12s}
-.sx-cur.down svg{transform:scale(.82)}
-.sx-cur span{margin:15px 0 0 -4px;padding:2px 8px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;white-space:nowrap}
-.sx-cur.you svg{color:#16a34a}.sx-cur.you span{background:#16a34a}
-.sx-cur.cc svg{color:#d97757}.sx-cur.cc span{background:linear-gradient(180deg,#eb9a7a,#c8613d)}
-.sx-ring{position:absolute;z-index:39;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px solid rgba(10,132,255,.6);pointer-events:none;animation:sxring .5s ease-out forwards}
-@keyframes sxring{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
-.sx-key{position:absolute;left:50%;bottom:76px;z-index:41;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;background:rgba(24,24,27,.88);color:#fff;border-radius:12px;font-size:12px;font-weight:500;transform:translate(-50%,10px) scale(.9);opacity:0;transition:transform .3s cubic-bezier(.3,1.5,.5,1),opacity .2s;pointer-events:none}
-.sx-key.on{transform:translate(-50%,0);opacity:1}
-.sx-key kbd{min-width:28px;height:28px;padding:0 7px;display:grid;place-items:center;background:#fff;color:#18181b;border-radius:7px;font:600 14px/1 inherit;box-shadow:0 2px 0 #a1a1aa}
-.sx-toast{position:absolute;left:50%;bottom:76px;z-index:41;background:#18181b;color:#fff;font-size:12.5px;font-weight:500;padding:9px 14px;border-radius:9px;transform:translate(-50%,12px);opacity:0;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .25s;white-space:nowrap;pointer-events:none}
-.sx-toast.on{transform:translate(-50%,0);opacity:1}
-.sx-hide{display:none!important}
-.sx-pop{opacity:0;transform:scale(.6);transition:opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1)}
-.sx-pop.on{opacity:1;transform:none}
-
-/* effects */
-.fx-card{position:absolute;left:150px;top:96px;width:460px;height:300px;border-radius:16px;isolation:isolate}
-.fx-clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;transition:filter .6s}
-.fx-card.ht .fx-clip{filter:contrast(1.12) saturate(1.15)}
-.fx-fill{position:absolute;inset:0;background:linear-gradient(135deg,#ff7a59,#8b5cf6)}
-.fx-shade{position:absolute;inset:0;opacity:0;transition:opacity .8s;background:linear-gradient(180deg,#0f1b4d,#3d5afe,#ff6fb5,#ffd27a,#0f1b4d);background-size:100% 300%;animation:sxpan 6s linear infinite}
-.fx-shade canvas{position:absolute;inset:0;width:100%;height:100%}
-.fx-shade.on{opacity:1}
-@keyframes sxpan{to{background-position:0 300%}}
-.fx-sun{position:absolute;right:56px;top:46px;width:118px;height:118px;border-radius:50%;background:#ffd27a}
-.fx-card h4{position:absolute;left:34px;bottom:30px;font-size:46px;line-height:.98;font-weight:800;letter-spacing:-.03em;color:#fff}
-.fx-dots{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(24,10,56,.55) 0 1.9px,transparent 2.4px) 0 0/8px 8px;mix-blend-mode:multiply;clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.6,0,.2,1)}
-.fx-dots.on{clip-path:inset(0 0 0 0)}
-.fx-menu{position:absolute;left:556px;top:150px;width:300px;background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);z-index:6;opacity:0;transform:translateY(8px) scale(.97);transform-origin:100% 100%;transition:opacity .2s,transform .3s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
-.fx-menu.on{opacity:1;transform:none}
-.fx-menu header{display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid #f0f0f2;font-weight:600;font-size:12.5px}
-.fx-menu header i{font-style:normal;color:#a1a1aa}
-.fx-menu h6{font-size:10.5px;font-weight:500;color:#a1a1aa;padding:9px 14px 3px}
-.fx-menu ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;padding:0 6px 4px}
-.fx-menu li{padding:6px 8px;border-radius:7px;font-size:12px;color:#3f3f46;display:flex;align-items:center;gap:8px;transition:background .15s}
-.fx-menu li::before{content:"";width:11px;height:11px;border:1.3px solid #a1a1aa;border-radius:3px}
-.fx-menu li.hot{background:#eef4ff;color:#0a84ff}
-.fx-menu li.hot::before{border-color:#0a84ff}
-.fx-grad{height:16px;border-radius:999px;background:linear-gradient(90deg,#ff7a59,#8b5cf6);position:relative;margin:10px 0 8px}
-.fx-grad::before,.fx-grad::after{content:"";position:absolute;top:-1px;width:14px;height:14px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1px #0a84ff;background:#ff7a59;left:1px}
-.fx-grad::after{left:auto;right:1px;background:#8b5cf6}
-.fx-sw{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
-.fx-sw i{height:24px;border-radius:6px}
-.fx-kind{display:flex;align-items:center;gap:8px;margin-top:10px}
-.fx-kind b{width:26px;height:20px;border-radius:5px;background:linear-gradient(180deg,#0f1b4d,#3d5afe 35%,#ff6fb5 65%,#ffd27a)}
-.fx-sl{display:grid;grid-template-columns:44px 1fr 22px;align-items:center;gap:8px;font-size:11.5px;color:#52525b;margin-top:9px}
-.fx-sl em{position:relative;height:4px;border-radius:2px;background:#e4e4e7;font-style:normal}
-.fx-sl em i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#0a84ff;width:var(--v,30%)}
-.fx-sl em s{position:absolute;top:50%;left:var(--v,30%);width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15),0 1px 3px rgba(0,0,0,.2)}
-.fx-sl u{text-decoration:none;text-align:right;color:#18181b}
-.fx-list{display:flex;flex-direction:column;gap:6px}
-.fx-list .sx-field{animation:sxin .45s cubic-bezier(.3,1.5,.5,1)}
-@keyframes sxin{from{opacity:0;transform:translateY(-6px) scale(.95)}}
-.fx-tabs{display:flex;gap:6px}.fx-tabs .sx-field{justify-content:center;flex:1}.fx-tabs .sx-field.on{background:#fff;box-shadow:0 0 0 1px #e4e4e7}
-
-/* terminal */
-.tm-tabs{position:absolute;left:0;right:0;top:0;height:38px;background:#e9e6e0;display:flex;align-items:flex-end;gap:6px;padding:0 12px}
-.tm-tabs .dots{align-self:center;margin-right:10px}
-.tm-tab{display:flex;align-items:center;gap:8px;height:30px;padding:0 14px;border-radius:9px 9px 0 0;font-size:12px;color:#3f3f46}
-.tm-tab.on{background:#f6f5f2}
-.tm-tab svg{width:14px;height:14px;color:#71717a}
-.tm-page{position:absolute;left:46px;top:46px;width:560px;height:420px;background:#fffdf8;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04);transition:background .9s}
-.tm-page.warm{background:#fff3e4}
-.tm-nav{display:flex;align-items:center;gap:18px;padding:18px 28px;font-size:12px;color:#52525b}
-.tm-nav b{font-size:15px;color:#18181b;margin-right:auto;letter-spacing:-.02em}
-.tm-hero{position:relative;padding:40px 28px 0}
-.tm-badge{display:inline-block;padding:5px 11px;border-radius:999px;background:#8a3b12;color:#fff3e4;font-size:11px;font-weight:700;letter-spacing:.02em;margin-bottom:26px}
-.tm-h1{position:relative;display:inline-block;font-size:42px;line-height:1;font-weight:800;letter-spacing:-.035em;color:#18181b;transition:color .9s}
-.tm-page.warm .tm-h1{color:#8a3b12}
-.tm-hero p{font-size:13px;color:#71717a;max-width:250px;margin:14px 0 18px;line-height:1.45}
-.tm-btn{display:inline-block;padding:9px 16px;border-radius:999px;background:#18181b;color:#fff;font-size:12px;font-weight:600;transition:background .9s}
-.tm-page.warm .tm-btn{background:#8a3b12}
-.tm-img{position:absolute;right:28px;top:30px;width:190px;height:230px;border-radius:16px;background:radial-gradient(circle at 35% 30%,#f7d9a8,#d89a52 55%,#a8622b);box-shadow:inset 0 -20px 40px rgba(90,40,10,.25)}
-.tm-img::after{content:"";position:absolute;left:30px;right:30px;top:96px;height:6px;border-radius:3px;background:rgba(255,255,255,.35);box-shadow:0 22px 0 rgba(255,255,255,.3),0 -22px 0 rgba(255,255,255,.3);transform:rotate(-24deg)}
-.tm-term{position:absolute;left:640px;top:36px;width:450px;height:528px;background:#faf8f3;border:1px solid #dcd8cf;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.08);overflow:hidden;z-index:6;transform:translateY(16px) scale(.97);opacity:0;transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .3s}
-.tm-term.on{transform:none;opacity:1}
-.tm-bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 10px 0 12px;background:#f1eee7;border-bottom:1px solid #e4e0d6;font-size:12px;font-weight:600}
-.tm-bar small{font-weight:400;color:#8a857a;font-family:var(--mono);font-size:11px}
-.tm-bar .ag{width:26px;height:24px;border-radius:7px;background:#fff;border:1px solid #e4e0d6;display:grid;place-items:center;font-size:12px;color:#52525b}
-.tm-bar .ag.cl{color:#d97757;font-size:14px}
-.tm-body{padding:12px 14px;font:12px/1.6 var(--mono);color:#2b2a27;white-space:pre-wrap;word-break:break-word;height:calc(100% - 38px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
-.tm-body .ln{min-height:1.6em;animation:sxfade .25s}
-@keyframes sxfade{from{opacity:0}}
-.tm-body .mut{color:#8a857a}
-.tm-body .pr{color:#2f7a4a}
-.tm-body .cl{color:#c8613d}
-.tm-body .dim{color:#8a857a;padding-left:2ch}
-.tm-wel{border:1px solid #d97757;border-radius:8px;padding:8px 12px;margin:6px 0 10px;animation:sxfade .3s}
-.tm-wel b{color:#c8613d}
-.tm-box{border:1px solid #cfcabe;border-radius:6px;padding:4px 10px;margin:8px 0}
-.tm-caret{display:inline-block;width:7px;height:14px;background:#2b2a27;vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
-.tm-banner{position:absolute;left:50%;top:12px;transform:translate(-50%,-50px);z-index:5;padding:7px 14px;border-radius:999px;color:#fff;font-size:12px;font-weight:600;background:linear-gradient(90deg,#d97757,#e8936f,#d97757);background-size:200% 100%;animation:sxshim 2s linear infinite;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s;opacity:0;white-space:nowrap;box-shadow:0 6px 18px rgba(217,119,87,.35)}
-.tm-banner.on{transform:translate(-50%,0);opacity:1}
-@keyframes sxshim{to{background-position:-200% 0}}
-
-/* agents */
-.ag-frame{position:absolute;left:60px;top:56px;width:660px;height:470px;background:#fff8ee;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04)}
-.ag-frame h3{position:absolute;left:40px;top:38px;font-size:34px;font-weight:800;letter-spacing:-.035em;color:#3b1d0b}
-.ag-frame p{position:absolute;left:40px;top:84px;font-size:13px;color:#8a6b55}
-.ag-cards{position:absolute;left:40px;top:136px;display:flex;gap:16px}
-.ag-c{width:180px;height:282px;background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(59,29,11,.08),0 0 0 1px rgba(59,29,11,.06);padding:16px;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(14px) scale(.94);transition:opacity .35s,transform .5s cubic-bezier(.3,1.5,.5,1)}
-.ag-c.on{opacity:1;transform:none}
-.ag-c .ph{height:106px;border-radius:9px;margin-bottom:8px}
-.ag-c b{font-size:16px;letter-spacing:-.02em;color:#3b1d0b}
-.ag-c span{font-size:11.5px;color:#8a6b55}
-.ag-c u{text-decoration:none;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#3b1d0b;margin-top:auto}
-.ag-c u small{font-size:11px;font-weight:500;color:#8a6b55}
-.ag-c i{font-style:normal;text-align:center;padding:8px;border-radius:999px;background:#3b1d0b;color:#fff8ee;font-size:11.5px;font-weight:600}
-.ag-c.pop i{background:#c8613d}
-.ag-area{position:absolute;border:1.5px dashed #d97757;background:rgba(217,119,87,.08);z-index:3;pointer-events:none;opacity:0}
-.ag-area.on{opacity:1}
-.ag-area .sx-tag{background:#d97757;top:-21px}
-.ag-area.work .sx-tag{background:linear-gradient(90deg,#d97757,#eba083,#d97757);background-size:200% 100%;animation:sxshim 1.6s linear infinite}
-.ag-ask{position:absolute;left:432px;top:300px;width:330px;background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);padding:12px;z-index:7;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .2s,transform .35s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
-.ag-ask.on{opacity:1;transform:none}
-.ag-ask header{display:flex;justify-content:space-between;font-weight:600;font-size:13px;padding:2px 4px 10px}
-.ag-ask header i{font-style:normal;color:#a1a1aa}
-.ag-who{display:grid;grid-template-columns:repeat(3,1fr);background:#f4f4f5;border-radius:9px;padding:3px;font-size:12px;text-align:center;color:#52525b}
-.ag-who b{font-weight:500;padding:6px 0;border-radius:7px}
-.ag-who b.on{background:#fff;color:#18181b;box-shadow:0 1px 2px rgba(0,0,0,.1)}
-.ag-who b:first-child::before{content:"✳ ";color:#d97757}
-.ag-in{margin:9px 0;min-height:58px;border:1.5px solid #0a84ff;border-radius:9px;padding:8px 10px;font-size:12.5px;color:#18181b;box-shadow:0 0 0 3px rgba(10,132,255,.12)}
-.ag-in:empty::before{content:"What should change here?";color:#a1a1aa}
-.ag-run{display:block;text-align:center;padding:10px;border-radius:999px;background:linear-gradient(180deg,#3d9bff,#0a6cff);color:#fff;font-weight:600;font-size:12.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 12px rgba(10,108,255,.3);transition:transform .15s}
-.ag-run.down{transform:scale(.97)}
-.ag-ask small{display:block;font-size:11px;color:#71717a;margin:8px 4px 2px;line-height:1.4}
-.ag-log{position:absolute;top:46px;right:0;bottom:0;width:300px;background:#fff;border-left:1px solid #e4e4e7;z-index:6;transform:translateX(102%);transition:transform .5s cubic-bezier(.3,1.1,.4,1)}
-.ag-log.on{transform:none}
-.ag-log header{display:flex;align-items:center;gap:8px;padding:13px 14px;border-bottom:1px solid #f0f0f2;font-weight:600;font-size:13px}
-.ag-log header em{font-style:normal;font-weight:500;font-size:11px;padding:3px 8px;border-radius:999px;background:#fbe9e1;color:#c8613d;transition:opacity .3s}
-.ag-log header em::before{content:"● "}
-.ag-log header em.done{background:#e7f6ec;color:#1e8e3e}
-.ag-log header em.done::before{content:"✓ "}
-.ag-ent{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:12px 14px;border-bottom:1px solid #f6f6f7;animation:sxin .45s cubic-bezier(.3,1.5,.5,1)}
-.ag-ent>i{width:28px;height:28px;border-radius:50%;background:#fbe9e1;color:#d97757;display:grid;place-items:center;font-style:normal;font-size:14px}
-.ag-ent b{font-weight:600;font-size:12.5px}
-.ag-ent b small{font-weight:400;color:#71717a;font-size:12px}
-.ag-ent p{font-size:12.5px;color:#3f3f46;margin-top:2px}
-.ag-ent time{font-size:11px;color:#a1a1aa}
-.ag-ent .un{grid-column:2;justify-self:start;margin-top:6px;padding:4px 10px;border-radius:999px;background:#f4f4f5;font-size:11.5px;font-weight:500;color:#18181b;transition:background .2s}
-.ag-ent .un.hot{background:#e4e4e7}
-.ag-ent.undone p{text-decoration:line-through;color:#a1a1aa}
-
-/* design */
-.ds-layers{position:absolute;top:46px;left:0;bottom:0;width:190px;background:#fff;border-right:1px solid #e4e4e7;padding:10px 0;z-index:2}
-.ds-layers h6{font-size:12px;font-weight:600;padding:2px 14px 10px;display:flex;gap:14px;color:#a1a1aa}
-.ds-layers h6 b{color:#18181b}
-.ds-layers div{display:flex;align-items:center;gap:7px;padding:6px 14px;font-size:12px;color:#3f3f46;animation:sxin .35s cubic-bezier(.3,1.5,.5,1)}
-.ds-layers div.sub{padding-left:32px}
-.ds-layers div.on{background:#eef4ff}
-.ds-layers div i{font-style:normal;color:#a1a1aa;width:12px;text-align:center}
-.ds-frame{position:absolute;left:60px;top:40px;width:0;height:0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04);transition:height .6s cubic-bezier(.3,1.2,.4,1)}
-.ds-frame .sx-flabel{top:-18px;left:0}
-.ds-h{position:absolute;left:28px;top:44px;font-size:40px;line-height:1;font-weight:800;letter-spacing:-.035em;white-space:pre-line;min-height:40px;transition:top .6s cubic-bezier(.3,1.2,.4,1)}
-.ds-h.typing::after{content:"";display:inline-block;width:2px;height:36px;background:#0a84ff;vertical-align:-4px;margin-left:2px;animation:blink 1s steps(1) infinite}
-.ds-p{position:absolute;left:28px;top:150px;width:260px;font-size:13px;line-height:1.45;color:#71717a;transition:top .6s cubic-bezier(.3,1.2,.4,1)}
-.ds-btn{position:absolute;left:28px;top:320px;width:0;height:0;border-radius:999px;background:#e4e4e7;display:grid;place-items:center;color:#fff;font-weight:600;font-size:13px;transition:top .6s cubic-bezier(.3,1.2,.4,1),background .4s}
-.ds-btn.blue{background:#0a84ff}
-.ds-gap{position:absolute;left:28px;width:264px;background:rgba(255,46,140,.12);border-top:1px solid #ff2e8c;border-bottom:1px solid #ff2e8c;display:grid;place-items:center;color:#ff2e8c;font-size:10px;font-weight:700;opacity:0;transition:opacity .3s}
-.ds-gap.on{opacity:1}
-.ds-al{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.ds-al .sx-field{justify-content:center}
-.ds-al .sx-field.on{background:#e6f0ff;color:#0a84ff}
-.ds-cw{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.ds-cw i{height:22px;border-radius:6px;transition:box-shadow .2s}
-.ds-cw i.hot{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #0a84ff}
-.ds-turn{display:block;text-align:center;padding:9px;border-radius:999px;background:linear-gradient(180deg,#3d9bff,#0a6cff);color:#fff;font-weight:600;font-size:12px;margin-top:9px;transition:transform .15s}
-.ds-turn.down{transform:scale(.96)}
-.ds-code{position:absolute;left:520px;top:120px;width:575px;background:#1d1d20;color:#e4e4e7;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.3);z-index:8;overflow:hidden;opacity:0;transform:translateY(20px) scale(.97);transition:opacity .3s,transform .5s cubic-bezier(.3,1.3,.5,1)}
-.ds-code.on{opacity:1;transform:none}
-.ds-code header{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#26262a;font-size:11.5px;color:#a1a1aa}
-.ds-code header b{color:#fff;font-weight:600}
-.ds-code pre{font:12px/1.7 var(--mono);padding:14px 16px;min-height:236px;white-space:pre}
-.ds-code .k{color:#ff7ab2}.ds-code .s{color:#ffa657}.ds-code .t{color:#7ee787}.ds-code .a{color:#79c0ff}
+.sx-stage{position:relative;width:min(1180px,100%)}
+.sx-stage video{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.sx-stage video.on{position:relative;opacity:1}
+.sx-say{max-width:720px;padding:0 20px;font-size:clamp(15px,1.5vw,17px);line-height:1.45;color:var(--ink-2);text-align:center}
+.film{margin-top:96px}
+@media (min-width:641px){.sx-say{display:none}}
+@media (max-width:1180px){.hero .panels{display:none}.film{margin-top:48px}}
+@media (max-width:640px){
+  .film,.sx-stage{width:calc(100% + 32px);margin-left:-16px;margin-right:-16px}
+  .sx-stage{width:100%;margin:0}
+  .film video,.sx-stage video{aspect-ratio:1110/720;object-fit:cover}
+  .film{margin-top:36px}
+}
 </style>
 <!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -696,7 +478,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <a href="#features">features</a>
       <a href="#demos">demos</a>
       <a href="#pricing">pricing</a>
-      <a href="#claude">with claude</a>
+      <a href="#claude">ai agents</a>
       <a href="#faq">docs</a>
     </nav>
         <div class="nav-right">
@@ -718,7 +500,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <i></i><i></i><i></i><i></i>
       <div class="cursor cursor-fri" aria-hidden="true"><b>➤</b><span>claude</span></div>
     </div>
-    <p class="tagline">design websites and apps in their real code.<br class="br-wide"> your whole team on one canvas, and your claude on call.</p>
+    <p class="tagline">design websites and apps in their real code.<br class="br-wide"> your whole team on one canvas, and your own ai agents on call.</p>
     <div class="waitlist">
       <form class="wl-form" data-waitlist action="#" method="post" novalidate>
         <label for="email" class="sr" hidden>email</label>
@@ -729,6 +511,12 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <p class="wl-note" aria-live="polite">be first in line. one email when it’s ready. zero spam, pinky promise.</p>
       <p class="wl-legal">we only use your email for the waitlist. <a href="/privacy">privacy</a></p>
     </div>
+  </div>
+  <div class="film">
+    <video muted loop playsinline preload="auto" poster="/video/hero.jpg" aria-label="video: a team connects its github repo, edits the real page and its code on the gitfri canvas, asks claude code for a change, and presses go live">
+      <source src="/video/hero.mp4" type="video/mp4">
+    </video>
+    <button class="vplay" type="button" aria-pressed="true">❚❚ pause</button>
   </div>
   <div class="prompt" aria-hidden="true" style="display: none !important">
     <span class="spark">✦</span><span class="ph">ask claude for anything. it won’t judge…</span><span class="tag">@hero</span><span class="go">↵</span>
@@ -766,10 +554,10 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
 
   <div class="feat">
     <div class="feat-copy">
-      <div class="cue"><span class="crumb">claude.ai <span>·</span> chrome <span>·</span> code</span><span class="frip" style="background:#d97757">claude</span></div>
+      <div class="cue"><span class="crumb">claude <span>·</span> codex <span>·</span> gemini</span><span class="frip" style="background:#d97757">claude code</span></div>
       <span class="bubble">✳ lay out the bread club plans</span>
-      <div><h3>watch claude work, right where your team is.</h3>
-      <p>ask claude from wherever you already work: claude.ai, the claude app, claude in chrome or claude code. it reads your designs, pages and screens through the gitfri connector and edits them live, while your team watches its orange cursor build things in. everything lands as a draft, nothing goes live until someone presses go live, and there’s no extra api key or bill. it’s just your claude.</p></div>
+      <div><h3>watch your agent work, right where your team is.</h3>
+      <p>bring the ai you already pay for: claude, codex or gemini, from their apps, the web or the terminal. press m, draw around the bit that should change, and pick who does it (nano banana handles pictures). it reads your designs, pages and screens through the gitfri connector and edits them live while your team watches its cursor build things in. every step lands in the agent log, one ⌘z away, and nothing goes live until someone presses go live. no extra api key, no extra bill.</p></div>
     </div>
     <img class="feat-shot" src="img/win-claude.webp" alt="claude laying out the bread club plans through the gitfri connector, its orange cursor building the cards live on the canvas" width="712" height="496" loading="lazy">
   </div>
@@ -785,164 +573,47 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
 </section>
 
 <!-- ================= SEE IT MOVE ================= -->
+<!-- videos are recorded from tools/films/film.html (node tools/films/record.js). -->
 <section class="show" id="demos" data-sx>
   <div class="sec-title">
     <span class="chip">see it move</span>
     <h2>don’t take our word for it. watch it.</h2>
-    <p>no videos, no smoke, no mirrors. these little reenactments of the real thing play right in your browser. pick one, or sit back and let them roll like a bakery window.</p>
+    <p>the bits people ask about most, played out start to finish. no voiceover, no stock music, no hand model.</p>
   </div>
   <div class="sx-tabs" role="tablist" aria-label="gitfri demos">
-    <button type="button" role="tab" aria-selected="true"><span>effects</span></button>
-    <button type="button" role="tab" aria-selected="false" tabindex="-1"><span>terminal + claude</span></button>
-    <button type="button" role="tab" aria-selected="false" tabindex="-1"><span>agents at work</span></button>
-    <button type="button" role="tab" aria-selected="false" tabindex="-1"><span>design</span></button>
+    <button type="button" role="tab" aria-selected="true" data-say="draw an area, pick claude, codex or nano banana and watch it build. every change lands in the agent log, one ⌘z away."><span>agents at work</span></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-say="in the mac app, type claude in the terminal and say what you want. it already knows what you’ve selected, and the page changes live."><span>terminal + claude</span></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-say="halftone, noise, duotone, fluted glass, glow, and shader fills that actually move. on any layer, stacked however you like."><span>effects</span></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-say="frames, text, auto layout and styles, like the design tool you know. then one button writes the screen as real next.js, expo, swiftui or flutter code."><span>design to code</span></button>
   </div>
-  <div class="sx-frame">
-    <div class="sx-stage" role="img" aria-label="">
-      <div class="sx-scale" aria-hidden="true">
-
-        <!-- 1 · effects -->
-        <div class="sx-scene">
-          <div class="sx-top"><span class="dots"><i></i><i></i><i></i></span><span class="sx-proj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>moonbake</span><span class="sx-seg"><b class="on">Canvas</b><b>Changes</b></span><span class="sx-sp"></span><span class="sx-ppl"><i style="background:#16a34a">Y</i><i style="background:#ff8a00">M</i></span><span class="sx-pill">Share</span><span class="sx-go">Go live</span></div>
-          <div class="sx-canvas" style="right:250px">
-            <span class="sx-flabel" style="left:150px;top:76px">hero card</span>
-            <div class="fx-card">
-              <div class="fx-clip"><div class="fx-fill"></div><div class="fx-shade"></div><i class="fx-sun"></i><h4>fresh out<br>of the oven</h4><div class="fx-dots"></div></div>
-              <div class="sx-sel"><em></em><em></em><em></em><em></em><i class="sx-size">460 × 300</i></div>
-            </div>
-            <div class="fx-menu">
-              <header>Add an effect <i>✕</i></header>
-              <h6>Shadow and blur</h6><ul><li>Drop shadow</li><li>Inner shadow</li><li>Layer blur</li><li>Background blur</li></ul>
-              <h6>Looks</h6><ul><li>Noise</li><li>Paper</li><li data-fx="halftone">Halftone</li><li>Dither</li><li>Duotone</li><li>Posterize</li><li>Fluted glass</li><li>Glow</li><li>RGB split</li></ul>
-              <h6>Moving</h6><ul><li>Shader over it</li></ul>
-            </div>
-            <div class="sx-dock"><i class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 7-6.2 1.9L10.5 19z"/></svg></i><i>#</i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="1.5"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></i><i>T</i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.4"><rect x="4" y="4" width="16" height="16" rx="1"/></svg></i><hr><i class="cl">✳</i></div>
-          </div>
-          <div class="sx-panel">
-            <div class="sx-sec"><h5>hero card <small>frame</small></h5></div>
-            <div class="sx-sec"><h5>Appearance</h5><div class="sx-row"><span class="sx-field">Normal <i>⌄</i></span><span class="sx-field">100 <i>%</i></span><span class="sx-field"><i>◜</i> 16</span></div></div>
-            <div class="sx-sec"><h5>Fill <small>◉ &nbsp;−</small></h5>
-              <div class="sx-seg4 fx-seg"><b>Solid</b><b class="on">Linear</b><b>Radial</b><b data-shader>Shader</b></div>
-              <div class="fx-lin"><div class="fx-grad"></div><div class="sx-row"><span class="sx-field"><span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#ff7a59;vertical-align:-1px"></i>&nbsp; FF7A59</span><i>100 %</i></span></div><div class="sx-row"><span class="sx-field"><i>∠</i> 135°</span><span class="sx-field">Remove</span></div></div>
-              <div class="fx-shf sx-hide"><div class="fx-kind"><b></b><span class="sx-field">Waves <i>⌄</i></span></div>
-                <div class="fx-sw"><i style="background:#0f1b4d"></i><i style="background:#3d5afe"></i><i style="background:#ff6fb5"></i><i style="background:#ffd27a"></i></div>
-                <div class="fx-sl" data-speed><span>Speed</span><em style="--v:30%"><i></i><s></s></em><u>30</u></div>
-                <div class="fx-sl"><span>Scale</span><em style="--v:50%"><i></i><s></s></em><u>50</u></div>
-                <div class="fx-sl"><span>Grain</span><em style="--v:0%"><i></i><s></s></em><u>0</u></div></div>
-            </div>
-            <div class="sx-sec"><h5>Stroke <span class="pl">+</span></h5></div>
-            <div class="sx-sec"><h5>Effects <span class="pl fx-add">+</span></h5><div class="fx-list"></div></div>
-            <div class="sx-sec"><h5>Export</h5><div class="sx-row fx-tabs"><span class="sx-field on">PNG</span><span class="sx-field">JPG</span><span class="sx-field">SVG</span><span class="sx-field">PDF</span></div></div>
-          </div>
-          <div class="sx-cur you"><svg viewBox="0 0 24 24"><path d="M3 2l17 8.5-7.4 2.1L9.4 20z" fill="currentColor" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>you</span></div>
-          <div class="sx-key"><kbd></kbd><span></span></div><div class="sx-toast"></div>
-        </div>
-
-        <!-- 2 · terminal + claude -->
-        <div class="sx-scene">
-          <div class="tm-tabs"><span class="dots"><i></i><i></i><i></i></span><span class="tm-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7v9H4z"/></svg></span><span class="tm-tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>moonbake <span style="color:#a1a1aa;margin-left:6px">✕</span></span><span class="tm-tab" style="color:#71717a">+</span></div>
-          <div class="sx-top" style="top:38px"><span class="sx-proj">moonbake</span><span class="sx-seg"><b class="on">Canvas</b><b>Changes</b></span><span class="sx-sp"></span><span class="sx-saving">Saving…</span><span class="sx-ppl"><i style="background:#16a34a">Y</i><i style="background:#d97757">✳</i></span><span class="sx-ib on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></span><span class="sx-pill cl">✳ Ask Claude</span><span class="sx-go">Go live</span></div>
-          <div class="sx-canvas" style="top:84px">
-            <div class="tm-banner">✳ your Claude Code · making the hero warmer</div>
-            <span class="sx-flabel" style="left:46px;top:28px">home</span>
-            <div class="tm-page">
-              <div class="tm-nav"><b>moonbake</b><span>menu</span><span>visit us</span><span>order</span></div>
-              <div class="tm-hero">
-                <div class="tm-badge sx-pop">fresh today ✦</div><br>
-                <div class="tm-h1">bread, but<br>make it slow.<div class="sx-sel on"><em></em><em></em><em></em><em></em><i class="sx-tag">h1</i></div></div>
-                <p>sourdough, baked at 4am by people who really, really like bread.</p>
-                <span class="tm-btn">order a loaf</span>
-                <div class="tm-img"></div>
-              </div>
-            </div>
-            <div class="tm-term">
-              <div class="tm-bar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>Terminal <small>~/gitfri/moonbake</small><span class="sx-sp"></span><span class="ag cl">✳</span><span class="ag">◎</span><span class="ag">G</span></div>
-              <div class="tm-body"></div>
-            </div>
-          </div>
-          <div class="sx-cur cc"><svg viewBox="0 0 24 24"><path d="M3 2l17 8.5-7.4 2.1L9.4 20z" fill="currentColor" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>claude code</span></div>
-          <div class="sx-toast"></div>
-        </div>
-
-        <!-- 3 · agents at work -->
-        <div class="sx-scene">
-          <div class="sx-top"><span class="dots"><i></i><i></i><i></i></span><span class="sx-proj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>bread club</span><span class="sx-seg"><b class="on">Canvas</b><b>Changes</b></span><span class="sx-sp"></span><span class="sx-ppl"><i style="background:#16a34a">Y</i><i class="ag-cc" style="background:#d97757;opacity:.25;transition:opacity .4s">✳</i></span><span class="sx-ib ag-robot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg><i class="pdot"></i></span><span class="sx-pill cl">✳ Ask Claude ⌄</span><span class="sx-go">Go live</span></div>
-          <div class="sx-canvas">
-            <span class="sx-flabel" style="left:60px;top:38px">bread club</span>
-            <div class="ag-frame">
-              <h3>join the bread club</h3>
-              <p>fresh loaves on your doorstep, every friday. cancel whenever.</p>
-              <div class="ag-cards">
-                <div class="ag-c"><div class="ph" style="background:radial-gradient(circle at 40% 35%,#f7d9a8,#c98a45 70%)"></div><b>the loaf</b><span>one sourdough a week</span><u>$12 <small>/ month</small></u><i>join</i></div>
-                <div class="ag-c pop"><div class="ph" style="background:linear-gradient(160deg,#f3c98b,#b86f2c)"></div><b>the baguette</b><span>two loaves and a baguette</span><u>$24 <small>/ month</small></u><i>join</i></div>
-                <div class="ag-c"><div class="ph" style="background:radial-gradient(circle at 60% 40%,#ffe2a8,#e3a04f 65%,#b0652a)"></div><b>the croissant</b><span>everything, plus pastries</span><u>$36 <small>/ month</small></u><i>join</i></div>
-              </div>
-            </div>
-            <div class="ag-area"><i class="sx-tag">Area</i></div>
-            <div class="ag-ask">
-              <header>Change this area <i>✕</i></header>
-              <div class="ag-who"><b class="on">Claude</b><b>Codex</b><b>Nano Banana</b></div>
-              <div class="ag-in"></div>
-              <span class="ag-run">Run in Claude Code ↵</span>
-              <small>Uses your own Claude Code. Its changes show up here live.</small>
-            </div>
-            <div class="sx-dock"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 7-6.2 1.9L10.5 19z"/></svg></i><i>#</i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="1.5"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></i><i>T</i><i class="ag-tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.4"><rect x="4" y="4" width="16" height="16" rx="1"/></svg></i><hr><i class="cl">✳</i></div>
-          </div>
-          <div class="ag-log"><header>Agents <em>Claude Code is working</em><span class="sx-sp"></span><span style="color:#a1a1aa;font-weight:400">✕</span></header><div class="ag-list"></div></div>
-          <div class="sx-cur cc"><svg viewBox="0 0 24 24"><path d="M3 2l17 8.5-7.4 2.1L9.4 20z" fill="currentColor" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>claude code</span></div>
-          <div class="sx-cur you"><svg viewBox="0 0 24 24"><path d="M3 2l17 8.5-7.4 2.1L9.4 20z" fill="currentColor" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>you</span></div>
-          <div class="sx-key"><kbd></kbd><span></span></div><div class="sx-toast"></div>
-        </div>
-
-        <!-- 4 · design -->
-        <div class="sx-scene">
-          <div class="sx-top"><span class="dots"><i></i><i></i><i></i></span><span class="sx-proj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>moonbake app</span><span class="sx-seg"><b class="on">Canvas</b><b>Changes</b></span><span class="sx-sp"></span><span class="sx-ppl"><i style="background:#16a34a">Y</i></span><span class="sx-pill">Share</span><span class="sx-go">Go live</span></div>
-          <div class="ds-layers"><h6><b>Layers</b>Assets<span>Theme</span></h6><div class="ds-root">▾ <i>⌂</i> Pages · Home</div></div>
-          <div class="sx-canvas" style="left:190px;right:250px">
-            <div class="ds-frame"><span class="sx-flabel">Phone</span>
-              <div class="ds-h"></div>
-              <div class="ds-p sx-pop">warm bread, delivered before your coffee’s done.</div>
-              <div class="ds-gap g1" style="top:0;height:24px">24</div><div class="ds-gap g2" style="top:0;height:24px">24</div>
-              <div class="ds-btn"></div>
-              <div class="sx-sel"><em></em><em></em><em></em><em></em><i class="sx-size">0 × 0</i></div>
-            </div>
-            <div class="sx-dock"><i class="d-move on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 7-6.2 1.9L10.5 19z"/></svg></i><i class="d-f">#</i><i class="d-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="1.5"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></i><i class="d-t">T</i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.4"><rect x="4" y="4" width="16" height="16" rx="1"/></svg></i><hr><i class="cl">✳</i></div>
-          </div>
-          <div class="sx-panel">
-            <div class="sx-sec"><h5><span class="ds-name">Nothing selected</span> <small class="ds-kind"></small></h5></div>
-            <div class="sx-sec"><h5>Auto layout <span class="pl ds-alp">+</span></h5><div class="ds-al"><span class="sx-field ds-a1">↓ Column</span><span class="sx-field ds-a2">Gap 0</span><span class="sx-field ds-a3">Pad 0</span></div></div>
-            <div class="sx-sec"><h5>Fill</h5><div class="ds-cw"><i style="background:#e4e4e7"></i><i style="background:#18181b"></i><i class="ds-blue" style="background:#0a84ff"></i><i style="background:#ff8a00"></i><i style="background:#8250df"></i></div></div>
-            <div class="sx-sec"><h5>Code</h5><div class="sx-row"><span class="sx-field">Next.js page <i>⌄</i></span></div><span class="ds-turn">Turn into code</span></div>
-          </div>
-          <div class="ds-code"><header><span class="dots"><i></i><i></i><i></i></span><b>app/page.tsx</b> · written by gitfri, no ai needed</header><pre></pre></div>
-          <div class="sx-cur you"><svg viewBox="0 0 24 24"><path d="M3 2l17 8.5-7.4 2.1L9.4 20z" fill="currentColor" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>you</span></div>
-          <div class="sx-key"><kbd></kbd><span></span></div><div class="sx-toast"></div>
-        </div>
-
-      </div>
-    </div>
-    <p class="sx-cap" aria-live="off"></p>
+  <div class="sx-stage">
+    <video class="on" muted playsinline preload="metadata" poster="/video/agents.jpg" src="/video/agents.mp4" aria-label="video: drawing an area on the canvas, asking claude code for three plan cards, watching it build them live, then undoing and redoing its change from the agent log"></video>
+    <video muted playsinline preload="none" poster="/video/terminal.jpg" src="/video/terminal.mp4" aria-label="video: typing claude in the gitfri mac app’s terminal, and claude code making the selected headline warmer, live on the canvas"></video>
+    <video muted playsinline preload="none" poster="/video/effects.jpg" src="/video/effects.mp4" aria-label="video: adding a halftone effect to a card, switching its fill to a moving shader and speeding it up"></video>
+    <video muted playsinline preload="none" poster="/video/design.jpg" src="/video/design.mp4" aria-label="video: drawing a frame, typing a heading, adding a button, turning on auto layout and turning the screen into next.js code"></video>
+    <button class="vplay" type="button" aria-pressed="true">❚❚ pause</button>
   </div>
+  <p class="sx-say">draw an area, pick claude, codex or nano banana and watch it build. every change lands in the agent log, one ⌘z away.</p>
 </section>
 
 <!-- ================= WITH CLAUDE ================= -->
 <section class="big" id="claude">
   <div class="sec-title">
-    <span class="chip">works with claude</span>
-    <h2>gitfri is the canvas. your claude does the heavy lifting.</h2>
-    <p>gitfri doesn’t ship its own ai. you bring the claude you already pay for, and it works on your real designs and code while your team watches. here’s the whole dance.</p>
+    <span class="chip">works with your agents</span>
+    <h2>gitfri is the canvas. your agents do the heavy lifting.</h2>
+    <p>gitfri doesn’t ship its own ai, on purpose. bring the claude, codex or gemini you already pay for (and nano banana for pictures), and it works on your real designs and code while your team watches. here’s the whole dance.</p>
   </div>
   <div class="big-shot"><img src="img/win-ask-claude.webp" alt="ask claude in gitfri: the bread club plans selected, one box with the request typed in, and a copy link button" width="1272" height="725" loading="lazy"></div>
   <div class="cards3 cards4">
-    <div class="card"><span class="when">step 1</span><h4>connect it once</h4><p>add gitfri as a connector and sign in. about a minute, and gitfri ticks it off when it works.</p></div>
-    <div class="card"><span class="when">step 2</span><h4>select it, ask for it</h4><p>pick a layer, a screen or a page and press ⌘K. type what you want and hit copy link. the link points at that exact spot.</p></div>
-    <div class="card"><span class="when">step 3</span><h4>paste it</h4><p>the button opens claude for you. paste, and it reads the design and the code and makes the change, live on your canvas.</p></div>
-    <div class="card now"><span class="when">step 4</span><h4>review, then go live</h4><p>everything lands as a draft. undo what you don’t love, press go live when the team is happy.</p></div>
+    <div class="card"><span class="when">step 1</span><h4>connect it once</h4><p>add gitfri as a connector to claude, codex or gemini and sign in. about a minute, and gitfri ticks it off when it works.</p></div>
+    <div class="card"><span class="when">step 2</span><h4>point at it</h4><p>select a layer, a screen or a page, or press m and draw around just the bit you mean. say what should change.</p></div>
+    <div class="card"><span class="when">step 3</span><h4>watch it work</h4><p>in the mac app your agent starts right in gitfri’s terminal. in the browser, paste the link into claude. either way, it builds live on your canvas.</p></div>
+    <div class="card now"><span class="when">step 4</span><h4>review, then go live</h4><p>everything lands as a draft. undo any agent’s change with ⌘z or from the agent log, and press go live when the team is happy.</p></div>
   </div>
   <div class="cards3">
     <div class="card"><h4>from design to code</h4><p>designed a screen? one button hands it over with the right file, your styles and your other screens. out comes real next.js, expo, swiftui or flutter code.</p></div>
-    <div class="card"><h4>terminal people welcome</h4><p>copy the request for claude code instead. its pull request finds its way back to the card on the changes tab.</p></div>
-    <div class="card"><h4>your ai, your rules</h4><p>no extra api key, no extra bill. it only sees the projects you share, and nothing goes live without a human pressing go live.</p></div>
+    <div class="card"><h4>a terminal, built in</h4><p>the mac app has a real terminal floating over your canvas. type claude, codex or gemini and it already knows what you’ve selected. paste screenshots, drop in files.</p></div>
+    <div class="card"><h4>your ai, your rules</h4><p>pick your main agent from the ask button. no extra api key, no extra bill. agents only see the projects you share, and nothing goes live without a human pressing go live.</p></div>
   </div>
 </section>
 
@@ -951,10 +622,11 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   <div class="sec-title">
     <span class="chip">design</span>
     <h2>a real design tool, not a jpeg</h2>
-    <p>frames, auto layout, grids, components, blurs, prototypes and comments. all the usual suspects, plus a few party tricks: style single words inside a text, scale a whole frame with k, drag a corner to skew a shape. and here every screen turns into real code: a page of your site or a screen of your app.</p>
+    <p>frames, auto layout, grids, components, masks, prototypes and comments. all the usual suspects, plus a few party tricks: effects and shader fills that actually move, picture tools that never touch the original, outline any text into shapes, scale a whole frame with k. and here every screen turns into real code: a page of your site or a screen of your app.</p>
   </div>
   <div class="big-shot"><img src="img/win-devices.webp" alt="the gitfri editor: the bread club page next to its phone version, shown inside an iphone 16 pro in desert, with the device picker in the design panel" width="1272" height="819" loading="lazy"></div>
-  <div class="caps">
+  <div class="caps caps4">
+    <div class="cap"><h4>effects that move</h4><p>halftone, grain, duotone, fluted glass, glow and ten moving shader fills, on any layer. pictures get exposure, warmth and friends, and the original stays safe.</p></div>
     <div class="cap"><h4>auto layout and grids</h4><p>rows, columns or a real grid, plus layout guides to snap to. frames resize like flexbox and css grid, because that’s secretly what they are.</p></div>
     <div class="cap"><h4>components, variants and styles</h4><p>build a component once, give it variants, reuse it everywhere. colours get light and dark values in one variables table, so nobody invents a 47th shade of blue.</p></div>
     <div class="cap"><h4>show it on a real device</h4><p>pop any frame into an iphone, pixel, galaxy, ipad, macbook or imac, in the colour you like. it comes along in your exports, so the pitch deck finally looks expensive.</p></div>
@@ -990,14 +662,14 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   <button class="merged" type="button" data-confetti>⑂ merged</button>
   <div class="posts">
     <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
-      <div class="body"><div class="head"><span>gitfri<small>all in on claude</small></span></div>
-      <p>⌘K now asks your own claude, anywhere on the canvas. build it with claude turns a designed screen into real code in your repo. no keys, no extra bills.</p><time>dec 3</time></div></article>
+      <div class="body"><div class="head"><span>gitfri<small>agents in the terminal</small></span></div>
+      <p>the mac app got a real terminal, floating over your canvas. type claude, codex or gemini and it works on whatever you’ve selected, live. ask claude opens it for you.</p><time>dec 4</time></div></article>
     <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
-      <div class="body"><div class="head"><span>gitfri<small>device mockups</small></span></div>
-      <p>17 devices, from iphone 16 pro to imac, drawn by gitfri itself. find them in the frame menu (f) or the device section, pick a finish, export with the device on.</p><time>dec 3</time></div></article>
+      <div class="body"><div class="head"><span>gitfri<small>any agent, one area</small></span></div>
+      <p>press m, draw around what should change and pick claude, codex or nano banana. the agent log shows who did what, and ⌘z undoes an agent’s change like your own.</p><time>dec 4</time></div></article>
     <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
-      <div class="body"><div class="head"><span>gitfri<small>team chat</small></span></div>
-      <p>a chat for every project, in a floating glass panel. six themes, pictures, files, emojis 🎉, @mentions, and a little swoosh when you hit send. sticky notes joined the party too.</p><time>dec 3</time></div></article>
+      <div class="body"><div class="head"><span>gitfri<small>effects that move</small></span></div>
+      <p>halftone, duotone, fluted glass, glow and ten moving shader fills on any layer. plus masks, outline text, picture tools and scaling lots of layers at once.</p><time>dec 4</time></div></article>
   </div>
   <p class="statbar">be one of the first. bragging rights included. <a href="#join">join the waitlist →</a></p>
 </section>
@@ -1031,7 +703,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <div class="plan-head"><h3>free</h3><div><p class="tl">date one repo before you commit.</p><p class="best">best for the curious</p></div>
         <div><div class="price"><b>$0</b></div><p class="per">free forever, no card needed</p></div>
         <a class="btn btn-grey" href="#join">join the waitlist</a></div>
-      <ul><li class="inc">includes</li><li>1 repo, 2 collaborators</li><li>canvas + code editor, side by side</li><li>live cursors and edits</li><li>save to a working branch</li><li>works with your own claude</li></ul>
+      <ul><li class="inc">includes</li><li>1 repo, 2 collaborators</li><li>canvas + code editor, side by side</li><li>live cursors and edits</li><li>save to a working branch</li><li>works with your own ai agents</li></ul>
     </div>
     <div class="plan-wrap">
       <span class="badge">popular</span>
@@ -1064,9 +736,9 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
     <details open><summary>what is gitfri?</summary><p>a design canvas for your websites and apps that lives on your github repo. your real pages and app screens show up on it, and every change you make edits the code, live, with your whole team. gitfri keeps your work safe as you go and saves it to its own branch when you’re ready, the changes tab shows what’s asked, in progress, ready and live, and nothing goes live until you press go live.</p></details>
     <details><summary>do i need to know how to code?</summary><p>nope. you design with frames, text and auto layout like in any design tool, and gitfri writes the code for you: html, react, react native, swiftui or flutter. developers see every change as a normal commit and can jump to the exact line. everyone’s happy. mostly.</p></details>
     <details><summary>what can i build with it today?</summary><p>websites: any html + css site in a github repo, or one you design in gitfri, which becomes real pages. web apps: a next.js + react site, every page on the canvas, edits written into your .tsx files. phone apps: react native (expo), swiftui and flutter, every screen on the canvas, or drawn here and turned into code. new projects start with a small working app in your own repo. it’s early, so waitlisters help us pick what to polish first.</p></details>
-    <details><summary>can i use gitfri from claude?</summary><p>yes. add gitfri as a custom connector in claude (account menu → claude in gitfri walks you through it), sign in once, and claude.ai, the claude app, claude in chrome or claude code can open your projects, read designs and pages, and edit them live on the canvas. paste any gitfri link to point claude at a screen or an element. it works on drafts only, so nothing goes live without you.</p></details>
+    <details><summary>which ai agents work with gitfri?</summary><p>claude, codex and gemini, plus nano banana for pictures. add gitfri as a connector once, sign in, and they can open your projects, read designs and pages, and edit them live on the canvas, from their own apps, the web or the terminal. in the mac app they run right inside gitfri’s terminal. paste any gitfri link to point one at a screen or an element. they work on drafts only, so nothing goes live without you.</p></details>
     <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request, which you can review right inside gitfri. only people you invite get in.</p></details>
-    <details><summary>does gitfri have its own ai?</summary><p>no, on purpose. gitfri is where your team designs, talks and ships; claude does the ai part. select anything, press ⌘K, say what you want and paste the link into claude. it edits through the gitfri connector, live on your canvas, and every change is one undo away. you use the claude plan you already have, so there’s nothing extra to pay us for ai.</p></details>
+    <details><summary>does gitfri have its own ai?</summary><p>no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part. select anything or draw an area, say what you want, and claude, codex or gemini edits through the gitfri connector, live on your canvas. every change is one undo away. you use the plan you already have, so there’s nothing extra to pay us for ai.</p></details>
     <details><summary>is it free? and when can i use it?</summary><p>there will be a free plan, free forever: one repo, two collaborators, no card, no catch. pro and team will add unlimited repos and more people. we’re letting people in from the waitlist first, so hop on it.</p></details>
   </div>
 </section>
@@ -1282,317 +954,38 @@ $('[data-share]', dlg).addEventListener('click', async e => {
 }
 </script>
 <script>
-/* see it move: four little reenactments of gitfri, drawn in HTML and played by a tiny timeline */
+/* hero film + see it move: autoplay muted while on screen, pause button, tabs advance when a video ends */
 {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wire = (box, getVideo, onEnd) => {
+  const btn = box.querySelector('.vplay'); let user = reduce, seen = false;
+  const sync = () => { const v = getVideo(); const on = !v.paused; btn.setAttribute('aria-pressed', on); btn.textContent = on ? '❚❚ pause' : '▶ play'; };
+  const go = () => { const v = getVideo(); if (seen && !user) v.play().catch(() => {}); else v.pause(); sync(); };
+  btn.addEventListener('click', () => { const v = getVideo(); user = !v.paused; if (user) v.pause(); else v.play().catch(() => {}); sync(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { threshold: .3 }).observe(box);
+  return { go, sync };
+};
+const film = document.querySelector('.film');
+if (film) { const v = film.querySelector('video'); const w = wire(film, () => v); v.addEventListener('play', w.sync); v.addEventListener('pause', w.sync); }
 const sx = document.querySelector('[data-sx]');
 if (sx) {
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const stage = sx.querySelector('.sx-stage'), scaler = sx.querySelector('.sx-scale'), tabsEl = sx.querySelector('.sx-tabs'), cap = sx.querySelector('.sx-cap');
-const tabs = [...tabsEl.querySelectorAll('button')], scenes = [...sx.querySelectorAll('.sx-scene')];
-const tpl = scenes.map(s => s.innerHTML);
-let S = 1;
-const fit = () => { S = stage.clientWidth / 1120 || 1; scaler.style.setProperty('--s', S); };
-if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage); else addEventListener('resize', fit);
-fit();
-
-const STOP = Symbol('stop');
-const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
-let capT;
-const setCap = t => { clearTimeout(capT); cap.classList.add('out'); capT = setTimeout(() => { cap.textContent = t; cap.classList.remove('out'); }, 220); };
-
-/* the shader fill: gitfri-style moving waves, one small WebGL canvas reused */
-const shader = (() => {
-  const cv = document.createElement('canvas'); cv.width = 460; cv.height = 300;
-  let gl = null, loc = {}, raf = 0, t = 0, last = 0;
-  const api = { speed: .6, ok: false, cv };
-  try { gl = cv.getContext('webgl', { antialias: false, preserveDrawingBuffer: false }); } catch (e) {}
-  if (gl) {
-    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const p = gl.createProgram();
-    gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
-    gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `precision mediump float;uniform vec2 r;uniform float t;uniform vec3 c0,c1,c2,c3;
-      vec3 pal(float f){f=fract(f)*4.;if(f<1.)return mix(c0,c1,smoothstep(0.,1.,f));if(f<2.)return mix(c1,c2,smoothstep(0.,1.,f-1.));if(f<3.)return mix(c2,c3,smoothstep(0.,1.,f-2.));return mix(c3,c0,smoothstep(0.,1.,f-3.));}
-      void main(){vec2 p=gl_FragCoord.xy/r;p.x*=r.x/r.y;float w=sin(p.x*3.1+t*1.3)*.2+sin(p.x*5.3-t*.9+p.y*2.)*.07;gl_FragColor=vec4(pal(p.y*1.3+w+t*.1),1.);}`));
-    gl.linkProgram(p);
-    if (gl.getProgramParameter(p, gl.LINK_STATUS)) {
-      gl.useProgram(p);
-      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-      const a = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      ['r','t','c0','c1','c2','c3'].forEach(k => loc[k] = gl.getUniformLocation(p, k));
-      const hex = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16) / 255);
-      [['c0','#0f1b4d'],['c1','#3d5afe'],['c2','#ff6fb5'],['c3','#ffd27a']].forEach(([k,h]) => gl.uniform3fv(loc[k], hex(h)));
-      api.ok = true;
-    }
-  }
-  const draw = () => { gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(loc.r, cv.width, cv.height); gl.uniform1f(loc.t, t); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
-  const loop = now => { t += (last ? Math.min(.05, (now - last) / 1000) : 0) * api.speed * 1.6; last = now; draw(); raf = requestAnimationFrame(loop); };
-  api.attach = (host, still) => { if (!api.ok) return; host.append(cv); api.stop(); t = 1.3; if (still || reduce) draw(); else raf = requestAnimationFrame(loop); };
-  api.stop = () => { cancelAnimationFrame(raf); raf = 0; last = 0; };
-  return api;
-})();
-
-/* a run: one play-through of one scene. fast = jump straight to the end state (reduced motion) */
-function makeRun(root, fast) {
-  const c = { dead: false, fast, root };
-  c.check = () => { if (c.dead) throw STOP; };
-  c.sleep = ms => fast ? Promise.resolve().then(c.check) : new Promise((res, rej) => setTimeout(() => c.dead ? rej(STOP) : res(), ms));
-  c.tween = (ms, fn, e = ease) => {
-    if (fast) { fn(1); return Promise.resolve().then(c.check); }
-    return new Promise((res, rej) => { const t0 = performance.now();
-      const step = now => { if (c.dead) return rej(STOP); const p = Math.min(1, (now - t0) / ms); fn(e(p)); p < 1 ? requestAnimationFrame(step) : res(); };
-      requestAnimationFrame(step); });
+  const tabs = [...sx.querySelectorAll('[role=tab]')], vids = [...sx.querySelectorAll('.sx-stage video')], say = sx.querySelector('.sx-say');
+  let cur = 0;
+  const w = wire(sx.querySelector('.sx-stage'), () => vids[cur]);
+  const pick = (i, focus) => {
+    vids[cur].pause(); cur = i;
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; t.style.setProperty('--p', 0); });
+    vids.forEach((v, j) => v.classList.toggle('on', j === i));
+    say.textContent = tabs[i].dataset.say; vids[i].preload = 'auto'; vids[i].currentTime = 0;
+    if (focus) tabs[i].focus(); w.go();
   };
-  c.$ = q => root.querySelector(q); c.$$ = q => [...root.querySelectorAll(q)];
-  c.pos = (el, ax = .5, ay = .5) => { const r = el.getBoundingClientRect(), o = root.getBoundingClientRect();
-    return [(r.left - o.left + r.width*ax) / S, (r.top - o.top + r.height*ay) / S]; };
-  c.place = (cur, x, y) => { cur._x = x; cur._y = y; cur.style.transform = `translate3d(${x}px,${y}px,0)`; };
-  c.show = (cur, x, y) => { c.place(cur, x, y); if (!fast) cur.classList.add('on'); };
-  c.move = (cur, to, ms = 650) => { const x0 = cur._x || 0, y0 = cur._y || 0; const [x1, y1] = Array.isArray(to) ? to : c.pos(to);
-    return c.tween(ms, p => c.place(cur, x0 + (x1 - x0)*p, y0 + (y1 - y0)*p)); };
-  c.click = async (cur, el) => { if (fast) return; cur.classList.add('down'); el && el.classList.add('down');
-    const r = document.createElement('i'); r.className = 'sx-ring'; r.style.left = cur._x + 'px'; r.style.top = cur._y + 'px'; root.append(r); setTimeout(() => r.remove(), 600);
-    await c.sleep(130); cur.classList.remove('down'); el && el.classList.remove('down'); };
-  c.type = async (el, text, ms = 42) => { if (fast) { el.textContent = text; return; }
-    for (let i = 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await c.sleep(ms * (.5 + Math.random())); } };
-  c.cap = t => { if (!fast) setCap(t); };
-  c.key = async (k, label) => { if (fast) return; const el = c.$('.sx-key'); el.querySelector('kbd').textContent = k; el.querySelector('span').textContent = label;
-    el.classList.add('on'); await c.sleep(900); el.classList.remove('on'); };
-  c.toast = async (t, ms = 1400) => { if (fast) return; const el = c.$('.sx-toast'); el.textContent = t; el.classList.add('on'); await c.sleep(ms); el.classList.remove('on'); };
-  return c;
-}
-
-/* ---------- 1 · effects ---------- */
-async function effects(c) {
-  const you = c.$('.sx-cur.you'), card = c.$('.fx-card'), sel = c.$('.fx-card .sx-sel'), menu = c.$('.fx-menu'), add = c.$('.fx-add');
-  c.show(you, 700, 560);
-  c.cap('click any layer. a frame, a picture, even a single word.');
-  await c.sleep(500);
-  await c.move(you, [430, 250], 800); await c.click(you); sel.classList.add('on');
-  await c.sleep(500);
-  c.cap('open effects and pick a look. halftone, anyone?');
-  await c.move(you, add, 750); add.classList.add('hot'); await c.click(you); menu.classList.add('on');
-  await c.sleep(450);
-  const ht = c.$('[data-fx="halftone"]');
-  await c.move(you, ht, 600); ht.classList.add('hot'); await c.sleep(250); await c.click(you);
-  menu.classList.remove('on'); add.classList.remove('hot');
-  c.$('.fx-list').insertAdjacentHTML('beforeend', '<span class="sx-field">⠿ &nbsp;Halftone <i>◉ &nbsp;−</i></span>');
-  card.classList.add('ht'); c.$('.fx-dots').classList.add('on');
-  c.cap('halftone, noise, duotone, fluted glass, glow… stack as many as you like.');
-  await c.sleep(1700);
-  c.cap('or give it a shader fill that actually moves.');
-  const sh = c.$('[data-shader]');
-  await c.move(you, sh, 800); await c.click(you);
-  c.$$('.fx-seg b').forEach(b => b.classList.toggle('on', b === sh));
-  c.$('.fx-lin').classList.add('sx-hide'); c.$('.fx-shf').classList.remove('sx-hide');
-  shader.speed = .6; shader.attach(c.$('.fx-shade'), c.fast); c.$('.fx-shade').classList.add('on');
-  await c.sleep(1500);
-  c.cap('drag a slider and your whole team sees it move, live.');
-  const sp = c.$('[data-speed]'), em = sp.querySelector('em'), knob = em.querySelector('s'), out = sp.querySelector('u');
-  await c.move(you, knob, 650); await c.click(you);
-  const [kx, ky] = c.pos(em, .3, .5), [ex] = c.pos(em, .85, .5);
-  await c.tween(1100, p => { const v = 30 + 55*p; em.style.setProperty('--v', v + '%'); out.textContent = Math.round(v); shader.speed = v / 50; c.place(you, kx + (ex - kx)*p, ky); });
-  await c.sleep(1800);
-  if (c.fast) setCap('effects on any layer: halftone, noise, duotone, fluted glass, glow and shader fills that move.');
-}
-
-/* ---------- 2 · terminal + claude ---------- */
-async function terminal(c) {
-  const term = c.$('.tm-term'), body = c.$('.tm-body'), cc = c.$('.sx-cur.cc'), page = c.$('.tm-page');
-  const caret = document.createElement('i'); caret.className = 'tm-caret';
-  const line = (html = '', cls = '') => { const d = document.createElement('div'); d.className = 'ln ' + cls; d.innerHTML = html; body.append(d); d.append(caret); return d; };
-  const input = d => { const s = document.createElement('span'); d.insertBefore(s, caret); return s; };
-  c.cap('the mac app has a real terminal, floating right over your canvas.');
-  await c.sleep(300); term.classList.add('on'); await c.sleep(700);
-  let d = line('<span class="pr">you@mac</span> <span class="mut">moonbake %</span> ');
-  await c.sleep(500); await c.type(input(d), 'claude', 90); await c.sleep(400);
-  caret.remove();
-  body.insertAdjacentHTML('beforeend', '<div class="tm-wel"><b>✻ Welcome to Claude Code</b>\n<span class="mut">gitfri connected · moonbake</span></div>');
-  await c.sleep(500);
-  line('<span class="mut">◆ selected on the canvas: home › hero › h1</span>');
-  c.cap('type claude and just say it. it knows what you’ve got selected.');
-  await c.sleep(400);
-  d = line('<span class="cl">›</span> ', 'tm-box');
-  await c.type(input(d), 'make this warmer and add a “fresh today” badge', 38);
-  await c.sleep(450); caret.remove();
-  line('<span class="cl">⏺</span> gitfri · open_link <span class="mut">(home › hero › h1)</span>');
-  line('<span class="dim">⎿ read the hero and its code</span>');
-  const spin = line('', 'cl'); caret.remove();
-  const frames = '✻✶✳✢·✢✳✶', words = ['Proofing', 'Kneading', 'Baking'];
-  let k = 0; const tick = setInterval(() => { spin.textContent = frames[k % frames.length] + ' ' + words[Math.floor(k / 9) % 3] + '…  (esc to interrupt)'; k++; }, 110);
-  if (c.fast) clearInterval(tick);
-  try {
-    await c.sleep(900);
-    c.cap('your claude edits the real page, live on the canvas, while everyone watches.');
-    c.$('.tm-banner').classList.add('on'); c.$('.sx-saving').classList.add('on');
-    c.show(cc, 1120, 300);
-    await c.move(cc, c.pos(c.$('.tm-h1'), .9, .7), 900);
-    page.classList.add('warm'); await c.sleep(900);
-    await c.move(cc, c.pos(c.$('.tm-badge'), .9, .6), 600);
-    c.$('.tm-badge').classList.add('on'); await c.sleep(700);
-  } finally { clearInterval(tick); }
-  spin.remove();
-  line('<span class="cl">⏺</span> gitfri · edit_page <span class="mut">(home)</span>');
-  line('<span class="dim">⎿ h1 colour #8a3b12, added a badge above it</span>');
-  await c.sleep(400);
-  line('<span class="cl">⏺</span> Done. The headline is a warm brown now, with a “fresh today” badge on top. It’s a draft, so nothing is live yet.');
-  c.$('.tm-banner').classList.remove('on'); c.$('.sx-saving').classList.remove('on');
-  await c.move(cc, [880, 120], 700); cc.classList.remove('on');
-  line('<span class="cl">›</span> ', 'tm-box');
-  c.cap('it all lands as a draft. nothing goes live until someone presses go live.');
-  await c.sleep(2600);
-  if (c.fast) setCap('type claude in the mac app’s terminal, say what you want, and watch it change the real page on the canvas.');
-}
-
-/* ---------- 3 · agents at work ---------- */
-async function agents(c) {
-  const you = c.$('.sx-cur.you'), cc = c.$('.sx-cur.cc'), area = c.$('.ag-area'), ask = c.$('.ag-ask'), log = c.$('.ag-log'), list = c.$('.ag-list');
-  const cards = c.$$('.ag-c'), robot = c.$('.ag-robot .pdot'), state = c.$('.ag-log header em');
-  const [fx, fy] = c.pos(c.$('.ag-cards'), 0, 0);
-  c.show(you, 900, 560);
-  c.cap('press m and drag over the bit that should change.');
-  await c.sleep(400);
-  c.$('.ag-tool').classList.add('on'); await c.key('M', 'Area tool');
-  const x0 = fx - 14, y0 = fy - 14, w = 600, h = 310;
-  await c.move(you, [x0, y0], 700); await c.click(you);
-  area.style.left = x0 + 'px'; area.style.top = (y0 - 46) + 'px'; area.classList.add('on');
-  await c.tween(900, p => { area.style.width = w*p + 'px'; area.style.height = h*p + 'px'; c.place(you, x0 + w*p, y0 + h*p); });
-  c.$('.ag-tool').classList.remove('on');
-  await c.sleep(250); ask.classList.add('on');
-  c.cap('pick claude, codex or nano banana, and say what should go there.');
-  await c.move(you, c.$('.ag-in'), 500);
-  await c.type(c.$('.ag-in'), 'three plan cards: loaf, baguette, croissant. make the middle one pop', 34);
-  const run = c.$('.ag-run');
-  await c.move(you, run, 500); await c.click(you, run);
-  ask.classList.remove('on'); area.classList.add('work'); area.querySelector('.sx-tag').textContent = 'Claude Code is working';
-  log.classList.add('on'); robot.classList.add('on'); c.$('.ag-cc').style.opacity = 1;
-  await c.move(you, [760, 600], 600);
-  const ent = (txt, ico = '✳', undo) => { list.insertAdjacentHTML('afterbegin', `<div class="ag-ent"><i>${ico}</i><div><b>Claude Code <small>for @you</small></b><p>${txt}</p>${undo ? '<span class="un">Undo</span>' : ''}</div><time>just now</time></div>`); return list.firstElementChild; };
-  ent('👁 Reading the Bread club frame');
-  c.cap('your agent builds it layer by layer, and every step lands in the agent log.');
-  c.show(cc, 1120, 200);
-  await c.sleep(500);
-  for (let i = 0; i < 3; i++) {
-    await c.move(cc, c.pos(cards[i], .7, .55), 600);
-    cards[i].classList.add('on'); await c.sleep(450);
-  }
-  list.firstElementChild.remove();
-  const done = ent('✎ Added 3 plan cards', '✳', true);
-  state.textContent = 'Done'; state.classList.add('done'); robot.classList.remove('on');
-  area.classList.remove('on', 'work');
-  await c.move(cc, [1000, 100], 600); cc.classList.remove('on');
-  await c.sleep(900);
-  c.cap('not feeling it? undo an agent’s change like your own. ⌘z works too.');
-  const un = done.querySelector('.un');
-  await c.move(you, un, 800); un.classList.add('hot'); await c.click(you);
-  cards.forEach(x => x.classList.remove('on')); done.classList.add('undone'); un.textContent = 'Redo';
-  await c.toast('Undid Claude Code’s change');
-  await c.sleep(300);
-  await c.key('⇧⌘Z', 'Redo');
-  cards.forEach(x => x.classList.add('on')); done.classList.remove('undone'); un.textContent = 'Undo'; un.classList.remove('hot');
-  c.cap('changed your mind again? redo. it’s polite like that.');
-  await c.sleep(2400);
-  if (c.fast) setCap('draw an area, pick claude, codex or nano banana, and watch it build. every change is in the agent log, one undo away.');
-}
-
-/* ---------- 4 · design ---------- */
-async function design(c) {
-  const you = c.$('.sx-cur.you'), frame = c.$('.ds-frame'), sel = frame.querySelector('.sx-sel'), size = sel.querySelector('.sx-size');
-  const h = c.$('.ds-h'), p = c.$('.ds-p'), btn = c.$('.ds-btn'), layers = c.$('.ds-layers'), name = c.$('.ds-name'), kind = c.$('.ds-kind');
-  const tool = q => c.$$('.sx-dock i').forEach(i => i.classList.toggle('on', i.matches(q)));
-  const layer = (txt, ico, sub = true) => { c.$$('.ds-layers div').forEach(d => d.classList.remove('on')); layers.insertAdjacentHTML('beforeend', `<div class="${sub ? 'sub ' : ''}on"><i>${ico}</i>${txt}</div>`); };
-  const pick = (n, k) => { name.textContent = n; kind.textContent = k; };
-  c.show(you, 640, 560);
-  c.cap('a real design tool. press f and draw a frame.');
-  await c.sleep(300);
-  tool('.d-f'); await c.key('F', 'Frame');
-  const [ox, oy] = c.pos(c.$('.sx-canvas'), 0, 0), X = ox + 60, Y = oy + 40, W = 320, H = 440;
-  await c.move(you, [X, Y], 700); await c.click(you); sel.classList.add('on');
-  await c.tween(900, q => { frame.style.width = W*q + 'px'; frame.style.height = H*q + 'px'; size.textContent = `${Math.round(W*q)} × ${Math.round(H*q)}`; c.place(you, X + W*q, Y + H*q); });
-  layer('Phone', '#', false); pick('Phone', 'frame'); tool('.d-move');
-  await c.sleep(300);
-  c.cap('t for text. fonts, sizes and styles, down to a single word.');
-  tool('.d-t'); await c.key('T', 'Text');
-  await c.move(you, c.pos(h, 0, 0).map((v, i) => v + (i ? 20 : 4)), 600); await c.click(you); sel.classList.remove('on');
-  h.classList.add('typing'); await c.type(h, 'good\nmorning', 95); h.classList.remove('typing');
-  layer('good morning', 'T'); pick('good morning', 'text'); tool('.d-move');
-  await c.sleep(200); await c.key('⌘V', 'Paste'); p.classList.add('on'); layer('warm bread, delivered…', 'T');
-  c.cap('r for a rectangle, then pick a colour from your styles.');
-  tool('.d-r'); await c.key('R', 'Rectangle');
-  const [bx, by] = c.pos(frame, 0, 0), BX = bx + 28, BY = by + 320;
-  await c.move(you, [BX, BY], 600); await c.click(you);
-  await c.tween(700, q => { btn.style.width = 264*q + 'px'; btn.style.height = 46*q + 'px'; c.place(you, BX + 264*q, BY + 46*q); });
-  layer('Button', '▢'); pick('Button', 'rectangle'); tool('.d-move');
-  const blue = c.$('.ds-blue');
-  await c.move(you, blue, 700); blue.classList.add('hot'); await c.click(you); btn.classList.add('blue');
-  await c.sleep(200); btn.textContent = 'order a loaf';
-  await c.sleep(500); blue.classList.remove('hot');
-  c.cap('shift + a reads it as auto layout. gap, padding, the works.');
-  await c.key('⇧A', 'Auto layout');
-  pick('Phone', 'frame · auto layout'); c.$('.ds-alp').textContent = '−';
-  const ph = p.offsetHeight, hh = h.offsetHeight;
-  h.style.top = '32px'; p.style.top = (32 + hh + 24) + 'px'; btn.style.top = (32 + hh + 24 + ph + 24) + 'px';
-  frame.style.height = (32 + hh + 24 + ph + 24 + 46 + 32) + 'px';
-  const g1 = c.$('.g1'), g2 = c.$('.g2'); g1.style.top = (32 + hh) + 'px'; g2.style.top = (32 + hh + 24 + ph) + 'px';
-  c.$('.ds-a1').classList.add('on'); c.$('.ds-a2').classList.add('on'); c.$('.ds-a3').classList.add('on');
-  c.$('.ds-a2').textContent = 'Gap 24'; c.$('.ds-a3').textContent = 'Pad 32';
-  await c.sleep(650); g1.classList.add('on'); g2.classList.add('on');
-  await c.sleep(1300); g1.classList.remove('on'); g2.classList.remove('on');
-  c.cap('then turn it into real code: next.js, expo, swiftui or flutter.');
-  const turn = c.$('.ds-turn');
-  await c.move(you, turn, 800); await c.click(you, turn);
-  const code = c.$('.ds-code'), pre = code.querySelector('pre'); code.classList.add('on');
-  const src = [
-    ['<span class="k">export default function</span> <span class="a">Home</span>() {', ''],
-    ['  <span class="k">return</span> (', ''],
-    ['    &lt;<span class="t">main</span> <span class="a">className</span>=<span class="s">"flex flex-col gap-6 p-8"</span>&gt;', ''],
-    ['      &lt;<span class="t">h1</span> <span class="a">className</span>=<span class="s">"text-4xl font-bold"</span>&gt;good morning&lt;/<span class="t">h1</span>&gt;', ''],
-    ['      &lt;<span class="t">p</span> <span class="a">className</span>=<span class="s">"text-muted"</span>&gt;warm bread, delivered…&lt;/<span class="t">p</span>&gt;', ''],
-    ['      &lt;<span class="t">button</span> <span class="a">className</span>=<span class="s">"rounded-full bg-primary"</span>&gt;order a loaf&lt;/<span class="t">button</span>&gt;', ''],
-    ['    &lt;/<span class="t">main</span>&gt;', ''],
-    ['  )', ''], ['}', '']];
-  await c.move(you, [470, 560], 500);
-  for (const [l] of src) { pre.insertAdjacentHTML('beforeend', l + '\n'); await c.sleep(170); }
-  await c.sleep(2400);
-  if (c.fast) setCap('frames, text, auto layout and styles, like any design tool. then turn the screen into real next.js, expo, swiftui or flutter code.');
-}
-
-const SC = [
-  { run: effects, dur: 13000, label: 'demo: adding a halftone effect and a moving shader fill to a card in gitfri' },
-  { run: terminal, dur: 14000, label: 'demo: typing claude in the gitfri mac app terminal, and claude code warming up the selected headline live on the canvas' },
-  { run: agents, dur: 19200, label: 'demo: drawing an area, asking claude code for three plan cards, watching it build them, then undoing and redoing its change from the agent log' },
-  { run: design, dur: 20200, label: 'demo: drawing a frame, typing a heading, adding a button, turning on auto layout and turning the screen into next.js code' },
-];
-
-let cur = 0, run = null, timer = 0, visible = false;
-function stop() { if (run) run.dead = true; clearTimeout(timer); shader.stop(); tabsEl.classList.remove('playing'); }
-async function play(i) {
-  stop();
-  cur = i;
-  tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
-  scenes.forEach((s, j) => s.classList.toggle('on', j === i));
-  const root = scenes[i]; root.innerHTML = tpl[i];
-  stage.setAttribute('aria-label', SC[i].label);
-  const fast = reduce;
-  const r = run = makeRun(root, fast);
-  if (!fast) { tabsEl.style.setProperty('--dur', SC[i].dur + 'ms'); void tabsEl.offsetWidth; tabsEl.classList.add('playing'); }
-  const t0 = performance.now();
-  try { await SC[i].run(r); } catch (e) { if (e !== STOP) console.error(e); return; }
-  if (r.dead || fast) return;
-  timer = setTimeout(() => { if (!r.dead && visible) play((i + 1) % SC.length); }, Math.max(600, SC[i].dur - (performance.now() - t0)));
-}
-tabs.forEach((t, j) => {
-  t.addEventListener('click', () => play(j));
-  t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-    e.preventDefault(); const n = (j + d + tabs.length) % tabs.length; tabs[n].focus(); play(n); });
-});
-/* play only while the stage is on screen; start the current demo over when it comes back */
-new IntersectionObserver(([e]) => {
-  if (e.isIntersecting && !visible) { visible = true; play(cur); }
-  else if (!e.isIntersecting && visible) { visible = false; stop(); }
-}, { threshold: .35 }).observe(stage);
-document.addEventListener('visibilitychange', () => { if (document.hidden) { if (visible) stop(); } else if (visible) play(cur); });
-scenes[0].classList.add('on'); stage.setAttribute('aria-label', SC[0].label);
+  vids.forEach((v, j) => {
+    v.addEventListener('timeupdate', () => { if (j === cur && v.duration) tabs[j].style.setProperty('--p', (v.currentTime / v.duration).toFixed(3)); });
+    v.addEventListener('ended', () => { if (j === cur) pick((cur + 1) % vids.length); });
+    v.addEventListener('play', w.sync); v.addEventListener('pause', w.sync);
+  });
+  tabs.forEach((t, j) => { t.addEventListener('click', () => pick(j));
+    t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick((j + d + tabs.length) % tabs.length, true); } }); });
 }
 }
 </script>
