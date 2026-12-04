@@ -26,7 +26,7 @@ const ESC = '\x1b[', dim = s => `${ESC}2m${s}${ESC}0m`, bold = s => `${ESC}1m${s
   if (!await pg.locator('#__term').count()) await pg.evaluate(() => window.__termOpen({}));
   await pg.waitForTimeout(1200);
   const tf = pg.frames().find(f => f.url().startsWith('http://term.local'));
-  await tf.evaluate(() => window.__termState({ folder: '~/gitfri/moonbake', running: true, docked: false, name: 'moonbake', about: 'An area on Ideas', theme: 'system', dark: false }));
+  await tf.evaluate(dark => window.__termState({ folder: '~/gitfri/moonbake', running: true, docked: false, name: 'moonbake', about: 'An area on Ideas', theme: 'system', dark }), process.env.THEME === 'dark');
   await pg.waitForTimeout(400);
   const w = s => tf.evaluate(s => window.__termWrite(s), s);
   const typeT = async (s, d = 30) => { for (const ch of s) { await w(ch); await pg.waitForTimeout(d); } };
