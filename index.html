@@ -6,7 +6,7 @@
 <title>gitfri: design websites and apps in their real code</title>
 <meta name="description" content="gitfri puts designers, developers and fri on one canvas, right on your github repo. design websites, web apps and iphone and android apps in their real code, see every change from asked to live, and go live in one click. join the waitlist.">
 <meta property="og:title" content="gitfri: design websites and apps in their real code">
-<meta property="og:description" content="websites, web apps and phone apps, designed in their real code by your whole team, with your own claude doing the heavy lifting. see what got designed, built and went live, all in one place.">
+<meta property="og:description" content="websites, web apps and phone apps, designed in their real code by your whole team, with your own claude, codex or gemini doing the heavy lifting. see what got designed, built and went live, all in one place.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gitfri">
 <meta property="og:url" content="https://www.gitfri.com">
@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="gitfri: your whole team on one canvas. A website on a shared canvas with a designer, a developer and fri working on it, and a list of changes from asked to live.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="gitfri: design websites and apps in their real code">
-<meta name="twitter:description" content="websites, web apps and phone apps, designed in their real code by your whole team, with your own claude doing the heavy lifting. see what got designed, built and went live, all in one place.">
+<meta name="twitter:description" content="websites, web apps and phone apps, designed in their real code by your whole team, with your own claude, codex or gemini doing the heavy lifting. see what got designed, built and went live, all in one place.">
 <meta name="twitter:image" content="https://www.gitfri.com/brand/og-canvas.png">
 <meta name="theme-color" content="#f3f3f5">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -138,6 +138,7 @@ a{color:inherit;text-decoration:none}
 .card h4,.cap h4{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
 .card p,.cap p{font-size:14px;color:#55555a;line-height:1.5}
 .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;width:100%;max-width:1200px}
+.caps4{grid-template-columns:repeat(4,1fr);gap:32px}
 
 /* ---------- why ---------- */
 .why{position:relative;max-width:1440px;margin:0 auto;padding:60px 20px 100px;display:flex;flex-direction:column;align-items:center;gap:24px}
@@ -434,6 +435,34 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   .rv,.rv.shot{opacity:1;transform:none}
   .c-maya.roam,.you{display:none}
 }
+
+/* ---------- hero film + see it move (videos made from tools/films) ---------- */
+.film{position:relative;width:min(1180px,100%);margin:56px auto 0;z-index:2}
+.film video,.sx-stage video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--bg)}
+.vplay{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.9);backdrop-filter:blur(8px);font:600 12px/1 Inter,sans-serif;color:var(--ink);cursor:pointer;box-shadow:var(--shadow-sm);opacity:.0;transition:opacity .25s}
+.film:hover .vplay,.sx-stage:hover .vplay,.vplay:focus-visible,.vplay[aria-pressed=false]{opacity:1}
+@media (hover:none){.vplay{opacity:1}}
+.show{padding:100px 0 40px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.sx-tabs{display:flex;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm);max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none}
+.sx-tabs::-webkit-scrollbar{display:none}
+.sx-tabs button{position:relative;overflow:hidden;border:0;background:transparent;font:600 14px/1 Inter,sans-serif;color:var(--muted);padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
+.sx-tabs button span{position:relative}
+.sx-tabs button::before{content:"";position:absolute;inset:0;background:#eaf2ff;border-radius:inherit;transform:scaleX(var(--p,0));transform-origin:left}
+.sx-tabs button:hover{color:var(--ink)}
+.sx-tabs button[aria-selected=true]{color:var(--blue)}
+.sx-stage{position:relative;width:min(1180px,100%)}
+.sx-stage video{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.sx-stage video.on{position:relative;opacity:1}
+.sx-say{max-width:720px;padding:0 20px;font-size:clamp(15px,1.5vw,17px);line-height:1.45;color:var(--ink-2);text-align:center}
+.film{margin-top:96px}
+@media (min-width:641px){.sx-say{display:none}}
+@media (max-width:1180px){.hero .panels{display:none}.film{margin-top:48px}}
+@media (max-width:640px){
+  .film,.sx-stage{width:calc(100% + 32px);margin-left:-16px;margin-right:-16px}
+  .sx-stage{width:100%;margin:0}
+  .film video,.sx-stage video{aspect-ratio:1110/720;object-fit:cover}
+  .film{margin-top:36px}
+}
 </style>
 <!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -447,8 +476,9 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
     <nav class="nav-left">
       <a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-dark.svg" alt="gitfri" width="85" height="26"></a>
       <a href="#features">features</a>
+      <a href="#demos">demos</a>
       <a href="#pricing">pricing</a>
-      <a href="#claude">with claude</a>
+      <a href="#claude">ai agents</a>
       <a href="#faq">docs</a>
     </nav>
         <div class="nav-right">
@@ -470,7 +500,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <i></i><i></i><i></i><i></i>
       <div class="cursor cursor-fri" aria-hidden="true"><b>➤</b><span>claude</span></div>
     </div>
-    <p class="tagline">design websites and apps in their real code.<br class="br-wide"> your whole team on one canvas, and your claude on call.</p>
+    <p class="tagline">design websites and apps in their real code.<br class="br-wide"> your whole team on one canvas, and your own ai agents on call.</p>
     <div class="waitlist">
       <form class="wl-form" data-waitlist action="#" method="post" novalidate>
         <label for="email" class="sr" hidden>email</label>
@@ -481,6 +511,12 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <p class="wl-note" aria-live="polite">be first in line. one email when it’s ready. zero spam, pinky promise.</p>
       <p class="wl-legal">we only use your email for the waitlist. <a href="/privacy">privacy</a></p>
     </div>
+  </div>
+  <div class="film">
+    <video muted loop playsinline preload="auto" poster="/video/hero.jpg" aria-label="video: a team connects its github repo, edits the real page and its code on the gitfri canvas, asks claude code for a change, and presses go live">
+      <source src="/video/hero.mp4" type="video/mp4">
+    </video>
+    <button class="vplay" type="button" aria-pressed="true">❚❚ pause</button>
   </div>
   <div class="prompt" aria-hidden="true" style="display: none !important">
     <span class="spark">✦</span><span class="ph">ask claude for anything. it won’t judge…</span><span class="tag">@hero</span><span class="go">↵</span>
@@ -518,10 +554,10 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
 
   <div class="feat">
     <div class="feat-copy">
-      <div class="cue"><span class="crumb">claude.ai <span>·</span> chrome <span>·</span> code</span><span class="frip" style="background:#d97757">claude</span></div>
+      <div class="cue"><span class="crumb">claude <span>·</span> codex <span>·</span> gemini</span><span class="frip" style="background:#d97757">claude code</span></div>
       <span class="bubble">✳ lay out the bread club plans</span>
-      <div><h3>watch claude work, right where your team is.</h3>
-      <p>ask claude from wherever you already work: claude.ai, the claude app, claude in chrome or claude code. it reads your designs, pages and screens through the gitfri connector and edits them live, while your team watches its orange cursor build things in. everything lands as a draft, nothing goes live until someone presses go live, and there’s no extra api key or bill. it’s just your claude.</p></div>
+      <div><h3>watch your agent work, right where your team is.</h3>
+      <p>bring the ai you already pay for: claude, codex or gemini, from their apps, the web or the terminal. press m, draw around the bit that should change, and pick who does it (nano banana handles pictures). it reads your designs, pages and screens through the gitfri connector and edits them live while your team watches its cursor build things in. every step lands in the agent log, one ⌘z away, and nothing goes live until someone presses go live. no extra api key, no extra bill.</p></div>
     </div>
     <img class="feat-shot" src="img/win-claude.webp" alt="claude laying out the bread club plans through the gitfri connector, its orange cursor building the cards live on the canvas" width="712" height="496" loading="lazy">
   </div>
@@ -536,24 +572,48 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   </div>
 </section>
 
+<!-- ================= SEE IT MOVE ================= -->
+<!-- videos are recorded from tools/films/film.html (node tools/films/record.js). -->
+<section class="show" id="demos" data-sx>
+  <div class="sec-title">
+    <span class="chip">see it move</span>
+    <h2>don’t take our word for it. watch it.</h2>
+    <p>the bits people ask about most, played out start to finish. no voiceover, no stock music, no hand model.</p>
+  </div>
+  <div class="sx-tabs" role="tablist" aria-label="gitfri demos">
+    <button type="button" role="tab" aria-selected="true" data-say="draw an area, pick claude, codex or nano banana and watch it build. every change lands in the agent log, one ⌘z away."><span>agents at work</span></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-say="in the mac app, type claude in the terminal and say what you want. it already knows what you’ve selected, and the page changes live."><span>terminal + claude</span></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-say="halftone, noise, duotone, fluted glass, glow, and shader fills that actually move. on any layer, stacked however you like."><span>effects</span></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-say="frames, text, auto layout and styles, like the design tool you know. then one button writes the screen as real next.js, expo, swiftui or flutter code."><span>design to code</span></button>
+  </div>
+  <div class="sx-stage">
+    <video class="on" muted playsinline preload="metadata" poster="/video/agents.jpg" src="/video/agents.mp4" aria-label="video: drawing an area on the canvas, asking claude code for three plan cards, watching it build them live, then undoing and redoing its change from the agent log"></video>
+    <video muted playsinline preload="none" poster="/video/terminal.jpg" src="/video/terminal.mp4" aria-label="video: typing claude in the gitfri mac app’s terminal, and claude code making the selected headline warmer, live on the canvas"></video>
+    <video muted playsinline preload="none" poster="/video/effects.jpg" src="/video/effects.mp4" aria-label="video: adding a halftone effect to a card, switching its fill to a moving shader and speeding it up"></video>
+    <video muted playsinline preload="none" poster="/video/design.jpg" src="/video/design.mp4" aria-label="video: drawing a frame, typing a heading, adding a button, turning on auto layout and turning the screen into next.js code"></video>
+    <button class="vplay" type="button" aria-pressed="true">❚❚ pause</button>
+  </div>
+  <p class="sx-say">draw an area, pick claude, codex or nano banana and watch it build. every change lands in the agent log, one ⌘z away.</p>
+</section>
+
 <!-- ================= WITH CLAUDE ================= -->
 <section class="big" id="claude">
   <div class="sec-title">
-    <span class="chip">works with claude</span>
-    <h2>gitfri is the canvas. your claude does the heavy lifting.</h2>
-    <p>gitfri doesn’t ship its own ai. you bring the claude you already pay for, and it works on your real designs and code while your team watches. here’s the whole dance.</p>
+    <span class="chip">works with your agents</span>
+    <h2>gitfri is the canvas. your agents do the heavy lifting.</h2>
+    <p>gitfri doesn’t ship its own ai, on purpose. bring the claude, codex or gemini you already pay for (and nano banana for pictures), and it works on your real designs and code while your team watches. here’s the whole dance.</p>
   </div>
   <div class="big-shot"><img src="img/win-ask-claude.webp" alt="ask claude in gitfri: the bread club plans selected, one box with the request typed in, and a copy link button" width="1272" height="725" loading="lazy"></div>
   <div class="cards3 cards4">
-    <div class="card"><span class="when">step 1</span><h4>connect it once</h4><p>add gitfri as a connector and sign in. about a minute, and gitfri ticks it off when it works.</p></div>
-    <div class="card"><span class="when">step 2</span><h4>select it, ask for it</h4><p>pick a layer, a screen or a page and press ⌘K. type what you want and hit copy link. the link points at that exact spot.</p></div>
-    <div class="card"><span class="when">step 3</span><h4>paste it</h4><p>the button opens claude for you. paste, and it reads the design and the code and makes the change, live on your canvas.</p></div>
-    <div class="card now"><span class="when">step 4</span><h4>review, then go live</h4><p>everything lands as a draft. undo what you don’t love, press go live when the team is happy.</p></div>
+    <div class="card"><span class="when">step 1</span><h4>connect it once</h4><p>add gitfri as a connector to claude, codex or gemini and sign in. about a minute, and gitfri ticks it off when it works.</p></div>
+    <div class="card"><span class="when">step 2</span><h4>point at it</h4><p>select a layer, a screen or a page, or press m and draw around just the bit you mean. say what should change.</p></div>
+    <div class="card"><span class="when">step 3</span><h4>watch it work</h4><p>in the mac app your agent starts right in gitfri’s terminal. in the browser, paste the link into claude. either way, it builds live on your canvas.</p></div>
+    <div class="card now"><span class="when">step 4</span><h4>review, then go live</h4><p>everything lands as a draft. undo any agent’s change with ⌘z or from the agent log, and press go live when the team is happy.</p></div>
   </div>
   <div class="cards3">
     <div class="card"><h4>from design to code</h4><p>designed a screen? one button hands it over with the right file, your styles and your other screens. out comes real next.js, expo, swiftui or flutter code.</p></div>
-    <div class="card"><h4>terminal people welcome</h4><p>copy the request for claude code instead. its pull request finds its way back to the card on the changes tab.</p></div>
-    <div class="card"><h4>your ai, your rules</h4><p>no extra api key, no extra bill. it only sees the projects you share, and nothing goes live without a human pressing go live.</p></div>
+    <div class="card"><h4>a terminal, built in</h4><p>the mac app has a real terminal floating over your canvas. type claude, codex or gemini and it already knows what you’ve selected. paste screenshots, drop in files.</p></div>
+    <div class="card"><h4>your ai, your rules</h4><p>pick your main agent from the ask button. no extra api key, no extra bill. agents only see the projects you share, and nothing goes live without a human pressing go live.</p></div>
   </div>
 </section>
 
@@ -562,10 +622,11 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   <div class="sec-title">
     <span class="chip">design</span>
     <h2>a real design tool, not a jpeg</h2>
-    <p>frames, auto layout, grids, components, blurs, prototypes and comments. all the usual suspects, plus a few party tricks: style single words inside a text, scale a whole frame with k, drag a corner to skew a shape. and here every screen turns into real code: a page of your site or a screen of your app.</p>
+    <p>frames, auto layout, grids, components, masks, prototypes and comments. all the usual suspects, plus a few party tricks: effects and shader fills that actually move, picture tools that never touch the original, outline any text into shapes, scale a whole frame with k. and here every screen turns into real code: a page of your site or a screen of your app.</p>
   </div>
   <div class="big-shot"><img src="img/win-devices.webp" alt="the gitfri editor: the bread club page next to its phone version, shown inside an iphone 16 pro in desert, with the device picker in the design panel" width="1272" height="819" loading="lazy"></div>
-  <div class="caps">
+  <div class="caps caps4">
+    <div class="cap"><h4>effects that move</h4><p>halftone, grain, duotone, fluted glass, glow and ten moving shader fills, on any layer. pictures get exposure, warmth and friends, and the original stays safe.</p></div>
     <div class="cap"><h4>auto layout and grids</h4><p>rows, columns or a real grid, plus layout guides to snap to. frames resize like flexbox and css grid, because that’s secretly what they are.</p></div>
     <div class="cap"><h4>components, variants and styles</h4><p>build a component once, give it variants, reuse it everywhere. colours get light and dark values in one variables table, so nobody invents a 47th shade of blue.</p></div>
     <div class="cap"><h4>show it on a real device</h4><p>pop any frame into an iphone, pixel, galaxy, ipad, macbook or imac, in the colour you like. it comes along in your exports, so the pitch deck finally looks expensive.</p></div>
@@ -601,14 +662,14 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
   <button class="merged" type="button" data-confetti>⑂ merged</button>
   <div class="posts">
     <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
-      <div class="body"><div class="head"><span>gitfri<small>all in on claude</small></span></div>
-      <p>⌘K now asks your own claude, anywhere on the canvas. build it with claude turns a designed screen into real code in your repo. no keys, no extra bills.</p><time>dec 3</time></div></article>
+      <div class="body"><div class="head"><span>gitfri<small>agents in the terminal</small></span></div>
+      <p>the mac app got a real terminal, floating over your canvas. type claude, codex or gemini and it works on whatever you’ve selected, live. ask claude opens it for you.</p><time>dec 4</time></div></article>
     <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
-      <div class="body"><div class="head"><span>gitfri<small>device mockups</small></span></div>
-      <p>17 devices, from iphone 16 pro to imac, drawn by gitfri itself. find them in the frame menu (f) or the device section, pick a finish, export with the device on.</p><time>dec 3</time></div></article>
+      <div class="body"><div class="head"><span>gitfri<small>any agent, one area</small></span></div>
+      <p>press m, draw around what should change and pick claude, codex or nano banana. the agent log shows who did what, and ⌘z undoes an agent’s change like your own.</p><time>dec 4</time></div></article>
     <article class="win post"><div class="titlebar"><span class="dots"><i></i><i></i><i></i></span>changelog</div>
-      <div class="body"><div class="head"><span>gitfri<small>team chat</small></span></div>
-      <p>a chat for every project, in a floating glass panel. six themes, pictures, files, emojis 🎉, @mentions, and a little swoosh when you hit send. sticky notes joined the party too.</p><time>dec 3</time></div></article>
+      <div class="body"><div class="head"><span>gitfri<small>effects that move</small></span></div>
+      <p>halftone, duotone, fluted glass, glow and ten moving shader fills on any layer. plus masks, outline text, picture tools and scaling lots of layers at once.</p><time>dec 4</time></div></article>
   </div>
   <p class="statbar">be one of the first. bragging rights included. <a href="#join">join the waitlist →</a></p>
 </section>
@@ -642,7 +703,7 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
       <div class="plan-head"><h3>free</h3><div><p class="tl">date one repo before you commit.</p><p class="best">best for the curious</p></div>
         <div><div class="price"><b>$0</b></div><p class="per">free forever, no card needed</p></div>
         <a class="btn btn-grey" href="#join">join the waitlist</a></div>
-      <ul><li class="inc">includes</li><li>1 repo, 2 collaborators</li><li>canvas + code editor, side by side</li><li>live cursors and edits</li><li>save to a working branch</li><li>works with your own claude</li></ul>
+      <ul><li class="inc">includes</li><li>1 repo, 2 collaborators</li><li>canvas + code editor, side by side</li><li>live cursors and edits</li><li>save to a working branch</li><li>works with your own ai agents</li></ul>
     </div>
     <div class="plan-wrap">
       <span class="badge">popular</span>
@@ -675,9 +736,9 @@ details[open] p{animation:open .45s cubic-bezier(.2,.8,.2,1)}
     <details open><summary>what is gitfri?</summary><p>a design canvas for your websites and apps that lives on your github repo. your real pages and app screens show up on it, and every change you make edits the code, live, with your whole team. gitfri keeps your work safe as you go and saves it to its own branch when you’re ready, the changes tab shows what’s asked, in progress, ready and live, and nothing goes live until you press go live.</p></details>
     <details><summary>do i need to know how to code?</summary><p>nope. you design with frames, text and auto layout like in any design tool, and gitfri writes the code for you: html, react, react native, swiftui or flutter. developers see every change as a normal commit and can jump to the exact line. everyone’s happy. mostly.</p></details>
     <details><summary>what can i build with it today?</summary><p>websites: any html + css site in a github repo, or one you design in gitfri, which becomes real pages. web apps: a next.js + react site, every page on the canvas, edits written into your .tsx files. phone apps: react native (expo), swiftui and flutter, every screen on the canvas, or drawn here and turned into code. new projects start with a small working app in your own repo. it’s early, so waitlisters help us pick what to polish first.</p></details>
-    <details><summary>can i use gitfri from claude?</summary><p>yes. add gitfri as a custom connector in claude (account menu → claude in gitfri walks you through it), sign in once, and claude.ai, the claude app, claude in chrome or claude code can open your projects, read designs and pages, and edit them live on the canvas. paste any gitfri link to point claude at a screen or an element. it works on drafts only, so nothing goes live without you.</p></details>
+    <details><summary>which ai agents work with gitfri?</summary><p>claude, codex and gemini, plus nano banana for pictures. add gitfri as a connector once, sign in, and they can open your projects, read designs and pages, and edit them live on the canvas, from their own apps, the web or the terminal. in the mac app they run right inside gitfri’s terminal. paste any gitfri link to point one at a screen or an element. they work on drafts only, so nothing goes live without you.</p></details>
     <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request, which you can review right inside gitfri. only people you invite get in.</p></details>
-    <details><summary>does gitfri have its own ai?</summary><p>no, on purpose. gitfri is where your team designs, talks and ships; claude does the ai part. select anything, press ⌘K, say what you want and paste the link into claude. it edits through the gitfri connector, live on your canvas, and every change is one undo away. you use the claude plan you already have, so there’s nothing extra to pay us for ai.</p></details>
+    <details><summary>does gitfri have its own ai?</summary><p>no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part. select anything or draw an area, say what you want, and claude, codex or gemini edits through the gitfri connector, live on your canvas. every change is one undo away. you use the plan you already have, so there’s nothing extra to pay us for ai.</p></details>
     <details><summary>is it free? and when can i use it?</summary><p>there will be a free plan, free forever: one repo, two collaborators, no card, no catch. pro and team will add unlimited repos and more people. we’re letting people in from the waitlist first, so hop on it.</p></details>
   </div>
 </section>
@@ -890,6 +951,42 @@ $('[data-share]', dlg).addEventListener('click', async e => {
   } catch (err) { if (err && err.name !== 'AbortError') b.textContent = 'gitfri.com'; }
 });
 
+}
+</script>
+<script>
+/* hero film + see it move: autoplay muted while on screen, pause button, tabs advance when a video ends */
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wire = (box, getVideo, onEnd) => {
+  const btn = box.querySelector('.vplay'); let user = reduce, seen = false;
+  const sync = () => { const v = getVideo(); const on = !v.paused; btn.setAttribute('aria-pressed', on); btn.textContent = on ? '❚❚ pause' : '▶ play'; };
+  const go = () => { const v = getVideo(); if (seen && !user) v.play().catch(() => {}); else v.pause(); sync(); };
+  btn.addEventListener('click', () => { const v = getVideo(); user = !v.paused; if (user) v.pause(); else v.play().catch(() => {}); sync(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { threshold: .3 }).observe(box);
+  return { go, sync };
+};
+const film = document.querySelector('.film');
+if (film) { const v = film.querySelector('video'); const w = wire(film, () => v); v.addEventListener('play', w.sync); v.addEventListener('pause', w.sync); }
+const sx = document.querySelector('[data-sx]');
+if (sx) {
+  const tabs = [...sx.querySelectorAll('[role=tab]')], vids = [...sx.querySelectorAll('.sx-stage video')], say = sx.querySelector('.sx-say');
+  let cur = 0;
+  const w = wire(sx.querySelector('.sx-stage'), () => vids[cur]);
+  const pick = (i, focus) => {
+    vids[cur].pause(); cur = i;
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; t.style.setProperty('--p', 0); });
+    vids.forEach((v, j) => v.classList.toggle('on', j === i));
+    say.textContent = tabs[i].dataset.say; vids[i].preload = 'auto'; vids[i].currentTime = 0;
+    if (focus) tabs[i].focus(); w.go();
+  };
+  vids.forEach((v, j) => {
+    v.addEventListener('timeupdate', () => { if (j === cur && v.duration) tabs[j].style.setProperty('--p', (v.currentTime / v.duration).toFixed(3)); });
+    v.addEventListener('ended', () => { if (j === cur) pick((cur + 1) % vids.length); });
+    v.addEventListener('play', w.sync); v.addEventListener('pause', w.sync);
+  });
+  tabs.forEach((t, j) => { t.addEventListener('click', () => pick(j));
+    t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick((j + d + tabs.length) % tabs.length, true); } }); });
+}
 }
 </script>
 </body>

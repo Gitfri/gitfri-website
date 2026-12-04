@@ -4,6 +4,7 @@ The gitfri.com landing page: one static page, responsive for desktop, tablet and
 
 - `index.html`: the whole site. This is the one file: edit it in gitfri (on the canvas, with Fri, or through Claude and the gitfri connector) or here in code. gitfri picks up changes made here within seconds.
 - `img/`: the images it uses.
+- `video/`: the hero film and the four "see it move" demos (MP4 + poster JPG). They're recorded, not filmed: `tools/films/film.html` plays each one as a scripted reenactment of the gitfri UI, and `node tools/films/record.js hero effects terminal agents design` (static server on :8765, Playwright and ffmpeg installed) records it slowed down and frame by frame, so the video is smooth. Change the script or the copy in film.html and re-record; the site picks up the new files. The videos play muted, only while on screen, with a pause button; people who prefer reduced motion get the poster and a play button.
 - `tools/mockups/`: re-draws the product shots in `img/` when the gitfri UI changes.
 
 - `privacy.html`, `terms.html`, `support.html` (+ `legal.css`): served as /privacy, /terms, /support.
