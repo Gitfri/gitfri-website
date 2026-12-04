@@ -4,6 +4,7 @@ The gitfri.com landing page: one static page, responsive for desktop, tablet and
 
 - `index.html`: the whole site. This is the one file: edit it in gitfri (on the canvas, with Fri, or through Claude and the gitfri connector) or here in code. gitfri picks up changes made here within seconds.
 - `img/`: the images it uses.
+- **see it move** (`#demos`): four animated demos (effects, terminal + claude, agents at work, design) drawn in HTML/CSS and played by a small timeline script at the end of `index.html`. They play only while on screen, loop through the tabs, and show each demo's finished state for people who prefer reduced motion. The shader fill is a tiny WebGL canvas.
 - `tools/mockups/`: re-draws the product shots in `img/` when the gitfri UI changes.
 
 - `privacy.html`, `terms.html`, `support.html` (+ `legal.css`): served as /privacy, /terms, /support.
