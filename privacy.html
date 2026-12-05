@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>privacy policy · gitfri</title>
-<meta name="description" content="how gitfri.com handles your data: just your waitlist email, nothing else.">
+<meta name="description" content="how gitfri handles your data: the website, the app and connecting Claude.">
 <link rel="canonical" href="https://www.gitfri.com/privacy">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,11 +20,11 @@
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<header class="nav"><a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="88" height="27"></a><a class="cta" href="/#join">join --waitlist</a></header>
+<header class="nav"><a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="88" height="27"></a><a class="cta" href="https://app.gitfri.com/login">get --started</a></header>
 <main>
 <h1>privacy policy</h1>
-<p class="lead">short version: we only keep the email you give us for the waitlist, and we count visits anonymously. no cookies, no ad trackers, and we never sell anything.</p>
-<p class="updated">last updated: 3 December 2026</p>
+<p class="lead">short version: we keep what we need to run your account and your projects, and we count website visits anonymously. no ad trackers, and we never sell anything.</p>
+<p class="updated">last updated: 5 December 2026</p>
 
 <h2>who we are</h2>
 <p>gitfri.com is run by Tural, an individual and the founder of gitfri, who is responsible (the “controller”) for the personal data described here. you can reach us any time at <a href="mailto:hello@gitfri.com">hello@gitfri.com</a>.</p>
@@ -33,20 +33,23 @@
 <h2>what we collect</h2>
 <table>
 <tr><th>what</th><th>why</th><th>legal basis (GDPR)</th></tr>
-<tr><td>your email address, the date you signed up, and that you signed up on gitfri.com</td><td>to email you when gitfri is ready and invite you in</td><td>your consent, Art. 6(1)(a)</td></tr>
+<tr><td>if you’re on our waitlist: your email address, the date you joined, and where you joined (gitfri.com, or the app on a day it was full)</td><td>to email you a link when it’s your turn to get in</td><td>your consent, Art. 6(1)(a)</td></tr>
 <tr><td>anonymous visit statistics: which pages are viewed, the referring site, and your rough country, device type, browser and operating system</td><td>to understand which pages people find useful and improve the site</td><td>our legitimate interest in improving the website, Art. 6(1)(f)</td></tr>
 <tr><td>technical request data such as your IP address, browser and the page you asked for, kept briefly in our host’s logs</td><td>to deliver the site, keep it secure and stop abuse</td><td>our legitimate interest in running a safe website, Art. 6(1)(f)</td></tr>
 </table>
-<p>that’s it. the site sets no cookies and uses no advertising or cross-site trackers. visit statistics come from Vercel Web Analytics, which works without cookies and doesn’t build a profile of you or follow you to other sites: we only ever see totals, never who you are. fonts load from our own server, so visiting doesn’t tell google or anyone else about you.</p>
+<p>that’s it for the website. gitfri.com sets no cookies and uses no advertising or cross-site trackers. visit statistics come from Vercel Web Analytics, which works without cookies and doesn’t build a profile of you or follow you to other sites: we only ever see totals, never who you are. fonts load from our own server, so visiting doesn’t tell google or anyone else about you.</p>
 
 <h2 id="app">the gitfri app</h2>
 <p>when you sign in to app.gitfri.com we keep what we need to run your projects:</p>
 <table>
 <tr><th>what</th><th>why</th><th>legal basis (GDPR)</th></tr>
-<tr><td>your account: name, username, email address and picture from the GitHub or Google account you sign in with</td><td>to sign you in, show your teammates who you are, and email you invites and mentions</td><td>our contract with you, Art. 6(1)(b)</td></tr>
+<tr><td>your account: name, username, email address and picture from the GitHub or Google account you sign in with, or just your email address if you sign in with email</td><td>to sign you in, show your teammates who you are, and email you invites and mentions</td><td>our contract with you, Art. 6(1)(b)</td></tr>
+<tr><td>when you sign in with email: a fingerprint (hash) of your address and the time of each sign-in email we send, never the address itself</td><td>to limit how many sign-in emails go out, so nobody can flood an inbox</td><td>our legitimate interest in preventing abuse, Art. 6(1)(f)</td></tr>
+<tr><td>when you joined and when you last used gitfri</td><td>to let a set number of new people in each day, and to see how gitfri is used. on a full day, the email of your sign-in goes on the waitlist so we can send you a link the next morning</td><td>our contract with you, Art. 6(1)(b), and our legitimate interest in running gitfri, Art. 6(1)(f)</td></tr>
+<tr><td>which of your accounts were signed in together in the same browser, if you use more than one</td><td>so you can switch between them, and one Claude connection can reach the projects of all of them</td><td>our contract with you, Art. 6(1)(b)</td></tr>
 <tr><td>your projects: designs, comments, chat messages, files you upload, and who is in each project</td><td>this is the product: keeping your work and sharing it with the people you invite</td><td>our contract with you, Art. 6(1)(b)</td></tr>
 <tr><td>files from GitHub repos you connect, read and written through the gitfri GitHub app with your permission</td><td>to show your real pages and screens and save your changes to a working branch</td><td>our contract with you, Art. 6(1)(b)</td></tr>
-<tr><td>your GitHub sign-in key, kept in a secure cookie in your browser (the long-lived renewal key is encrypted)</td><td>so you stay signed in to GitHub while you work</td><td>our contract with you, Art. 6(1)(b)</td></tr>
+<tr><td>sign-in cookies in your browser: your gitfri session, your GitHub sign-in key, and, if you add more accounts, theirs (long-lived renewal keys are encrypted)</td><td>so you stay signed in while you work, and can switch accounts. the app uses only these necessary cookies, no tracking ones</td><td>our contract with you, Art. 6(1)(b)</td></tr>
 </table>
 <p>we only touch repos you connect, and only the parts gitfri needs. we never change your live branch unless someone in your project presses Go live or merges a pull request.</p>
 
@@ -67,27 +70,27 @@
 <ul>
 <li><b>Supabase</b> stores the waitlist and the app’s data (accounts, projects, connections), on servers in Frankfurt, Germany.</li>
 <li><b>GitHub</b> holds the repos you connect, and the gitfri GitHub app reads and writes them for you.</li>
-<li><b>Resend</b> sends our emails: waitlist access, invites and mentions.</li>
-<li><b>Anthropic</b> answers one optional question in the app (“what are you making?”, to suggest a starting setup) when you type a description there.</li>
-<li><b>Vercel</b> hosts the website, handles the request logs and provides the anonymous visit statistics. Vercel is a US company and may process request data outside the EU, covered by the EU–US Data Privacy Framework and/or the European Commission’s standard contractual clauses.</li>
+<li><b>Resend</b> sends our emails: sign-in codes, access links, invites and mentions.</li>
+<li><b>Anthropic</b> (or OpenAI, if we change provider) answers one optional question in the app (“what are you making?”, to suggest a starting setup) when you type a description there.</li>
+<li><b>Vercel</b> hosts the website and the app, handles the request logs and provides the anonymous visit statistics. Vercel is a US company and may process request data outside the EU, covered by the EU–US Data Privacy Framework and/or the European Commission’s standard contractual clauses.</li>
 </ul>
 <p>they act only on our instructions under data processing agreements, and some are US companies covered by the EU–US Data Privacy Framework and/or standard contractual clauses. we don’t share your email with anyone else, and we will never sell it.</p>
 
 <h2>how long we keep it</h2>
-<p>we keep your email until you ask us to remove it, unsubscribe from a waitlist email, or we close the waitlist, whichever comes first. when gitfri launches and you’ve had your invite, we delete waitlist entries that didn’t turn into accounts within 12 months.</p>
+<p>we keep a waitlist email until you ask us to remove it or unsubscribe from a waitlist email. if you got your link and didn’t turn it into an account, we delete the entry within 12 months. app data is covered <a href="#app">above</a>.</p>
 
 <h2>your rights</h2>
 <p>you can ask to see, correct, export or delete your data, object to how we use it, or withdraw your consent at any time. withdrawing doesn’t affect anything we did before. just email <a href="mailto:hello@gitfri.com">hello@gitfri.com</a> from the address you signed up with and we’ll handle it within 30 days, usually much sooner.</p>
 <p>if you think we’ve got something wrong, please tell us first. you also have the right to complain to a data protection authority, for example the one in the EU country where you live.</p>
 
 <h2>security</h2>
-<p>the site is served only over https. the waitlist is write-only from the website: visitors can add an email, but nobody can read the list without our admin access.</p>
+<p>the website and the app are served only over https. the waitlist and the app’s data can only be read through our admin access. sign-in tokens for Claude are kept only as fingerprints, and long-lived sign-in keys are encrypted.</p>
 
 <h2>kids</h2>
-<p>the waitlist is not meant for anyone under 16. if you think a child signed up, email us and we’ll delete it.</p>
+<p>gitfri isn’t meant for anyone under 16. if you think a child signed up, email us and we’ll delete their account and data.</p>
 
 <h2>changes</h2>
-<p>if we change this policy we’ll update the date at the top. if a change matters for how we use your email, we’ll tell you by email first.</p>
+<p>if we change this policy we’ll update the date at the top. if a change matters for how we use your data, we’ll tell you in the app or by email first.</p>
 </main>
 <footer><a href="/">home</a><a href="/help">help</a><a href="/privacy">privacy</a><a href="/terms">terms</a><a href="/support">support</a></footer>
 </body>

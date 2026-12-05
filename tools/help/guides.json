@@ -593,7 +593,7 @@
         },
         {
           "title": "Try it on your phone",
-          "body": "In Share, turn on the view-only link, then scan the QR code. It plays full screen. Testers can leave comments, and you'll see where they tapped."
+          "body": "In Share, turn on the view-only link, then scan the QR code. It plays full screen. Testers can leave comments on each screen, and you'll see where they tapped and read their comments beside the screen."
         }
       ]
     },
@@ -833,7 +833,7 @@
         },
         {
           "title": "Invite people",
-          "body": "Add teammates by GitHub username. People who aren't on gitfri yet get an email and join when they first sign in."
+          "body": "Add teammates by GitHub username. People who aren't on gitfri yet get an email and join when they first sign in. Anyone can sign up free, and invited people always get straight in."
         },
         {
           "title": "Put projects in it",
@@ -862,7 +862,7 @@
         },
         {
           "title": "Invite link",
-          "body": "Turn on the invite link and send it. People who open it ask to join, and you let them in from Share. Reset the link any time."
+          "body": "Turn on the invite link and send it. People who open it sign in (or sign up free with GitHub, Google or email) and ask to join, and you let them in from Share. Reset the link any time."
         },
         {
           "title": "A link for clients",
@@ -879,18 +879,14 @@
       "steps": [
         {
           "title": "Comment on anything",
-          "body": "Press C and click. Comments stick to the screen or the element you clicked, and follow it when it moves.",
+          "body": "Select a layer, a screen or an element on a page and press C. The Comments panel opens with a box for it; whatever you write belongs to that layer and follows it wherever it goes.",
           "keys": [
             "C"
           ]
         },
         {
-          "title": "Comments stay in view",
-          "body": "Open comments stay on the canvas while you work. Click one to read and reply. Press ⇧C to hide them all, and again to bring them back.",
-          "keys": [
-            "⇧",
-            "C"
-          ]
+          "title": "Find the conversation",
+          "body": "A layer with comments shows a blue count in the Layers list and by its name on the canvas. Click the count, or select the layer, to read and reply. The panel lists the rest of the project's comments below."
         },
         {
           "title": "Mention someone",

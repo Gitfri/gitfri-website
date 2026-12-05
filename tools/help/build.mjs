@@ -44,7 +44,7 @@ const head = ({ title, description, path }) => `<!doctype html>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<header class="nav"><a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="88" height="27"></a><span class="nav-r"><a class="nav-link" href="/help">./help</a><a class="cta" href="/#join">join --waitlist</a></span></header>
+<header class="nav"><a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="88" height="27"></a><span class="nav-r"><a class="nav-link" href="/help">./help</a><a class="cta" href="${APP}/login">get --started</a></span></header>
 `;
 
 const foot = `<footer><a href="/">home</a><a href="/help">help</a><a href="/claude">claude</a><a href="/privacy">privacy</a><a href="/terms">terms</a><a href="/support">support</a></footer>
@@ -87,7 +87,7 @@ ${x.video ? film(x.video) : ""}
 ${g.steps.map((s, n) => `<li><span class="n">${String(n + 1).padStart(2, "0")}</span><div><h3>${t(s.title)}${keys(s.keys)}</h3><p>${t(s.body)}</p></div></li>`).join("\n")}
 </ol>
 ${x.more?.length ? `<h2>good to know</h2>\n<ul class="tips">\n${x.more.map((m) => `<li>${lc(m)}</li>`).join("\n")}\n</ul>` : ""}
-<div class="try"><a class="mail" href="/#join">want in? join the waitlist</a>${(x.links ?? []).map(([label, href]) => `<a class="ghost" href="${href}">${lc(esc(label))}</a>`).join("")}<a class="ghost" href="${APP}">already invited? open gitfri</a></div>
+<div class="try"><a class="mail" href="${APP}/login">try it free in gitfri</a>${(x.links ?? []).map(([label, href]) => `<a class="ghost" href="${href}">${lc(esc(label))}</a>`).join("")}</div>
 ${related.length ? `<h2>more in ${t(g.category)}</h2>\n<div class="hgrid">\n${related.map(card).join("\n")}\n</div>` : ""}
 <nav class="pager" aria-label="more guides"><a href="/help/${prev.slug}"><span>← previous</span>${t(prev.title)}</a><a href="/help/${next.slug}" class="nx"><span>next →</span>${t(next.title)}</a></nav>
 ${stuck}
