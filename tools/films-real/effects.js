@@ -21,7 +21,9 @@ const L = require('./lib'), C = require('./common');
   // 2. a shader fill on the poster
   const pbb = await pg.locator(`[data-design-id="${made.poster}"]`).first().boundingBox();
   await L.click(pg, pbb.x + pbb.width * 0.5, pbb.y + pbb.height - 6, 40); await pg.waitForTimeout(900);
-  const sh = pg.locator('[data-fill-editor] button', { hasText: 'Shader' }).first();
+  // Fill's kinds are icons now (picture / video / pattern joined them); the shader one is titled "Shader: …".
+  let sh = pg.locator('[data-fill-editor] button[title^="Shader"]').first();
+  if (!await sh.count()) sh = pg.locator('[data-fill-editor] button', { hasText: 'Shader' }).first();
   if (await sh.count()) { await sh.scrollIntoViewIfNeeded(); await L.clickLoc(pg, sh, 35); await pg.waitForTimeout(1500); }
   await snap();
   const kb = pg.locator('[data-shader-kind-button]').first();
