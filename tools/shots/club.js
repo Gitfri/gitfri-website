@@ -22,7 +22,7 @@ window.__phoneOps = [{ op: "create", parent: "canvas", node: { type: "frame", na
     plan("q1", "Weekly loaf", "$8", "per week", ["One loaf of your choice"]),
     plan("q3", "Office drop", "$45", "per week", ["Delivered by 9am"]),
   ] } ] } }];
-// Prototype video: four phone screens, wired with interactions after they exist (window.__protoWire).
+// Preview video: four phone screens, wired with interactions after they exist (window.__protoWire).
 var pTxt = (text, size, extra) => Object.assign({ type: "text", text, fontSize: size, fontFamily: "Inter", color: "#1d1c1a" }, extra || {});
 var pBtn = (name, label, dark) => ({ ref: name, type: "frame", name, layout: "row", justify: "center", padding: [16, 24], width: "fill", height: "hug", radius: 99, fill: dark ? "#1d1c1a" : "#f3bd72", children: [pTxt(label, 17, { fontWeight: 600, color: dark ? "#fff" : "#1d1c1a" })] });
 var pScreen = (ref, name, x, children, extra) => ({ op: "create", parent: "canvas", node: Object.assign({ ref, type: "frame", name, width: 402, height: 874, clip: true, device: "iphone-16-pro", deviceFinish: "desert", x, y: 0, fill: "#faf8f5", layout: "column", gap: 20, padding: [72, 22, 40], children }, extra || {}) });
@@ -36,18 +36,19 @@ window.__protoOps = [
     pTxt("Family table", 34, { fontFamily: "DM Serif Display" }), pTxt("$19 a week", 22, { color: "#c0612f", fontWeight: 600 }),
     pTxt("✓  Three loaves + six buns\n✓  Skip a week any time\n✓  First pick of specials", 17, { color: "#3d3a35", lineHeight: 1.7, width: "fill" }),
     pBtn("join", "Join the club", true) ]),
-  { op: "create", parent: "canvas", node: { ref: "s3", type: "frame", name: "Pickup sheet", width: 402, height: 300, x: 1040, y: 0, fill: "#ffffff", radius: [28, 28, 0, 0], layout: "column", gap: 16, padding: [28, 22, 40], children: [
-    { type: "frame", name: "Handle", width: 40, height: 5, radius: 9, fill: "#d9d3ca" },
-    pTxt("When do you pick up?", 24, { fontFamily: "DM Serif Display" }),
+  pScreen("s3", "Pickup", 1040, [ pTxt("‹ Family table", 17, { ref: "back2", color: "#c0612f", fontWeight: 600 }),
+    pTxt("When do you pick up?", 34, { fontFamily: "DM Serif Display" }), pTxt("Your loaves wait on the warm shelf from 7am.", 17, { color: "#5d5951", width: "fill" }),
     { type: "frame", name: "Days", layout: "row", gap: 10, width: "fill", height: "hug", children: ["Sat", "Sun", "Mon"].map((d, i) => ({ type: "frame", name: d, layout: "row", justify: "center", padding: [14, 0], width: "fill", height: "hug", radius: 14, fill: i === 0 ? "#1d1c1a" : "#f4efe8", children: [pTxt(d, 16, { fontWeight: 600, color: i === 0 ? "#fff" : "#1d1c1a" })] })) },
-    pBtn("pay", "Pay $19 a week") ] } },
+    { type: "frame", name: "Spacer", width: "fill", height: 300 },
+    pBtn("pay", "Pay $19 a week") ]),
   pScreen("s4", "Welcome", 1560, [ { type: "frame", name: "Spacer", width: "fill", height: 120 }, pTxt("🥖", 72), pTxt("You’re in!", 44, { fontFamily: "DM Serif Display" }),
     pTxt("Your first family table is saved for Saturday morning.", 18, { color: "#5d5951", width: "fill" }), pBtn("done", "Back to plans", true) ], { layout: "column", justify: "start" }),
 ];
 window.__protoWire = (c) => [
   { op: "update", id: c.c2, props: { interactions: [{ trigger: "click", action: "navigate", to: c.s2, transition: "push-left", duration: 450 }] } },
   { op: "update", id: c.back, props: { interactions: [{ trigger: "click", action: "back", transition: "push-right" }] } },
-  { op: "update", id: c.join, props: { interactions: [{ trigger: "click", action: "overlay", to: c.s3, overlay: { position: "bottom", closeOutside: true, dim: true } }] } },
+  { op: "update", id: c.join, props: { interactions: [{ trigger: "click", action: "navigate", to: c.s3, transition: "slide-up", duration: 450 }] } },
+  { op: "update", id: c.back2, props: { interactions: [{ trigger: "click", action: "back", transition: "push-right" }] } },
   { op: "update", id: c.pay, props: { interactions: [{ trigger: "click", action: "navigate", to: c.s4, transition: "dissolve", duration: 400 }] } },
-  { op: "update", id: c.done, props: { interactions: [{ trigger: "click", action: "navigate", to: c.s1, transition: "slide-up", duration: 450 }] } },
+  { op: "update", id: c.done, props: { interactions: [{ trigger: "click", action: "navigate", to: c.s1, transition: "push-right", duration: 450 }] } },
 ];

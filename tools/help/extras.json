@@ -116,7 +116,7 @@
       ]
     },
     "prototype": {
-      "video": { "src": "/video/prototype.mp4?v=1205", "poster": "/video/prototype.jpg?v=1205", "label": "linking four phone screens, then playing the prototype: a push, a sheet that slides up and a fade" },
+      "video": { "src": "/video/prototype.mp4?v=1205b", "poster": "/video/prototype.jpg?v=1205b", "label": "linking four phone screens, then previewing them: in a phone, then a safari window, light and dark" },
       "more": [
         "turn the view-only link off and old links stop working at once.",
         "people with the view-only link can click through, but they can’t change a thing."
