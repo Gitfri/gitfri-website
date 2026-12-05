@@ -567,20 +567,8 @@
       "minutes": 2,
       "steps": [
         {
-          "title": "Switch to Preview",
-          "body": "Use the Design | Preview switch at the top left. To click from screen to screen you need at least two; the panel can add a second one."
-        },
-        {
-          "title": "Link a button to a screen",
-          "body": "Select a button and pick the screen a click goes to (or Back, or a web address), and how it moves: slide, push or dissolve. Blue arrows show your links. When the design turns into code, these links become real navigation."
-        },
-        {
-          "title": "Let Claude wire it",
-          "body": "With nothing selected, Link buttons to screens connects every button whose label names a screen, and the flow check lists screens nobody can reach and buttons that do nothing. Claude can do the same through the connector."
-        },
-        {
-          "title": "Pick a frame",
-          "body": "Press Preview (⌥⌘↵). Your screens show in the frame that fits them: a phone, a tablet, or a browser window with an address bar for websites. Pick another from the menu at the top, iPhone, Pixel, iPad, MacBook, a Safari or Chrome window, or no frame, and switch it between light and dark. ← goes back, R starts again, Esc closes.",
+          "title": "Press Preview",
+          "body": "Press Preview at the top left, or ⌥⌘↵. Your screens play in the frame that fits them: a phone, a tablet, or a browser window with an address bar for websites. ← goes back, R starts again, Esc closes.",
           "keys": [
             "⌥",
             "⌘",
@@ -588,8 +576,20 @@
           ]
         },
         {
-          "title": "Try it on your phone",
-          "body": "In Share, turn on the view-only link, then scan the QR code. It opens full screen. Testers can leave comments on each screen, and you'll see where they tapped and read their comments beside the screen."
+          "title": "Pick a frame",
+          "body": "Pick another frame from the menu at the top: iPhone, Pixel, iPad, MacBook, a Safari or Chrome window, or no frame, and switch it between light and dark."
+        },
+        {
+          "title": "Link a button to a screen",
+          "body": "Close the preview and you're still in Preview, ready to link. Select a button and pick the screen a click goes to (or Back, or a web address), and how it moves: slide, push or dissolve. Blue arrows show your links. To click from screen to screen you need at least two screens; the panel can add a second one. When the design turns into code, these links become real navigation."
+        },
+        {
+          "title": "Let Claude wire it",
+          "body": "With nothing selected, Link buttons to screens connects every button whose label names a screen, and the flow check lists screens nobody can reach and buttons that do nothing. Claude can do the same through the connector."
+        },
+        {
+          "title": "Share it with testers",
+          "body": "In Share, turn on the view-only link and send it. On a phone it opens full screen. Testers can leave comments on each screen, and you'll see where they tapped and read their comments beside the screen."
         }
       ]
     },
