@@ -84,16 +84,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero .sub{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.027em;color:var(--muted);line-height:1.25}
 .hero .lede{max-width:620px;font-size:18px;line-height:1.55;color:var(--muted)}
 .cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding-top:8px}
-.wl-form{display:flex;align-items:center;gap:8px;padding:5px 5px 5px 16px;background:#0a0a09;border:1px solid var(--line);border-radius:8px;width:440px;max-width:100%;transition:border-color .2s,box-shadow .2s}
-.wl-form:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgba(244,243,239,.08)}
-.wl-form::before{content:"›";font-family:var(--mono);font-size:14px;color:var(--accent)}
-.wl-form input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:14px var(--mono);color:var(--ink)}
-.wl-form input::placeholder{color:var(--faint)}
-.wl-form .btn{padding:12px 16px;border-radius:5px}
-.wl-form.busy{opacity:.7;pointer-events:none}
-.wl-form.shake{animation:shake .35s}
-@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .note{font-family:var(--mono);font-size:12px;color:var(--faint)}
 .note a{text-decoration:underline;text-underline-offset:2px}
 
@@ -216,19 +206,6 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 .foot-cols a:hover{color:var(--ink)}
 .legal{display:flex;justify-content:space-between;gap:20px;margin-top:64px;font-family:var(--mono);font-size:12px;color:var(--faint)}
 
-/* waitlist dialog */
-.wl-dialog{margin:auto;border:0;padding:0;background:transparent;max-width:min(440px,calc(100% - 32px))}
-.wl-dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
-.wl-dialog .in{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:40px 32px 28px;background:var(--surface);border:1px solid var(--line);border-radius:20px;text-align:center}
-.wl-dialog .mark{width:56px;height:56px}
-.wl-dialog h2{font-size:26px;font-weight:500;letter-spacing:-.03em}
-.wl-dialog p{color:var(--muted);line-height:1.55}
-.wl-dialog b{color:var(--ink);font-weight:500}
-.perks{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink);text-align:left}
-.perks i{font-style:normal;color:var(--accent);margin-right:8px}
-.acts{display:flex;gap:10px;margin-top:4px}
-.acts .btn{padding:12px 20px;font-size:15px}
-.wl-dialog .x{position:absolute;right:14px;top:10px;font-size:22px;color:var(--muted)}
 .fine{font-size:13px;color:var(--muted)}
 .fine a{text-decoration:underline;text-underline-offset:2px}
 
@@ -249,8 +226,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
   .hero .lede{font-size:17px}
   .cta-row{flex-direction:column;align-items:stretch;width:100%}
   .cta-row .btn-line{width:100%}
-  .wl-form{width:100%}
-  .agents{padding:64px 0}
+    .agents{padding:64px 0}
   .agent-row{gap:18px 28px}
   .agent-row span{font-size:13px;gap:8px}
   .agent-row img{width:28px;height:28px}
@@ -297,7 +273,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
       <a href="/help">./help</a>
     </nav>
     <div class="nav-right">
-      <a class="btn btn-ink btn-sm" href="#join">join --waitlist</a>
+      <a class="btn btn-ink btn-sm" href="https://app.gitfri.com/login">get --started</a>
     </div>
   </div>
 </header>
@@ -312,15 +288,10 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
     <p class="sub">the shared canvas for teams shipping with agents</p>
     <p class="lede">gitfri puts your real website or app on one canvas, backed by your github repo. your team designs together, your own agents do the heavy lifting, and nothing gets lost in translation.</p>
     <div class="cta-row">
-      <form class="wl-form" data-waitlist action="#" method="post" novalidate>
-        <label for="email" hidden>email</label>
-        <input id="email" type="email" name="email" placeholder="you@work.com" autocomplete="email" required>
-        <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-ink" type="submit">join the waitlist ↵</button>
-      </form>
+      <a class="btn btn-ink" href="https://app.gitfri.com/login">get started free ↵</a>
       <a class="btn btn-line" href="#demos">$ see-it-move</a>
     </div>
-    <p class="note" aria-live="polite" data-note># free plan planned · one email when it’s ready · zero spam</p>
+    <p class="note"># free to start · sign up with github, google or email · no card</p>
     <div class="win lift film">
       <div class="bar"><span>gitfri — ~/bread-club-site — canvas</span></div>
       <video muted loop playsinline preload="auto" poster="/video/hero.jpg" width="1440" height="810" aria-label="video: a team connects its github repo, edits the real page and its code on the gitfri canvas, asks claude code for a change, and presses go live">
@@ -446,7 +417,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
       <span class="label">why gitfri</span>
       <h2>design tools and code have been in a long-distance relationship for way too long</h2>
       <p>designers redraw what engineers built. engineers rebuild what designers drew. we think the canvas should be the code.</p>
-      <a class="btn btn-white" href="#join">join the waitlist ↵</a>
+      <a class="btn btn-white" href="https://app.gitfri.com/login">get started free ↵</a>
     </div>
   </div></div>
 </section>
@@ -470,7 +441,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 <section class="pricing" id="pricing">
   <div class="wrap"><div class="inner">
     <h2 class="rv">gitfri, your way</h2>
-    <p>planned pricing. waitlisters get first dibs.</p>
+    <p>planned pricing. paid plans aren’t live yet, so everyone starts free.</p>
     <div class="bill" role="group" aria-label="billing period">
       <button type="button" data-bill="yearly" aria-pressed="true">yearly <span class="save">−20%</span></button>
       <button type="button" data-bill="monthly" aria-pressed="false">monthly</button>
@@ -481,7 +452,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
         <p class="tl">date one repo before you commit.</p>
         <p class="price">$0</p>
         <p class="per">free forever, no card needed</p>
-        <a class="btn btn-line" href="#join">join the waitlist ↵</a>
+        <a class="btn btn-line" href="https://app.gitfri.com/login">start free ↵</a>
         <ul><li>includes</li><li>1 repo, 2 collaborators</li><li>canvas + code editor, side by side</li><li>live cursors and edits</li><li>save to a working branch</li><li>works with your own ai agents</li></ul>
       </div>
       <div class="plan pop">
@@ -489,7 +460,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
         <p class="tl">design and ship all day. snacks not included.</p>
         <p class="price" data-y="$8" data-m="$10">$8</p>
         <p class="per" data-y="per month, billed yearly" data-m="per month, billed monthly">per month, billed yearly</p>
-        <a class="btn btn-white" href="#join">join the waitlist ↵</a>
+        <a class="btn btn-white" href="https://app.gitfri.com/login">start free ↵</a>
         <ul><li>everything in free, plus</li><li>unlimited repos</li><li>build it with claude, on every screen</li><li>go live or open pull requests</li><li>early access to new features</li><li>priority support</li></ul>
       </div>
       <div class="plan">
@@ -497,7 +468,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
         <p class="tl">one canvas. zero “final_v7_REAL”.</p>
         <p class="price" data-y="$16" data-m="$20">$16</p>
         <p class="per" data-y="per person / month, billed yearly" data-m="per person / month, billed monthly">per person / month, billed yearly</p>
-        <a class="btn btn-line" href="#join">join the waitlist ↵</a>
+        <a class="btn btn-line" href="https://app.gitfri.com/login">start free ↵</a>
         <ul><li>everything in pro, plus</li><li>shared projects for the team</li><li>review design PRs together</li><li>admin controls</li><li>one bill for the whole team</li><li>an onboarding call (we’re nice)</li></ul>
       </div>
     </div>
@@ -518,30 +489,12 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
       <details><summary>which ai agents work with gitfri?</summary><p>claude, claude code, codex and gemini, plus nano banana for pictures. add gitfri as a connector once and they can open your projects, read designs and pages, and edit them live on the canvas. in the mac app they run right inside gitfri’s terminal. they work on drafts only, so nothing goes live without you.</p></details>
       <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request. only people you invite get in.</p></details>
       <details><summary>does gitfri have its own ai?</summary><p>no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part, on the plan you already have. every change it makes is one undo away.</p></details>
-      <details><summary>when can i use it?</summary><p>we’re letting people in from the waitlist now. there will be a free plan, free forever: one repo, two collaborators, no card. pro and team add unlimited repos and more people.</p></details>
+      <details><summary>can i use it today?</summary><p>yes. <a href="https://app.gitfri.com/login">sign up free</a> with github, google or email and you’re in. on a really busy day we let a set number of new people in, and anyone after that gets a link the next morning. there will be a free plan, free forever: one repo, two collaborators, no card. pro and team add unlimited repos and more people.</p></details>
     </div>
   </div></div>
 </section>
 </main>
 
-<dialog class="wl-dialog" aria-labelledby="wl-title" aria-describedby="wl-msg">
-  <div class="in">
-    <button class="x" type="button" data-close aria-label="close">×</button>
-    <img class="mark" src="/brand/gitfri-logomark.svg" alt="" width="56" height="56">
-    <h2 id="wl-title">you’re on the list</h2>
-    <p id="wl-msg">we saved your spot. we’ll send one email to <b data-email></b> when gitfri is ready for you.</p>
-    <div class="perks" data-perks>
-      <span><i>✓</i>early access before the public launch</span>
-      <span><i>✓</i>one email when your spot opens</span>
-      <span><i>✓</i>leave any time: just reply “remove me”</span>
-    </div>
-    <div class="acts">
-      <button class="btn btn-line" type="button" data-share>tell a friend</button>
-      <button class="btn btn-ink" type="button" data-close>done</button>
-    </div>
-    <p class="fine">questions? <a href="mailto:hello@gitfri.com">hello@gitfri.com</a></p>
-  </div>
-</dialog>
 
 <footer>
   <div class="wrap"><div class="inner">
@@ -586,55 +539,6 @@ $$('.bill button').forEach(b => b.addEventListener('click', () => {
 
 /* faq: one open at a time */
 $$('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.faq details').forEach(o => o !== d && (o.open = false)); }));
-
-/* waitlist: /api/waitlist saves the email (Supabase `waitlist` table) and sends the welcome email */
-const form = $('[data-waitlist]'), note = $('[data-note]'), input = $('#email'), noteText = note.innerHTML;
-const shake = () => { form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); };
-const say = t => { note.textContent = t; };
-$$('a[href="#join"]').forEach(a => a.addEventListener('click', () => setTimeout(() => input.focus({ preventScroll: true }), 450)));
-form.addEventListener('submit', async e => { e.preventDefault();
-  const email = input.value.trim().toLowerCase();
-  if (!input.checkValidity() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254) { shake(); say('that doesn’t look like an email. try again?'); return; }
-  if ($('.hp', form).value) return; // bots fill hidden fields
-  if (form.classList.contains('busy')) return;
-  form.classList.add('busy'); say('saving your spot…');
-  let status = 0, invited = false;
-  try {
-    const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
-    const d = await r.json().catch(() => ({}));
-    status = d.ok ? (d.status === 'already' ? 409 : 201) : r.status;
-    invited = d.invited === true;
-  } catch (err) { status = 0; }
-  form.classList.remove('busy');
-  if (status === 201 || status === 409) {
-    say(status === 409 ? 'you’re already on the list.' : invited ? 'you’re in. your gitfri link is on its way.' : 'you’re on the list. we’ll email you when it’s ready.');
-    input.value = '';
-    celebrate(email, status === 409, invited);
-    setTimeout(() => { note.innerHTML = noteText; }, 8000);
-  } else { shake(); say('that didn’t save. try again in a moment?'); }
-});
-input.addEventListener('invalid', e => { e.preventDefault(); shake(); });
-
-const dlg = $('.wl-dialog');
-const celebrate = (email, already, invited) => {
-  $('[data-email]', dlg).textContent = email;
-  $('#wl-title', dlg).textContent = already ? 'you’re already on the list' : invited ? 'you’re in' : 'you’re on the list';
-  $('#wl-msg', dlg).firstChild.textContent = already ? 'your spot is still saved. we’ll send one email to ' : invited ? 'no waiting today: your link to gitfri just went to ' : 'we saved your spot. we’ll send one email to ';
-  $('#wl-msg', dlg).lastChild.textContent = invited ? '. open it to sign in.' : ' when gitfri is ready for you.';
-  $('[data-perks]', dlg).hidden = already;
-  $('[data-share]', dlg).textContent = 'tell a friend';
-  if (typeof dlg.showModal !== 'function') return;
-  dlg.showModal(); $('.acts [data-close]', dlg).focus();
-};
-$$('[data-close]', dlg).forEach(b => b.addEventListener('click', () => dlg.close()));
-dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-$('[data-share]', dlg).addEventListener('click', async e => {
-  const b = e.currentTarget, data = { title: 'gitfri', text: 'design in your real code. join the gitfri waitlist:', url: 'https://www.gitfri.com' };
-  try {
-    if (navigator.share) { await navigator.share(data); return; }
-    await navigator.clipboard.writeText(data.url); b.textContent = 'link copied ✓';
-  } catch (err) { if (err && err.name !== 'AbortError') b.textContent = 'gitfri.com'; }
-});
 
 /* films: autoplay muted while on screen, a pause button, demo tabs move on when a film ends */
 const wire = (box, getVideo) => {

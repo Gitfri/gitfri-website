@@ -13,9 +13,8 @@ The gitfri.com landing page: one static page, responsive for desktop, tablet and
 - `fonts/`: Inter, self-hosted so no visitor data goes to Google.
 - `vercel.json`: clean URLs and security headers (CSP, HSTS, no framing, etc.). If you add a script, image or API from another domain, add it to the Content-Security-Policy there or the browser will block it.
 
-## Waitlist
-The form posts to the `waitlist` table in the gitfri Supabase project (canvas-code). Visitors can only insert an email; they can't read, change or delete anything (RLS + column grants). The publishable key in `index.html` is meant to be public.
-See signups in Supabase → Table Editor → `waitlist`, or export with `select email, created_at from waitlist order by created_at;`.
+## Sign-up
+Since Dec 5 gitfri is open: every "get started" / "start free" button goes to https://app.gitfri.com/login, where people sign up with GitHub, Google or email. The app lets a daily number of new people in (set in app.gitfri.com/admin); anyone after that lands on the app's waitlist and gets a link the next morning. The waitlist form is gone from the page; `api/waitlist.js` stays, unused, in case the app goes back to invite-only.
 
 ## Deploy
 Import this repo in Vercel (framework preset: Other, no build command, root directory left as the repo root), then add `gitfri.com` and `www.gitfri.com` under Settings → Domains. (Live on Vercel project `zunidesign/gitfri-website`; `main` deploys automatically.)
