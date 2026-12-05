@@ -1,7 +1,7 @@
 # product shots from the real editor
 
 The product shots in `img/` (`win-*.webp`, `panel-*.webp`) are screenshots of the real gitfri
-editor (Gitfri/canvas-code), not drawings. The project in them ("moonbake", a made-up bakery) is
+editor (Gitfri/canvas-code, moved from TuralJ on Dec 5), not drawings. The project in them ("moonbake", a made-up bakery) is
 the small site in `demo-site/`. The editor runs in its local test mode, so nothing touches Supabase
 or GitHub: `fakes.js` stands in for GitHub and the connector, and the bread club
 layers (`club.js`) are laid out through a small test hook, the way Claude's edit_design would.
