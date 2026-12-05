@@ -52,6 +52,7 @@
       "more": [
         "claude’s orange cursor shows on the canvas while it works, so everyone can see what it’s touching.",
         "the more specific the selection, the better the result. a button beats “the whole page”.",
+        "when it’s done, a “claude finished” notice tells you what changed, with a button to show you.",
         "didn’t like it? ⌘Z takes the change back."
       ]
     },
@@ -59,7 +60,9 @@
       "video": { "src": "/video/agents.mp4", "poster": "/video/agents.jpg", "label": "drawing an area on the canvas, asking claude code for three plan cards, watching it build them live, then undoing and redoing its change from the agent log" },
       "more": [
         "every agent gets its own colour on the canvas, so you always know who’s doing what.",
-        "the agent log lists every change with its own undo: keep the good bits, drop the rest."
+        "the agent log lists every change with its own undo: keep the good bits, drop the rest.",
+        "when an agent is done, a “finished” notice with its name pops up with what it did: <b>show me</b> selects the changes, <b>what it did</b> opens the agent log. your own agent gets a little three-note sound too.",
+        "if it needs an answer from you, the notice says it needs you instead. and if gitfri is in the background, a system notification taps you on the shoulder."
       ]
     },
     "changes-board": {

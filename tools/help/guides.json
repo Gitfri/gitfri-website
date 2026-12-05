@@ -352,7 +352,7 @@
         },
         {
           "title": "Click deeper",
-          "body": "A click picks a whole card or group. Double-click steps inside it, or hold ⌘ to pick the exact layer under the pointer."
+          "body": "A click picks a whole card or group. Double-click steps inside it, or hold ⌘ to pick the exact layer under the pointer. A double-click on a text types in it straight away, however deep it sits."
         }
       ]
     },
