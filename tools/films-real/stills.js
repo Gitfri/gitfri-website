@@ -32,10 +32,17 @@ const which = process.argv.slice(2);
     await pg.waitForTimeout(1250); await away(pg); await pg.screenshot({ path: `${OUT}/claude.png` }); await c.close();
   }
   if (which.includes('changes')) {
+    // The Board: three tasks with owners (a teammate, another teammate, Claude) and due dates, next to the fake PRs and edits.
     const [c, pg] = await open();
-    await pg.getByText('Changes').first().click(); await pg.waitForTimeout(1500);
-    for (const t of ['Make the order button stand out', 'Add a gluten-free note to the menu', 'Show the pickup times under the hero']) {
-      await pg.locator('[data-request-input]').first().fill(t); await pg.keyboard.press('Enter'); await pg.waitForTimeout(500);
+    await pg.locator('[data-view-tab="changes"]').first().click(); await pg.waitForTimeout(1500);
+    const day = n => { const d = new Date(Date.now() + n * 864e5); return d.toISOString().slice(0, 10); };
+    for (const [t, owner, due] of [['Show the pickup times under the hero', 'andrea', day(4)], ['Add a gluten-free note to the menu', 'maya', day(1)], ['Make the order button stand out', 'Claude', null]]) {
+      await pg.locator('[data-request-input]').first().fill(t);
+      await pg.locator('[data-owner-button]').first().click(); await pg.waitForTimeout(300);
+      await pg.locator('[data-owner-option]').filter({ hasText: owner }).first().click(); await pg.waitForTimeout(300);
+      if (due) await pg.locator('[data-due-input]').first().evaluate((e, v) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, v); e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); }, due);
+      await pg.waitForTimeout(300);
+      await pg.locator('[data-request-input]').first().click(); await pg.keyboard.press('Enter'); await pg.waitForTimeout(600);
     }
     await away(pg); await pg.screenshot({ path: `${OUT}/changes.png` }); await c.close();
   }

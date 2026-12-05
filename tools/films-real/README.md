@@ -16,7 +16,7 @@ To record again:
    `@xterm/addon-web-links@0.12.0` into `/tmp/term/node_modules/@xterm/…`, and copy
    `desktop/terminal.html` + `terminal-ui.js` into `/tmp/term`.
 4. `cd tools/films-real && node hero.js` (and `agents.js`, `terminal.js`, `effects.js`,
-   `design.js`). Each writes `/tmp/out/<name>.mp4` + a poster `.jpg`; copy them into `video/`.
+   `design.js`, `prototype.js`). Each writes `/tmp/out/<name>.mp4` + a poster `.jpg`; copy them into `video/`.
    `SHOT=1` takes stills instead of recording.
 
 `THEME=dark` records in the dark theme (the site uses dark). `node stills.js split changes` and `node rich.js claude device` (the fuller bread club page in `../shots/club-rich.js`, with the layers panel, agent log and device panel open) take the product stills (`/tmp/darkshots`, 2880×1800), converted to `img/app-*.webp`.
