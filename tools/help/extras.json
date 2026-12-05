@@ -67,8 +67,9 @@
     },
     "changes-board": {
       "more": [
-        "cards move along on their own: asked → in progress → ready to review → live.",
+        "cards move along as the work happens: asked → in progress → ready to review → live. or drag them yourself.",
         "when claude code opens a review for a card, it finds its way back to that card.",
+        "ask your agent to “turn these ideas into tasks on the board” and a brainstorm becomes cards, each linked back to the note it came from.",
         "nothing on the board goes live by itself. someone still presses the button."
       ]
     },
@@ -175,7 +176,7 @@
     "comments-chat": {
       "more": [
         "on real pages, comments stick to the element itself, so they don’t drift when the layout changes.",
-        "in a comment, <b>make it a request →</b> puts it on the changes board."
+        "in a comment, <b>make it a request →</b> puts it on the board."
       ]
     },
     "apps": {
