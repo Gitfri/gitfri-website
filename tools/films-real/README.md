@@ -1,6 +1,6 @@
 # the site's videos, recorded in the real editor
 
-`video/*.mp4` are screen recordings of the real gitfri editor (TuralJ/canvas-code) in its local
+`video/*.mp4` are screen recordings of the real gitfri editor (Gitfri/canvas-code) in its local
 test mode, working on the made-up bakery in `tools/shots/demo-site/` (photos in `img/`, fonts in
 `fonts/`). Nothing touches Supabase or GitHub: `tools/shots/fakes.js` stands in for GitHub and the
 connector. "Claude" edits are played through the editor's own test hooks (`__ccOps` lays out layers
