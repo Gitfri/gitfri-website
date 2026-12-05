@@ -555,7 +555,7 @@
         },
         {
           "title": "The full table",
-          "body": "Variables opens every style in one table, with collections like Primitives and Styles, like Figma."
+          "body": "Variables opens every style in one table, grouped into collections such as Primitives and Styles."
         }
       ]
     },
@@ -572,7 +572,7 @@
         },
         {
           "title": "Link a button to a screen",
-          "body": "Select a layer and pick what it does: go to a screen, open one over this one (like a bottom sheet), go back, change a variable or open a web address. Pick how it moves: slide, push, dissolve or smart animate. Blue arrows show your links."
+          "body": "Select a layer and pick what it does: go to a screen, open one over this one (like a bottom sheet), go back, change a variable or open a web address. Pick how it moves: slide, push, dissolve or morph (layers with the same name glide to their new place). Blue arrows show your links."
         },
         {
           "title": "Let Claude wire it",
@@ -593,7 +593,7 @@
         },
         {
           "title": "Try it on your phone",
-          "body": "In Share, turn on the view-only link, then scan the QR code. It plays full screen. Testers can leave comments, and you'll see where they tapped."
+          "body": "In Share, turn on the view-only link, then scan the QR code. It plays full screen. Testers can leave comments on each screen, and you'll see where they tapped and read their comments beside the screen."
         }
       ]
     },
@@ -879,18 +879,14 @@
       "steps": [
         {
           "title": "Comment on anything",
-          "body": "Press C and click. Comments stick to the screen or the element you clicked, and follow it when it moves.",
+          "body": "Select a layer, a screen or an element on a page and press C. The Comments panel opens with a box for it; whatever you write belongs to that layer and follows it wherever it goes.",
           "keys": [
             "C"
           ]
         },
         {
-          "title": "Comments stay in view",
-          "body": "Open comments stay on the canvas while you work. Click one to read and reply. Press ⇧C to hide them all, and again to bring them back.",
-          "keys": [
-            "⇧",
-            "C"
-          ]
+          "title": "Find the conversation",
+          "body": "A layer with comments shows a blue count in the Layers list and by its name on the canvas. Click the count, or select the layer, to read and reply. The panel lists the rest of the project's comments below."
         },
         {
           "title": "Mention someone",
