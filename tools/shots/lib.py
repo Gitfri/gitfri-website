@@ -26,8 +26,9 @@ class Run:
         return self
     async def __aexit__(self, *a):
         await self.b.close(); await self.p.stop()
-    async def ctx(self, w, h, theme="light", extra=""):
-        ctx = await self.b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36")
+    async def ctx(self, w, h, theme="light", extra="", video=None):
+        kw = {"record_video_dir": video, "record_video_size": {"width": w, "height": h}} if video else {}
+        ctx = await self.b.new_context(**kw, viewport={"width": w, "height": h}, device_scale_factor=1 if video else 2, user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36")
         await ctx.add_init_script(f"try{{localStorage.setItem('cc.theme','{theme}');localStorage.setItem('cc.tips.v1','1');localStorage.setItem('cc.tips.v2','1')}}catch(e){{}}" + extra)
         await ctx.add_init_script("Object.defineProperty(Navigator.prototype,'platform',{get:()=>'MacIntel'})")
         await ctx.add_init_script(FAKES)

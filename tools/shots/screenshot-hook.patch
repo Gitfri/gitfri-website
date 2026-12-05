@@ -1,5 +1,5 @@
 diff --git a/app/p/[slug]/editor/Editor.tsx b/app/p/[slug]/editor/Editor.tsx
-index 0419b9f..88ec508 100644
+index ff8862a..a111b17 100644
 --- a/app/p/[slug]/editor/Editor.tsx
 +++ b/app/p/[slug]/editor/Editor.tsx
 @@ -1,5 +1,7 @@
@@ -7,18 +7,21 @@ index 0419b9f..88ec508 100644
  
 +import { applyOperations } from "@/lib/design/operations";
 +
- import { useRouter } from "next/navigation";
- 
- import { ClaudeIcon } from "@/components/ClaudeIcon";
-@@ -1331,6 +1333,12 @@ export function Editor(props: Props) {
+ import { maskedBy } from "@/lib/design/mask";
+ import { addArea, AGENTS, agentPrompt, coverOf, layersIn, terminalName, updateArea, type AgentId, type Rect } from "@/lib/design/areas";
+ import { AreaAsk, type AreaSent } from "./AreaAsk";
+@@ -1690,6 +1692,15 @@ export function Editor(props: Props) {
      }
    }, [flash]);
  
 +  // SCREENSHOT HOOK (website mockups only, never committed): lay out layers like Claude's edit_design.
 +  useEffect(() => {
 +    if (props.collab !== "local") return;
-+    (window as unknown as { __ccOps?: unknown }).__ccOps = (operations: unknown[]) =>
-+      designTx((o) => { ensurePageNode(o, pageRef.current); if (o.tokens.size === 0) o.setTokens(STARTER_TOKENS); applyOperations(o, operations as never, pageRef.current); });
++    (window as unknown as { __ccOps?: unknown }).__ccOps = (operations: unknown[]) => {
++      let r: unknown;
++      designTx((o) => { ensurePageNode(o, pageRef.current); if (o.tokens.size === 0) o.setTokens(STARTER_TOKENS); r = applyOperations(o, operations as never, pageRef.current); });
++      return r;
++    };
 +  });
    /** Before layers go on the canvas: the Designs page, the page showing (the Code page is made on first use), styles. */
    const ensureDesignPage = (ops: DocOps) => {

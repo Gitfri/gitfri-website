@@ -20,14 +20,22 @@ async def main():
             await away(pg); await shot(pg, "/tmp/shots/split.png"); await c.close()
         if 'changes' in which:
             c = await r.ctx(W,H); pg = await r.page(c)
-            await pg.get_by_text("Changes").first.click(); await pg.wait_for_timeout(1500)
-            for t in ["Make the order button stand out", "Add a gluten-free note to the menu", "Show the pickup times under the hero"]:
-                await pg.locator("[data-request-input]").first.fill(t); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(500)
-            async with c.expect_page(timeout=5000) as pop:
-                await pg.locator("[data-ask-claude]").first.click()
-            try: await (await pop.value).close()
-            except Exception: pass
-            await pg.wait_for_timeout(1500); await away(pg)
+            await pg.locator('[data-view-tab="changes"]').first.click(); await pg.wait_for_timeout(1500)
+            import datetime
+            tom = (datetime.date.today()+datetime.timedelta(days=1)).isoformat()
+            fri = (datetime.date.today()+datetime.timedelta(days=4)).isoformat()
+            for t, owner, due in [("Show the pickup times under the hero", "andrea", fri), ("Add a gluten-free note to the menu", "maya", tom), ("Make the order button stand out", "Claude", None)]:
+                await pg.locator("[data-request-input]").first.fill(t)
+                try:
+                    await pg.locator("[data-owner-button]").first.click(); await pg.wait_for_timeout(300)
+                    await pg.locator("[data-owner-option]").filter(has_text=owner).first.click(); await pg.wait_for_timeout(300)
+                except Exception as e: print("owner", e)
+                if due:
+                    try:
+                        await pg.locator("[data-due-input]").first.evaluate("(e, v) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, v); e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })) }", due); await pg.wait_for_timeout(300)
+                    except Exception as e: print("due", e)
+                await pg.locator("[data-request-input]").first.click(); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(600)
+            await pg.wait_for_timeout(800); await away(pg)
             await shot(pg, "/tmp/shots/changes.png"); await c.close()
         if 'claude' in which:
             c = await r.ctx(W,H); pg = await r.page(c)
