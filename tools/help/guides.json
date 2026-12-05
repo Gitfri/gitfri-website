@@ -205,8 +205,8 @@
           "body": "The link carries your request and points at exactly what you selected. Paste it into a Claude chat and watch the canvas change."
         },
         {
-          "title": "Or put it on the Changes board",
-          "body": "Not now? Add it to the Changes board so anyone on the team can pick it up later."
+          "title": "Or put it on the Board",
+          "body": "Not now? Add it to the Board so anyone on the team can pick it up later."
         }
       ]
     },
@@ -264,22 +264,38 @@
     },
     {
       "slug": "changes-board",
-      "title": "The Changes board",
-      "blurb": "Every change in one place, from asked to live.",
+      "title": "The Board",
+      "blurb": "Tasks and changes in one place, from asked to live.",
       "category": "Claude",
-      "minutes": 2,
+      "minutes": 3,
       "steps": [
         {
           "title": "Open it",
-          "body": "Press Changes at the top of a project, next to Canvas and Code."
+          "body": "Press Board at the top of a project, next to Canvas and Code."
         },
         {
-          "title": "Ask for a change",
-          "body": "Write what should change. Select something first and the request points at it, so whoever picks it up lands in the right place."
+          "title": "Add a task",
+          "body": "Write what should happen. Select something first and the task points at it, so whoever picks it up lands in the right place."
+        },
+        {
+          "title": "Who does it, and by when",
+          "body": "Each card has Assign and Due. Pick a teammate or an agent, and a day. Late ones turn red."
+        },
+        {
+          "title": "Drag it along",
+          "body": "Drag a card to In progress, Ready to review or Live. Mine at the top shows only what's yours."
+        },
+        {
+          "title": "Sticky notes become tasks",
+          "body": "Right-click a sticky note and pick Make it a task, or Make each line a task. The note then shows where its task is."
+        },
+        {
+          "title": "Or ask your agent",
+          "body": "Brainstormed on the canvas? Select the note, text or frame and tell Claude, Codex or Gemini: “Turn these ideas into tasks on the Board”. Each line becomes a card in Asked, linked back to your note."
         },
         {
           "title": "Hand it to Claude",
-          "body": "Each request has Ask Claude and Claude Code buttons. The card moves along as the work happens."
+          "body": "Each task has Ask Claude and Claude Code buttons. When Claude says it's finished, the card moves to Ready to review by itself."
         },
         {
           "title": "Review before it goes live",
