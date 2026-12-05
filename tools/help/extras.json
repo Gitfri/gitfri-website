@@ -11,7 +11,7 @@
   },
   "guides": {
     "start": {
-      "video": { "src": "/video/hero.mp4", "poster": "/video/hero.jpg", "label": "a team connects its github repo, edits the real page and its code on the gitfri canvas, asks claude code for a change, and presses go live" },
+      "video": { "src": "/video/hero.mp4?v=1205", "poster": "/video/hero.jpg?v=1205", "label": "a team connects its github repo, edits the real page and its code on the gitfri canvas, asks claude code for a change, and presses go live" },
       "more": [
         "no repo yet? that’s fine. start a sketch with no repo and connect one later.",
         "stuck on a name? new projects come with a fun one already filled in. press the dice for another.",
@@ -26,7 +26,7 @@
       ]
     },
     "mac-app": {
-      "video": { "src": "/video/terminal.mp4", "poster": "/video/terminal.jpg", "label": "typing claude in the gitfri mac app’s terminal, and claude code making the selected headline warmer, live on the canvas" },
+      "video": { "src": "/video/terminal.mp4?v=1205", "poster": "/video/terminal.jpg?v=1205", "label": "typing claude in the gitfri mac app’s terminal, and claude code making the selected headline warmer, live on the canvas" },
       "more": [
         "⇧⌘O takes you back to home from any project.",
         "file → open recent remembers your last ten projects.",
@@ -57,7 +57,7 @@
       ]
     },
     "agents": {
-      "video": { "src": "/video/agents.mp4", "poster": "/video/agents.jpg", "label": "drawing an area on the canvas, asking claude code for three plan cards, watching it build them live, then undoing and redoing its change from the agent log" },
+      "video": { "src": "/video/agents.mp4?v=1205", "poster": "/video/agents.jpg?v=1205", "label": "drawing an area on the canvas, asking claude code for three plan cards, watching it build them live, then undoing and redoing its change from the agent log" },
       "more": [
         "every agent gets its own colour on the canvas, so you always know who’s doing what.",
         "the agent log lists every change with its own undo: keep the good bits, drop the rest.",
@@ -116,6 +116,7 @@
       ]
     },
     "prototype": {
+      "video": { "src": "/video/prototype.mp4?v=1205", "poster": "/video/prototype.jpg?v=1205", "label": "linking four phone screens, then playing the prototype: a push, a sheet that slides up and a fade" },
       "more": [
         "turn the view-only link off and old links stop working at once.",
         "people with the view-only link can click through, but they can’t change a thing."
@@ -140,7 +141,7 @@
       ]
     },
     "effects": {
-      "video": { "src": "/video/effects.mp4", "poster": "/video/effects.jpg", "label": "adding a halftone effect to a card, switching its fill to a moving shader and speeding it up" },
+      "video": { "src": "/video/effects.mp4?v=1205", "poster": "/video/effects.jpg?v=1205", "label": "adding a halftone effect to a card, switching its fill to a moving shader and speeding it up" },
       "more": [
         "frosted glass looks best over something busy: a photo, a gradient or a shader.",
         "looks work on text too. a little grain on a big headline goes a long way."
@@ -155,7 +156,7 @@
       ]
     },
     "design-and-code": {
-      "video": { "src": "/video/design.mp4", "poster": "/video/design.jpg", "label": "drawing a frame, typing a heading, adding a button, turning on auto layout and turning the screen into next.js code" },
+      "video": { "src": "/video/design.mp4?v=1205", "poster": "/video/design.jpg?v=1205", "label": "drawing a frame, typing a heading, adding a button, turning on auto layout and turning the screen into next.js code" },
       "more": [
         "works with html sites, next.js, react native, swiftui and flutter.",
         "once someone edits the code by hand, gitfri stops overwriting it and keeps your design as a sketch. no fights."
