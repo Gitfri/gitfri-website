@@ -561,30 +561,26 @@
     },
     {
       "slug": "prototype",
-      "title": "Prototype and play",
-      "blurb": "Link your screens, then click through them like a real app.",
+      "title": "Preview your design",
+      "blurb": "See your screens in a phone, tablet, laptop or browser window, and click through them.",
       "category": "Designing",
-      "minutes": 3,
+      "minutes": 2,
       "steps": [
         {
-          "title": "Switch to Prototype",
-          "body": "Use the Design | Prototype switch at the top left. You need at least two screens; the panel can add a second one."
+          "title": "Switch to Preview",
+          "body": "Use the Design | Preview switch at the top left. To click from screen to screen you need at least two; the panel can add a second one."
         },
         {
           "title": "Link a button to a screen",
-          "body": "Select a layer and pick what it does: go to a screen, open one over this one (like a bottom sheet), go back, change a variable or open a web address. Pick how it moves: slide, push, dissolve or morph (layers with the same name glide to their new place). Blue arrows show your links."
+          "body": "Select a button and pick the screen a click goes to (or Back, or a web address), and how it moves: slide, push or dissolve. Blue arrows show your links. When the design turns into code, these links become real navigation."
         },
         {
           "title": "Let Claude wire it",
           "body": "With nothing selected, Link buttons to screens connects every button whose label names a screen, and the flow check lists screens nobody can reach and buttons that do nothing. Claude can do the same through the connector."
         },
         {
-          "title": "Make it feel real",
-          "body": "Hover, press and after-a-delay triggers, variables shown in text with {{cart}}, layers that only show when a condition holds, scrolling areas and headers or tab bars that stay put."
-        },
-        {
-          "title": "Play",
-          "body": "Press ▶ (⌥⌘↵). Your screens play inside their device. ← goes back, R starts again, Esc closes.",
+          "title": "Pick a frame",
+          "body": "Press Preview (⌥⌘↵). Your screens show in the frame that fits them: a phone, a tablet, or a browser window with an address bar for websites. Pick another from the menu at the top, iPhone, Pixel, iPad, MacBook, a Safari or Chrome window, or no frame, and switch it between light and dark. ← goes back, R starts again, Esc closes.",
           "keys": [
             "⌥",
             "⌘",
@@ -593,7 +589,7 @@
         },
         {
           "title": "Try it on your phone",
-          "body": "In Share, turn on the view-only link, then scan the QR code. It plays full screen. Testers can leave comments on each screen, and you'll see where they tapped and read their comments beside the screen."
+          "body": "In Share, turn on the view-only link, then scan the QR code. It opens full screen. Testers can leave comments on each screen, and you'll see where they tapped and read their comments beside the screen."
         }
       ]
     },
@@ -858,7 +854,7 @@
         },
         {
           "title": "Pick a role",
-          "body": "Can view only looks and plays the prototype. Can edit changes things. Full access can also invite people."
+          "body": "Can view only looks and clicks through the preview. Can edit changes things. Full access can also invite people."
         },
         {
           "title": "Invite link",
