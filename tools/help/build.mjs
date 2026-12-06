@@ -19,7 +19,7 @@ const extra = (slug) => extras.guides[slug] ?? {};
 for (const g of guides) if (!categories.includes(g.category)) throw new Error(`${g.slug}: unknown category ${g.category}`);
 for (const slug of Object.keys(extras.guides)) if (!guides.some((g) => g.slug === slug)) throw new Error(`extras.json: no guide called ${slug}`);
 
-const head = ({ title, description, path }) => `<!doctype html>
+const head = ({ title, description, path, type = "article" }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -32,8 +32,15 @@ const head = ({ title, description, path }) => `<!doctype html>
 <meta name="theme-color" content="#0e0e0d">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="gitfri">
+<meta property="og:url" content="https://www.gitfri.com${path}">
 <meta property="og:image" content="https://www.gitfri.com/brand/og-gitfri.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="https://www.gitfri.com/brand/og-gitfri.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -98,7 +105,7 @@ ${foot}`;
 function indexPage() {
   const start = guides[0];
   const films = guides.filter((g) => extra(g.slug).video);
-  return `${head({ title: "help center · gitfri", description: "short guides for every corner of gitfri: projects, claude, designing, code, teams and apps.", path: "/help" })}<main class="help-index">
+  return `${head({ title: "help center · gitfri", description: "short guides for every corner of gitfri: projects, claude, designing, code, teams and apps.", path: "/help", type: "website" })}<main class="help-index">
 <span class="chip">help center</span>
 <h1>how do i…?</h1>
 <p class="lead">short guides for every corner of gitfri. most take two minutes, so you’ll be done before your coffee’s cold.</p>
@@ -160,3 +167,15 @@ for (const f of readdirSync(OUT)) if (f.endsWith(".html")) unlinkSync(new URL(f,
 writeFileSync(new URL("index.html", OUT), indexPage());
 guides.forEach((g, i) => writeFileSync(new URL(`${g.slug}.html`, OUT), articlePage(g, i)));
 console.log(`built help/index.html and ${guides.length} guides`);
+
+// sitemap.xml for search engines: the site's own pages plus every help page.
+// Add a new top-level page to SITE_PAGES when you make one.
+const SITE_PAGES = ["/", "/claude", "/support", "/privacy", "/terms"];
+const urls = [...SITE_PAGES, "/help", ...guides.map((g) => `/help/${g.slug}`)];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>https://www.gitfri.com${u}</loc></url>`).join("\n")}
+</urlset>
+`;
+writeFileSync(new URL("../../sitemap.xml", import.meta.url), sitemap);
+console.log(`wrote sitemap.xml with ${urls.length} pages`);
