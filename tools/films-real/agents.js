@@ -27,8 +27,9 @@ const L = require('./lib'), Y = require('./layers'), C = require('./common');
   await ops([{ op: 'update', id: famCard, props: { shadow: '0 30px 60px -20px rgba(60,30,10,0.45)' } }]);
   await agent([badge.created.badge], 'Making family table the one to pick', 'editing', [famCard]); await pg.waitForTimeout(2400); await snap();
   // the agent log
-  const log = pg.locator('[data-agent-log-button]').first();
-  if (await log.count()) { await L.clickLoc(pg, log, 40); await pg.waitForTimeout(2600); await snap(); }
+  // The agent log lives in the project name's menu (the top bar's robot button is gone).
+  const menu = pg.locator('[data-project-menu-button]').first();
+  if (await menu.count()) { await L.clickLoc(pg, menu, 40); await pg.waitForTimeout(700); await L.clickLoc(pg, pg.locator('[data-project-menu-agent-log]').first(), 25); await pg.waitForTimeout(2600); await snap(); }
   const entry = pg.locator('[data-agent-log-undo]').first();
   if (await entry.count()) { const eb = await entry.boundingBox(); await L.glide(pg, eb.x + eb.width / 2, eb.y + eb.height / 2, 30); await pg.waitForTimeout(1600); }
   if (rec) await rec.stop();

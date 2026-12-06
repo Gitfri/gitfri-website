@@ -28,10 +28,8 @@ const L = require('./lib'), C = require('./common');
     return null;
   };
   const rec = await start(); await pg.waitForTimeout(900); await snap();
-  await L.clickLoc(pg, pg.locator('[data-mode="prototype"]').first(), 30); await pg.waitForTimeout(1700); await snap();
-  await L.clickLoc(pg, pg.getByText('Join the club', { exact: true }).first(), 35); await pg.waitForTimeout(2600); await snap();
-  await L.click(pg, 1050, 740, 25); await pg.waitForTimeout(700);
-  await L.clickLoc(pg, pg.locator('[data-play-button]').first(), 35); await pg.waitForTimeout(2000); await snap();
+  // The Preview tab switches to Preview and plays at once (no separate Play button since Dec 5).
+  await L.clickLoc(pg, pg.locator('[data-mode="prototype"]').first(), 30); await pg.waitForTimeout(2400); await snap();
   const tap = async (label, wait) => {
     const at = await inPlayer(label);
     if (at) { await L.click(pg, at[0], at[1], 30); await pg.waitForTimeout(wait); } else console.log('missing', label);
@@ -41,7 +39,8 @@ const L = require('./lib'), C = require('./common');
   const pick = async v => {
     const sel = pg.locator('[data-player-frame-select]').first();
     await L.clickLoc(pg, sel, 25); await pg.waitForTimeout(500);
-    await sel.selectOption(v); await pg.keyboard.press('Escape').catch(() => {}); await pg.waitForTimeout(2000); await snap();
+    // gitfri's own dropdown (SelectMenu): pick the row.
+    await L.clickLoc(pg, pg.locator(`[data-select-option="${v}"]`).first(), 20); await pg.waitForTimeout(2000); await snap();
   };
   await pick('safari');
   await tap('Family table', 1900);

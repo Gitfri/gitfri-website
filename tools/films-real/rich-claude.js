@@ -12,7 +12,7 @@ module.exports = async ({ b, open, seed, L, away, ago, OUT }) => {
   await seed(pg, false);
   await pg.evaluate(L.HIDE_LAYERS); await pg.waitForTimeout(400);
   await pg.mouse.click(900, 150); await pg.evaluate(L.FIT); await pg.waitForTimeout(1500);
-  await pg.locator('[data-agent-log-button]').first().click(); await pg.waitForTimeout(1000);
+  await pg.locator('[data-project-menu-button]').first().click(); await pg.waitForTimeout(500); await pg.locator('[data-project-menu-agent-log]').first().click(); await pg.waitForTimeout(1000);
   await pg.evaluate(L.FIT); await pg.waitForTimeout(1500);
   const ids = await pg.evaluate(() => { const g = [...document.querySelectorAll('[data-design-id]')].find(e => e.textContent.startsWith('WEEKLY LOAF') && e.textContent.includes('OFFICE DROP') && !e.textContent.includes('Three ways')); return [...g.querySelectorAll('[data-design-id]')].map(e => e.getAttribute('data-design-id')); });
   await pg.evaluate(ids => window.__ccAgent({ by: 'tural', via: 'Claude', state: 'editing', created: ids.slice(-40), text: 'Laying out the three plans' }), ids);
