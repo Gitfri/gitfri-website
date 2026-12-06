@@ -11,7 +11,7 @@
   },
   "guides": {
     "start": {
-      "video": { "src": "/video/hero.mp4?v=1206", "poster": "/video/hero.jpg?v=1206", "label": "a team connects its github repo, edits the real page and its code on the gitfri canvas, asks claude code for a change, and presses go live" },
+      "video": { "src": "/video/hero.mp4?v=1206g", "poster": "/video/hero.jpg?v=1206g", "label": "a team connects its github repo, edits the real page and its code on the gitfri canvas, asks claude code for a change, and presses go live" },
       "more": [
         "no repo yet? that’s fine. start a sketch with no repo and connect one later.",
         "stuck on a name? new projects come with a fun one already filled in. press the dice for another.",
@@ -26,7 +26,7 @@
       ]
     },
     "mac-app": {
-      "video": { "src": "/video/terminal.mp4?v=1206", "poster": "/video/terminal.jpg?v=1206", "label": "typing claude in the gitfri mac app’s terminal, and claude code making the selected headline warmer, live on the canvas" },
+      "video": { "src": "/video/terminal.mp4?v=1206g", "poster": "/video/terminal.jpg?v=1206g", "label": "typing claude in the gitfri mac app’s terminal, and claude code making the selected headline warmer, live on the canvas" },
       "more": [
         "⇧⌘O takes you back to home from any project.",
         "file → open recent remembers your last ten projects.",
@@ -57,7 +57,7 @@
       ]
     },
     "agents": {
-      "video": { "src": "/video/agents.mp4?v=1206", "poster": "/video/agents.jpg?v=1206", "label": "drawing an area on the canvas, asking claude code for three plan cards, watching it build them live, then undoing and redoing its change from the agent log" },
+      "video": { "src": "/video/agents.mp4?v=1206g", "poster": "/video/agents.jpg?v=1206g", "label": "drawing an area on the canvas, asking claude code for three plan cards, watching it build them live, then undoing and redoing its change from the agent log" },
       "more": [
         "every agent gets its own colour on the canvas, so you always know who’s doing what.",
         "the agent log lists every change with its own undo: keep the good bits, drop the rest.",
@@ -74,6 +74,7 @@
       ]
     },
     "frames": {
+      "video": { "src": "/video/learn-frames.mp4?v=1206g", "poster": "/video/learn-frames.jpg?v=1206g", "label": "pressing f and picking an iphone size, dragging a frame of any size, switching it to an ipad in landscape, and adding the pricing template" },
       "more": [
         "website-sized frames become real pages when you turn them into code.",
         "phone and tablet versions of the same screen merge into one responsive page."
@@ -98,6 +99,7 @@
       ]
     },
     "shapes": {
+      "video": { "src": "/video/learn-shapes.mp4?v=1206g", "poster": "/video/learn-shapes.jpg?v=1206g", "label": "turning a circle into a half ring, cutting a circle out of a square, then union, intersect and exclude on two circles, and flattening the arc" },
       "more": [
         "outline text (⌥⌘O) turns letters into shapes, and those combine like any other shape.",
         "everything here is in the right-click menu under <b>shape</b>, if you forget where the buttons are."
@@ -116,7 +118,7 @@
       ]
     },
     "prototype": {
-      "video": { "src": "/video/prototype.mp4?v=1206", "poster": "/video/prototype.jpg?v=1206", "label": "linking four phone screens, then previewing them: in a phone, then a safari window, light and dark" },
+      "video": { "src": "/video/prototype.mp4?v=1206g", "poster": "/video/prototype.jpg?v=1206g", "label": "linking four phone screens, then previewing them: in a phone, then a safari window, light and dark" },
       "more": [
         "turn the view-only link off and old links stop working at once.",
         "people with the view-only link can click through, but they can’t change a thing."
@@ -141,7 +143,7 @@
       ]
     },
     "effects": {
-      "video": { "src": "/video/effects.mp4?v=1206", "poster": "/video/effects.jpg?v=1206", "label": "adding a halftone effect to a card, switching its fill to a moving shader and speeding it up" },
+      "video": { "src": "/video/effects.mp4?v=1206g", "poster": "/video/effects.jpg?v=1206g", "label": "adding a halftone effect to a card, switching its fill to a moving shader and speeding it up" },
       "more": [
         "frosted glass looks best over something busy: a photo, a gradient or a shader.",
         "looks work on text too. a little grain on a big headline goes a long way."
@@ -150,13 +152,13 @@
     "go-live": {
       "more": [
         "two people saving at once won’t wipe each other out: every open tab merges the newest copy before it saves.",
-        "changes a developer pushes to github show up on the canvas within seconds.",
+        "changes a developer pushes to github show up on the canvas as soon as you open the project or come back to its tab.",
         "if saving hits a snag you’ll see “not saved · retry”. press it. nothing is lost.",
         "gitfri never puts anything live on its own. it’s always a person pressing <b>go live</b>."
       ]
     },
     "design-and-code": {
-      "video": { "src": "/video/design.mp4?v=1206", "poster": "/video/design.jpg?v=1206", "label": "drawing a frame, typing a heading, adding a button, turning on auto layout and turning the screen into next.js code" },
+      "video": { "src": "/video/design.mp4?v=1206g", "poster": "/video/design.jpg?v=1206g", "label": "drawing a frame, typing a heading, adding a button, turning on auto layout and turning the screen into next.js code" },
       "more": [
         "works with html sites, next.js, react native, swiftui and flutter.",
         "once someone edits the code by hand, gitfri stops overwriting it and keeps your design as a sketch. no fights."
@@ -165,7 +167,7 @@
     "teams": {
       "more": [
         "everyone in a team sees all of its projects, so client work may want a team of its own.",
-        "people who aren’t on gitfri yet get an email and join when they first sign in with github."
+        "people who aren’t on gitfri yet get an email and join when they first sign in."
       ]
     },
     "share-roles": {

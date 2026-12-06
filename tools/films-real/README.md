@@ -19,6 +19,8 @@ To record again:
    `design.js`, `prototype.js`). Each writes `/tmp/out/<name>.mp4` + a poster `.jpg`; copy them into `video/`.
    `SHOT=1` takes stills instead of recording.
 
+The help center's tutorial films for the Frames and Shapes guides are `learn-frames.js` and `learn-shapes.js` (`THEME=dark`, like the other films): a title card, then the guide's steps as captions (`learn.js`) over the real editor. They write `/tmp/out/learn-*.mp4`; copy them into `video/`. Make `/tmp/out` first.
+
 `THEME=dark` records in the dark theme (the site uses dark). `node stills.js split changes` and `node rich.js claude device` (the fuller bread club page in `../shots/club-rich.js`, with the layers panel, agent log and device panel open) take the product stills (`/tmp/darkshots`, 2880×1800), converted to `img/app-*.webp`.
 
 Recording is the Chrome DevTools screencast at 1440×810 (×4/3 = 1920×1080), in real time; the
