@@ -18,7 +18,7 @@
       "steps": [
         {
           "title": "Make a project",
-          "body": "Press New on Home. Say what you're making: a website, a web app or a phone app. gitfri makes a private GitHub repo for it, so your work is safe from the first minute."
+          "body": "Sign in with GitHub, Google or email; your account is free. Press New on Home. Say what you're making: a website, a web app or a phone app. With GitHub connected, gitfri makes a private repo for it, so your work is safe from the first minute; otherwise it starts as a sketch you can push to GitHub later."
         },
         {
           "title": "Start from a template or a frame",
@@ -75,6 +75,14 @@
         {
           "title": "Who's in right now",
           "body": "A green Live badge with faces means teammates are inside that project at this moment. Jump in and you'll see their cursors."
+        },
+        {
+          "title": "Your account menu",
+          "body": "Click your name at the top of the sidebar. Hover Appearance, Main AI agent or Finish sound to pick light or dark, the agent ⌘K asks, and the sound when an agent finishes."
+        },
+        {
+          "title": "More than one account",
+          "body": "Have a work and a personal account? Add account in the same menu signs in another one; Switch account moves between them in one click, and your Claude connection works for all of them."
         }
       ]
     },
@@ -249,8 +257,12 @@
           ]
         },
         {
+          "title": "Know when it's done",
+          "body": "When an agent finishes, gitfri says so with a short summary, Show me and a sound (pick it in your account menu on Home). If it needs you, it says that instead."
+        },
+        {
           "title": "See who did what",
-          "body": "While an agent works, it shows on the canvas in its own colour. The robot button opens the Agent log with every change it made."
+          "body": "While an agent works, it shows on the canvas in its own colour. The project name's ▾ menu → Show agent log lists every change it made."
         },
         {
           "title": "Take it back",
@@ -279,11 +291,11 @@
         },
         {
           "title": "Who does it, and by when",
-          "body": "Each card has Assign and Due. Pick a teammate or an agent, and a day. Late ones turn red."
+          "body": "Each card has Assign and Due (New task at the top starts one). Pick a teammate or an agent, and a day. Late ones turn red."
         },
         {
           "title": "Drag it along",
-          "body": "Drag a card to In progress, Ready to review or Live. Mine at the top shows only what's yours."
+          "body": "Drag a card to In progress, Ready to review or Live. Switch Everyone to Mine at the top to see only what's yours."
         },
         {
           "title": "Sticky notes become tasks",
@@ -368,7 +380,7 @@
         },
         {
           "title": "Click deeper",
-          "body": "A click picks a whole card or group. Double-click steps inside it, or hold ⌘ to pick the exact layer under the pointer. A double-click on a text types in it straight away, however deep it sits."
+          "body": "A click picks a whole card or group. Once it's selected, a click inside picks the next layer in (a double-click does too), or hold ⌘ to pick the exact layer under the pointer. In the Layers list a selected frame and everything in it share one highlight. A double-click on a text types in it straight away, however deep it sits."
         }
       ]
     },
@@ -542,6 +554,10 @@
           ]
         },
         {
+          "title": "Selection colours",
+          "body": "Select several layers or a frame and the panel lists every colour and gradient used inside. Change one and it changes everywhere it's used."
+        },
+        {
           "title": "Light and dark",
           "body": "Double-click a colour to give it a dark value. Switch a screen to Dark in its panel to see it."
         },
@@ -568,7 +584,7 @@
       "steps": [
         {
           "title": "Press Preview",
-          "body": "Press Preview at the top left, or ⌥⌘↵. Your screens play in the frame that fits them: a phone, a tablet, or a browser window with an address bar for websites. ← goes back, R starts again, Esc closes.",
+          "body": "Press Preview at the top left, or ⌥⌘↵. Your screens play in the frame that fits them: a phone, a tablet, or a browser window with an address bar for websites. In a browser window its ‹ › arrows go back and forward; in a phone, swipe from the screen's left edge. ← also goes back, R starts again, Esc closes.",
           "keys": [
             "⌥",
             "⌘",
@@ -581,7 +597,7 @@
         },
         {
           "title": "Link a button to a screen",
-          "body": "Close the preview and you're still in Preview, ready to link. Select a button and pick the screen a click goes to (or Back, or a web address), and how it moves: slide, push or dissolve. Blue arrows show your links. To click from screen to screen you need at least two screens; the panel can add a second one. When the design turns into code, these links become real navigation."
+          "body": "Close the player and you're still in Preview, ready to link. Select a button and pick the screen a click goes to (or Back, or a web address), and how it moves: slide, push or dissolve. Blue arrows show your links. To click from screen to screen you need at least two screens; the panel can add a second one. When the design turns into code, these links become real navigation. Press V to go back to Design."
         },
         {
           "title": "Let Claude wire it",
@@ -637,7 +653,7 @@
       "steps": [
         {
           "title": "Tools",
-          "body": "V select, F frame, R rectangle, O ellipse, T text, P pen, S sticky note, C comment.",
+          "body": "V select (and back to Design from Preview), F frame, R rectangle, O ellipse, T text, P pen, S sticky note, C comment.",
           "keys": [
             "V",
             "F",
@@ -712,7 +728,7 @@
         },
         {
           "title": "Remove the background",
-          "body": "Press Remove background in the picture panel. It runs on your computer; nothing is uploaded anywhere."
+          "body": "Open Tools in the picture panel and pick Remove background. It runs on your computer; nothing is uploaded anywhere."
         },
         {
           "title": "Adjust",
@@ -720,7 +736,7 @@
         },
         {
           "title": "Filters and vectorize",
-          "body": "Add a filter like grain, halftone or duotone from Effects. Vectorize turns a picture into shapes you can recolour."
+          "body": "Add a filter like grain, halftone or duotone from Effects. Tools → Vectorize (or right-click) turns a picture into shapes you can recolour: Simple, Balanced or Detailed."
         }
       ]
     },
@@ -783,7 +799,15 @@
         },
         {
           "title": "Go live",
-          "body": "Go live puts what's saved onto your live site in one step. It's the only button that changes what visitors see."
+          "body": "When changes are waiting, Go live at the top right shows how many. Press it to put them on your live site in one step; it's the only button that changes what visitors see. Once everything is live it reads Live, with a tick."
+        },
+        {
+          "title": "Not on GitHub yet?",
+          "body": "A sketch has Push to GitHub in that spot instead. It makes a repo (or uses one you have), and from then on Save and Go live work as above."
+        },
+        {
+          "title": "Time to reconnect GitHub",
+          "body": "Every few months GitHub asks again. The Go live menu then says so: press Reconnect GitHub and you're straight back, nothing lost."
         },
         {
           "title": "Or ask for a review first",
