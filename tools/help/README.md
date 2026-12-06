@@ -12,3 +12,6 @@ The app links to `https://www.gitfri.com/help/<slug>` using the same slugs, so k
 
 ## Videos
 Add `"video": { "src": "/video/x.mp4", "poster": "/video/x.jpg", "label": "what happens in it", "voice": true }` to a guide in `extras.json`. Self-hosted files under `/video` work as they are. Videos from YouTube, Vimeo or another site need that domain added to the Content-Security-Policy in `vercel.json` (`frame-src` for an embed, `media-src` for a file) or the browser will block them.
+
+## Search engines
+`build.mjs` also writes `/sitemap.xml` (the site's own pages from `SITE_PAGES` plus every help page). Add a new top-level page to `SITE_PAGES`. `/robots.txt` points Google at it.
