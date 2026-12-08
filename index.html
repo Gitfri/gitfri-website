@@ -202,6 +202,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .faq summary::after{content:"[+]";flex:none;font-family:var(--mono);font-size:14px;font-weight:400;color:var(--faint)}
 .faq details[open] summary::after{content:"[−]";color:var(--muted)}
 .faq details p{padding:0 0 24px;max-width:680px;font-size:16px;line-height:1.6;color:var(--muted)}
+.faq details p a{text-decoration:underline;text-underline-offset:2px;color:var(--ink)}
 
 /* footer */
 footer{padding:100px 0 48px}
@@ -496,6 +497,7 @@ end of hidden pricing -->
       <details><summary>what can i build with it today?</summary><p>websites: any html + css site in a github repo, or one you design in gitfri. web apps: next.js + react, every page on the canvas, edits written into your .tsx files. phone apps: react native (expo), swiftui and flutter, every screen on the canvas, or drawn here and turned into code.</p></details>
       <details><summary>which ai agents work with gitfri?</summary><p>claude, claude code, codex and gemini, plus nano banana for pictures. add gitfri as a connector once and they can open your projects, read designs and pages, and edit them live on the canvas. in the mac app they run right inside gitfri’s terminal. they work on drafts only, so nothing goes live without you.</p></details>
       <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request. only people you invite get in.</p></details>
+      <details><summary>how is gitfri different from figma?</summary><p>figma is a design tool whose files sit next to your code. in gitfri the canvas is your code: your real pages and app screens, edited in place and shipped with go live. figma still wins for brand work, whiteboards and advanced prototypes. the <a href="/compare/figma">full comparison</a> has the details.</p></details>
       <details><summary>does gitfri have its own ai?</summary><p>no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part, on the plan you already have. every change it makes is one undo away.</p></details>
       <details><summary>can i use it today?</summary><p>yes. <a href="https://app.gitfri.com/login">sign up free</a> with github, google or email and you’re in. it’s free to get started, no card needed. on a really busy day we let a set number of new people in, and anyone after that gets a link the next morning.</p></details>
     </div>
@@ -513,7 +515,7 @@ end of hidden pricing -->
         <p class="about">gitfri works only on repos you connect, on its own branch. it never pushes to main.</p>
       </div>
       <div class="foot-cols">
-        <div><b>product</b><a href="#features">./features</a><a href="#news">./whats-new</a></div>
+        <div><b>product</b><a href="#features">./features</a><a href="#news">./whats-new</a><a href="/compare/figma">./vs-figma</a></div>
         <div><b>resources</b><a href="/help">./help</a><a href="#faq">./faq</a><a href="/claude">./connect-claude</a><a href="/support">./support</a></div>
         <div><b>legal</b><a href="/privacy">./privacy</a><a href="/terms">./terms</a></div>
       </div>
