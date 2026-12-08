@@ -51,7 +51,7 @@ const head = ({ title, description, path, type = "article" }) => `<!doctype html
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<header class="nav"><a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="88" height="27"></a><span class="nav-r"><a class="nav-link" href="/help">./help</a><a class="cta" href="${APP}/login">get --started</a></span></header>
+<header class="nav"><a class="brand" href="/" aria-label="gitfri home"><span class="brand-glyph" aria-hidden="true">/&gt;</span><span aria-hidden="true">gitfri</span></a><span class="nav-r"><a class="nav-link" href="/help">./help</a><a class="cta" href="${APP}/login">get --started</a></span></header>
 `;
 
 const foot = `<footer><a href="/">home</a><a href="/help">help</a><a href="/claude">claude</a><a href="/privacy">privacy</a><a href="/terms">terms</a><a href="/support">support</a></footer>
