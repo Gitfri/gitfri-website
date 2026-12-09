@@ -65,6 +65,9 @@ code{font:13px var(--mono);background:var(--surface);border:1px solid var(--line
 <p>run this in your terminal, then <code>/mcp</code> in claude code to sign in:</p>
 <span class="addr">claude mcp add --transport http gitfri https://app.gitfri.com/api/mcp</span>
 
+<h2>codex, gemini, cursor, vs code…</h2>
+<p>the same connector works with any agent that speaks mcp. <a href="/mcp">the gitfri mcp page</a> has a line (or a button) for each.</p>
+
 <h2>things to ask</h2>
 <div class="grid">
 <div class="card"><h3>look around</h3><p>“list my gitfri projects and tell me what’s in each.”</p></div>
@@ -82,6 +85,9 @@ code{font:13px var(--mono);background:var(--surface);border:1px solid var(--line
 <tr><td>get_page · list_files · read_file</td><td>reads website pages and other files from the project’s repo</td></tr>
 <tr><td>create_project</td><td>makes a new design project</td></tr>
 <tr><td>edit_design · edit_page · edit_file</td><td>changes designs, pages and code, saved as drafts your team sees live</td></tr>
+<tr><td>get_selection · get_screenshot</td><td>sees what you have selected, and looks at what it made</td></tr>
+<tr><td>get_code</td><td>turns a screen into a first draft of next.js, react native, swiftui or flutter code</td></tr>
+<tr><td>get_comments · add_comment · resolve_comment</td><td>reads, answers and resolves comments</td></tr>
 </table>
 <p>claude never publishes: edits wait as drafts until someone on your team presses go live. it can only open projects you’re a member of, and gitfri refuses secret files like <code>.env</code>.</p>
 
@@ -91,6 +97,6 @@ code{font:13px var(--mono);background:var(--surface);border:1px solid var(--line
 <h2>stuck?</h2>
 <p>email <a href="mailto:hello@gitfri.com?subject=claude">hello@gitfri.com</a>. a real person answers, usually within two working days.</p>
 </main>
-<footer><a href="/">home</a><a href="/help">help</a><a href="/claude">claude</a><a href="/privacy">privacy</a><a href="/terms">terms</a><a href="/support">support</a><a href="https://discord.gg/KmukUEWfgh" rel="noopener">discord</a></footer>
+<footer><a href="/">home</a><a href="/help">help</a><a href="/claude">claude</a><a href="/mcp">mcp</a><a href="/privacy">privacy</a><a href="/terms">terms</a><a href="/support">support</a><a href="https://discord.gg/KmukUEWfgh" rel="noopener">discord</a></footer>
 </body>
 </html>
