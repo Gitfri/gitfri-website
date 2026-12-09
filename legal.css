@@ -40,3 +40,4 @@ footer{border-top:1px solid var(--line);padding:28px 20px 40px;display:flex;just
 footer a{color:var(--muted);text-decoration:none}footer a::before{content:"./"}footer a:hover{color:var(--ink)}
 @media (max-width:640px){main{padding-top:44px}table{font-size:14px}.nav{height:60px}}
 table+p,ul+p{margin-top:14px}
+.also{margin-top:16px;color:var(--ink-2)}
