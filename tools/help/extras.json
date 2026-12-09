@@ -160,7 +160,7 @@
     "design-and-code": {
       "video": { "src": "/video/design.mp4?v=1206g", "poster": "/video/design.jpg?v=1206g", "label": "drawing a frame, typing a heading, adding a button, turning on auto layout and turning the screen into next.js code" },
       "more": [
-        "works with html sites, next.js, react native, swiftui and flutter.",
+        "works with html and css sites, next.js and react native (expo).",
         "once someone edits the code by hand, gitfri stops overwriting it and keeps your design as a sketch. no fights."
       ]
     },
@@ -184,8 +184,7 @@
     },
     "apps": {
       "more": [
-        "flutter screens are built on github, so give them a moment the first time.",
-        "every change in the panel lands in the right line of swift, dart or tsx."
+        "every change in the panel lands in the right line of your .tsx file."
       ]
     }
   }

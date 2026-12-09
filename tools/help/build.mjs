@@ -171,7 +171,7 @@ console.log(`built help/index.html and ${guides.length} guides`);
 
 // sitemap.xml for search engines: the site's own pages plus every help page.
 // Add a new top-level page to SITE_PAGES when you make one.
-const SITE_PAGES = ["/", "/claude", "/compare/figma", "/support", "/privacy", "/terms"];
+const SITE_PAGES = ["/", "/claude", "/mcp", "/compare/figma", "/support", "/privacy", "/terms"];
 const urls = [...SITE_PAGES, "/help", ...guides.map((g) => `/help/${g.slug}`)];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

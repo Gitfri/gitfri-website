@@ -368,7 +368,7 @@ body{width:1280px;height:720px;position:relative;font-family:Inter,system-ui,san
               <p>Pick a repo. gitfri works on its own branch, so your live site stays as it is.</p>
               <div class="hf-repo" data-r="site"><b>moonbake/site</b><span>Next.js</span></div>
               <div class="hf-repo"><b>moonbake/app</b><span>Expo</span></div>
-              <div class="hf-repo"><b>moonbake/ios</b><span>SwiftUI</span></div>
+              <div class="hf-repo"><b>moonbake/shop</b><span>React</span></div>
             </div>
             <!-- 2 · split: the page and its code -->
             <div class="hf-split">
@@ -905,7 +905,7 @@ async function design(c) {
   c.$('.ds-a2').textContent = 'Gap 24'; c.$('.ds-a3').textContent = 'Pad 32';
   await c.sleep(650); g1.classList.add('on'); g2.classList.add('on');
   await c.sleep(1300); g1.classList.remove('on'); g2.classList.remove('on');
-  c.cap('then turn it into real code: next.js, expo, swiftui or flutter.');
+  c.cap('then turn it into real code: next.js or expo.');
   const turn = c.$('.ds-turn');
   await c.move(you, turn, 800); await c.click(you, turn);
   const code = c.$('.ds-code'), pre = code.querySelector('pre'); code.classList.add('on');
@@ -921,7 +921,7 @@ async function design(c) {
   await c.move(you, [500, 600], 500);
   for (const [l] of src) { pre.insertAdjacentHTML('beforeend', l + '\n'); await c.sleep(170); }
   await c.sleep(2400);
-  if (c.fast) setCap('frames, text, auto layout and styles, like any design tool. then turn the screen into real next.js, expo, swiftui or flutter code.');
+  if (c.fast) setCap('frames, text, auto layout and styles, like any design tool. then turn the screen into real next.js or expo code.');
 }
 
 
