@@ -828,7 +828,7 @@
         },
         {
           "title": "Click and change",
-          "body": "Select any element and use the panel. gitfri edits the real code: Tailwind classes, CSS, SwiftUI modifiers or Flutter widgets."
+          "body": "Select any element and use the panel. gitfri edits the real code: the page's HTML and CSS, Tailwind classes, or a React Native style."
         },
         {
           "title": "Switch a screen to Design",
@@ -932,13 +932,13 @@
     {
       "slug": "apps",
       "title": "Design iPhone and Android apps",
-      "blurb": "SwiftUI, React Native and Flutter apps, drawn as phone screens you can edit.",
+      "blurb": "React Native (Expo) apps, running as phone screens you can edit.",
       "category": "Apps",
       "minutes": 3,
       "steps": [
         {
           "title": "Start an app",
-          "body": "Choose a phone app when you make a project, and pick Flutter, React Native or SwiftUI. You get a small working app in your repo."
+          "body": "Choose a phone app when you make a project. You get a small working React Native (Expo) app in your repo."
         },
         {
           "title": "See every screen",
