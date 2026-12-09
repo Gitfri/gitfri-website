@@ -54,7 +54,7 @@ const head = ({ title, description, path, type = "article" }) => `<!doctype html
 <header class="nav"><a class="brand" href="/" aria-label="gitfri home"><span class="brand-glyph" aria-hidden="true">/&gt;</span><span aria-hidden="true">gitfri</span></a><span class="nav-r"><a class="nav-link" href="/help">./help</a><a class="cta" href="${APP}/login">get --started</a></span></header>
 `;
 
-const foot = `<footer><a href="/">home</a><a href="/help">help</a><a href="/claude">claude</a><a href="/privacy">privacy</a><a href="/terms">terms</a><a href="/support">support</a></footer>
+const foot = `<footer><a href="/">home</a><a href="/help">help</a><a href="/claude">claude</a><a href="/privacy">privacy</a><a href="/terms">terms</a><a href="/support">support</a><a href="https://discord.gg/KmukUEWfgh" rel="noopener">discord</a></footer>
 </body>
 </html>
 `;
@@ -62,6 +62,7 @@ const foot = `<footer><a href="/">home</a><a href="/help">help</a><a href="/clau
 const stuck = `<section class="stuck">
 <h2>still stuck?</h2>
 <p>email <a href="mailto:hello@gitfri.com?subject=help">hello@gitfri.com</a>. a real person answers, usually within two working days. or poke around <a href="/support">support</a> for the usual questions.</p>
+<p>or <a href="https://discord.gg/KmukUEWfgh" rel="noopener">come hang out on discord</a>. ask the community, show off what you made, heckle the founders (nicely).</p>
 </section>`;
 
 const card = (g) => `<a class="hcard" href="/help/${g.slug}" data-guide data-cat="${catSlug(g.category)}" data-search="${t([g.title, g.blurb, g.category, ...g.steps.flatMap((s) => [s.title, s.body])].join(" "))}">
@@ -170,7 +171,7 @@ console.log(`built help/index.html and ${guides.length} guides`);
 
 // sitemap.xml for search engines: the site's own pages plus every help page.
 // Add a new top-level page to SITE_PAGES when you make one.
-const SITE_PAGES = ["/", "/claude", "/support", "/privacy", "/terms"];
+const SITE_PAGES = ["/", "/claude", "/compare/figma", "/support", "/privacy", "/terms"];
 const urls = [...SITE_PAGES, "/help", ...guides.map((g) => `/help/${g.slug}`)];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
