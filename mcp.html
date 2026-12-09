@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the gitfri mcp · gitfri</title>
+<meta name="description" content="plug claude, claude code, codex, gemini, cursor or vs code into gitfri. one address, one line, and your agent designs and builds in your real code while your team watches.">
+<link rel="canonical" href="https://www.gitfri.com/mcp">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0e0e0d">
+<meta property="og:title" content="the gitfri mcp · gitfri">
+<meta property="og:description" content="plug your own agent into gitfri: one address, one line.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gitfri">
+<meta property="og:url" content="https://www.gitfri.com/mcp">
+<meta property="og:image" content="https://www.gitfri.com/brand/og-gitfri-1206.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="the gitfri mcp · gitfri">
+<meta name="twitter:description" content="plug your own agent into gitfri: one address, one line.">
+<meta name="twitter:image" content="https://www.gitfri.com/brand/og-gitfri-1206.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/legal.css">
+<style>
+.cmd{position:relative;display:block;margin-top:10px;padding:13px 84px 13px 16px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font:500 14px/1.55 var(--mono);color:var(--ink);word-break:break-all;white-space:pre-wrap}
+.cmd.sh::before{content:"$ ";color:var(--faint)}
+.cmd button{position:absolute;top:8px;right:8px;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bar);color:var(--muted);font:500 12px var(--mono);cursor:pointer}
+.cmd button:hover{color:var(--ink)}
+.mail.claude{background:#d97757;color:#fff}.mail.claude:hover{background:#e58a6b}
+.mail.blue{background:var(--blue);color:#fff}.mail.blue:hover{background:#4aafff}
+.mail+.mail{margin-left:8px}
+ol{padding-left:22px;margin-top:8px}ol li+li{margin-top:6px}ol li::marker{font-family:var(--mono);color:var(--faint)}
+code{font:13px var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+.tools td:first-child{font-family:var(--mono);font-size:13px;color:var(--ink);width:42%;overflow-wrap:anywhere}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.jump a{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:500 13px var(--mono);text-decoration:none}
+.jump a:hover{color:var(--ink);border-color:#3a3936}
+h3{font-size:17px;font-weight:600;margin:30px 0 6px;color:var(--ink);scroll-margin-top:84px}
+h3 .tag{margin-left:8px;font:500 11px var(--mono);color:var(--faint)}
+.aside{color:var(--muted);font-size:14px;margin-top:8px}
+</style>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/" aria-label="gitfri home"><span class="brand-glyph" aria-hidden="true">/&gt;</span><span aria-hidden="true">gitfri</span></a><a class="cta" href="https://app.gitfri.com">open --app</a></header>
+<main>
+<span class="chip">bring your own agent</span>
+<h1>the gitfri mcp</h1>
+<p class="lead">gitfri runs no ai of its own. you bring yours. plug claude, codex, gemini, cursor or anything that speaks mcp into gitfri, and it reads your canvas, changes designs, pages and code, and looks at what it made, while your team watches it happen live.</p>
+<p class="updated">you’ll need a gitfri account. no account yet? <a href="https://app.gitfri.com/login">sign up free</a> with github, google or email.</p>
+
+<h2>the address</h2>
+<p>every agent uses the same one. it’s a remote mcp server, so there’s nothing to install and nothing to keep running:</p>
+<span class="cmd" data-copy>https://app.gitfri.com/api/mcp</span>
+<p class="aside">the first time your agent calls gitfri, a gitfri page opens in your browser. sign in if asked, click <b>allow</b>, done. no api keys, ever.</p>
+
+<h2>pick your agent</h2>
+<div class="jump">
+<a href="#claude">claude</a><a href="#claude-code">claude code</a><a href="#codex">codex</a><a href="#gemini">gemini cli</a><a href="#cursor">cursor</a><a href="#vscode">vs code</a><a href="#windsurf">windsurf</a><a href="#other">anything else</a>
+</div>
+
+<h3 id="claude">claude <span class="tag">desktop · web · phone</span></h3>
+<p>the one-click way, for the claude desktop app: download the extension, open it, click <b>install</b>.</p>
+<a class="mail claude" href="https://app.gitfri.com/gitfri.mcpb" download>download for claude desktop</a>
+<p style="margin-top:16px">or add gitfri as a connector once and it follows you to the web and your phone too:</p>
+<ol>
+<li>in claude, open <b>customize → connectors</b> and click <b>add custom connector</b>. on a team or enterprise plan, an owner adds it once under <b>organization settings → connectors</b>.</li>
+<li>name it “gitfri”, paste the address above, click <b>add</b>, then <b>connect</b> and <b>allow</b>.</li>
+</ol>
+<a class="mail claude" href="https://claude.ai/customize/connectors" rel="noreferrer">open claude’s connectors</a>
+
+<h3 id="claude-code">claude code</h3>
+<span class="cmd sh" data-copy>claude mcp add --transport http gitfri https://app.gitfri.com/api/mcp</span>
+<p>then type <code>/mcp</code> in claude code and sign in to gitfri. the gitfri mac app sets this up for you when you start claude code from its terminal.</p>
+
+<h3 id="codex">codex</h3>
+<span class="cmd sh" data-copy>codex mcp add gitfri --url https://app.gitfri.com/api/mcp &amp;&amp; codex mcp login gitfri</span>
+<p>a browser window asks you to allow codex. click <b>allow</b>.</p>
+
+<h3 id="gemini">gemini cli</h3>
+<span class="cmd sh" data-copy>gemini mcp add --scope user --transport http gitfri https://app.gitfri.com/api/mcp</span>
+<p>then type <code>/mcp auth gitfri</code> in gemini and sign in.</p>
+
+<h3 id="cursor">cursor</h3>
+<a class="mail blue" href="cursor://anysphere.cursor-deeplink/mcp/install?name=gitfri&amp;config=eyJ1cmwiOiJodHRwczovL2FwcC5naXRmcmkuY29tL2FwaS9tY3AifQ%3D%3D">add to cursor</a>
+<p style="margin-top:14px">or put this in <code>~/.cursor/mcp.json</code>, then sign in from <b>settings → tools &amp; mcp</b>:</p>
+<span class="cmd" data-copy>{ "mcpServers": { "gitfri": { "url": "https://app.gitfri.com/api/mcp" } } }</span>
+
+<h3 id="vscode">vs code <span class="tag">copilot agent mode</span></h3>
+<a class="mail blue" href="vscode:mcp/install?%7B%22name%22%3A%22gitfri%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.gitfri.com%2Fapi%2Fmcp%22%7D">add to vs code</a>
+<p style="margin-top:14px">or from a terminal:</p>
+<span class="cmd sh" data-copy>code --add-mcp '{"name":"gitfri","type":"http","url":"https://app.gitfri.com/api/mcp"}'</span>
+<p>start the server when vs code asks, and sign in to gitfri.</p>
+
+<h3 id="windsurf">windsurf</h3>
+<p>add this to <code>~/.codeium/windsurf/mcp_config.json</code>, refresh the mcp list, then sign in:</p>
+<span class="cmd" data-copy>{ "mcpServers": { "gitfri": { "serverUrl": "https://app.gitfri.com/api/mcp" } } }</span>
+
+<h3 id="other">anything else</h3>
+<p>if your agent takes a server address, give it the address above. if it only runs local servers, use this as the command (it needs node):</p>
+<span class="cmd sh" data-copy>npx -y mcp-remote https://app.gitfri.com/api/mcp</span>
+
+<h2>say hi</h2>
+<p>once it’s connected, try one of these. your agent asks before it touches anything the first time.</p>
+<div class="grid">
+<div class="card"><h3 style="margin:0 0 4px">look around</h3><p>“list my gitfri projects and tell me what’s in each.”</p></div>
+<div class="card"><h3 style="margin:0 0 4px">this one</h3><p>select a screen in gitfri, then: “make the selected screen feel warmer, and show me how it looks.”</p></div>
+<div class="card"><h3 style="margin:0 0 4px">design to code</h3><p>“turn the pricing screen into a next.js page in my repo, using our components.”</p></div>
+<div class="card"><h3 style="margin:0 0 4px">clear the comments</h3><p>“go through the open comments in my bakery project, fix what you can and reply to each.”</p></div>
+</div>
+
+<h2>what your agent can do</h2>
+<table class="tools">
+<tr><th>tool</th><th>what it does</th></tr>
+<tr><td>list_projects · create_project</td><td>lists the projects you’re in, or starts a new one</td></tr>
+<tr><td>open_link</td><td>opens a pasted gitfri link: a project, a screen, one element or a marked area</td></tr>
+<tr><td>get_selection</td><td>whatever you have selected in gitfri right now, so “this” just works</td></tr>
+<tr><td>get_design · get_frame_html</td><td>reads layers, styles, components and prototype links, or a screen as html</td></tr>
+<tr><td>get_screenshot</td><td>a picture of any screen or layer, so your agent can check its own work</td></tr>
+<tr><td>edit_design</td><td>adds, changes, copies and removes layers, styles, components and pages</td></tr>
+<tr><td>place_image</td><td>puts in a picture or svg it made or found, even into an area you marked</td></tr>
+<tr><td>get_code</td><td>a screen as a first draft of next.js, react native, swiftui or flutter code</td></tr>
+<tr><td>get_page · edit_page</td><td>reads and changes website pages in your repo</td></tr>
+<tr><td>list_files · read_file · edit_file</td><td>reads and changes any other file in your repo: react, css, swift, dart, content</td></tr>
+<tr><td>get_comments · add_comment · resolve_comment</td><td>reads comment threads, replies (signed “via” your agent) and resolves them</td></tr>
+<tr><td>add_tasks</td><td>turns sticky notes or ideas on the canvas into tasks on the board</td></tr>
+<tr><td>finish</td><td>tells everyone with the project open that it’s done, or needs an answer</td></tr>
+</table>
+<p>your agent never publishes. every change is a draft your team sees live and can undo with ⌘z, and nothing reaches your live site until someone presses go live. it only opens projects you’re a member of, viewers stay viewers, and gitfri refuses secret files like <code>.env</code>.</p>
+<p class="aside">get_selection and get_screenshot ask the gitfri tab you have open (browser or mac app), so keep gitfri open while you work. which is the fun part anyway.</p>
+
+<h2>when it’s being difficult</h2>
+<ul>
+<li><b>“no gitfri tools”</b>: restart your agent’s session, or run its mcp list (<code>/mcp</code> in claude code) and sign in again. long sessions sometimes lose the connection.</li>
+<li><b>sign-in loops</b>: you may be signed in to gitfri with a different account in the browser. switch account in gitfri, then allow again.</li>
+<li><b>“nobody has the project open”</b>: open the project in gitfri, on the page with the layer, and ask again.</li>
+<li><b>two gitfris</b>: if you set it up before, remove the old entry first (for example <code>claude mcp remove gitfri</code>), then add it again.</li>
+</ul>
+
+<h2>your data</h2>
+<p>gitfri never sees your conversations with your agent, only the requests it makes to gitfri. disconnect any time from “claude…” in the app. the <a href="/privacy#claude">privacy policy</a> has the details.</p>
+
+<h2>stuck?</h2>
+<p>email <a href="mailto:hello@gitfri.com?subject=mcp">hello@gitfri.com</a> or ask on <a href="https://discord.gg/KmukUEWfgh" rel="noopener">discord</a>. a real person answers.</p>
+</main>
+<footer><a href="/">home</a><a href="/help">help</a><a href="/claude">claude</a><a href="/mcp">mcp</a><a href="/privacy">privacy</a><a href="/terms">terms</a><a href="/support">support</a><a href="https://discord.gg/KmukUEWfgh" rel="noopener">discord</a></footer>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function (el) {
+  var text = el.textContent.trim();
+  var b = document.createElement("button");
+  b.type = "button";
+  b.textContent = "copy";
+  b.addEventListener("click", function () {
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = "copied";
+      setTimeout(function () { b.textContent = "copy"; }, 1400);
+    });
+  });
+  el.appendChild(b);
+});
+</script>
+</body>
+</html>
