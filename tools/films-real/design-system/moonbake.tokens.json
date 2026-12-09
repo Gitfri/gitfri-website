@@ -1,0 +1,30 @@
+{
+  "color": {
+    "$type": "color",
+    "flour": { "$value": "#f4efe7", "$description": "page background" },
+    "crust": { "$value": "#a9542a", "$description": "the one action colour" },
+    "rye": { "$value": "#231f1a", "$description": "text" },
+    "honey": { "$value": "#e9c58f", "$description": "badges and highlights" },
+    "oat": { "$value": "#e6ddcf", "$description": "cards and dividers" },
+    "primary": { "$value": "{color.crust}" },
+    "surface": { "$value": "{color.flour}" },
+    "text": { "$value": "{color.rye}" }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "sm": { "$value": "8px" },
+    "md": { "$value": "16px" },
+    "lg": { "$value": "32px" },
+    "xl": { "$value": "64px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "card": { "$value": "14px" },
+    "pill": { "$value": "999px" }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "display": { "$value": "Instrument Serif" },
+    "body": { "$value": "Inter Tight" }
+  }
+}

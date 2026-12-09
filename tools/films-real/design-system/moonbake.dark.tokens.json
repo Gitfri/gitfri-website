@@ -1,0 +1,8 @@
+{
+  "color": {
+    "$type": "color",
+    "flour": { "$value": "#1b1814" },
+    "rye": { "$value": "#f4efe7" },
+    "oat": { "$value": "#2c2721" }
+  }
+}
