@@ -40,7 +40,7 @@ const welcomeHtml = () => `<!doctype html><html lang="en"><head><meta charset="u
   <tr><td style="padding:28px 32px 8px;font-size:16px;line-height:1.6;color:#55555a">
     <h1 style="margin:0 0 14px;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.02em;color:#111111">you’re in! 🎉</h1>
     <p style="margin:0 0 14px;color:#111111;font-weight:500">thanks for joining the gitfri waitlist. <span style="background:#fff3a8;color:#111111;font-weight:600;padding:0 4px">your spot is saved.</span></p>
-    <p style="margin:0 0 14px">gitfri is a design canvas for your real website, right on your github repo. design on your actual pages, let fri do the busywork, and go live in one click. no handoff. no “final_v7_REAL”.</p>
+    <p style="margin:0 0 14px">gitfri is a design canvas for your real website, right on your github repo. design on your actual pages, let your own claude do the busywork, and go live in one click. no handoff. no “final_v7_REAL”.</p>
     <p style="margin:0 0 14px">we’re letting people in from the waitlist in order. when it’s your turn, you get one email. zero spam, pinky promise.</p>
     <p style="margin:0 0 22px">got a site you’d love to try it on? just hit reply and tell us about it. a real human reads every email (usually with coffee).</p>
     <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:999px;border:2px solid #001657;background:#cfe6ff;background-image:linear-gradient(180deg,#ffffff 14%,#ffffff 32%,#2997ff 100%)">
@@ -65,7 +65,7 @@ const welcomeText = `you're in! 🎉
 
 thanks for joining the gitfri waitlist. your spot is saved.
 
-gitfri is a design canvas for your real website, right on your github repo. design on your actual pages, let fri do the busywork, and go live in one click. no handoff. no "final_v7_REAL".
+gitfri is a design canvas for your real website, right on your github repo. design on your actual pages, let your own claude do the busywork, and go live in one click. no handoff. no "final_v7_REAL".
 
 we're letting people in from the waitlist in order. when it's your turn, you get one email. zero spam, pinky promise.
 
