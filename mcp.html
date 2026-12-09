@@ -110,6 +110,7 @@ h3 .tag{margin-left:8px;font:500 11px var(--mono);color:var(--faint)}
 <div class="card"><h3 style="margin:0 0 4px">look around</h3><p>“list my gitfri projects and tell me what’s in each.”</p></div>
 <div class="card"><h3 style="margin:0 0 4px">this one</h3><p>select a screen in gitfri, then: “make the selected screen feel warmer, and show me how it looks.”</p></div>
 <div class="card"><h3 style="margin:0 0 4px">design to code</h3><p>“turn the pricing screen into a next.js page in my repo, using our components.”</p></div>
+<div class="card"><h3 style="margin:0 0 4px">bring the design system</h3><p>“bring the variables and styles from this figma file into my gitfri project as our design system: &lt;figma link&gt;”</p></div>
 <div class="card"><h3 style="margin:0 0 4px">clear the comments</h3><p>“go through the open comments in my bakery project, fix what you can and reply to each.”</p></div>
 </div>
 
@@ -119,6 +120,8 @@ h3 .tag{margin-left:8px;font:500 11px var(--mono);color:var(--faint)}
 <tr><td>list_projects · create_project</td><td>lists the projects you’re in, or starts a new one</td></tr>
 <tr><td>open_link</td><td>opens a pasted gitfri link: a project, a screen, one element or a marked area</td></tr>
 <tr><td>get_selection</td><td>whatever you have selected in gitfri right now, so “this” just works</td></tr>
+<tr><td>get_design_system</td><td>your team’s design system: the rules, every style (light and dark) and the components. agents read it before they touch anything</td></tr>
+<tr><td>set_design_system</td><td>brings a design system in: figma variables your agent read, w3c design tokens, or rules written in plain words</td></tr>
 <tr><td>get_design · get_frame_html</td><td>reads layers, styles, components and prototype links, or a screen as html</td></tr>
 <tr><td>get_screenshot</td><td>a picture of any screen or layer, so your agent can check its own work</td></tr>
 <tr><td>edit_design</td><td>adds, changes, copies and removes layers, styles, components and pages</td></tr>
@@ -131,6 +134,7 @@ h3 .tag{margin-left:8px;font:500 11px var(--mono);color:var(--faint)}
 <tr><td>finish</td><td>tells everyone with the project open that it’s done, or needs an answer</td></tr>
 </table>
 <p>your agent never publishes. every change is a draft your team sees live and can undo with ⌘z, and nothing reaches your live site until someone presses go live. it only opens projects you’re a member of, viewers stay viewers, and gitfri refuses secret files like <code>.env</code>.</p>
+<p class="aside">got a design system already? upload it in gitfri (theme → design system): design tokens from figma, tokens studio or style dictionary, a DESIGN.md, or css. gitfri keeps it in your repo as <code>design-system/DESIGN.md</code> and <code>tokens.json</code> and points claude code and codex at it, so every agent stays on brand, even the ones that never open gitfri.</p>
 <p class="aside">get_selection and get_screenshot ask the gitfri tab you have open (browser or mac app), so keep gitfri open while you work. which is the fun part anyway.</p>
 
 <h2>when it’s being difficult</h2>
