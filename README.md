@@ -2,7 +2,7 @@
 
 The gitfri.com landing page: one static page, responsive for desktop, tablet and phone, with motion and microinteractions. No build step.
 
-- `index.html`: the whole site. This is the one file: edit it in gitfri (on the canvas, with Fri, or through Claude and the gitfri connector) or here in code. gitfri picks up changes made here within seconds.
+- `index.html`: the whole site. This is the one file: edit it in gitfri (on the canvas, or with your own agent, such as Claude, Claude Code or Codex, through the gitfri connector) or here in code. gitfri picks up changes made here within seconds.
 - `img/`: the images it uses.
 - `video/`: the hero film and the four "see it move" demos (MP4 + poster JPG), recorded in the real gitfri editor working on the demo bakery site (`tools/shots/demo-site/`). How to record them again is in `tools/films-real/README.md`. The older hand-built reenactments are still in `tools/films/`. The videos play muted, only while on screen, with a pause button; people who prefer reduced motion get the poster and a play button.
 - `tools/mockups/`: re-draws the product shots in `img/` when the gitfri UI changes.
