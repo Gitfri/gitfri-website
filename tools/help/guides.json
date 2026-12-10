@@ -348,6 +348,57 @@
       ]
     },
     {
+      "slug": "suggestions",
+      "title": "Quiet suggestions",
+      "blurb": "Small helpful ideas under what you select. Nothing changes until you press one.",
+      "category": "Designing",
+      "minutes": 3,
+      "steps": [
+        {
+          "title": "Look for the little mark",
+          "body": "Select something and wait a moment. A small gitfri mark with a number shows under it: that's how many ideas there are. It stays out of the way until you want it."
+        },
+        {
+          "title": "Hover to see them",
+          "body": "Point at the mark (or click it) to see the ideas: name your layers, link a colour to your styles, tidy things into a row, make look-alike cards one component, fix contrast that's hard to read, draft phone and tablet sizes, write the placeholder copy, or turn a screen into HTML and CSS."
+        },
+        {
+          "title": "Nothing changes until you press",
+          "body": "Ideas that rewrite things show a before and after first, with Apply. Everything you accept is one step, so ⌘Z takes it back.",
+          "keys": [
+            "⌘",
+            "Z"
+          ]
+        },
+        {
+          "title": "The next one in a row",
+          "body": "Select the last card in a row and a dashed outline shows where the next would go. Press Tab to add it.",
+          "keys": [
+            "Tab"
+          ]
+        },
+        {
+          "title": "Check a whole screen",
+          "body": "Select a screen and the ideas include Check accessibility: text that's hard to read, very small text, small buttons and pictures without a description, with the fixes shown first."
+        },
+        {
+          "title": "More quiet help",
+          "body": "Comments get Suggest a fix, the Layers search can look by meaning when words find nothing, and Go live offers a short tidy-up list (unnamed layers, near-styles, hard-to-read text) and can write the change notes. After a night away a short card says what happened while you were out."
+        },
+        {
+          "title": "Only the ideas you want",
+          "body": "Click the mark to pick which kinds of ideas you get, or choose Only when I press . so nothing shows until you ask. Ideas you wave away three times go quiet by themselves; the same menu brings them back.",
+          "keys": [
+            "."
+          ]
+        },
+        {
+          "title": "Turn them off",
+          "body": "Click the mark and choose Turn suggestions off. Bring them back from the account menu on Home (Suggestions), or the command palette (⌘/)."
+        }
+      ]
+    },
+    {
       "slug": "layers-pages",
       "title": "Layers, pages and finding things",
       "blurb": "Keep a big design tidy with pages, the Layers list and search.",
