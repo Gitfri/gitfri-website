@@ -352,7 +352,7 @@
       "title": "Quiet suggestions",
       "blurb": "Small helpful ideas under what you select. Nothing changes until you press one.",
       "category": "Designing",
-      "minutes": 2,
+      "minutes": 3,
       "steps": [
         {
           "title": "Look for the little mark",
@@ -378,8 +378,19 @@
           ]
         },
         {
+          "title": "Check a whole screen",
+          "body": "Select a screen and the ideas include Check accessibility: text that's hard to read, very small text, small buttons and pictures without a description, with the fixes shown first."
+        },
+        {
           "title": "More quiet help",
-          "body": "Comments get Suggest a fix, the Layers search can look by meaning when words find nothing, Go live can write the change notes, and after a night away a short card says what happened while you were out."
+          "body": "Comments get Suggest a fix, the Layers search can look by meaning when words find nothing, and Go live offers a short tidy-up list (unnamed layers, near-styles, hard-to-read text) and can write the change notes. After a night away a short card says what happened while you were out."
+        },
+        {
+          "title": "Only the ideas you want",
+          "body": "Click the mark to pick which kinds of ideas you get, or choose Only when I press . so nothing shows until you ask. Ideas you wave away three times go quiet by themselves; the same menu brings them back.",
+          "keys": [
+            "."
+          ]
         },
         {
           "title": "Turn them off",

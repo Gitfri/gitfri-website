@@ -77,7 +77,8 @@
       "more": [
         "it only ever suggests. if you never press anything, nothing about your design changes.",
         "the ideas that need claude (names, copy, alt text, html and css) run on gitfri's own key, with a daily allowance. the rest happen right on your computer.",
-        "pressed × on the bar? that hides it for that selection only. to stop them everywhere, click the mark and turn them off."
+        "pressed × on the bar? that hides it for that selection, and a kind of idea you wave away three times goes quiet on its own. the mark's menu brings it back.",
+        "like it calm? pick only when i press . and nothing shows until you ask."
       ]
     },
     "frames": {
