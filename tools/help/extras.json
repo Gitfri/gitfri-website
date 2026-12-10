@@ -73,6 +73,13 @@
         "nothing on the board goes live by itself. someone still presses the button."
       ]
     },
+    "suggestions": {
+      "more": [
+        "it only ever suggests. if you never press anything, nothing about your design changes.",
+        "the ideas that need claude (names, copy, alt text, html and css) run on gitfri's own key, with a daily allowance. the rest happen right on your computer.",
+        "pressed × on the bar? that hides it for that selection only. to stop them everywhere, click the mark and turn them off."
+      ]
+    },
     "frames": {
       "video": { "src": "/video/learn-frames.mp4?v=1206g", "poster": "/video/learn-frames.jpg?v=1206g", "label": "pressing f and picking an iphone size, dragging a frame of any size, switching it to an ipad in landscape, and adding the pricing template" },
       "more": [
