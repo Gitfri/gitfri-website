@@ -714,7 +714,7 @@
         },
         {
           "title": "Arrange",
-          "body": "⌘G group, ⇧A auto layout, ⌘D duplicate, ] and [ to bring forward or send back.",
+          "body": "⌘G group, ⌥⌘G turns the selection into a frame (or right-click → Turn into frame), ⇧A auto layout, ⌘D duplicate, ] and [ to bring forward or send back.",
           "keys": [
             "⌘",
             "G"
