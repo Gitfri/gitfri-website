@@ -14,4 +14,10 @@ The app links to `https://www.gitfri.com/help/<slug>` using the same slugs, so k
 Add `"video": { "src": "/video/x.mp4", "poster": "/video/x.jpg", "label": "what happens in it", "voice": true }` to a guide in `extras.json`. Self-hosted files under `/video` work as they are. Videos from YouTube, Vimeo or another site need that domain added to the Content-Security-Policy in `vercel.json` (`frame-src` for an embed, `media-src` for a file) or the browser will block them.
 
 ## Search engines
-`build.mjs` also writes `/sitemap.xml` (the site's own pages from `SITE_PAGES` plus every help page). Add a new top-level page to `SITE_PAGES`. `/robots.txt` points Google at it.
+`build.mjs` also writes, every run:
+- `/sitemap.xml`: the site's own pages (`SITE_PAGES`) plus every help page, each with the date its file last changed in git. Add a new top-level page to `SITE_PAGES`; the build stops if its file is missing.
+- FAQ structured data: any `SITE_PAGES` page with a `<section class="faq">` of `<details><summary>question</summary><p>answer</p></details>` gets a matching `FAQPage` block (`id="faq-ld"`), so edit the questions on the page and rebuild.
+- `/llms.txt`: a plain map of the site for ai assistants and agents.
+- Help pages carry `TechArticle` + breadcrumb structured data.
+
+`/robots.txt` welcomes every crawler (ai assistants named too) and points at the sitemap.

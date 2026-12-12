@@ -1,4 +1,18 @@
+# gitfri.com: everyone welcome, search engines and ai assistants alike.
 User-agent: *
+Allow: /
+Disallow: /api/
+
+# ai crawlers, named so it's clear they're welcome too
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
 

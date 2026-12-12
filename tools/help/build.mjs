@@ -1,7 +1,8 @@
 // Builds the help center: help/index.html and one help/<slug>.html per guide.
 // Run from the website repo:  node tools/help/build.mjs
 // Content: guides.json (synced from the app's Learn guides, see sync.mjs) + extras.json (website-only tips and videos).
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 
 const read = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
 const { categories, guides } = read("./guides.json");
@@ -19,7 +20,7 @@ const extra = (slug) => extras.guides[slug] ?? {};
 for (const g of guides) if (!categories.includes(g.category)) throw new Error(`${g.slug}: unknown category ${g.category}`);
 for (const slug of Object.keys(extras.guides)) if (!guides.some((g) => g.slug === slug)) throw new Error(`extras.json: no guide called ${slug}`);
 
-const head = ({ title, description, path, type = "article" }) => `<!doctype html>
+const head = ({ title, description, path, type = "article", ld = null }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -46,7 +47,7 @@ const head = ({ title, description, path, type = "article" }) => `<!doctype html
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/legal.css">
 <link rel="stylesheet" href="/help.css">
-<!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ""}<!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -54,7 +55,7 @@ const head = ({ title, description, path, type = "article" }) => `<!doctype html
 <header class="nav"><a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="71" height="28"></a><span class="nav-r"><a class="nav-link" href="/help">./help</a><a class="cta" href="${APP}/login">get --started</a></span></header>
 `;
 
-const foot = `<footer><a href="/">home</a><a href="/help">help</a><a href="/claude">claude</a><a href="/privacy">privacy</a><a href="/terms">terms</a><a href="/support">support</a><a href="https://discord.gg/KmukUEWfgh" rel="noopener">discord</a></footer>
+const foot = `<footer><a href="/">home</a><a href="/help">help</a><a href="/mcp">mcp</a><a href="/claude">claude</a><a href="/figma-to-code">figma to code</a><a href="/compare/figma">vs figma</a><a href="/privacy">privacy</a><a href="/terms">terms</a><a href="/support">support</a><a href="https://discord.gg/KmukUEWfgh" rel="noopener">discord</a></footer>
 </body>
 </html>
 `;
@@ -84,7 +85,15 @@ function articlePage(g, i) {
   const next = guides[(i + 1) % guides.length];
   const related = guides.filter((o) => o.category === g.category && o.slug !== g.slug).slice(0, 3);
   const description = esc(lc(g.blurb));
-  return `${head({ title: `${t(g.title)} · gitfri help`, description, path: `/help/${g.slug}` })}<main class="help-article">
+  const url = `https://www.gitfri.com/help/${g.slug}`;
+  const ld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "TechArticle", headline: lc(g.title), description: lc(g.blurb), url, inLanguage: "en", about: "gitfri", timeRequired: `PT${g.minutes}M`,
+      publisher: { "@id": "https://www.gitfri.com/#org" }, isPartOf: { "@type": "WebSite", "@id": "https://www.gitfri.com/#site" } },
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "gitfri", item: "https://www.gitfri.com/" },
+      { "@type": "ListItem", position: 2, name: "help", item: "https://www.gitfri.com/help" },
+      { "@type": "ListItem", position: 3, name: lc(g.title), item: url } ] } ] };
+  return `${head({ title: `${t(g.title)} · gitfri help`, description, path: `/help/${g.slug}`, ld })}<main class="help-article">
 <nav class="crumbs" aria-label="breadcrumb"><a href="/help">help</a><span>/</span><a href="/help#${catSlug(g.category)}">${t(g.category)}</a></nav>
 <span class="chip">${t(g.category)} · ${g.minutes} min read</span>
 <h1>${t(g.title)}</h1>
@@ -169,14 +178,67 @@ writeFileSync(new URL("index.html", OUT), indexPage());
 guides.forEach((g, i) => writeFileSync(new URL(`${g.slug}.html`, OUT), articlePage(g, i)));
 console.log(`built help/index.html and ${guides.length} guides`);
 
-// sitemap.xml for search engines: the site's own pages plus every help page.
+// sitemap.xml for search engines: the site's own pages plus every help page, each with the date its file last changed.
 // Add a new top-level page to SITE_PAGES when you make one.
-const SITE_PAGES = ["/", "/claude", "/mcp", "/compare/figma", "/support", "/privacy", "/terms"];
+const ROOT = new URL("../../", import.meta.url);
+const SITE_PAGES = ["/", "/figma-to-code", "/visual-editor", "/mcp", "/claude", "/compare/figma", "/support", "/privacy", "/terms"];
+const fileOf = (u) => (u === "/" ? "index.html" : u === "/help" ? "help/index.html" : `${u.slice(1)}.html`);
+for (const u of SITE_PAGES) if (!existsSync(new URL(fileOf(u), ROOT))) throw new Error(`SITE_PAGES: no file for ${u}`);
+const today = new Date().toISOString().slice(0, 10);
+// Help pages are rebuilt every time, so their date comes from the sources they're made of.
+const changed = (...files) => {
+  try { return execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], { cwd: ROOT, encoding: "utf8" }).trim() || today; }
+  catch { return today; }
+};
+const helpDate = changed("tools/help/guides.json", "tools/help/extras.json", "tools/help/build.mjs");
 const urls = [...SITE_PAGES, "/help", ...guides.map((g) => `/help/${g.slug}`)];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>https://www.gitfri.com${u}</loc></url>`).join("\n")}
+${urls.map((u) => `  <url><loc>https://www.gitfri.com${u}</loc><lastmod>${u.startsWith("/help") ? helpDate : changed(fileOf(u))}</lastmod></url>`).join("\n")}
 </urlset>
 `;
-writeFileSync(new URL("../../sitemap.xml", import.meta.url), sitemap);
+writeFileSync(new URL("sitemap.xml", ROOT), sitemap);
 console.log(`wrote sitemap.xml with ${urls.length} pages`);
+
+// FAQ structured data: every site page with a "questions, answered" list gets a matching FAQPage block,
+// so Google and AI answers can quote it. Rewritten from the page's own <details> each build.
+const strip = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+for (const u of SITE_PAGES) {
+  const f = new URL(fileOf(u), ROOT);
+  let html = readFileSync(f, "utf8");
+  const faq = html.match(/<section class="faq"[\s\S]*?<\/section>/);
+  const qa = faq ? [...faq[0].matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)] : [];
+  html = html.replace(/<script type="application\/ld\+json" id="faq-ld">[\s\S]*?<\/script>\n?/, "");
+  if (qa.length) {
+    const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa.map(([, q, a]) => ({ "@type": "Question", name: strip(q), acceptedAnswer: { "@type": "Answer", text: strip(a) } })) };
+    html = html.replace("</head>", `<script type="application/ld+json" id="faq-ld">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n</head>`);
+  }
+  writeFileSync(f, html);
+  if (qa.length) console.log(`faq structured data: ${u} (${qa.length} questions)`);
+}
+
+// llms.txt: a plain map of the site for ai assistants and agents (https://llmstxt.org).
+const llms = `# gitfri
+
+> gitfri is a shared design canvas for websites and apps that lives on your github repo. your real pages and app screens (html + css, next.js + react, react native / expo) show up on the canvas, and every change edits the real code on gitfri's own branch. your team designs together with live cursors, comments and a board, and your own ai agents (claude, claude code, codex, gemini, cursor, vs code) work on the canvas through the gitfri mcp server. nothing goes live until someone presses go live or merges a pull request. free to start at https://app.gitfri.com.
+
+## product
+- [home](https://www.gitfri.com/): what gitfri is, features, planned pricing and faq
+- [figma to code, without the handoff](https://www.gitfri.com/figma-to-code): design on the real code, or have an agent rebuild figma frames in your repo
+- [visual editor for your code](https://www.gitfri.com/visual-editor): edit html, react, next.js and react native visually; gitfri rewrites the exact line
+- [gitfri vs figma](https://www.gitfri.com/compare/figma): an honest side-by-side comparison
+
+## agents and mcp
+- [the gitfri mcp](https://www.gitfri.com/mcp): mcp server address https://app.gitfri.com/api/mcp, setup for claude, claude code, codex, gemini cli, cursor, vs code and windsurf, and every tool an agent can use
+- [connect claude](https://www.gitfri.com/claude): connect claude desktop, web and claude code to gitfri
+
+## help center
+${guides.map((g) => `- [${lc(g.title)}](https://www.gitfri.com/help/${g.slug}): ${lc(g.blurb)}`).join("\n")}
+
+## optional
+- [support](https://www.gitfri.com/support)
+- [privacy](https://www.gitfri.com/privacy)
+- [terms](https://www.gitfri.com/terms)
+`;
+writeFileSync(new URL("llms.txt", ROOT), llms);
+console.log("wrote llms.txt");
