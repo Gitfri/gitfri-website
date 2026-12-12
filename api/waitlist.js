@@ -24,7 +24,7 @@ const welcomeHtml = () => `<!doctype html><html lang="en"><head><meta charset="u
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f3f5"><tr><td align="center" style="padding:44px 16px 36px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
 
-<tr><td align="center" style="padding:0 0 28px"><a href="https://www.gitfri.com" style="text-decoration:none"><img src="https://www.gitfri.com/brand/gitfri-logo-dark.png" width="112" height="44" alt="gitfri" style="display:block;border:0"></a></td></tr>
+<tr><td align="center" style="padding:0 0 28px"><a href="https://www.gitfri.com" style="text-decoration:none"><img src="https://www.gitfri.com/brand/gitfri-logo-dark.png" width="112" height="34" alt="gitfri" style="display:block;border:0"></a></td></tr>
 
 <tr><td align="center" style="padding:0 0 20px"><span style="display:inline-block;padding:7px 14px;border-radius:999px;background:#f3ecff;border:1px solid #d9c7fb;color:#8250df;font-family:${MONO};font-size:12px;font-weight:600">⑂ you → waitlist · merged ✓</span></td></tr>
 
