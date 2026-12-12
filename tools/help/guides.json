@@ -422,6 +422,14 @@
           "body": "When your project is on GitHub, its real pages and app screens live on the Code page, running for real."
         },
         {
+          "title": "Paste where you point",
+          "body": "⌘V puts what you copied right under the pointer, inside the frame it's over, and several layers keep their arrangement. Right-click → Paste here does the same. With the pointer off the canvas it goes into the selected frame.",
+          "keys": [
+            "⌘",
+            "V"
+          ]
+        },
+        {
           "title": "Find any layer",
           "body": "Press ⌘F and type a name or some text. Enter selects everything that matches.",
           "keys": [
