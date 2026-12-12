@@ -74,33 +74,77 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .news i{font-style:normal;height:24px;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;background:var(--lime);color:#111;font-size:12px;font-weight:650}
 .news:hover{box-shadow:inset 0 0 0 1px #45454b}
 
-/* hero carousel: a strip of colourful product moments behind a typing prompt */
-.reel{position:relative;margin-top:44px;height:520px}
-.strip{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;gap:20px;width:max-content;height:100%;align-items:center;animation:slide 60s linear infinite}
-.reel.paused .track{animation-play-state:paused}
+/* hero: one window, two views of the same page. design and code change each other live */
 @keyframes slide{to{transform:translateX(-50%)}}
-.tile{flex:none;position:relative;width:440px;height:440px;border-radius:24px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
-.tile:nth-child(odd){height:480px}
-.tile:nth-child(3n){width:520px}
-.tile img{width:84%;height:auto;border-radius:12px 12px 0 0;box-shadow:0 -10px 40px -10px rgba(0,0,0,.45)}
-.tile.mid{align-items:center}
-.tile.mid img{border-radius:12px;width:78%}
-.tile .tag{position:absolute;left:20px;top:18px;font-family:var(--mono);font-size:12px;font-weight:500;color:rgba(0,0,0,.6)}
-.tile.dark .tag{color:rgba(255,255,255,.7)}
+@keyframes blink{50%{opacity:0}}
 .c-blue{background:var(--blue)} .c-lime{background:var(--lime)} .c-pink{background:var(--pink)} .c-orange{background:var(--orange)}
 .c-violet{background:var(--violet)} .c-aqua{background:var(--aqua)} .c-yellow{background:var(--yellow)} .c-sky{background:linear-gradient(160deg,#9fd3ff,#1f9aff)}
-
-.prompt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:min(640px,calc(100% - 40px));padding:22px 22px 18px;border-radius:22px;background:rgba(20,20,22,.86);backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 40px 80px -20px rgba(0,0,0,.8);text-align:left}
-.prompt .who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
-.prompt .who img{width:20px;height:20px;transition:opacity .3s}
-.prompt .who b{color:var(--ink);font-weight:550}
-.prompt .q{margin:14px 0 22px;min-height:2.3em;font-size:clamp(24px,2.6vw,36px);font-weight:550;line-height:1.15;letter-spacing:-.035em}
-.prompt .q::after{content:"";display:inline-block;width:2px;height:.95em;margin-left:3px;vertical-align:-.12em;background:var(--sky);animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.prompt .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.prompt .row span{font-family:var(--mono);font-size:12px;color:var(--faint)}
-.reel-ctl{position:absolute;right:40px;bottom:-56px;display:flex;gap:8px}
+.flipwrap{position:relative;margin:56px auto 0;max-width:1240px;padding:0 40px}
+.flipwrap::before{content:"";position:absolute;inset:8% 4% -6%;z-index:-1;background:radial-gradient(50% 60% at 30% 40%,rgba(20,110,244,.45),transparent 70%),radial-gradient(40% 50% at 75% 60%,rgba(154,123,255,.35),transparent 70%);filter:blur(40px)}
+.flip{position:relative;border-radius:20px;background:#161618;box-shadow:inset 0 0 0 1px #2c2c30,0 50px 120px -30px rgba(0,0,0,.9);overflow:hidden;text-align:left}
+.fbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:48px;padding:0 14px;border-bottom:1px solid #26262a}
+.fbar .dots{display:flex;gap:7px}
+.fbar .dots i{width:11px;height:11px;border-radius:50%;background:#3a3a3f}
+.fbar .fname{margin-left:14px;font-size:13px;color:var(--muted)}
+.fleft{display:flex;align-items:center}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border-radius:9px;background:#0e0e10;box-shadow:inset 0 0 0 1px #26262a}
+.seg button{position:relative;z-index:1;height:28px;padding:0 16px;font-size:13px;font-weight:550;color:var(--muted);transition:color .3s}
+.seg button[aria-pressed=true]{color:#09090a}
+.seg .knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:7px;background:#f5f5f3;transition:transform .45s cubic-bezier(.3,.9,.3,1)}
+.flip[data-view=split] .seg .knob{transform:translateX(100%)}
+.flip[data-view=code] .seg .knob{transform:translateX(200%)}
+.fright{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.faces{display:flex}
+.faces b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:11px;font-weight:650;color:#fff;box-shadow:0 0 0 2px #161618}
+.faces b + b{margin-left:-6px}
+.faces img{width:14px;height:14px;filter:brightness(0) invert(1)}
+.fright .live{height:28px;padding:0 12px;border-radius:7px;background:#26262a;font-size:12.5px;font-weight:550;display:inline-flex;align-items:center;gap:6px;color:#d6d6da}
+.fright .live i{font-style:normal;padding:0 6px;border-radius:5px;background:#3a3a3f;font-size:11px}
+.fbody{position:relative;display:grid;grid-template-columns:1fr 0fr;height:540px;transition:grid-template-columns .7s cubic-bezier(.3,.9,.3,1)}
+.flip[data-view=split] .fbody{grid-template-columns:1.15fr 1fr}
+.flip[data-view=code] .fbody{grid-template-columns:0fr 1fr}
+.canvas{position:relative;min-width:0;overflow:hidden;container-type:inline-size;display:grid;place-items:center;padding:36px;background:#1c1c1f radial-gradient(#2c2c31 1px,transparent 1px) 0 0/20px 20px}
+.site{width:min(100%,640px);border-radius:8px;background:#fbf5ea;color:#2a2219;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden;font-family:Inter,system-ui,sans-serif;transition:opacity .4s}
+.snav{display:flex;align-items:center;gap:22px;padding:16px 26px;font-size:13px;color:#7b6c5c;border-bottom:1px solid #eadfcd}
+.snav b{margin-right:auto;font-size:15px;font-weight:700;color:#2a2219;letter-spacing:-.03em}
+.shero{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center;padding:34px 26px 38px}
+.seye{font-family:var(--mono);font-size:11px;color:#a08a6f}
+.sh{margin:10px 0 12px;font-size:clamp(26px,5.4cqw,40px);font-weight:650;line-height:1;letter-spacing:-.045em;min-height:2em}
+.sp{font-size:13.5px;line-height:1.5;color:#6f5f4f}
+.sbtn{display:inline-flex;margin-top:18px;height:38px;align-items:center;padding:0 18px;border-radius:999px;background:#146ef4;color:#fff;font-size:13.5px;font-weight:600;transition:background .5s}
+.simg{border-radius:8px;overflow:hidden;aspect-ratio:1/1;background:#e8d4b4;transition:border-radius .6s cubic-bezier(.3,.9,.3,1)}
+.simg img{width:100%;height:100%;object-fit:cover}
+.flip.b1 .sbtn{background:#e8652b}
+.flip.b3 .simg{border-radius:44px}
+.sel{position:absolute;z-index:4;pointer-events:none;outline:1.5px solid #1f9aff;opacity:0;transition:opacity .25s}
+.sel.on{opacity:1}
+.sel::before,.sel::after{content:"";position:absolute;width:7px;height:7px;background:#fff;box-shadow:0 0 0 1px #1f9aff}
+.sel::before{left:-4px;top:-4px}.sel::after{right:-4px;bottom:-4px}
+.tip{position:absolute;z-index:5;pointer-events:none;display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;background:#0e0e10;box-shadow:inset 0 0 0 1px #33333a,0 14px 30px -10px rgba(0,0,0,.7);font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s}
+.tip.on{opacity:1;transform:none}
+.tip b{font-weight:500;color:var(--ink)}
+.tip s{text-decoration:line-through;color:var(--faint)}
+.tip i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.fcur{position:absolute;z-index:6;left:0;top:0;pointer-events:none;display:flex;transition:transform .9s cubic-bezier(.4,.1,.2,1),opacity .3s}
+.fcur svg{flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.fcur span{margin:16px 0 0 -2px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap}
+.code{min-width:0;overflow:hidden;border-left:1px solid #26262a;background:#111113;display:flex;flex-direction:column}
+.ctab{display:flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-bottom:1px solid #222226;font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.ctab b{font-weight:500;color:var(--ink)}
+.ctab .saved{margin-left:auto;color:var(--faint)}
+.lines{padding:16px 0;font-family:var(--mono);font-size:13px;line-height:24px;color:#c9c9cf;white-space:pre;counter-reset:ln}
+.ln{display:block;padding:0 18px 0 0;transition:background .3s}
+.ln::before{counter-increment:ln;content:counter(ln);display:inline-block;width:44px;padding-right:16px;text-align:right;color:#4a4a50}
+.ln.on{background:rgba(31,154,255,.12)}
+.ln.on::before{color:var(--sky)}
+.lines .t{color:#ff8ad8}.lines .a{color:#7cc4ff}.lines .s{color:#c8f560}.lines .m{color:#6e6e73}
+.tok{border-radius:3px;transition:background .3s}
+.tok.hit{background:rgba(200,245,96,.18)}
+.tok.typing::after{content:"";display:inline-block;width:2px;height:15px;margin-left:1px;vertical-align:-2px;background:var(--ink);animation:blink 1s steps(1) infinite}
+.fctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;min-height:36px}
+.fsay{font-size:15px;color:var(--muted);transition:opacity .3s}
+.fsay b{color:var(--ink);font-weight:550}
+.fright .live i:empty{display:none}
 .round{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px #3a3a3f;color:var(--muted)}
 .round:hover{color:var(--ink);box-shadow:inset 0 0 0 1px #6e6e73}
 
@@ -140,18 +184,60 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .duo article{padding:36px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:12px}
 .duo p{color:var(--muted);font-size:17px;line-height:1.5;max-width:460px}
 
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.cell{position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:28px;isolation:isolate}
-.cell.wide{grid-column:span 2;aspect-ratio:2/1}
-.cell img{max-height:78%;width:auto;border-radius:12px;box-shadow:0 24px 50px -16px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.cell:hover img{transform:scale(1.04) rotate(-1deg)}
-.cell figcaption{position:absolute;left:22px;bottom:18px;right:22px;display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:600;letter-spacing:-.02em;color:#0b0b0c}
-.cell figcaption small{font-family:var(--mono);font-weight:500;font-size:11px;opacity:.6}
-.cell.dark figcaption{color:#fff}
-.cell .cur{left:58%;top:52%}
-.chip{position:absolute;z-index:2;padding:8px 12px;border-radius:10px;background:#fff;color:#111;font-size:13px;font-weight:600;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);display:flex;gap:8px;align-items:center}
-.chip i{font-style:normal;font-family:var(--mono);font-weight:500;font-size:12px;color:#6e6e73}
+/* moments: one move in the panel, one line of code */
+.moments{display:flex;flex-direction:column;gap:20px}
+.moment{position:relative;border-radius:32px;padding:56px;display:grid;grid-template-columns:minmax(260px,.8fr) 2fr;gap:48px;align-items:center;color:#0b0b0c;overflow:hidden}
+.moment .kicker{color:rgba(0,0,0,.55)}
+.moment h3{margin-top:12px;font-size:clamp(30px,3.2vw,48px);font-weight:600;line-height:1;letter-spacing:-.045em;text-wrap:balance}
+.moment p{margin-top:14px;font-size:17px;line-height:1.5;color:rgba(0,0,0,.65);max-width:340px}
+.mrow{display:grid;grid-template-columns:1fr auto 1.1fr auto 1.5fr;align-items:center;gap:16px}
+.arrow{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.12);font-size:15px}
+.mcard{border-radius:16px;background:#141416;color:var(--ink);box-shadow:0 24px 50px -18px rgba(0,0,0,.5);overflow:hidden}
+.mpanel{padding:16px}
+.mpanel .ttl{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:12px}
+.prow{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:7px;background:#222226;font-size:13px;margin-top:8px}
+.prow .ic{color:var(--faint);font-family:var(--mono);font-size:12px;width:16px}
+.prow .val{position:relative;margin-left:auto;font-weight:550;font-variant-numeric:tabular-nums}
+.prow.focus{box-shadow:inset 0 0 0 1.5px var(--sky)}
+.sw{position:relative;display:block;width:30px;height:18px;border-radius:999px;background:#3a3a3f;transition:background .3s}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .3s}
+.mprev{height:190px;display:grid;place-items:center;padding:18px;background:rgba(255,255,255,.35);border-radius:16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.mcode .ctab{height:36px;padding:0 14px}
+.mcode .lines{padding:12px 0;font-size:12.5px;line-height:22px}
+.mcode .ln::before{width:38px;padding-right:12px}
+.mcode .ln.on{background:rgba(200,245,96,.12)}
+.mcode .ln.on::before{color:var(--lime)}
+/* the two states, swapped by js */
+.va,.vb{transition:opacity .35s}
+.vb{position:absolute;right:0;top:0;opacity:0}
+.mcode .vb{position:static;display:none}
+.moment.after .va{opacity:0}
+.moment.after .vb{opacity:1}
+.moment.after .mcode .va{display:none}
+.moment.after .mcode .vb{display:inline}
+.moment.after .mcode .chg{background:rgba(200,245,96,.2);border-radius:3px}
+/* corners */
+.pic{width:150px;height:150px;border-radius:8px;overflow:hidden;transition:border-radius .6s cubic-bezier(.3,.9,.3,1)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.moment.after .pic{border-radius:40px}
+/* text */
+.pbtn{height:44px;padding:0 22px;border-radius:999px;background:#2a2219;color:#fbf5ea;font-size:15px;font-weight:600;display:inline-grid;place-items:center;white-space:nowrap}
+.pbtn span{grid-area:1/1;transition:opacity .35s}
+.pbtn .vb{position:static}
+.moment.after .pbtn .va{opacity:0}
+.tf{position:relative;min-width:120px;text-align:right}
+/* auto layout */
+.boxes{position:relative;width:220px;height:110px}
+.boxes i{position:absolute;width:56px;height:56px;border-radius:12px;background:#0b0b0c;transition:left .6s cubic-bezier(.3,.9,.3,1),top .6s cubic-bezier(.3,.9,.3,1)}
+.boxes i:nth-child(1){left:6px;top:4px}.boxes i:nth-child(2){left:94px;top:46px;background:#fff}.boxes i:nth-child(3){left:150px;top:10px;background:#146ef4}
+.moment.after .boxes i{top:27px}
+.moment.after .boxes i:nth-child(1){left:8px}.moment.after .boxes i:nth-child(2){left:82px}.moment.after .boxes i:nth-child(3){left:156px}
+.moment.after .sw{background:var(--sky)}
+.moment.after .sw::after{transform:translateX(12px)}
+.mstate{position:absolute;right:28px;top:24px;display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(0,0,0,.12);font-family:var(--mono);font-size:11px}
+.mstate span{padding:3px 10px;border-radius:999px;transition:background .3s,color .3s}
+.mstate span:first-child,.moment.after .mstate span:last-child{background:#0b0b0c;color:#fff}
+.moment.after .mstate span:first-child{background:none;color:inherit}
 
 /* stats */
 .stats{padding:180px 0 40px}
@@ -230,7 +316,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 
 @media (max-width:1100px){
   .nav-links{display:none}
-  .bento{grid-template-columns:repeat(2,1fr)}
+  .moment{grid-template-columns:1fr;gap:32px;padding:44px}
   .chapter .head{grid-template-columns:1fr;gap:20px}
   .foot-cols{gap:48px}
 }
@@ -241,13 +327,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
   .news{font-size:12.5px;max-width:100%}
   .news span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .stage .cur,.cta .cur{display:none}
-  .reel-ctl{bottom:-48px}
   .hero{padding-top:48px}
-  .reel{height:400px;margin-top:44px}
-  .tile{width:300px!important;height:320px!important;border-radius:20px}
-  .prompt{padding:18px 16px 14px}
-  .prompt .row span{display:none}
-  .reel-ctl{right:18px}
   .agents{padding:100px 0 20px}
   .marquee ul{gap:44px}
   .marquee li{font-size:18px}
@@ -257,8 +337,28 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
   .stage .float{display:none}
   .duo{grid-template-columns:1fr}
   .duo article{padding:26px}
-  .bento{grid-template-columns:1fr}
-  .cell.wide{grid-column:auto;aspect-ratio:1/1}
+  .flipwrap{padding:0 12px;margin-top:40px}
+  .fbar{grid-template-columns:auto 1fr auto;gap:10px}
+  .fbar .fname,.fright .faces{display:none}
+  .seg{justify-self:center}
+  .seg button{padding:0 10px}
+  .fbody{grid-template-columns:1fr;grid-template-rows:1fr 0fr;height:600px;transition:grid-template-rows .7s cubic-bezier(.3,.9,.3,1)}
+  .flip[data-view=split] .fbody{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .flip[data-view=code] .fbody{grid-template-columns:1fr;grid-template-rows:0fr 1fr}
+  .canvas{min-height:0;padding:14px}
+  .code{min-height:0;border-left:0;border-top:1px solid #26262a}
+  .snav{gap:12px;padding:12px 16px;font-size:11px}
+  .shero{grid-template-columns:1.5fr 1fr;gap:14px;padding:20px 16px 22px}
+  .sp{font-size:12px}
+  .sbtn{height:32px;padding:0 14px;font-size:12px;margin-top:12px}
+  .lines{font-size:11px;line-height:20px;padding:10px 0}
+  .ln::before{width:30px;padding-right:10px}
+  .fsay{font-size:13.5px}
+  .moment{padding:28px 20px 24px;border-radius:24px}
+  .mstate{right:18px;top:18px}
+  .mrow{grid-template-columns:1fr;gap:10px}
+  .arrow{justify-self:center;transform:rotate(90deg)}
+  .mprev{height:160px}
   .stats{padding:120px 0 20px}
   .stats .grid{grid-template-columns:1fr}
   .stat,.stat + .stat{padding:32px 0;border-left:0;border-bottom:1px solid var(--line)}
@@ -274,8 +374,8 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rv,.stage.rv{opacity:1;transform:none;transition:none}
-  .track,.marquee ul,.cur{animation:none!important}
-  .prompt .q::after{animation:none}
+  .marquee ul,.cur{animation:none!important}
+  .fcur,.fbody,.simg,.pic,.boxes i{transition:none!important}
 }
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -307,18 +407,39 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
     <h1 class="display"><span>design in your</span><span class="grad">real code.</span></h1>
     <p class="lede">the shared canvas for teams shipping with agents. your real website or app, backed by your github repo, designed live by your team and your own ai.</p>
   </div>
-  <div class="reel" aria-label="what you can make in gitfri">
-    <div class="strip" aria-hidden="true">
-      <div class="track">
-        <div class="tile c-blue dark "><span class="tag">// split view</span><img src="/video/hero.jpg?v=1206g" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div><div class="tile c-lime "><span class="tag">// agent log</span><img src="/img/win-claude.webp" alt="" width="1424" height="992" loading="lazy" decoding="async"></div><div class="tile c-pink mid"><span class="tag">// design system</span><img src="/video/design-system.jpg?v=1209a" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div><div class="tile c-orange mid"><span class="tag">// go live</span><img src="/img/panel-commit.webp" alt="" width="644" height="466" loading="lazy" decoding="async"></div><div class="tile c-violet dark "><span class="tag">// device frames</span><img src="/img/win-devices.webp" alt="" width="2544" height="1637" loading="lazy" decoding="async"></div><div class="tile c-yellow mid"><span class="tag">// effects</span><img src="/video/effects.jpg?v=1206g" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div><div class="tile c-aqua "><span class="tag">// team chat</span><img src="/img/win-team-chat.webp" alt="" width="1424" height="992" loading="lazy" decoding="async"></div><div class="tile c-sky mid"><span class="tag">// ask claude</span><img src="/img/panel-claude.webp" alt="" width="732" height="390" loading="lazy" decoding="async"></div><div class="tile c-lime "><span class="tag">// preview</span><img src="/video/prototype.jpg?v=1206g" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div><div class="tile c-pink "><span class="tag">// version history</span><img src="/img/win-history.webp" alt="" width="1424" height="944" loading="lazy" decoding="async"></div><div class="tile c-blue dark "><span class="tag">// split view</span><img src="/video/hero.jpg?v=1206g" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div><div class="tile c-lime "><span class="tag">// agent log</span><img src="/img/win-claude.webp" alt="" width="1424" height="992" loading="lazy" decoding="async"></div><div class="tile c-pink mid"><span class="tag">// design system</span><img src="/video/design-system.jpg?v=1209a" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div><div class="tile c-orange mid"><span class="tag">// go live</span><img src="/img/panel-commit.webp" alt="" width="644" height="466" loading="lazy" decoding="async"></div><div class="tile c-violet dark "><span class="tag">// device frames</span><img src="/img/win-devices.webp" alt="" width="2544" height="1637" loading="lazy" decoding="async"></div><div class="tile c-yellow mid"><span class="tag">// effects</span><img src="/video/effects.jpg?v=1206g" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div><div class="tile c-aqua "><span class="tag">// team chat</span><img src="/img/win-team-chat.webp" alt="" width="1424" height="992" loading="lazy" decoding="async"></div><div class="tile c-sky mid"><span class="tag">// ask claude</span><img src="/img/panel-claude.webp" alt="" width="732" height="390" loading="lazy" decoding="async"></div><div class="tile c-lime "><span class="tag">// preview</span><img src="/video/prototype.jpg?v=1206g" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div><div class="tile c-pink "><span class="tag">// version history</span><img src="/img/win-history.webp" alt="" width="1424" height="944" loading="lazy" decoding="async"></div>
+  <div class="flipwrap">
+  <div class="flip" id="flip" data-view="canvas" role="group" aria-label="the same page in design and in code: a change on one side shows up on the other">
+    <div class="fbar">
+      <div class="fleft"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fname">moonbake · home</span></div>
+      <div class="seg" aria-hidden="true"><button type="button" tabindex="-1" data-v="canvas" aria-pressed="true">canvas</button><button type="button" tabindex="-1" data-v="split" aria-pressed="false">split</button><button type="button" tabindex="-1" data-v="code" aria-pressed="false">code</button><span class="knob"></span></div>
+      <div class="fright" aria-hidden="true"><span class="faces"><b style="background:#e0479e">m</b><b style="background:#c4633f"><img src="/img/agents/claude-color.svg" alt="" width="14" height="14"></b></span><span class="live">go live <i id="fcount"></i></span></div>
+    </div>
+    <div class="fbody" id="fbody">
+      <div class="canvas">
+        <div class="site" id="site">
+          <div class="snav"><b>moonbake</b><span>breads</span><span>club</span><span>visit</span></div>
+          <div class="shero">
+            <div>
+              <p class="seye">bread club · est. 2019</p>
+              <p class="sh" id="s-h">fresh bread, daily.</p>
+              <p class="sp">sourdough baked overnight, on your doorstep before the kettle boils.</p>
+              <span class="sbtn" id="s-btn">join the club</span>
+            </div>
+            <div class="simg" id="s-img"><img src="/img/next/loaf.webp" alt="" width="333" height="229"></div>
+          </div>
+        </div>
       </div>
+      <div class="code" aria-hidden="true">
+        <div class="ctab"><b>app/page.tsx</b><span>· next.js</span><span class="saved" id="fsaved">in step</span></div>
+        <div class="lines" id="lines"><span class="ln"><span class="a">export default function</span> Home() {</span><span class="ln">  <span class="a">return</span> (</span><span class="ln">    &lt;<span class="t">main</span> <span class="a">className</span>=<span class="s">"bg-cream px-12 py-10"</span>&gt;</span><span class="ln">      &lt;<span class="t">Nav</span> /&gt;</span><span class="ln">      &lt;<span class="t">section</span> <span class="a">className</span>=<span class="s">"grid grid-cols-2 gap-10"</span>&gt;</span><span class="ln">        &lt;<span class="t">div</span>&gt;</span><span class="ln">          &lt;<span class="t">p</span> <span class="a">className</span>=<span class="s">"eyebrow"</span>&gt;bread club · est. 2019&lt;/<span class="t">p</span>&gt;</span><span class="ln" id="l-h">          &lt;<span class="t">h1</span>&gt;<span class="tok" id="t-h">fresh bread, daily.</span>&lt;/<span class="t">h1</span>&gt;</span><span class="ln">          &lt;<span class="t">p</span> <span class="a">className</span>=<span class="s">"text-stone-600"</span>&gt;sourdough…&lt;/<span class="t">p</span>&gt;</span><span class="ln" id="l-btn">          &lt;<span class="t">a</span> <span class="a">className</span>=<span class="s">"btn <span class="tok" id="t-btn">bg-blue-600</span> rounded-full"</span>&gt;</span><span class="ln">            join the club</span><span class="ln">          &lt;/<span class="t">a</span>&gt;</span><span class="ln">        &lt;/<span class="t">div</span>&gt;</span><span class="ln" id="l-img">        &lt;<span class="t">Image</span> <span class="a">src</span>={loaf} <span class="a">className</span>=<span class="s">"<span class="tok" id="t-img">rounded-lg</span>"</span> /&gt;</span><span class="ln">      &lt;/<span class="t">section</span>&gt;</span><span class="ln">    &lt;/<span class="t">main</span>&gt;</span><span class="ln">  )</span><span class="ln">}</span></div>
+      </div>
+      <div class="sel" id="fsel"></div>
+      <div class="tip" id="ftip"></div>
+      <div class="fcur" id="cur-m"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 2l15 8-7 2-3 7z" fill="#ff8ad8" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span style="background:#e0479e">@maya</span></div>
+      <div class="fcur" id="cur-c"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 2l15 8-7 2-3 7z" fill="#d97757" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span style="background:#c4633f">claude</span></div>
     </div>
-    <div class="prompt" role="group" aria-label="ask your agent">
-      <div class="who"><img id="pa" src="/img/agents/claude-color.svg" alt="" width="20" height="20"><span>ask <b id="pn">claude</b> about this canvas</span></div>
-      <p class="q" id="pq" aria-live="polite">make the hero warmer</p>
-      <div class="row"><span>edits land in your repo · nothing goes live without you</span><a class="btn btn-blue btn-sm" href="https://app.gitfri.com/login">get started free</a></div>
-    </div>
-    <div class="reel-ctl"><button class="round" type="button" id="rp" aria-pressed="true" aria-label="pause the moving pictures"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg></button></div>
+  </div>
+  <div class="fctl"><p class="fsay" id="fsay" aria-live="polite"><b>@maya</b> changes the button in the design</p><button class="round" type="button" id="fp" aria-pressed="true" aria-label="pause the moving demo"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg></button></div>
   </div>
 </section>
 
@@ -370,20 +491,47 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
   </div>
 </section>
 
-<!-- bento: design tools -->
+<!-- moments: one move in the panel, one line of code -->
 <section class="chapter" id="tools">
   <div class="wrap">
     <div class="head rv">
-      <h2 class="h2">a real design tool. that also happens to be your code.</h2>
-      <div><p class="lede">frames, auto layout, components, grids, masks, effects that move and device frames. everything you expect, and every screen can become real code.</p></div>
+      <h2 class="h2">a real design tool. every move is a real line.</h2>
+      <div><p class="lede">frames, auto layout, components, grids, masks, effects and device frames, all the things you expect. the twist: when you change something, gitfri writes the code for it, in your style.</p></div>
     </div>
-    <div class="bento rv">
-      <figure class="cell wide c-violet dark"><img src="/img/win-devices.webp" alt="a page next to its phone version, shown inside an iphone" width="1272" height="818" loading="lazy"><figcaption>show it on a real device <small>iphone · pixel · ipad · mac</small></figcaption></figure>
-      <figure class="cell c-yellow"><img src="/img/panel-design.webp" alt="the design panel: position placed by auto layout, and size" width="276" height="283" loading="lazy"><div class="cur c"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 2l15 8-7 2-3 7z" fill="#146ef4" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span style="background:#146ef4">@andrea</span></div><figcaption>auto layout <small>⇧a</small></figcaption></figure>
-      <figure class="cell c-pink"><img src="/img/panel-layers.webp" alt="pages and layers: code, designs and ideas" width="240" height="239" loading="lazy"><figcaption>pages and layers <small>⌥1</small></figcaption></figure>
-      <figure class="cell c-aqua"><img src="/img/deco-files.webp" alt="files on the canvas: page.tsx, hero.tsx, pricing.tsx, footer.tsx" width="185" height="218" loading="lazy"><div class="chip" style="right:12%;top:14%">pricing.tsx <i>line 42</i></div><figcaption>every edit, a real line <small>.tsx · .html · .css</small></figcaption></figure>
-      <figure class="cell c-orange"><img src="/img/panel-commit.webp" alt="3 changes waiting to go live, with a go live button" width="322" height="233" loading="lazy"><figcaption>go live, when you say <small>⌘s</small></figcaption></figure>
-      <figure class="cell wide c-sky"><img src="/img/win-team-chat.webp" alt="the canvas with the team chat open and a sticky note" width="1424" height="992" loading="lazy"><div class="cur a" style="left:30%;top:30%"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 2l15 8-7 2-3 7z" fill="#c8f560" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span style="background:#111">@tural</span></div><figcaption>everyone, live <small>cursors · chat · comments</small></figcaption></figure>
+    <div class="moments">
+      <article class="moment c-violet rv" data-moment>
+        <div class="mstate" aria-hidden="true"><span>before</span><span>after</span></div>
+        <div><span class="kicker">corners</span><h3>round a corner. the class follows.</h3><p>drag it on the canvas or type it in the panel. tailwind stays tailwind.</p></div>
+        <div class="mrow" aria-hidden="true">
+          <div class="mcard mpanel"><p class="ttl">appearance</p><div class="prow"><span class="ic">◜</span>corner<span class="val"><span class="va">8</span><span class="vb">40</span></span></div><div class="prow"><span class="ic">%</span>opacity<span class="val">100</span></div></div>
+          <span class="arrow">→</span>
+          <div class="mprev"><div class="pic"><img src="/img/next/loaf.webp" alt="" width="333" height="229" loading="lazy"></div></div>
+          <span class="arrow">→</span>
+          <div class="mcard mcode"><div class="ctab"><b>components/hero.tsx</b></div><div class="lines" style="counter-reset:ln 17"><span class="ln">&lt;<span class="t">Image</span></span><span class="ln on">  <span class="a">className</span>=<span class="s">"<span class="chg"><span class="va">rounded-lg</span><span class="vb">rounded-[40px]</span></span>"</span></span><span class="ln">  <span class="a">src</span>={loaf} /&gt;</span></div></div>
+        </div>
+      </article>
+      <article class="moment c-yellow rv" data-moment>
+        <div class="mstate" aria-hidden="true"><span>before</span><span>after</span></div>
+        <div><span class="kicker">words</span><h3>type on the page. the jsx follows.</h3><p>double-click any text, on a website or a react native screen, and just write.</p></div>
+        <div class="mrow" aria-hidden="true">
+          <div class="mcard mpanel"><p class="ttl">text</p><div class="prow focus"><span class="ic">T</span><span class="val tf"><span class="va">join the club</span><span class="vb">get your first loaf</span></span></div><div class="prow"><span class="ic">Aa</span>inter<span class="val">semibold</span></div></div>
+          <span class="arrow">→</span>
+          <div class="mprev"><span class="pbtn"><span class="va">join the club</span><span class="vb">get your first loaf</span></span></div>
+          <span class="arrow">→</span>
+          <div class="mcard mcode"><div class="ctab"><b>app/index.tsx</b><span>· expo</span></div><div class="lines" style="counter-reset:ln 41"><span class="ln">&lt;<span class="t">Pressable</span> <span class="a">style</span>={styles.cta}&gt;</span><span class="ln on">  &lt;<span class="t">Text</span>&gt;<span class="chg"><span class="va">join the club</span><span class="vb">get your first loaf</span></span>&lt;/<span class="t">Text</span>&gt;</span><span class="ln">&lt;/<span class="t">Pressable</span>&gt;</span></div></div>
+        </div>
+      </article>
+      <article class="moment c-aqua rv" data-moment>
+        <div class="mstate" aria-hidden="true"><span>before</span><span>after</span></div>
+        <div><span class="kicker">layout</span><h3>turn on auto layout. flexbox follows.</h3><p>shift + a lines things up. the html gets real flex and gap, not absolute pixels.</p></div>
+        <div class="mrow" aria-hidden="true">
+          <div class="mcard mpanel"><p class="ttl">auto layout</p><div class="prow"><span class="ic">⇥</span>on<span class="val"><span class="sw"></span></span></div><div class="prow"><span class="ic">↔</span>gap<span class="val"><span class="va">–</span><span class="vb">24</span></span></div></div>
+          <span class="arrow">→</span>
+          <div class="mprev"><div class="boxes"><i></i><i></i><i></i></div></div>
+          <span class="arrow">→</span>
+          <div class="mcard mcode"><div class="ctab"><b>index.html</b><span>· html + css</span></div><div class="lines" style="counter-reset:ln 63"><span class="ln on">&lt;<span class="t">div</span> <span class="a">class</span>=<span class="s">"<span class="chg"><span class="va">cards relative</span><span class="vb">cards flex gap-6</span></span>"</span>&gt;</span><span class="ln">  &lt;<span class="t">article</span>&gt;…&lt;/<span class="t">article</span>&gt;</span><span class="ln">&lt;/<span class="t">div</span>&gt;</span></div></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -518,39 +666,93 @@ if (!reduce && 'IntersectionObserver' in window) {
   $$('.rv').forEach(el => io.observe(el));
 } else $$('.rv').forEach(el => el.classList.add('in'));
 
-/* hero prompt: types what people ask their agents */
-const asks = [
-  ['claude', 'claude-color', 'make the hero warmer'],
-  ['codex', 'codex-color', 'add a pricing page, same style'],
-  ['claude code', 'claudecode-color', 'turn this screen into react native'],
-  ['gemini', 'gemini-color', 'tidy the spacing on mobile'],
-  ['nano banana', 'nanobanana-color', 'a sunrise photo for this card'],
-  ['claude', 'claude-color', 'follow our design system, please'],
-];
-const q = $('#pq'), pn = $('#pn'), pa = $('#pa');
-let ai = 0, paused = false;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const wait = async ms => { await sleep(ms); while (paused) await sleep(200); };
-(async () => {
-  if (reduce) return;
-  for (;;) {
-    await wait(2200);
-    let t = q.textContent;
-    while (t.length) { t = t.slice(0, -1); q.textContent = t; await wait(22); }
-    ai = (ai + 1) % asks.length;
-    const [name, icon, text] = asks[ai];
-    pa.style.opacity = 0; await wait(150); pa.src = '/img/agents/' + icon + '.svg'; pn.textContent = name; pa.style.opacity = 1;
-    for (let i = 1; i <= text.length; i++) { q.textContent = text.slice(0, i); await wait(38 + Math.random() * 40); }
-  }
-})();
-const reel = $('.reel'), rp = $('#rp');
-rp.addEventListener('click', () => {
-  paused = !paused; reel.classList.toggle('paused', paused);
-  rp.setAttribute('aria-pressed', !paused);
-  rp.setAttribute('aria-label', paused ? 'play the moving pictures' : 'pause the moving pictures');
-  rp.innerHTML = paused ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.5v9l7-4.5z"/></svg>' : '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg>';
+/* hero: the same page in design and in code, each changing the other */
+const flip = $('#flip');
+if (flip) {
+  const body = $('#fbody'), sel = $('#fsel'), tip = $('#ftip'), say = $('#fsay'), fp = $('#fp'), count = $('#fcount'), saved = $('#fsaved'), site = $('#site');
+  const curM = $('#cur-m'), curC = $('#cur-c'), segBtns = $$('.seg button', flip);
+  const el = { h: $('#s-h'), btn: $('#s-btn'), img: $('#s-img'), th: $('#t-h'), tbtn: $('#t-btn'), timg: $('#t-img'), lh: $('#l-h'), lbtn: $('#l-btn'), limg: $('#l-img') };
+  const ORIG = { th: el.th.textContent, tbtn: el.tbtn.textContent, timg: el.timg.textContent };
+  let fpaused = false, seen = false, target = null, n = 0;
+  const aims = new Map();
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .2 }).observe(flip);
+  const fwait = async ms => { await sleep(ms); while (fpaused || !seen || document.hidden) await sleep(200); };
+  const view = v => { flip.dataset.view = v; if (v === 'code') aims.forEach((_, c) => { aims.delete(c); c.style.opacity = 0; }); segBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); };
+  const rel = e => { const a = e.getBoundingClientRect(), b = body.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+  const aim = (cur, e, dx = .6, dy = .6) => { aims.set(cur, [e, dx, dy]); cur.style.opacity = 1; };
+  const glue = () => {
+    aims.forEach(([e, dx, dy], cur) => { const r = rel(e), t = `translate(${Math.round(r.x + r.w * dx)}px,${Math.round(r.y + r.h * dy)}px)`; if (cur.dataset.t !== t) { cur.dataset.t = t; cur.style.transform = t; } });
+    if (target) { const r = rel(target); Object.assign(sel.style, { left: r.x - 3 + 'px', top: r.y - 3 + 'px', width: r.w + 6 + 'px', height: r.h + 6 + 'px' }); tip.style.left = Math.max(8, r.x) + 'px'; tip.style.top = r.y - tip.offsetHeight - 12 + 'px'; }
+    requestAnimationFrame(glue);
+  };
+  const pick = (e, html) => { target = e; sel.classList.add('on'); if (html) { tip.innerHTML = html; tip.classList.add('on'); } else tip.classList.remove('on'); };
+  const drop = () => { target = null; sel.classList.remove('on'); tip.classList.remove('on'); };
+  const tell = html => { say.style.opacity = 0; setTimeout(() => { say.innerHTML = html; say.style.opacity = 1; }, 250); };
+  const line = (l, on) => l.classList.toggle('on', on);
+  const bump = () => { count.textContent = ++n; saved.textContent = 'saved · not live yet'; };
+  const type = async (tok, text, speed, mirror) => {
+    tok.classList.remove('hit'); tok.classList.add('typing');
+    let t = tok.textContent;
+    while (t.length) { t = t.slice(0, -1); tok.textContent = t; if (mirror) mirror.textContent = t || '​'; await fwait(speed * .5); }
+    for (let i = 1; i <= text.length; i++) { tok.textContent = text.slice(0, i); if (mirror) mirror.textContent = text.slice(0, i); await fwait(speed + Math.random() * speed); }
+    tok.classList.remove('typing'); tok.classList.add('hit');
+  };
+  const finalState = () => { flip.classList.add('b1', 'b3'); el.tbtn.textContent = 'bg-orange-600'; el.timg.textContent = 'rounded-[44px]'; el.th.textContent = el.h.textContent = 'warm loaves by 7am.'; };
+  fp.addEventListener('click', () => {
+    fpaused = !fpaused;
+    fp.setAttribute('aria-pressed', !fpaused);
+    fp.setAttribute('aria-label', fpaused ? 'play the moving demo' : 'pause the moving demo');
+    fp.innerHTML = fpaused ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.5v9l7-4.5z"/></svg>' : '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg>';
+  });
+  if (reduce) { view('split'); finalState(); fp.hidden = true; curM.style.opacity = curC.style.opacity = 0; tell('change the design or the code. the other side follows.'); }
+  else (async () => {
+    curM.style.transform = 'translate(60px,60px)'; curC.style.opacity = 0;
+    requestAnimationFrame(glue);
+    await fwait(700);
+    for (;;) {
+      /* 1. a person changes the design, the code follows */
+      view('canvas'); tell('<b>@maya</b> changes the button colour in the design');
+      aim(curM, el.btn, .75, .7); await fwait(1100);
+      pick(el.btn, 'fill <i style="background:#146ef4"></i><s>#146ef4</s> → <i style="background:#e8652b"></i><b>#e8652b</b>'); await fwait(800);
+      flip.classList.add('b1'); await fwait(900);
+      view('split'); tell('…and gitfri rewrites that exact line of code'); await fwait(800);
+      line(el.lbtn, true); await type(el.tbtn, 'bg-orange-600', 26); bump(); await fwait(1700);
+      line(el.lbtn, false); drop();
+      /* 2. an agent changes the code, the design follows */
+      tell('<b>claude</b> edits the headline in the code. the design keeps up');
+      aim(curC, el.th, 1, .5); await fwait(1200);
+      line(el.lh, true); pick(el.h); await type(el.th, 'warm loaves by 7am.', 60, el.h); bump(); await fwait(1800);
+      line(el.lh, false); drop(); aims.delete(curC); curC.style.opacity = 0;
+      /* 3. back on the canvas */
+      view('canvas'); tell('<b>@maya</b> rounds the photo, the class follows');
+      aim(curM, el.img, .97, .97); await fwait(1200);
+      pick(el.img, 'corner <s>8</s> → <b>44</b>'); await fwait(700);
+      flip.classList.add('b3'); await fwait(900);
+      view('split'); await fwait(800);
+      line(el.limg, true); await type(el.timg, 'rounded-[44px]', 26); bump(); await fwait(1500);
+      line(el.limg, false); drop();
+      /* 4. all of it is code, ready for go live */
+      view('code'); tell('3 real changes in <b>app/page.tsx</b>. nothing is live until you press go live.'); await fwait(3200);
+      /* start again */
+      site.style.opacity = 0; await fwait(450);
+      flip.classList.remove('b1', 'b3'); el.h.textContent = el.th.textContent = ORIG.th; el.tbtn.textContent = ORIG.tbtn; el.timg.textContent = ORIG.timg;
+      $$('.tok', flip).forEach(t => t.classList.remove('hit')); n = 0; count.textContent = ''; saved.textContent = 'in step';
+      view('canvas'); await fwait(500); site.style.opacity = 1; await fwait(600);
+    }
+  })();
+}
+
+/* moments: before and after, back and forth while on screen */
+$$('[data-moment]').forEach((m, i) => {
+  if (reduce) { m.classList.add('after'); return; }
+  let on = false, timer = 0;
+  const tick = () => { m.classList.toggle('after'); timer = setTimeout(tick, m.classList.contains('after') ? 2600 : 1600); };
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !on) { on = true; timer = setTimeout(tick, 900 + i * 300); }
+    else if (!e.isIntersecting && on) { on = false; clearTimeout(timer); }
+  }, { threshold: .4 }).observe(m);
 });
-if (reduce) { paused = true; reel.classList.add('paused'); }
 
 /* counting stats */
 if (!reduce && 'IntersectionObserver' in window) {
