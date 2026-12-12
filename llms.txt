@@ -45,3 +45,8 @@
 - [support](https://www.gitfri.com/support)
 - [privacy](https://www.gitfri.com/privacy)
 - [terms](https://www.gitfri.com/terms)
+
+## elsewhere
+- [x](https://x.com/gitfri)
+- [instagram](https://www.instagram.com/gitfri_/)
+- [discord](https://discord.gg/KmukUEWfgh)
