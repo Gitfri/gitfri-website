@@ -65,6 +65,21 @@
 html,body{background:#09090a}
 body{font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;color:#f5f5f3;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
+/* faq */
+.faq{padding:140px 40px 0}
+.faq .inner{display:grid;grid-template-columns:440px 1fr;gap:64px}
+.faq h2{font-size:64px;font-weight:600;line-height:.96;letter-spacing:-.048em;color:#f5f5f3}
+.faq .side p{margin-top:24px;font-size:17px;line-height:1.6;color:#a1a1a6}
+.faq a{color:#f5f5f3;text-decoration:underline;text-underline-offset:3px}
+.faq details{border-bottom:1px solid #26262a}
+.faq details:first-child{border-top:1px solid #26262a}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-size:20px;font-weight:600;letter-spacing:-.02em;color:#f5f5f3;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:28px;font-weight:300;line-height:1;color:#a1a1a6;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg);color:#f5f5f3}
+.faq summary:hover{color:#fff}
+.faq details p{padding:0 0 26px;max-width:720px;font-size:17px;line-height:1.6;color:#a1a1a6}
+
 h1,h2{font:inherit}
 /* the page is drawn exactly as the 1440 wide "Desktop" frame in gitfri, scaled to the window */
 #stage{width:100%;overflow-x:clip}
@@ -79,7 +94,8 @@ html.m [data-sec=head] a[href*="app.gitfri.com/login"]{padding:0 14px!important}
 html.m [data-sec=site2]{display:none!important}
 html.m [data-sec=hero]{order:1} html.m [data-sec=app]{order:2} html.m [data-sec=askbox]{order:3}
 html.m [data-sec=logos]{order:4} html.m [data-sec=site]{order:5} html.m [data-sec=agents]{order:6} html.m [data-sec=stats]{order:7}
-html.m [data-sec=board]{order:8} html.m [data-sec=demos]{order:9} html.m [data-sec=news]{order:10} html.m [data-sec=cta]{order:11} html.m [data-sec=foot]{order:12}
+html.m [data-sec=board]{order:8} html.m [data-sec=demos]{order:9} html.m [data-sec=news]{order:10} html.m [data-sec=faq]{order:11} html.m [data-sec=cta]{order:12} html.m [data-sec=foot]{order:13}
+html.m #tail{display:contents} html.m .faq .inner{grid-template-columns:1fr!important;gap:28px!important} html.m [data-sec=faq]{padding-top:96px!important} html.m .faq summary{font-size:17px;padding:20px 0} html.m .faq details p{font-size:16px}
 html.m [data-sec]:not([data-sec=head]):not([data-sec=app]):not([data-sec=askbox]){overflow:hidden;padding-left:20px!important;padding-right:20px!important}
 html.m [data-sec] *:not([data-fit]):not([data-fit] *){max-width:100%}
 html.m [data-sec] p{white-space:pre-wrap!important}
@@ -229,7 +245,7 @@ a[href]:focus-visible{outline:2px solid #1f9aff;outline-offset:3px;border-radius
 </div>
 <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:8px;">
 <div style="position:relative;height:38px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 18px;border:1px solid #ffffff;border-radius:8px;">
-<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;font-weight:600;color:#ffffff;white-space:pre;">login</p>
+<a href="https://app.gitfri.com/login" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;font-weight:600;color:#ffffff;white-space:pre;">login</a>
 </div>
 <a href="https://app.gitfri.com/login" style="position:relative;height:38px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 18px;background:#f9f9f9;border-radius:8px;">
 <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;font-weight:600;color:#09090a;white-space:pre;">get started free</p>
@@ -527,7 +543,24 @@ to be your code.</p>
 </div>
 </div>
 </div>
-<div data-sec="cta" style="position:absolute;left:0px;top:7848px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:160px 40px 0px 40px;">
+<div id="tail" style="position:absolute;left:0;top:7848px;width:100%"><section class="faq" data-sec="faq" id="faq">
+<div class="wrap"><div class="inner">
+<div class="side" data-rv="">
+<h2>questions, answered</h2>
+<p>anything else? write to <a href="mailto:hello@gitfri.com">hello@gitfri.com</a> or read how to <a href="/claude">connect claude</a>.</p>
+</div>
+<div class="list">
+<details open=""><summary>what is gitfri?</summary><p>a design canvas for your websites and apps that lives on your github repo. your real pages and app screens show up on it, and every change you make edits the code, live, with your whole team. gitfri saves to its own branch, the board shows what’s asked, in progress, ready and live, and nothing goes live until you press go live.</p></details>
+<details><summary>do i need to know how to code?</summary><p>no. you design with frames, text and auto layout like in any design tool, and gitfri writes the code: html and css, react or react native. developers see every change as a normal commit and can jump to the exact line.</p></details>
+<details><summary>what can i build with it today?</summary><p>websites: any html + css site in a github repo, or one you design in gitfri. web apps: next.js + react, every page on the canvas, edits written into your .tsx files. phone apps: react native (expo), every screen on the canvas as an iphone, or drawn here and turned into code. vite + react is next on the list.</p></details>
+<details><summary>which ai agents work with gitfri?</summary><p>claude, claude code, codex and gemini, plus nano banana for pictures. add gitfri as a connector once and they can open your projects, read designs and pages, and edit them live on the canvas. in the mac app they run right inside gitfri’s terminal. they work on drafts only, so nothing goes live without you.</p></details>
+<details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request. only people you invite get in.</p></details>
+<details><summary>how is gitfri different from figma?</summary><p>figma is a design tool whose files sit next to your code. in gitfri the canvas is your code: your real pages and app screens, edited in place and shipped with go live. figma still wins for brand work, whiteboards and advanced prototypes. the <a href="/compare/figma">full comparison</a> has the details.</p></details>
+<details><summary>does gitfri have its own ai?</summary><p>no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part, on the plan you already have. every change it makes is one undo away.</p></details>
+<details><summary>can i use it today?</summary><p>yes. <a href="https://app.gitfri.com/login">sign up free</a> with github, google or email and you’re in. it’s free to get started, no card needed. on a really busy day we let a set number of new people in, and anyone after that gets a link the next morning.</p></details>
+</div>
+</div></div>
+</section><div data-sec="cta" style="position:relative;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:160px 40px 0px 40px;">
 <div data-rv="" style='position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:28px;padding:120px 80px;background:url("/img/next/cta.jpg") center / cover no-repeat;border-radius:8px;'>
 <h2 style="position:relative;width:1000px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:80px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#ffffff;text-align:center;white-space:pre-wrap;overflow-wrap:break-word;">design tools and code have been long-distance for way too long.</h2>
 <p style="position:relative;width:560px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:20px;line-height:1.45;color:rgba(255,255,255,0.85);text-align:center;white-space:pre-wrap;overflow-wrap:break-word;">designers redraw what engineers built. engineers rebuild what designers drew. we think the canvas should be the code.</p>
@@ -535,8 +568,7 @@ to be your code.</p>
 <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:16px;font-weight:600;color:#09090a;white-space:pre;">get started free</p>
 </a>
 </div>
-</div>
-<div data-sec="foot" style="position:absolute;left:0px;top:8684px;width:100%;display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;padding:120px 40px 24px 40px;">
+</div><div data-sec="foot" style="position:relative;width:100%;display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;padding:120px 40px 24px 40px;">
 <div data-rv="" style="position:relative;width:320px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:16px;">
 <div style="position:relative;width:67px;height:28px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;padding:4px 0px 0px 0px;">
 <img alt="Asset 2" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23ffffff%22%20id%3D%22Layer_2%22%20viewBox%3D%220%200%20676.92%20278.2%22%20preserveAspectRatio%3D%22none%22%20width%3D%22676.92%22%20height%3D%22278.2%22%3E%0A%20%20%3Cg%20id%3D%22Layer_1-2%22%3E%0A%20%20%20%20%3Cg%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M399.36%2C25.92c0%2C9.86-7.83%2C17.29-18.21%2C17.29s-18.2-7.43-18.2-17.29%2C7.65-17.28%2C18.2-17.28S399.36%2C15.91%2C399.36%2C25.92Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%3Cg%3E%0A%20%20%20%20%20%20%20%20%3Cg%20id%3D%22uuid-33b7a094-7026-48e3-be0f-c67fec225d34%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cg%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%2284.91%2013.26%2029.73%20218.24%200%20218.24%2055.18%2013.26%2084.91%2013.26%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22168.13%20125.43%20168.93%20125.07%20168.13%20126.43%20168.13%20125.43%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22168.93%20124.43%20168.13%20124.07%20168.13%20122.98%20168.93%20124.43%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M86.2%2C57.63v33.46l73.79%2C33.66-73.79%2C33.58v33.53l114.69-55.61v-23.01L86.2%2C57.63ZM168.13%2C125.43l.8-.36-.8%2C1.36V125.43ZM168.13%2C124.07v-1.09l.8%2C1.45L168.13%2C124.07Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22168.13%20125.43%20168.93%20125.07%20168.13%20126.43%20168.13%20125.43%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22168.93%20124.43%20168.13%20124.07%20168.13%20122.98%20168.93%20124.43%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M537.28%2C24.75c3.98%2C0%2C8.16.96%2C12.08%2C2.77l4.28%2C1.98%2C6.53-23.63-3.24-1.37c-3.98-1.68-12.11-4.5-21.73-4.5-25.16%2C0-39.59%2C16.18-39.59%2C44.39v15.8h-44.41V26.11h-24.9l-2.45%2C33.83h-28.57v-.02h-71.98c-6.3-2.3-13.74-3.56-21.05-3.56-15.58%2C0-30.02%2C5.28-40.66%2C14.87-11.21%2C10.11-17.38%2C24.47-17.38%2C40.43%2C0%2C17.12%2C8.31%2C30.91%2C17.04%2C39.11-13.14%2C10.94-14.23%2C23.62-14.23%2C27.47%2C0%2C9.76%2C3.81%2C18.17%2C10.83%2C24.13-12.33%2C9.24-19.06%2C20.9-19.06%2C33.22%2C0%2C26.28%2C24.37%2C42.61%2C63.59%2C42.61%2C22.08%2C0%2C41.24-5.4%2C55.43-15.62%2C13.79-9.93%2C21.38-23.49%2C21.38-38.18%2C0-25.83-17.76-38.39-54.31-38.39h-28.03c-21.23%2C0-21.23-8.15-21.23-11.63%2C0-5.38%2C2.2-8.89%2C5.87-12.32%2C6.4%2C2.67%2C13.82%2C4.18%2C20.76%2C4.18%2C15.6%2C0%2C29.84-5.13%2C40.09-14.44%2C10.89-9.88%2C16.64-23.54%2C16.64-39.49%2C0-9.29-2.66-18.37-7.33-25.63h15.06v103.03h28.57v-103.19h27.35v61.62c0%2C29.57%2C13%2C44.57%2C38.63%2C44.57%2C6.73%2C0%2C14.52-1.54%2C23.83-4.71l3.5-1.2-6.03-23.57-4.26%2C1.77c-3.3%2C1.36-8.5%2C2.96-12.31%2C2.96-8.88%2C0-14.79-3.31-14.79-19.47v-63.55h44.41v104.17h28.56v-104.77h25.74v-24.75h-25.74v-15.12C524.17%2C35.29%2C525.66%2C24.75%2C537.28%2C24.75ZM297.45%2C214.17h24.84c20.77%2C0%2C25.03%2C5.55%2C25.03%2C13.88%2C0%2C15.66-21.55%2C25.35-41.51%2C25.35-23.3%2C0-37.77-8.13-37.77-21.23%2C0-7.19%2C4-14.03%2C11.59-19.84C287.02%2C213.92%2C293.87%2C214.17%2C297.45%2C214.17ZM302.25%2C141.88c-15.41%2C0-26.6-12.71-26.6-30.22s10.69-29.63%2C26.6-29.63%2C26.61%2C11.91%2C26.61%2C29.63S317.67%2C141.88%2C302.25%2C141.88Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M635.54%2C60.84l-5.41%2C25.43-4.2-1.33c-3.92-1.23-6.24-1.81-10.59-1.81-5.02%2C0-17.59%2C2.43-26.74%2C24.73v81.25h-28.57V59.59h24.69l1.18%2C15.03c8.91-11.58%2C20.23-18.03%2C32.09-18.03%2C6.14%2C0%2C10.4.84%2C14.7%2C2.89L635.54%2C60.84Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M676.92%2C25.32c0%2C9.86-7.83%2C17.29-18.2%2C17.29s-18.2-7.43-18.2-17.29%2C7.65-17.28%2C18.2-17.28S676.92%2C15.31%2C676.92%2C25.32Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22644.28%22%20y%3D%2259.59%22%20width%3D%2228.56%22%20height%3D%22129.52%22%3E%3C%2Frect%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%2Fg%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E" style="position:relative;width:67px;height:28px;flex-shrink:0;display:block;object-fit:fill;"/>
@@ -555,7 +587,8 @@ to be your code.</p>
 <p style="position:relative;flex-shrink:0;font-family:Inter, sans-serif;font-size:15px;line-height:2.1;color:#a1a1a6;white-space:pre;"><span style="color:#f5f5f3;font-weight:600">resources</span><br/><a href="/help">./help</a><br/><a href="/#faq">./faq</a><br/><a href="/mcp">./mcp</a><br/><a href="/claude">./connect-claude</a><br/><a href="/support">./support</a><br/><a href="https://discord.gg/KmukUEWfgh">./discord</a></p>
 <p style="position:relative;flex-shrink:0;font-family:Inter, sans-serif;font-size:15px;line-height:2.1;color:#a1a1a6;white-space:pre;"><span style="color:#f5f5f3;font-weight:600">legal</span><br/><a href="/privacy">./privacy</a><br/><a href="/terms">./terms</a></p>
 </div>
-</div>
+</div></div>
+
 </div>
 </div></main>
 <script>
@@ -614,6 +647,15 @@ to be your code.</p>
   // films play only while on screen
   var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting && !rm){ v.play().catch(function(){}); } else { v.pause(); } }); }, {threshold:.25});
   document.querySelectorAll('video').forEach(function(v){ v.muted = true; vio.observe(v); });
+  // faq: one answer open at a time; the page grows with the tail (faq, cta, footer)
+  var tail = document.getElementById('tail');
+  if (tail) {
+    var droot = tail.parentElement;
+    var grow = function(){ droot.style.height = document.documentElement.classList.contains('m') ? '' : (tail.offsetTop + tail.offsetHeight) + 'px'; };
+    if (window.ResizeObserver) new ResizeObserver(grow).observe(tail); addEventListener('resize', grow); grow();
+    var ds = [].slice.call(tail.querySelectorAll('.faq details'));
+    ds.forEach(function(d){ d.addEventListener('toggle', function(){ if (d.open) ds.forEach(function(o){ if (o !== d) o.open = false; }); }); });
+  }
   // demo tabs
   var demo = document.getElementById('demo'), tabs = [].slice.call(document.querySelectorAll('[data-tab]'));
   if (demo && tabs.length) {

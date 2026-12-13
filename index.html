@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="gitfri: design in your real code, with your ai agents">
 <meta name="twitter:description" content="the shared canvas for teams shipping with agents. your real website or app on one canvas, backed by your github repo.">
 <meta name="twitter:image" content="https://www.gitfri.com/brand/og-gitfri-1212.png">
-<meta name="theme-color" content="#0e0e0d">
+<meta name="theme-color" content="#09090a">
 <meta name="color-scheme" content="dark">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -31,673 +31,662 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2")}
+/* styles and helpers exported by gitfri for this frame */
 
-:root{
-  --bg:#0e0e0d; --surface:#171716; --ink:#f4f3ef; --muted:#a3a19a; --faint:#6f6e69; --line:#2a2927; --accent:#1f9aff;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; --win:#121211; --bar:#222220;
-  --frame-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3);
+:root {
+  --colors-background: #ffffff;
+  --colors-border: #e5e7eb;
+  --colors-gf-blue: #2f7bff;
+  --colors-gf-claude: #d97757;
+  --colors-gf-green: #1e8e3e;
+  --colors-gf-highlight: #ffe45c;
+  --colors-gf-ink: #111111;
+  --colors-gf-ink-2: #3e3d3d;
+  --colors-gf-ios-blue: #007aff;
+  --colors-gf-line: #d4d4d9;
+  --colors-gf-muted: #6e6e73;
+  --colors-gf-navy: #0b2a6f;
+  --colors-gf-paper: #f3f3f5;
+  --colors-muted: #6b7280;
+  --colors-on-primary: #ffffff;
+  --colors-primary: #4f46e5;
+  --colors-primary-hover: #4338ca;
+  --colors-surface: #f4f4f6;
+  --colors-text: #111827;
+  --fonts-sans: 'Inter', system-ui, sans-serif;
+  --radii-full: 999px;
+  --radii-lg: 16px;
+  --radii-md: 10px;
+  --radii-sm: 6px;
+  --shadows-md: 0 8px 24px rgba(17,24,39,0.08), 0 2px 6px rgba(17,24,39,0.06);
+  --shadows-sm: 0 1px 2px rgba(17,24,39,0.06), 0 1px 3px rgba(17,24,39,0.08);
+  --spacing-2xl: 48px;
+  --spacing-lg: 24px;
+  --spacing-md: 16px;
+  --spacing-sm: 8px;
+  --spacing-xl: 32px;
+  --spacing-xs: 4px;
 }
+.t-body { font-family:var(--fonts-sans); font-size:16px; font-weight:400; line-height:1.5; }
+.t-display { font-family:var(--fonts-sans); font-size:48px; font-weight:700; line-height:1.1; letter-spacing:-0.02em; }
+.t-h1 { font-family:var(--fonts-sans); font-size:32px; font-weight:700; line-height:1.2; letter-spacing:-0.01em; }
+.t-h2 { font-family:var(--fonts-sans); font-size:24px; font-weight:600; line-height:1.3; }
+.t-label { font-family:var(--fonts-sans); font-size:14px; font-weight:600; line-height:1.2; }
+.t-small { font-family:var(--fonts-sans); font-size:14px; font-weight:400; line-height:1.45; }
+
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:Inter,system-ui,-apple-system,sans-serif;background:radial-gradient(circle,rgba(255,255,255,.14) 0 .55px,transparent .95px) -12px -12px/24px 24px,var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip;font-size:16px;line-height:1.5}
-img,video{display:block;max-width:100%}
+html,body{background:#09090a}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;color:#f5f5f3;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 40px}
-.inner{width:100%;max-width:1120px;margin:0 auto}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:17px 18px;border-radius:8px;font-family:var(--mono);font-size:14px;font-weight:500;line-height:1;white-space:nowrap;transition:background .2s,border-color .2s,transform .15s}
-.btn:active{transform:scale(.98)}
-.btn-ink{background:var(--ink);color:#0e0e0d}
-.btn-ink:hover{background:#fff}
-.btn-line{background:#141413;border:1px solid var(--line);color:var(--ink)}
-.btn-line:hover{border-color:#4a4845}
-.btn-white{background:#fff;color:#141413}
-.btn-white:hover{background:#efeee9}
-.btn-sm{padding:9px 14px;font-size:13px;border-radius:6px}
-
-/* eyebrow: a code comment */
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;color:#8a8882}
-.eyebrow::before{content:"//";color:#4a4945}
-
-
-/* nav */
-.nav{position:sticky;top:0;z-index:30;background:rgba(14,14,13,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--bar)}
-.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
-.brand{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:20px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
-.brand img{width:auto;height:28px;display:block}
-.nav-links{display:flex;gap:28px;font-family:var(--mono);font-size:13px;color:var(--muted)}
-.nav-links a:hover{color:var(--ink)}
-.nav-right{display:flex;justify-content:flex-end}
-
-/* hero */
-.hero{position:relative;isolation:isolate;padding:88px 0 0;text-align:center}
-.dots{position:absolute;inset:0 0 auto;height:min(820px,100%);z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-.dots canvas{display:block;width:100%;height:100%}
-.hero .inner{display:flex;flex-direction:column;align-items:center;gap:28px}
-.news-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 12px;background:#141413;border:1px solid var(--line);border-radius:6px;font-family:var(--mono);font-size:13px;color:#d8d6cf;transition:border-color .2s}
-.news-pill:hover{border-color:#4a4845}
-.news-pill b{font-weight:500;color:var(--accent)}
-
-.hero h1{font-size:clamp(56px,7.8vw,112px);font-weight:500;line-height:1;letter-spacing:-.045em}
-.hero .sub{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.027em;color:var(--muted);line-height:1.25}
-.hero .lede{max-width:620px;font-size:18px;line-height:1.55;color:var(--muted)}
-.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding-top:8px}
-.note{font-family:var(--mono);font-size:12px;color:var(--faint)}
-.note a{text-decoration:underline;text-underline-offset:2px}
-
-/* product shots and films in terminal-style windows */
-.win{width:100%;background:var(--win);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;text-align:left}
-.win > img,.win > video{width:100%;height:auto;background:#1a1a18}
-.win.lift{box-shadow:var(--frame-shadow)}
-.hero .win{max-width:1200px;margin-top:40px}
-.bar{display:flex;align-items:center;height:34px;padding:0 14px;border-bottom:1px solid var(--bar);font-family:var(--mono);font-size:12px;color:var(--faint)}
-.bar > span{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar::before{content:"";flex:none;width:46px;height:10px;background:radial-gradient(circle,#3a3936 4.6px,transparent 5px) 0 0/17px 10px repeat-x}
-.bar::after{content:"";flex:none;width:46px}
-.hero .bar{height:38px}
-.status{display:flex;justify-content:space-between;gap:16px;height:30px;align-items:center;padding:0 14px;background:#161615;border-top:1px solid var(--bar);font-family:var(--mono);font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden}
-.status span:first-child{color:#8a8882}
-.status .g{color:#3ddc84;font-style:normal}
-.status .b{color:var(--accent);font-style:normal}
-.vplay{position:absolute;right:20px;bottom:46px;padding:7px 12px;border-radius:6px;background:rgba(20,20,19,.8);color:#fff;font-family:var(--mono);font-size:12px;font-weight:500;backdrop-filter:blur(8px);opacity:0;transition:opacity .2s}
-.win:hover .vplay,.vplay:focus-visible{opacity:1}
-.stage .vplay{bottom:20px}
-
-/* agents row */
-.agents{padding:40px 0 88px;text-align:center}
-.agents p{display:inline-flex;gap:8px;font-family:var(--mono);font-size:13px;color:#8a8882}
-.agents p::before{content:"//";color:#4a4945}
-.agent-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px 56px;margin-top:28px}
-.agent-row span{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:15px;color:#8a8882}
-.agent-row img{width:36px;height:36px}
-
-/* sections */
-.sec{padding:120px 0 40px}
-.sec-head{display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;margin-bottom:40px}
-.sec-head h2{text-wrap:balance;font-size:clamp(38px,4.5vw,64px);font-weight:500;line-height:1.04;letter-spacing:-.04em}
-.sec-head p{max-width:640px;font-size:19px;line-height:1.55;color:var(--muted)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-top:36px}
-.cols h3{font-size:22px;font-weight:500;letter-spacing:-.5px;line-height:1.25}
-.cols p{margin-top:10px;font-size:17px;line-height:1.55;color:var(--muted)}
-
-/* demos */
-.stage .bar{height:38px;padding-right:0;overflow-x:auto;scrollbar-width:none}
-.stage .bar::after{display:none}
-.tabs{display:flex;align-self:stretch}
-.tabs button{position:relative;overflow:hidden;padding:0 16px;font-family:var(--mono);font-size:12px;color:var(--faint);white-space:nowrap;border-bottom:1px solid transparent;transition:color .2s}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
-.tabs button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0)*100%);background:var(--accent)}
-.stage{position:relative}
-.stage video{display:none}
-.stage video.on{display:block}
-.say{margin-top:22px;text-align:center;font-size:17px;color:var(--muted);min-height:1.6em}
-
-/* why */
-.why{padding:140px 0 60px}
-.why-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-height:520px;padding:64px clamp(24px,8vw,120px);border-radius:16px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 50%,#363636 0%,#1c1b19 72%);border:1px solid var(--line);overflow:hidden;position:relative;isolation:isolate}
-.why-card canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mix-blend-mode:overlay;opacity:.7}
-.why-card .label{display:inline-flex;gap:8px;font-family:var(--mono);font-size:13px;color:rgba(255,255,255,.7)}
-.why-card .label::before{content:"//";color:rgba(255,255,255,.4)}
-.why-card .btn{padding:13px 18px;border-radius:6px}
-.why-card h2{text-wrap:balance;font-size:clamp(32px,3.6vw,52px);font-weight:500;line-height:1.06;letter-spacing:-.04em;max-width:900px}
-.why-card p{max-width:600px;font-size:19px;line-height:1.55;color:rgba(255,255,255,.75)}
-
-/* what's new */
-.news{padding:100px 0 40px}
-.news-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:40px}
-.news-head h2{font-size:clamp(32px,3.2vw,44px);font-weight:500;letter-spacing:-.036em}
-.news-head a{font-family:var(--mono);font-size:13px;font-weight:500}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{display:flex;flex-direction:column;gap:14px;padding:28px;background:#141413;border:1px solid var(--line);border-radius:12px}
-.card time{font-family:var(--mono);font-size:12px;color:var(--faint)}
-.card time b{font-weight:400;color:var(--accent)}
-.card h3{font-size:22px;font-weight:500;letter-spacing:-.5px;line-height:1.25}
-.card p{font-size:16px;line-height:1.55;color:var(--muted)}
-
-/* pricing */
-.pricing{padding:120px 0 60px;text-align:center}
-.pricing h2{font-size:clamp(38px,4.5vw,64px);font-weight:500;letter-spacing:-.04em}
-.pricing > .inner > p{margin-top:20px;font-size:19px;color:var(--muted)}
-.bill{display:inline-flex;gap:0;margin-top:28px;padding:3px;border:1px solid var(--line);border-radius:8px;background:#141413}
-.bill button{padding:7px 14px;border-radius:5px;font-family:var(--mono);font-size:13px;font-weight:500;color:var(--muted)}
-.bill button[aria-pressed=true]{background:var(--ink);color:#0e0e0d}
-.bill .save{color:#ff4f1f;margin-left:4px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:28px;text-align:left}
-.plan{display:flex;flex-direction:column;gap:18px;padding:32px;background:#141413;border:1px solid var(--line);border-radius:14px}
-.plan .top{display:flex;align-items:center;justify-content:space-between}
-.plan h3{font-family:var(--mono);font-size:16px;font-weight:500}
-.plan .tl{font-size:15px;letter-spacing:-.5px;color:var(--muted)}
-.plan .price{font-size:56px;font-weight:500;letter-spacing:-2px;line-height:1.1}
-.plan .per{font-size:14px;color:var(--muted);margin-top:-12px}
-.plan .btn{width:100%;padding:12px 20px;border-radius:6px}
-.plan ul{list-style:none;font-size:15px;line-height:1.9;letter-spacing:-.5px}
-.plan li:first-child{color:var(--muted)}
-.plan.pop{background:#f4f3ef;border-color:#f4f3ef;color:#141413}
-.plan.pop .tl,.plan.pop .per,.plan.pop li:first-child{color:#6f6e69}
-.plan.pop .btn-white{background:#141413;color:#fff}
-.plan.pop .btn-white:hover{background:#2c2b29}
-.tag{padding:3px 8px;border-radius:4px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:11px;font-weight:600}
-
 /* faq */
-.faq{padding:100px 0 40px}
-.faq .inner{display:grid;grid-template-columns:360px 1fr;gap:64px}
-.faq h2{font-size:clamp(32px,3.2vw,44px);font-weight:500;letter-spacing:-.036em;line-height:1.1}
-.faq .side p{margin-top:16px;color:var(--muted);font-size:17px}
-.faq .side a{text-decoration:underline;text-underline-offset:2px;color:var(--ink)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq details:first-child{border-top:1px solid var(--line)}
-.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:18px;font-weight:500;cursor:pointer}
+.faq{padding:140px 40px 0}
+.faq .inner{display:grid;grid-template-columns:440px 1fr;gap:64px}
+.faq h2{font-size:64px;font-weight:600;line-height:.96;letter-spacing:-.048em;color:#f5f5f3}
+.faq .side p{margin-top:24px;font-size:17px;line-height:1.6;color:#a1a1a6}
+.faq a{color:#f5f5f3;text-decoration:underline;text-underline-offset:3px}
+.faq details{border-bottom:1px solid #26262a}
+.faq details:first-child{border-top:1px solid #26262a}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-size:20px;font-weight:600;letter-spacing:-.02em;color:#f5f5f3;cursor:pointer}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"[+]";flex:none;font-family:var(--mono);font-size:14px;font-weight:400;color:var(--faint)}
-.faq details[open] summary::after{content:"[−]";color:var(--muted)}
-.faq details p{padding:0 0 24px;max-width:680px;font-size:16px;line-height:1.6;color:var(--muted)}
-.faq details p a{text-decoration:underline;text-underline-offset:2px;color:var(--ink)}
+.faq summary::after{content:"+";flex:none;font-size:28px;font-weight:300;line-height:1;color:#a1a1a6;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg);color:#f5f5f3}
+.faq summary:hover{color:#fff}
+.faq details p{padding:0 0 26px;max-width:720px;font-size:17px;line-height:1.6;color:#a1a1a6}
 
-/* footer */
-footer{padding:100px 0 48px}
-footer .rule{height:1px;background:var(--line);margin-bottom:64px}
-.foot{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap}
-.foot .about{margin-top:16px;font-size:14px;line-height:1.6;color:var(--muted);max-width:320px}
-.foot-cols{display:flex;gap:96px}
-.foot-cols div{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:13px;line-height:2.1;color:var(--muted)}
-.foot-cols b{font-weight:600;color:var(--ink);margin-bottom:8px;line-height:1.4}
-.foot-cols a:hover{color:var(--ink)}
-.legal{display:flex;justify-content:space-between;gap:20px;margin-top:64px;font-family:var(--mono);font-size:12px;color:var(--faint)}
-.legal-r{display:flex;gap:20px;flex-wrap:wrap}
-.legal .discord{display:inline-flex;align-items:center;gap:6px}
-.legal .discord svg{flex:none;transition:transform .2s}
-.legal .discord:hover svg{transform:rotate(-8deg) scale(1.1)}
-.socials{display:flex;gap:10px;margin-top:24px}
-.socials a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#2a2927;color:var(--ink);transition:background .2s,color .2s,transform .15s}
-.socials a:hover{background:var(--ink);color:#0e0e0d}
-.socials a:active{transform:scale(.94)}
-.socials a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2{font:inherit}
+/* the page is drawn exactly as the 1440 wide "Desktop" frame in gitfri, scaled to the window */
+#stage{width:100%;overflow-x:clip}
+/* ---------- phone + tablet ---------- */
+html.m #page{width:auto;zoom:1}
+html.m #page>div{height:auto!important;width:100%!important;display:flex;flex-direction:column;padding-top:68px;overflow:hidden}
+html.m [data-sec]{position:relative!important;left:auto!important;top:auto!important;width:100%!important;box-sizing:border-box}
+html.m [data-sec=head]{position:absolute!important;top:0!important;left:0!important;padding:0 16px!important;gap:0!important}
+html.m [data-sec=head]>div{gap:12px!important}
+html.m [data-sec=head]>div>div:first-child>div:nth-child(2),html.m [data-sec=head]>div>div:last-child>div>div:first-child{display:none!important}
+html.m [data-sec=head] a[href*="app.gitfri.com/login"]{padding:0 14px!important}
+html.m [data-sec=site2]{display:none!important}
+html.m [data-sec=hero]{order:1} html.m [data-sec=app]{order:2} html.m [data-sec=askbox]{order:3}
+html.m [data-sec=logos]{order:4} html.m [data-sec=site]{order:5} html.m [data-sec=agents]{order:6} html.m [data-sec=stats]{order:7}
+html.m [data-sec=board]{order:8} html.m [data-sec=demos]{order:9} html.m [data-sec=news]{order:10} html.m [data-sec=faq]{order:11} html.m [data-sec=cta]{order:12} html.m [data-sec=foot]{order:13}
+html.m #tail{display:contents} html.m .faq .inner{grid-template-columns:1fr!important;gap:28px!important} html.m [data-sec=faq]{padding-top:96px!important} html.m .faq summary{font-size:17px;padding:20px 0} html.m .faq details p{font-size:16px}
+html.m [data-sec]:not([data-sec=head]):not([data-sec=app]):not([data-sec=askbox]){overflow:hidden;padding-left:20px!important;padding-right:20px!important}
+html.m [data-sec] *:not([data-fit]):not([data-fit] *){max-width:100%}
+html.m [data-sec] p{white-space:pre-wrap!important}
+html.m [data-sec] p[style*="width:"],html.m [data-sec] h2[style*="width:"]{width:auto!important}
+html.m [data-sec] [style*="flex-direction:row"][style*="gap:48px"]{flex-direction:column!important;align-items:flex-start!important;gap:16px!important}
+html.m [data-sec] h2,html.m [data-sec] p[style*="font-size:64px"],html.m [data-sec] p[style*="font-size:72px"]{font-size:clamp(36px,9vw,56px)!important}
+html.m [data-sec] p[style*="font-size:21px"]{font-size:17px!important}
+html.m [data-sec] [style*="padding:140px 40px"]{padding:88px 0 24px!important}
+html.m [data-sec=agents]{padding:0!important} html.m [data-sec=agents]>div[style]{padding:88px 20px 24px!important}
+html.m [data-sec=site]>div[style*="position:absolute"]{left:0!important;top:0!important;width:100%!important;height:100%!important}
+html.m [data-sec=site]>img{left:0!important;top:45%!important;width:100%!important;height:55%!important}
+/* hero */
+html.m [data-sec=hero]>div{padding:40px 0 0!important;gap:18px!important}
+html.m [data-sec=hero] h1 p{font-size:clamp(48px,14vw,84px)!important}
+html.m [data-sec=hero] a[href="#news"]:first-child{max-width:100%}
+html.m [data-sec=hero] a[href="#news"]:first-child p{white-space:normal!important;font-size:13px!important}
+html.m [data-sec=app]{margin:36px 20px 0;width:calc(100% - 40px)!important;height:auto!important;aspect-ratio:1389/868}
+html.m [data-sec=askbox]{margin:-28px 12px 0 32px;width:calc(100% - 44px)!important;padding:16px!important}
+html.m #pq{font-size:clamp(20px,5.6vw,30px)!important}
+html.m #askbox .agents{display:none}
+html.m #askbox>div:last-child>p{display:none} html.m #askbox>div:last-child{justify-content:flex-end!important}
+/* logos */
+html.m [data-sec=logos]{padding-top:64px!important}
+html.m [data-logos]{flex-wrap:wrap!important;justify-content:center!important;gap:16px 26px!important}
+html.m [data-logos] p{font-size:17px!important} html.m .logo img{width:20px;height:20px}
+/* cards and grids */
+html.m [data-sec] [style*="flex-direction:row"][style*="gap:20px"],html.m [data-sec=news] [style*="flex-direction:row"]{flex-direction:column!important}
+html.m [data-sec] [style*="padding:36px"]{padding:24px!important}
+html.m [data-sec] [style*="grid-template-columns:repeat(4"]{grid-template-columns:1fr!important;width:100%!important}
+@media (min-width:700px){html.m [data-sec] [style*="grid-template-columns:repeat(4"]{grid-template-columns:1fr 1fr!important}}
+html.m [data-cell]{width:auto!important;overflow:hidden} html.m [data-ch] p[style*="font-size:22px"]{font-size:19px!important}
+html.m [data-fit][style*="width:1349px"]{width:1349px!important}
+html.m [data-fit]{width:max-content;flex-shrink:0!important;align-self:center!important}
+html.m [data-cell]{grid-column:1/-1!important}
+@media (min-width:700px){html.m [data-cell=small]{grid-column:auto!important}}
+html.m [data-cell=small]>:not([data-ch]){margin-left:calc((100% - var(--cw))/2)!important}
+html.m [data-ch]{width:auto!important;right:22px}
+/* stats */
+html.m [data-sec=stats]{flex-direction:column!important;padding-top:72px!important}
+html.m [data-sec=stats]>div{padding:24px 0!important;border-left:none!important;border-top:1px solid #222!important}
+html.m [data-sec=stats] p[style*="font-size:160px"]{font-size:96px!important}
+/* demos */
+html.m [data-sec=demos] [style*="align-items:flex-end"][style*="gap:8px"]{flex-wrap:wrap!important;justify-content:center!important}
+html.m [data-sec=demos] [data-tab] img{width:88px}
+html.m [data-sec=demos]>p:last-child{font-size:15px!important;text-align:center}
+/* news, cta, footer */
+html.m [data-sec=news] [style*="padding:32px"]{padding:24px!important}
+html.m [data-sec=cta]{padding-top:88px!important}
+html.m [data-sec=cta]>div{padding:64px 20px!important}
+html.m [data-sec=cta] h2{font-size:clamp(32px,8.4vw,52px)!important}
+html.m [data-sec=cta] p{font-size:16px!important}
+html.m [data-sec=foot]{flex-direction:column!important;gap:48px!important;padding-top:80px!important}
+html.m [data-sec=foot]>div:last-child{flex-wrap:wrap!important;gap:40px!important}
+html.m [data-sec=foot]>div:first-child{width:auto!important}
+#page{width:1440px;margin:0 auto;zoom:var(--z,1);font-family:system-ui,sans-serif;color:#000}
+header a:hover,footer a:hover{color:#fff}
+#page>div>header{z-index:50;will-change:transform;transition:background .3s,backdrop-filter .3s}
+#page>div>header.stuck{background:rgb(9 9 10/.78)!important;backdrop-filter:blur(14px) saturate(1.4)}
+.soc{transition:opacity .2s,transform .2s}.soc:hover{opacity:.75;transform:translateY(-1px)}
 
-.fine{font-size:13px;color:var(--muted)}
-.fine a{text-decoration:underline;text-underline-offset:2px}
+/* hero: the real editor, three moments crossfading */
+#app img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .55s ease}
+#app img[data-shot=before],#app img.on{opacity:1}
+#app:not(.js) img[data-shot=claude-done]{opacity:1}
+#app .scan{position:absolute;left:24.2%;top:13.3%;width:34.7%;height:27.9%;border-radius:2px;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:linear-gradient(100deg,transparent 30%,rgb(var(--ag,217 119 87)/.28) 50%,transparent 70%) 0 0/250% 100%;outline:1.5px solid rgb(var(--ag,217 119 87)/.9)}
+#app.busy .scan{opacity:1;animation:scan 1.3s linear infinite}
+.cta2{position:relative;height:38px;display:flex;align-items:center;gap:6px;padding:0 16px;border:1px solid #3a3a3e;border-radius:8px;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:600;color:#f5f5f3;transition:background .15s,border-color .15s} .cta2:hover{background:#1a1a1c;border-color:#55555a} .cta2 span{transition:transform .15s} .cta2:hover span{transform:translateX(3px)}
+.logo{display:flex;align-items:center;gap:10px} .logo img{width:24px;height:24px;display:block}
+.agents{margin-left:auto;display:flex;gap:10px;align-items:center}
+.agents img{width:15px;height:15px;opacity:.28;filter:grayscale(1);transition:opacity .3s,filter .3s}
+.agents img.on{opacity:1;filter:none}
+@keyframes scan{from{background-position:120% 0}to{background-position:-120% 0}}
+#pstat{display:flex;align-items:center;gap:7px;transition:color .3s}
+#pstat b{font-weight:550;color:#f5f5f3}
+#pstat.ok{color:#c8e6c9}
+.spin{width:12px;height:12px;border-radius:50%;border:2px solid rgb(217 119 87/.3);border-top-color:#d97757;animation:spin .8s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.tick{width:14px;height:14px;border-radius:50%;background:#30d158 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+#askbox{animation-delay:.3s}
 
-/* reveal on scroll */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1;transform:none}
-
-@media (max-width:1100px){
-  .nav-links{display:none}
-  .nav .wrap{grid-template-columns:1fr auto}
-  .foot-cols{gap:48px}
-}
-@media (max-width:820px){
-  .wrap{padding:0 20px}
-  .nav .wrap{height:60px}
-  .hero{padding-top:64px}
-  .hero h1{letter-spacing:-.04em}
-  .hero .lede{font-size:17px}
-  .cta-row{flex-direction:column;align-items:stretch;width:100%}
-  .cta-row .btn-line{width:100%}
-    .agents{padding:64px 0}
-  .agent-row{gap:18px 28px}
-  .agent-row span{font-size:13px;gap:8px}
-  .agent-row img{width:28px;height:28px}
-  .sec{padding:80px 0 20px}
-  .sec-head p{font-size:17px}
-  .sec-head h2 br{display:none}
-  .news-pill{font-size:12px;text-align:left}
-  .cols{grid-template-columns:1fr;gap:28px;padding-top:24px}
-  .cols p{font-size:16px}
-  .win{border-radius:10px}
-  .bar{height:28px;font-size:11px}
-  .bar::before{width:40px;background-size:14px 8px;height:8px;background-image:radial-gradient(circle,#3a3936 3.6px,transparent 4px)}
-  .bar::after{width:0}
-  .status span:last-child{display:none}
-  .stage .bar{height:34px}
-  .why{padding:80px 0 20px}
-  .why-card{min-height:0;padding:56px 24px;border-radius:14px}
-  .cards,.plans{grid-template-columns:1fr}
-  .news-head{flex-direction:column;align-items:flex-start}
-  .faq .inner{grid-template-columns:1fr;gap:32px}
-  .foot{flex-direction:column}
-  .foot-cols{gap:40px;flex-wrap:wrap}
-  .legal{flex-direction:column}
-}
+/* motion */
+[data-hero]{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+h1 [data-hero]:nth-child(2){animation-delay:.08s}
+[data-hero]:is(p){animation-delay:.18s}
+@keyframes rise{from{opacity:0;translate:0 26px}}
+[data-tile]{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+[data-tile]:nth-child(2){animation-delay:.12s}[data-tile]:nth-child(3){animation-delay:.24s}
+[data-drift]{animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{translate:-90px 0}}
+#pq{align-self:stretch;max-width:100%;overflow:hidden;padding-right:8px}
+#pq.clip{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
+#pq::after{content:"";display:inline-block;width:2px;height:.9em;margin-left:4px;vertical-align:-.1em;background:#1f9aff;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+[data-float]{animation:float 6s ease-in-out infinite}
+[data-float]:nth-of-type(odd){animation-duration:7.5s;animation-delay:-2s}
+@keyframes float{0%,100%{translate:0 0}33%{translate:14px -10px}66%{translate:-8px 8px}}
+[data-rv]{opacity:0;translate:0 32px;transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms),translate .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+[data-rv].in{opacity:1;translate:0 0}
+/* demo tabs: tural's keycap pictures, unselected and selected; pressing pushes the key down */
+[data-tab]{cursor:pointer;font:inherit;background:none;border:none;padding:0;display:block;transition:transform .12s cubic-bezier(.3,1.4,.5,1)}
+[data-tab] img{display:block;width:104px;height:auto;pointer-events:none;-webkit-user-drag:none}
+[data-tab] .k-on,[data-tab].on .k-off{display:none}
+[data-tab].on .k-on{display:block}
+[data-tab]:hover{transform:translateY(-2px)}
+[data-tab]:active{transform:translateY(3px) scale(.98)}
+[data-tab]:focus-visible{outline:2px solid #1f9aff;outline-offset:3px}
+a[href^="https://app"]{transition:transform .15s,filter .2s}
+a[href^="https://app"]:hover{filter:brightness(1.08)}
+a[href^="https://app"]:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .rv{opacity:1;transform:none;transition:none}
+  [data-hero],[data-tile],[data-drift],[data-float]{animation:none}
+  [data-rv]{opacity:1;translate:none;transition:none}
+  #pq::after{animation:none}
 }
+
+a[href]:focus-visible{outline:2px solid #1f9aff;outline-offset:3px;border-radius:8px}
 </style>
-<!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script type="application/ld+json" id="faq-ld">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"what is gitfri?","acceptedAnswer":{"@type":"Answer","text":"a design canvas for your websites and apps that lives on your github repo. your real pages and app screens show up on it, and every change you make edits the code, live, with your whole team. gitfri saves to its own branch, the board shows what’s asked, in progress, ready and live, and nothing goes live until you press go live."}},{"@type":"Question","name":"do i need to know how to code?","acceptedAnswer":{"@type":"Answer","text":"no. you design with frames, text and auto layout like in any design tool, and gitfri writes the code: html and css, react or react native. developers see every change as a normal commit and can jump to the exact line."}},{"@type":"Question","name":"what can i build with it today?","acceptedAnswer":{"@type":"Answer","text":"websites: any html + css site in a github repo, or one you design in gitfri. web apps: next.js + react, every page on the canvas, edits written into your .tsx files. phone apps: react native (expo), every screen on the canvas as an iphone, or drawn here and turned into code. vite + react is next on the list."}},{"@type":"Question","name":"which ai agents work with gitfri?","acceptedAnswer":{"@type":"Answer","text":"claude, claude code, codex and gemini, plus nano banana for pictures. add gitfri as a connector once and they can open your projects, read designs and pages, and edit them live on the canvas. in the mac app they run right inside gitfri’s terminal. they work on drafts only, so nothing goes live without you."}},{"@type":"Question","name":"is my code private?","acceptedAnswer":{"@type":"Answer","text":"yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request. only people you invite get in."}},{"@type":"Question","name":"how is gitfri different from figma?","acceptedAnswer":{"@type":"Answer","text":"figma is a design tool whose files sit next to your code. in gitfri the canvas is your code: your real pages and app screens, edited in place and shipped with go live. figma still wins for brand work, whiteboards and advanced prototypes. the full comparison has the details."}},{"@type":"Question","name":"does gitfri have its own ai?","acceptedAnswer":{"@type":"Answer","text":"no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part, on the plan you already have. every change it makes is one undo away."}},{"@type":"Question","name":"can i use it today?","acceptedAnswer":{"@type":"Answer","text":"yes. sign up free with github, google or email and you’re in. it’s free to get started, no card needed. on a really busy day we let a set number of new people in, and anyone after that gets a link the next morning."}}]}</script>
 </head>
 <body>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="71" height="28"></a>
-    <nav class="nav-links" aria-label="main">
-      <a href="#features">./features</a>
-      <a href="#demos">./demos</a>
-      <a href="#agents">./agents</a>
-      <a href="/help">./help</a>
-    </nav>
-    <div class="nav-right">
-      <a class="btn btn-ink btn-sm" href="https://app.gitfri.com/login">get --started</a>
-    </div>
-  </div>
+<main id="stage"><div id="page">
+<div style="position:relative;width:1440px;height:9049px;background:#09090a;overflow:hidden;">
+<header data-sec="head" style="position:absolute;left:0px;top:0px;width:100%;height:68px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:40px;padding:0px 40px;border-bottom:1px solid #292929;">
+<div style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:701px;">
+<div style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:40px;">
+<div style="position:relative;width:67px;height:28px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;padding:4px 0px 0px 0px;">
+<a aria-label="gitfri home" href="/" style="display:block;flex-shrink:0"><img alt="gitfri" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23ffffff%22%20id%3D%22Layer_2%22%20viewBox%3D%220%200%20676.92%20278.2%22%20preserveAspectRatio%3D%22none%22%20width%3D%22676.92%22%20height%3D%22278.2%22%3E%0A%20%20%3Cg%20id%3D%22Layer_1-2%22%3E%0A%20%20%20%20%3Cg%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M399.36%2C25.92c0%2C9.86-7.83%2C17.29-18.21%2C17.29s-18.2-7.43-18.2-17.29%2C7.65-17.28%2C18.2-17.28S399.36%2C15.91%2C399.36%2C25.92Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%3Cg%3E%0A%20%20%20%20%20%20%20%20%3Cg%20id%3D%22uuid-33b7a094-7026-48e3-be0f-c67fec225d34%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cg%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%2284.91%2013.26%2029.73%20218.24%200%20218.24%2055.18%2013.26%2084.91%2013.26%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22168.13%20125.43%20168.93%20125.07%20168.13%20126.43%20168.13%20125.43%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22168.93%20124.43%20168.13%20124.07%20168.13%20122.98%20168.93%20124.43%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M86.2%2C57.63v33.46l73.79%2C33.66-73.79%2C33.58v33.53l114.69-55.61v-23.01L86.2%2C57.63ZM168.13%2C125.43l.8-.36-.8%2C1.36V125.43ZM168.13%2C124.07v-1.09l.8%2C1.45L168.13%2C124.07Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22168.13%20125.43%20168.93%20125.07%20168.13%20126.43%20168.13%20125.43%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22168.93%20124.43%20168.13%20124.07%20168.13%20122.98%20168.93%20124.43%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M537.28%2C24.75c3.98%2C0%2C8.16.96%2C12.08%2C2.77l4.28%2C1.98%2C6.53-23.63-3.24-1.37c-3.98-1.68-12.11-4.5-21.73-4.5-25.16%2C0-39.59%2C16.18-39.59%2C44.39v15.8h-44.41V26.11h-24.9l-2.45%2C33.83h-28.57v-.02h-71.98c-6.3-2.3-13.74-3.56-21.05-3.56-15.58%2C0-30.02%2C5.28-40.66%2C14.87-11.21%2C10.11-17.38%2C24.47-17.38%2C40.43%2C0%2C17.12%2C8.31%2C30.91%2C17.04%2C39.11-13.14%2C10.94-14.23%2C23.62-14.23%2C27.47%2C0%2C9.76%2C3.81%2C18.17%2C10.83%2C24.13-12.33%2C9.24-19.06%2C20.9-19.06%2C33.22%2C0%2C26.28%2C24.37%2C42.61%2C63.59%2C42.61%2C22.08%2C0%2C41.24-5.4%2C55.43-15.62%2C13.79-9.93%2C21.38-23.49%2C21.38-38.18%2C0-25.83-17.76-38.39-54.31-38.39h-28.03c-21.23%2C0-21.23-8.15-21.23-11.63%2C0-5.38%2C2.2-8.89%2C5.87-12.32%2C6.4%2C2.67%2C13.82%2C4.18%2C20.76%2C4.18%2C15.6%2C0%2C29.84-5.13%2C40.09-14.44%2C10.89-9.88%2C16.64-23.54%2C16.64-39.49%2C0-9.29-2.66-18.37-7.33-25.63h15.06v103.03h28.57v-103.19h27.35v61.62c0%2C29.57%2C13%2C44.57%2C38.63%2C44.57%2C6.73%2C0%2C14.52-1.54%2C23.83-4.71l3.5-1.2-6.03-23.57-4.26%2C1.77c-3.3%2C1.36-8.5%2C2.96-12.31%2C2.96-8.88%2C0-14.79-3.31-14.79-19.47v-63.55h44.41v104.17h28.56v-104.77h25.74v-24.75h-25.74v-15.12C524.17%2C35.29%2C525.66%2C24.75%2C537.28%2C24.75ZM297.45%2C214.17h24.84c20.77%2C0%2C25.03%2C5.55%2C25.03%2C13.88%2C0%2C15.66-21.55%2C25.35-41.51%2C25.35-23.3%2C0-37.77-8.13-37.77-21.23%2C0-7.19%2C4-14.03%2C11.59-19.84C287.02%2C213.92%2C293.87%2C214.17%2C297.45%2C214.17ZM302.25%2C141.88c-15.41%2C0-26.6-12.71-26.6-30.22s10.69-29.63%2C26.6-29.63%2C26.61%2C11.91%2C26.61%2C29.63S317.67%2C141.88%2C302.25%2C141.88Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M635.54%2C60.84l-5.41%2C25.43-4.2-1.33c-3.92-1.23-6.24-1.81-10.59-1.81-5.02%2C0-17.59%2C2.43-26.74%2C24.73v81.25h-28.57V59.59h24.69l1.18%2C15.03c8.91-11.58%2C20.23-18.03%2C32.09-18.03%2C6.14%2C0%2C10.4.84%2C14.7%2C2.89L635.54%2C60.84Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M676.92%2C25.32c0%2C9.86-7.83%2C17.29-18.2%2C17.29s-18.2-7.43-18.2-17.29%2C7.65-17.28%2C18.2-17.28S676.92%2C15.31%2C676.92%2C25.32Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22644.28%22%20y%3D%2259.59%22%20width%3D%2228.56%22%20height%3D%22129.52%22%3E%3C%2Frect%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%2Fg%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E" style="position:relative;width:67px;height:28px;flex-shrink:0;display:block;object-fit:fill;"/></a>
+</div>
+<div style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:28px;">
+<a href="/#features" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:15px;color:#d9d9d9;white-space:pre;">features</a>
+<a href="/visual-editor" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:15px;color:#d9d9d9;white-space:pre;">design tools</a>
+<a href="/#demos" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:15px;color:#d9d9d9;white-space:pre;">demos</a>
+<a href="/mcp" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:15px;color:#d9d9d9;white-space:pre;">mcp</a>
+<a href="/help" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:15px;color:#d9d9d9;white-space:pre;">help</a>
+</div>
+</div>
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:39px;">
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:39px;">
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:12px;">
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:12px;">
+<a aria-label="gitfri on x" class="soc" href="https://x.com/gitfri" rel="noopener" style="display:block;flex-shrink:0" target="_blank"><img alt="" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23ffffff%22%20viewBox%3D%220%200%20256%20256%22%20preserveAspectRatio%3D%22none%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20d%3D%22M215%2C219.85a8%2C8%2C0%2C0%2C1-7%2C4.15H160a8%2C8%2C0%2C0%2C1-6.75-3.71l-40.49-63.63L53.92%2C221.38a8%2C8%2C0%2C0%2C1-11.84-10.76l61.77-68L41.25%2C44.3A8%2C8%2C0%2C0%2C1%2C48%2C32H96a8%2C8%2C0%2C0%2C1%2C6.75%2C3.71l40.49%2C63.63%2C58.84-64.72a8%2C8%2C0%2C0%2C1%2C11.84%2C10.76l-61.77%2C67.95%2C62.6%2C98.38A8%2C8%2C0%2C0%2C1%2C215%2C219.85Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:24px;height:24px;flex-shrink:0;display:block;object-fit:fill;"/></a>
+<a aria-label="gitfri on instagram" class="soc" href="https://www.instagram.com/gitfri_/" rel="noopener" style="display:block;flex-shrink:0" target="_blank"><img alt="" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23ffffff%22%20viewBox%3D%220%200%20256%20256%22%20preserveAspectRatio%3D%22none%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20d%3D%22M176%2C24H80A56.06%2C56.06%2C0%2C0%2C0%2C24%2C80v96a56.06%2C56.06%2C0%2C0%2C0%2C56%2C56h96a56.06%2C56.06%2C0%2C0%2C0%2C56-56V80A56.06%2C56.06%2C0%2C0%2C0%2C176%2C24ZM128%2C176a48%2C48%2C0%2C1%2C1%2C48-48A48.05%2C48.05%2C0%2C0%2C1%2C128%2C176Zm60-96a12%2C12%2C0%2C1%2C1%2C12-12A12%2C12%2C0%2C0%2C1%2C188%2C80Zm-28%2C48a32%2C32%2C0%2C1%2C1-32-32A32%2C32%2C0%2C0%2C1%2C160%2C128Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:24px;height:24px;flex-shrink:0;display:block;object-fit:fill;"/></a>
+<a aria-label="gitfri on discord" class="soc" href="https://discord.gg/KmukUEWfgh" rel="noopener" style="display:block;flex-shrink:0" target="_blank"><img alt="" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23ffffff%22%20viewBox%3D%220%200%20256%20256%22%20preserveAspectRatio%3D%22none%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20d%3D%22M247.51%2C174.39%2C218%2C58a16.08%2C16.08%2C0%2C0%2C0-13-11.88l-36.06-5.92a16.22%2C16.22%2C0%2C0%2C0-18.26%2C11.88l-.21.85a4%2C4%2C0%2C0%2C0%2C3.27%2C4.93%2C155.62%2C155.62%2C0%2C0%2C1%2C24.41%2C5.62%2C8.2%2C8.2%2C0%2C0%2C1%2C5.62%2C9.7%2C8%2C8%2C0%2C0%2C1-10.19%2C5.64%2C155.4%2C155.4%2C0%2C0%2C0-90.8-.1%2C8.22%2C8.22%2C0%2C0%2C1-10.28-4.81%2C8%2C8%2C0%2C0%2C1%2C5.08-10.33%2C156.85%2C156.85%2C0%2C0%2C1%2C24.72-5.72%2C4%2C4%2C0%2C0%2C0%2C3.27-4.93l-.21-.85A16.21%2C16.21%2C0%2C0%2C0%2C87.08%2C40.21L51%2C46.13A16.08%2C16.08%2C0%2C0%2C0%2C38%2C58L8.49%2C174.39a15.94%2C15.94%2C0%2C0%2C0%2C9.06%2C18.51l67%2C29.71a16.17%2C16.17%2C0%2C0%2C0%2C21.71-9.1l3.49-9.45a4%2C4%2C0%2C0%2C0-3.27-5.35%2C158.13%2C158.13%2C0%2C0%2C1-28.63-6.2%2C8.2%2C8.2%2C0%2C0%2C1-5.61-9.67%2C8%2C8%2C0%2C0%2C1%2C10.2-5.66%2C155.59%2C155.59%2C0%2C0%2C0%2C91.12%2C0%2C8%2C8%2C0%2C0%2C1%2C10.19%2C5.65%2C8.19%2C8.19%2C0%2C0%2C1-5.61%2C9.68%2C157.84%2C157.84%2C0%2C0%2C1-28.62%2C6.2%2C4%2C4%2C0%2C0%2C0-3.27%2C5.35l3.49%2C9.45a16.18%2C16.18%2C0%2C0%2C0%2C21.71%2C9.1l67-29.71A15.94%2C15.94%2C0%2C0%2C0%2C247.51%2C174.39ZM92%2C152a12%2C12%2C0%2C1%2C1%2C12-12A12%2C12%2C0%2C0%2C1%2C92%2C152Zm72%2C0a12%2C12%2C0%2C1%2C1%2C12-12A12%2C12%2C0%2C0%2C1%2C164%2C152Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:24px;height:24px;flex-shrink:0;display:block;object-fit:fill;"/></a>
+</div>
+</div>
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:8px;">
+<div style="position:relative;height:38px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 18px;border:1px solid #ffffff;border-radius:8px;">
+<a href="https://app.gitfri.com/login" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;font-weight:600;color:#ffffff;white-space:pre;">login</a>
+</div>
+<a href="https://app.gitfri.com/login" style="position:relative;height:38px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 18px;background:#f9f9f9;border-radius:8px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;font-weight:600;color:#09090a;white-space:pre;">get started free</p>
+</a>
+</div>
+</div>
+</div>
+</div>
 </header>
+<div data-sec="hero" style="position:absolute;left:0px;top:68px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:48px;">
+<div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:22px;padding:56px 40px 0px 40px;">
+<a data-hero="" href="#news" style="position:relative;height:34px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:0px 4px 0px 14px;background:#151517;border:1px solid #26262a;border-radius:8px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:#d6d6da;white-space:pre;">agents in the terminal, right over the canvas</p>
+<div style="position:relative;height:24px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 10px;background:#c8f560;border-radius:8px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:12px;font-weight:650;color:#111111;white-space:pre;">new</p>
+</div>
+</a>
+<h1 style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
+<p data-hero="" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:100px;font-weight:600;line-height:0.9;letter-spacing:-0.055em;color:#f5f5f3;text-align:center;white-space:pre;">design in your</p>
+<p data-hero="" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:100px;font-weight:600;line-height:0.95;letter-spacing:-0.055em;color:#ffffff;text-align:center;white-space:pre;">real code.</p>
+</h1>
+<p data-hero="" style="position:relative;width:600px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:21px;line-height:1.45;letter-spacing:-0.015em;color:#a1a1a6;white-space:pre-wrap;overflow-wrap:break-word;">the shared canvas for teams shipping with agents. your real website or app, backed by your github repo, designed live by your team and your own ai.</p>
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;gap:10px;"><a href="https://app.gitfri.com/login" style="position:relative;height:38px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 18px;background:#f9f9f9;border-radius:8px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;font-weight:600;color:#09090a;white-space:pre;">get started free</p>
+</a><a class="cta2" href="#news">see what’s new<span aria-hidden="true">→</span></a></div>
+</div>
+</div>
+<div data-sec="logos" style="position:absolute;left:0px;top:666px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:32px;padding:80px 40px 40px 40px;">
+<p data-rv="" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:15px;font-weight:500;color:#a1a1a6;white-space:pre;">works with the agents you already pay for</p>
+<div data-logos="" data-rv="" style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:56px;">
+<span class="logo"><img alt="" height="24" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M4.709%2015.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0%2011.784l.055-.352.48-.321.686.06%201.52.103%202.278.158%201.652.097%202.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686%201.908%201.476%202.491%201.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97%202.97%200%2001-.104-.729L6.283.134%206.696%200l.996.134.42.364.62%201.414%201.002%202.229%201.555%203.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286%201.851-.559%202.903-.364%201.942h.212l.243-.242.985-1.306%201.652-2.064.73-.82.85-.904.547-.431h1.033l.76%201.129-.34%201.166-1.064%201.347-.881%201.142-1.264%201.7-.79%201.36.073.11.188-.02%202.856-.606%201.543-.28%201.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061%201.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093%201.068%202.006%201.81%202.509%202.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649%202.345%203.521.122%201.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674%207.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434%201.967-2.18%202.945-1.726%201.845-.414.164-.717-.37.067-.662.401-.589%202.388-3.036%201.44-1.882.93-1.086-.006-.158h-.055L4.132%2018.56l-1.13.146-.487-.456.061-.746.231-.243%201.908-1.312-.006.006z%22%20fill%3D%22%23D97757%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" width="24"/><p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.03em;color:#d6d6da;white-space:pre;">claude</p></span>
+<span class="logo"><img alt="" height="24" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M4.709%2015.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0%2011.784l.055-.352.48-.321.686.06%201.52.103%202.278.158%201.652.097%202.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686%201.908%201.476%202.491%201.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97%202.97%200%2001-.104-.729L6.283.134%206.696%200l.996.134.42.364.62%201.414%201.002%202.229%201.555%203.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286%201.851-.559%202.903-.364%201.942h.212l.243-.242.985-1.306%201.652-2.064.73-.82.85-.904.547-.431h1.033l.76%201.129-.34%201.166-1.064%201.347-.881%201.142-1.264%201.7-.79%201.36.073.11.188-.02%202.856-.606%201.543-.28%201.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061%201.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093%201.068%202.006%201.81%202.509%202.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649%202.345%203.521.122%201.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674%207.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434%201.967-2.18%202.945-1.726%201.845-.414.164-.717-.37.067-.662.401-.589%202.388-3.036%201.44-1.882.93-1.086-.006-.158h-.055L4.132%2018.56l-1.13.146-.487-.456.061-.746.231-.243%201.908-1.312-.006.006z%22%20fill%3D%22%23D97757%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" width="24"/><p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.03em;color:#d6d6da;white-space:pre;">claude code</p></span>
+<span class="logo"><img alt="" height="24" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20256%20256%22%20fill%3D%22%23f5f5f3%22%3E%3Cpath%20d%3D%22M228.88%2C113.61A60%2C60%2C0%2C0%2C0%2C166%2C33.42%2C60%2C60%2C0%2C0%2C0%2C65.1%2C47.83a60%2C60%2C0%2C0%2C0-38%2C94.56A60.08%2C60.08%2C0%2C0%2C0%2C83.6%2C223a57.83%2C57.83%2C0%2C0%2C0%2C6.45-.36A60%2C60%2C0%2C0%2C0%2C190.9%2C208.17a60%2C60%2C0%2C0%2C0%2C38-94.56ZM181.81%2C58.3a36%2C36%2C0%2C0%2C1%2C26.58%2C37.6L170%2C73.73a12%2C12%2C0%2C0%2C0-12%2C0L120%2C95.67V81.81L154.5%2C61.9A35.74%2C35.74%2C0%2C0%2C1%2C181.81%2C58.3ZM136%2C123.38v9.24l-8%2C4.62-8-4.62v-9.24l8-4.62ZM84%2C72a36%2C36%2C0%2C0%2C1%2C56.39-29.67L102%2C64.49a12%2C12%2C0%2C0%2C0-6%2C10.39v43.88l-12-6.93ZM44.33%2C88.93A35.81%2C35.81%2C0%2C0%2C1%2C60%2C74.43v44.33a12%2C12%2C0%2C0%2C0%2C6%2C10.4l38%2C21.93L92%2C158%2C57.5%2C138.1A36%2C36%2C0%2C0%2C1%2C44.33%2C88.93ZM74.19%2C197.7a36%2C36%2C0%2C0%2C1-26.58-37.6L86%2C182.27a12%2C12%2C0%2C0%2C0%2C12%2C0l38-21.94v13.86L101.5%2C194.1A35.74%2C35.74%2C0%2C0%2C1%2C74.19%2C197.7ZM172%2C184a36%2C36%2C0%2C0%2C1-56.39%2C29.67L154%2C191.51a12%2C12%2C0%2C0%2C0%2C6-10.39V137.24l12%2C6.93Zm39.67-16.93A35.81%2C35.81%2C0%2C0%2C1%2C196%2C181.57V137.24a12%2C12%2C0%2C0%2C0-6-10.4l-38-21.93L164%2C98l34.5%2C19.92A36%2C36%2C0%2C0%2C1%2C211.67%2C167.07Z%22/%3E%3C/svg%3E" width="24"/><p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.03em;color:#d6d6da;white-space:pre;">codex</p></span>
+<span class="logo"><img alt="" height="24" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%224%22%20y1%3D%2220%22%20x2%3D%2220%22%20y2%3D%224%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231a73e8%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%236d8cf7%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a58cf5%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M12%202c.6%205.3%204.7%209.4%2010%2010-5.3.6-9.4%204.7-10%2010-.6-5.3-4.7-9.4-10-10%205.3-.6%209.4-4.7%2010-10Z%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" width="24"/><p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.03em;color:#d6d6da;white-space:pre;">gemini</p></span>
+<span class="logo"><img alt="" height="24" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%2015.2c3.9%202.3%209.9%201.6%2013.3-2.4%202-2.4%202.5-5.4%202.1-8.2l1.5-.9-.7-1.5-2.2.8c-.4%203.2-1.6%206.1-4%208-2.9%202.3-6.7%202.8-10%202.1-.6-.1-.8.5-.3.8Z%22%20fill%3D%22%23F7C531%22/%3E%3Cpath%20d%3D%22M4.3%2015.4c4.7%204.2%2012.6%203.4%2015.6-2.2%22%20stroke%3D%22%23C99A0E%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22m19.6%202.9%201.4-.6.6%201.4-1.3.7Z%22%20fill%3D%22%236B4E0A%22/%3E%3C/svg%3E" width="24"/><p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.03em;color:#d6d6da;white-space:pre;">nano banana</p></span>
+<span class="logo"><img alt="" height="24" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22%23f5f5f3%22%3E%3Cpath%20d%3D%22M8%200C3.58%200%200%203.58%200%208c0%203.54%202.29%206.53%205.47%207.59.4.07.55-.17.55-.38%200-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01%201.08.58%201.23.82.72%201.21%201.87.87%202.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95%200-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12%200%200%20.67-.21%202.2.82.64-.18%201.32-.27%202-.27.68%200%201.36.09%202%20.27%201.53-1.04%202.2-.82%202.2-.82.44%201.1.16%201.92.08%202.12.51.56.82%201.27.82%202.15%200%203.07-1.87%203.75-3.65%203.95.29.25.54.73.54%201.48%200%201.07-.01%201.93-.01%202.2%200%20.21.15.46.55.38A8.013%208.013%200%200016%208c0-4.42-3.58-8-8-8z%22/%3E%3C/svg%3E" width="24"/><p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.03em;color:#d6d6da;white-space:pre;">github</p></span>
+</div>
+</div>
+<div aria-label="the gitfri editor: claude makes the moonbake hero warmer while you watch" data-hero="" data-s="done" data-sec="app" id="app" role="img" style="position:absolute;left:700px;top:100px;width:700px;height:438px;border-radius:8px;overflow:hidden;background:#1a1a1a;border:1px solid rgba(255,255,255,.12);box-shadow:0 50px 100px -30px rgba(0,0,0,.95)"><img alt="" data-shot="before" decoding="async" height="868" src="/img/next/hero-before.webp" width="1389"/><img alt="" data-shot="claude-working" decoding="async" height="868" src="/img/next/hero-working.webp" width="1389"/><img alt="" data-shot="claude-done" decoding="async" height="868" src="/img/next/hero-done.webp" width="1389"/><img alt="" data-shot="codex-working" decoding="async" height="868" src="/img/next/hero-codex-working.webp" width="1389"/><img alt="" data-shot="codex-done" decoding="async" height="868" src="/img/next/hero-codex-done.webp" width="1389"/><img alt="" data-shot="gemini-working" decoding="async" height="868" src="/img/next/hero-gemini-working.webp" width="1389"/><img alt="" data-shot="gemini-done" decoding="async" height="868" src="/img/next/hero-gemini-done.webp" width="1389"/><img alt="" data-shot="banana-working" decoding="async" height="868" src="/img/next/hero-banana-working.webp" width="1389"/><img alt="" data-shot="banana-done" decoding="async" height="868" src="/img/next/hero-banana-done.webp" width="1389"/><div class="scan"></div></div>
+<div data-hero="" data-sec="askbox" id="askbox" style="position:absolute;left:652px;top:428px;width:600px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;padding:22px 22px 18px 22px;background:rgba(20,20,22,0.86);border:1px solid rgba(255,255,255,0.1);border-radius:8px;box-shadow:0 40px 80px -20px rgba(0,0,0,0.8);backdrop-filter:blur(20px);">
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;;align-self:stretch">
+<img alt="Claude" decoding="async" id="pico" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M4.709%2015.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0%2011.784l.055-.352.48-.321.686.06%201.52.103%202.278.158%201.652.097%202.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686%201.908%201.476%202.491%201.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97%202.97%200%2001-.104-.729L6.283.134%206.696%200l.996.134.42.364.62%201.414%201.002%202.229%201.555%203.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286%201.851-.559%202.903-.364%201.942h.212l.243-.242.985-1.306%201.652-2.064.73-.82.85-.904.547-.431h1.033l.76%201.129-.34%201.166-1.064%201.347-.881%201.142-1.264%201.7-.79%201.36.073.11.188-.02%202.856-.606%201.543-.28%201.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061%201.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093%201.068%202.006%201.81%202.509%202.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649%202.345%203.521.122%201.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674%207.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434%201.967-2.18%202.945-1.726%201.845-.414.164-.717-.37.067-.662.401-.589%202.388-3.036%201.44-1.882.93-1.086-.006-.158h-.055L4.132%2018.56l-1.13.146-.487-.456.061-.746.231-.243%201.908-1.312-.006.006z%22%20fill%3D%22%23D97757%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:20px;height:20px;flex-shrink:0;display:block;object-fit:fill;"/>
+<p id="pstat" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;color:#a1a1a6;white-space:pre;">ask <span style="font-weight:550;color:#f5f5f3;-webkit-text-fill-color:#f5f5f3;">claude</span> about this canvas</p>
+<div aria-hidden="true" class="agents"><img alt="" data-agent="claude" height="16" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M4.709%2015.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0%2011.784l.055-.352.48-.321.686.06%201.52.103%202.278.158%201.652.097%202.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686%201.908%201.476%202.491%201.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97%202.97%200%2001-.104-.729L6.283.134%206.696%200l.996.134.42.364.62%201.414%201.002%202.229%201.555%203.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286%201.851-.559%202.903-.364%201.942h.212l.243-.242.985-1.306%201.652-2.064.73-.82.85-.904.547-.431h1.033l.76%201.129-.34%201.166-1.064%201.347-.881%201.142-1.264%201.7-.79%201.36.073.11.188-.02%202.856-.606%201.543-.28%201.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061%201.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093%201.068%202.006%201.81%202.509%202.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649%202.345%203.521.122%201.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674%207.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434%201.967-2.18%202.945-1.726%201.845-.414.164-.717-.37.067-.662.401-.589%202.388-3.036%201.44-1.882.93-1.086-.006-.158h-.055L4.132%2018.56l-1.13.146-.487-.456.061-.746.231-.243%201.908-1.312-.006.006z%22%20fill%3D%22%23D97757%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" width="16"/><img alt="" data-agent="codex" height="16" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20256%20256%22%20fill%3D%22%23f5f5f3%22%3E%3Cpath%20d%3D%22M228.88%2C113.61A60%2C60%2C0%2C0%2C0%2C166%2C33.42%2C60%2C60%2C0%2C0%2C0%2C65.1%2C47.83a60%2C60%2C0%2C0%2C0-38%2C94.56A60.08%2C60.08%2C0%2C0%2C0%2C83.6%2C223a57.83%2C57.83%2C0%2C0%2C0%2C6.45-.36A60%2C60%2C0%2C0%2C0%2C190.9%2C208.17a60%2C60%2C0%2C0%2C0%2C38-94.56ZM181.81%2C58.3a36%2C36%2C0%2C0%2C1%2C26.58%2C37.6L170%2C73.73a12%2C12%2C0%2C0%2C0-12%2C0L120%2C95.67V81.81L154.5%2C61.9A35.74%2C35.74%2C0%2C0%2C1%2C181.81%2C58.3ZM136%2C123.38v9.24l-8%2C4.62-8-4.62v-9.24l8-4.62ZM84%2C72a36%2C36%2C0%2C0%2C1%2C56.39-29.67L102%2C64.49a12%2C12%2C0%2C0%2C0-6%2C10.39v43.88l-12-6.93ZM44.33%2C88.93A35.81%2C35.81%2C0%2C0%2C1%2C60%2C74.43v44.33a12%2C12%2C0%2C0%2C0%2C6%2C10.4l38%2C21.93L92%2C158%2C57.5%2C138.1A36%2C36%2C0%2C0%2C1%2C44.33%2C88.93ZM74.19%2C197.7a36%2C36%2C0%2C0%2C1-26.58-37.6L86%2C182.27a12%2C12%2C0%2C0%2C0%2C12%2C0l38-21.94v13.86L101.5%2C194.1A35.74%2C35.74%2C0%2C0%2C1%2C74.19%2C197.7ZM172%2C184a36%2C36%2C0%2C0%2C1-56.39%2C29.67L154%2C191.51a12%2C12%2C0%2C0%2C0%2C6-10.39V137.24l12%2C6.93Zm39.67-16.93A35.81%2C35.81%2C0%2C0%2C1%2C196%2C181.57V137.24a12%2C12%2C0%2C0%2C0-6-10.4l-38-21.93L164%2C98l34.5%2C19.92A36%2C36%2C0%2C0%2C1%2C211.67%2C167.07Z%22/%3E%3C/svg%3E" width="16"/><img alt="" data-agent="gemini" height="16" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%224%22%20y1%3D%2220%22%20x2%3D%2220%22%20y2%3D%224%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231a73e8%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%236d8cf7%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a58cf5%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M12%202c.6%205.3%204.7%209.4%2010%2010-5.3.6-9.4%204.7-10%2010-.6-5.3-4.7-9.4-10-10%205.3-.6%209.4-4.7%2010-10Z%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" width="16"/><img alt="" data-agent="banana" height="16" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%2015.2c3.9%202.3%209.9%201.6%2013.3-2.4%202-2.4%202.5-5.4%202.1-8.2l1.5-.9-.7-1.5-2.2.8c-.4%203.2-1.6%206.1-4%208-2.9%202.3-6.7%202.8-10%202.1-.6-.1-.8.5-.3.8Z%22%20fill%3D%22%23F7C531%22/%3E%3Cpath%20d%3D%22M4.3%2015.4c4.7%204.2%2012.6%203.4%2015.6-2.2%22%20stroke%3D%22%23C99A0E%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22m19.6%202.9%201.4-.6.6%201.4-1.3.7Z%22%20fill%3D%22%236B4E0A%22/%3E%3C/svg%3E" width="16"/></div></div>
+<p id="pq" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:36px;font-weight:550;line-height:1.15;letter-spacing:-0.035em;color:#f5f5f3;white-space:pre;">make the hero warmer</p>
+<div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:8px 0px 0px 0px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:12px;color:#6e6e73;white-space:pre;">edits land in your repo · nothing goes live without you</p>
+<a href="https://app.gitfri.com/login" style="position:relative;height:38px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 18px;background:linear-gradient(180deg, #3b8bff 0%, #146ef4 60%, #0b5ad6 100%);border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 24px -8px rgba(20,110,244,0.8);">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;font-weight:600;color:#ffffff;white-space:pre;">get started free</p>
+</a>
+</div>
+</div>
+<div data-sec="site" style="position:absolute;left:0px;top:863px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px;padding:140px 40px 40px 40px;overflow:hidden;">
+<div data-rv="" style="position:absolute;left:-109px;top:-36px;width:1658px;height:1309px;background:#09090a;"></div>
+<img alt="universtock-abstract-10120559_1920" decoding="async" loading="lazy" src="/img/next/abstract.jpg" style="position:absolute;left:-380px;top:526px;width:2332px;height:1310px;mix-blend-mode:difference;display:block;object-fit:cover;"/>
+<div data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:48px;padding:0px 0px 28px 0px;">
+<h2 style="position:relative;width:700px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:64px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#f5f5f3;white-space:pre-wrap;overflow-wrap:break-word;">your real site, not a picture of it.</h2>
+<p style="position:relative;flex:1 1 0;min-width:0;font-family:'Inter', system-ui, sans-serif;font-size:21px;line-height:1.45;color:var(--colors-gf-paper);white-space:pre-wrap;overflow-wrap:break-word;">connect a repo and your pages or screens show up live on the canvas. click anything, change it in the panel, and gitfri rewrites that exact line of code.</p>
+</div>
+<div data-fit="" data-rv="" style="position:relative;width:1349px;height:759px;flex-shrink:0;">
+<video aria-label="video: a team edits the real page and its code on the gitfri canvas, asks claude code for a change, and presses go live" autoplay="" data-film="" loop="" muted="" playsinline="" poster="/video/hero.jpg" preload="metadata" src="/video/hero.mp4" style="position:absolute;left:0px;top:0px;width:1349px;height:759px;border-radius:8px;filter:drop-shadow(0 -20px 60px rgba(0,0,0,0.5));display:block;object-fit:cover;"></video>
+<div data-float="" style="position:absolute;left:55px;top:108px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:4px 10px;background:#e0479e;border-radius:999px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:600;color:#ffffff;white-space:pre;">@maya</p>
+</div>
+<div data-float="" style="position:absolute;left:878px;top:228px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:4px 10px;background:#c4633f;border-radius:999px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:600;color:#ffffff;white-space:pre;">claude</p>
+</div>
+</div>
+<div data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:20px;">
+<div data-rv="" style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:36px;background:var(--colors-gf-paper);border-radius:8px;;--d:0ms">
+<img alt="browsers" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2020%2018%22%20shape-rendering%3D%22crispEdges%22%20preserveAspectRatio%3D%22none%22%20width%3D%22160%22%20height%3D%22144%22%3E%3Ctitle%3Ebrowsers%3C%2Ftitle%3E%3Cpath%20fill%3D%22%235E9E5E%22%20d%3D%22M4%200h15v1h-15zM3%201h17v1h-17zM2%202h18v1h-18zM1%203h19v1h-19zM0%204h20v1h-20zM0%205h20v1h-20zM0%206h20v1h-20zM0%207h20v1h-20zM0%208h20v1h-20zM0%209h20v1h-20zM0%2010h20v1h-20zM0%2011h20v1h-20zM0%2012h20v1h-20zM0%2013h20v1h-20zM0%2014h19v1h-19zM0%2015h18v1h-18zM0%2016h17v1h-17zM1%2017h15v1h-15z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M5%202h13v1h-13zM4%203h2v1h-2zM17%203h1v1h-1zM4%204h2v1h-2zM17%204h1v1h-1zM2%205h14v1h-14zM17%205h1v1h-1zM2%206h1v1h-1zM14%206h2v1h-2zM17%206h1v1h-1zM2%207h14v1h-14zM17%207h1v1h-1zM2%208h14v1h-14zM17%208h1v1h-1zM2%209h14v1h-14zM17%209h1v1h-1zM2%2010h14v1h-14zM17%2010h1v1h-1zM2%2011h14v1h-14zM17%2011h1v1h-1zM2%2012h16v1h-16zM2%2013h14v1h-14zM2%2014h14v1h-14zM2%2015h13v1h-13z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:26.67px;height:24px;flex-shrink:0;display:block;object-fit:fill;"/>
+<p style="position:relative;flex-shrink:0;font-family:Inter, sans-serif;font-size:13px;color:#6e6e73;white-space:pre;">websites and native apps</p>
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:24px;font-weight:600;line-height:1.1;letter-spacing:-0.03em;color:var(--colors-gf-ink);white-space:pre;">html, next.js, react and react native.</p>
+<p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:17px;line-height:1.5;color:var(--colors-gf-ink-2);white-space:pre-wrap;overflow-wrap:break-word;">all from the repo you already have. phone screens show up as phones, pages as pages.</p>
+</div>
+<div data-rv="" style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:36px;background:var(--colors-gf-paper);border-radius:8px;;--d:90ms">
+<img alt="cursor" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2018%2018%22%20shape-rendering%3D%22crispEdges%22%20preserveAspectRatio%3D%22none%22%20width%3D%22144%22%20height%3D%22144%22%3E%3Ctitle%3Ecursor%3C%2Ftitle%3E%3Cpath%20fill%3D%22%233F6BE0%22%20d%3D%22M1%200h6v1h-6zM0%201h10v1h-10zM0%202h13v1h-13zM0%203h16v1h-16zM0%204h17v1h-17zM0%205h18v1h-18zM0%206h18v1h-18zM1%207h17v1h-17zM1%208h17v1h-17zM1%209h16v1h-16zM2%2010h14v1h-14zM2%2011h15v1h-15zM2%2012h16v1h-16zM3%2013h15v1h-15zM3%2014h15v1h-15zM3%2015h15v1h-15zM4%2016h6v1h-6zM11%2016h7v1h-7zM5%2017h4v1h-4zM12%2017h5v1h-5z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M2%202h4v1h-4zM2%203h7v1h-7zM2%204h10v1h-10zM2%205h13v1h-13zM3%206h13v1h-13zM3%207h13v1h-13zM3%208h11v1h-11zM4%209h8v1h-8zM4%2010h9v1h-9zM4%2011h10v1h-10zM5%2012h4v1h-4zM10%2012h5v1h-5zM5%2013h4v1h-4zM11%2013h5v1h-5zM5%2014h3v1h-3zM12%2014h4v1h-4zM6%2015h2v1h-2zM13%2015h3v1h-3z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:24px;height:24px;flex-shrink:0;display:block;object-fit:fill;"/>
+<p style="position:relative;flex-shrink:0;font-family:Inter, sans-serif;font-size:13px;color:#6e6e73;white-space:pre;">design mode, one click away</p>
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:24px;font-weight:600;line-height:1.1;letter-spacing:-0.03em;color:var(--colors-gf-ink);white-space:pre;">flip any page into a design.</p>
+<p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:17px;line-height:1.5;color:var(--colors-gf-ink-2);white-space:pre-wrap;overflow-wrap:break-word;">explore freely with frames and auto layout, then put it back into code with one click.</p>
+</div>
+</div>
+</div>
+<div data-sec="site2" style="position:absolute;left:1669px;top:1653px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px;padding:140px 40px 40px 40px;overflow:hidden;">
+<div data-rv="" style="position:absolute;left:-109px;top:-36px;width:1658px;height:1309px;background:#0d98ff;"></div>
+<img alt="universtock-abstract-10120559_1920" decoding="async" loading="lazy" src="/img/next/abstract.jpg" style="position:absolute;left:-432px;top:-29px;width:2324px;height:1306px;mix-blend-mode:multiply;display:block;object-fit:cover;"/>
+<div data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:48px;padding:0px 0px 28px 0px;">
+<h2 style="position:relative;width:700px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:72px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#f5f5f3;white-space:pre-wrap;overflow-wrap:break-word;">your real site, not a picture of it.</h2>
+<p style="position:relative;flex:1 1 0;min-width:0;font-family:'Inter', system-ui, sans-serif;font-size:21px;line-height:1.45;color:var(--colors-gf-paper);white-space:pre-wrap;overflow-wrap:break-word;">connect a repo and your pages or screens show up live on the canvas. click anything, change it in the panel, and gitfri rewrites that exact line of code.</p>
+</div>
+<div data-fit="" data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:72px 72px 0px 72px;background:#146ef4;border-radius:8px;overflow:hidden;">
+<svg aria-hidden="true" height="0" style="position:absolute;width:0;height:0;overflow:hidden" width="0"><filter color-interpolation-filters="sRGB" height="100%" id="fx-hy8ppw7u" width="100%" x="0" y="0"><fecolormatrix in="SourceGraphic" result="f0_l" type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 0 1"></fecolormatrix><feimage height="12" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(247%2C247%2C247)%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(120%2C120%2C120)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(215%2C215%2C215)%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(88%2C88%2C88)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(56%2C56%2C56)%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(183%2C183%2C183)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(24%2C24%2C24)%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(151%2C151%2C151)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(199%2C199%2C199)%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(72%2C72%2C72)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(231%2C231%2C231)%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(104%2C104%2C104)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(8%2C8%2C8)%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(135%2C135%2C135)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(40%2C40%2C40)%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(167%2C167%2C167)%22%2F%3E%3C%2Fsvg%3E" preserveaspectratio="none" result="f0_i" width="12" x="0" y="0"></feimage><fetile in="f0_i" result="f0_t"></fetile><fecomposite in="f0_l" in2="f0_t" k2="0.5" k3="0.5" operator="arithmetic" result="f0_s"></fecomposite><fecomponenttransfer in="f0_s" result="f0_h"><fefuncr intercept="-29.5" slope="60" type="linear"></fefuncr><fefuncg intercept="-29.5" slope="60" type="linear"></fefuncg><fefuncb intercept="-29.5" slope="60" type="linear"></fefuncb><fefunca intercept="1" slope="0" type="linear"></fefunca></fecomponenttransfer><fecomponenttransfer in="f0_h" result="f0_m"><fefuncr tablevalues="0.075 0.075" type="table"></fefuncr><fefuncg tablevalues="0.796 0.408" type="table"></fefuncg><fefuncb tablevalues="0.91 0.91" type="table"></fefuncb></fecomponenttransfer><fecomposite in="f0_m" in2="SourceGraphic" operator="in" result="f0_k"></fecomposite><fecomposite in="f0_k" in2="SourceGraphic" k2="1" k3="0" operator="arithmetic" result="f0"></fecomposite></filter></svg>
+<div style="position:absolute;left:-16px;top:-30px;width:1392px;height:760px;isolation:isolate;background:#695dff;filter:url(#fx-hy8ppw7u);">
+<div aria-hidden="true" style='position:absolute;left:0;top:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;background:url("/img/next/mesh-blue.webp") center / 100% 100% no-repeat, linear-gradient(135deg, #0d1b3e 0%, #3b5bff 35%, #ff6fae 70%, #ffd27a 100%);mix-blend-mode:overlay;opacity:0.7;'></div>
+</div>
+<video aria-label="video: a team edits the real page and its code on the gitfri canvas, asks claude code for a change, and presses go live" autoplay="" data-film="" loop="" muted="" playsinline="" poster="/video/hero.jpg" preload="metadata" src="/video/hero.mp4" style="position:relative;width:1100px;height:619px;flex-shrink:0;border-radius:8px 8px 0px 0px;filter:drop-shadow(0 -20px 60px rgba(0,0,0,0.5));display:block;object-fit:cover;"></video>
+<div data-float="" style="position:absolute;left:230px;top:150px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:4px 10px;background:#e0479e;border-radius:999px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:600;color:#ffffff;white-space:pre;">@maya</p>
+</div>
+<div data-float="" style="position:absolute;left:1080px;top:300px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:4px 10px;background:#c4633f;border-radius:999px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:600;color:#ffffff;white-space:pre;">claude</p>
+</div>
+</div>
+<div data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:20px;">
+<div data-rv="" style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:36px;background:var(--colors-gf-paper);border-radius:8px;;--d:0ms">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;color:#6e6e73;white-space:pre;">websites and native apps</p>
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-0.03em;color:var(--colors-gf-ink);white-space:pre;">html, next.js, react and react native.</p>
+<p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:17px;line-height:1.5;color:var(--colors-gf-ink-2);white-space:pre-wrap;overflow-wrap:break-word;">all from the repo you already have. phone screens show up as phones, pages as pages.</p>
+</div>
+<div data-rv="" style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:36px;background:var(--colors-gf-paper);border-radius:8px;;--d:90ms">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;color:#6e6e73;white-space:pre;">design mode, one click away</p>
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-0.03em;color:var(--colors-gf-ink);white-space:pre;">flip any page into a design.</p>
+<p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:17px;line-height:1.5;color:var(--colors-gf-ink-2);white-space:pre-wrap;overflow-wrap:break-word;">explore freely with frames and auto layout, then put it back into code with one click.</p>
+</div>
+</div>
+</div>
+<div data-sec="agents" style="position:absolute;left:0px;top:2218px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
+<div data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px;padding:140px 40px 40px 40px;background:#f1f1f1;">
+<div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:48px;padding:0px 0px 28px 0px;">
+<h2 style="position:relative;width:700px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:64px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:var(--colors-gf-ink);white-space:pre-wrap;overflow-wrap:break-word;">watch your agent work, right where your team is.</h2>
+<p style="position:relative;flex:1 1 0;min-width:0;font-family:'Inter', system-ui, sans-serif;font-size:21px;line-height:1.45;color:var(--colors-gf-ink-2);white-space:pre-wrap;overflow-wrap:break-word;">bring the claude, codex or gemini plan you already have. gitfri is the canvas; your agents do the heavy lifting. no extra api key, no extra bill.</p>
+</div>
+<div data-fit="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:72px 72px 0px 72px;background:#c8f560;border-radius:8px;overflow:hidden;">
+<svg aria-hidden="true" height="0" style="position:absolute;width:0;height:0;overflow:hidden" width="0"><filter color-interpolation-filters="sRGB" height="100%" id="fx-kilkq5ze" width="100%" x="0" y="0"><fecolormatrix in="SourceGraphic" result="f0_l" type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 0 1"></fecolormatrix><feimage height="12" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(247%2C247%2C247)%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(120%2C120%2C120)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(215%2C215%2C215)%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(88%2C88%2C88)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(56%2C56%2C56)%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(183%2C183%2C183)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(24%2C24%2C24)%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(151%2C151%2C151)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(199%2C199%2C199)%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(72%2C72%2C72)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(231%2C231%2C231)%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(104%2C104%2C104)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(8%2C8%2C8)%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(135%2C135%2C135)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(40%2C40%2C40)%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22rgb(167%2C167%2C167)%22%2F%3E%3C%2Fsvg%3E" preserveaspectratio="none" result="f0_i" width="12" x="0" y="0"></feimage><fetile in="f0_i" result="f0_t"></fetile><fecomposite in="f0_l" in2="f0_t" k2="0.5" k3="0.5" operator="arithmetic" result="f0_s"></fecomposite><fecomponenttransfer in="f0_s" result="f0_h"><fefuncr intercept="-29.5" slope="60" type="linear"></fefuncr><fefuncg intercept="-29.5" slope="60" type="linear"></fefuncg><fefuncb intercept="-29.5" slope="60" type="linear"></fefuncb><fefunca intercept="1" slope="0" type="linear"></fefunca></fecomponenttransfer><fecomponenttransfer in="f0_h" result="f0_m"><fefuncr tablevalues="0.349 0.784" type="table"></fefuncr><fefuncg tablevalues="0.702 1" type="table"></fefuncg><fefuncb tablevalues="0 0.49" type="table"></fefuncb></fecomponenttransfer><fecomposite in="f0_m" in2="SourceGraphic" operator="in" result="f0_k"></fecomposite><fecomposite in="f0_k" in2="SourceGraphic" k2="1" k3="0" operator="arithmetic" result="f0"></fecomposite></filter></svg>
+<div style="position:absolute;left:0px;top:0px;width:1360px;height:760px;isolation:isolate;background:#7dffb2;filter:url(#fx-kilkq5ze);">
+<div aria-hidden="true" style='position:absolute;left:0;top:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;background:url("/img/next/mesh-lime.webp") center / 100% 100% no-repeat, linear-gradient(135deg, #0d1b3e 0%, #3b5bff 35%, #ff6fae 70%, #ffd27a 100%);mix-blend-mode:overlay;opacity:0.7;'></div>
+</div>
+<img alt="Agent log" decoding="async" loading="lazy" src="/img/next/app-agents.webp" style="position:relative;width:1100px;height:688px;flex-shrink:0;border-radius:8px 8px 0px 0px;filter:drop-shadow(0 -20px 60px rgba(0,0,0,0.5));display:block;object-fit:cover;"/>
+<img alt="Ask Claude card" decoding="async" loading="lazy" src="/img/next/panel-ask-claude.webp" style="position:absolute;left:40px;top:470px;width:366px;height:195px;border-radius:8px;filter:drop-shadow(0 30px 60px rgba(0,0,0,0.55));display:block;object-fit:cover;"/>
+</div>
+</div>
+<div data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:48px;padding:140px 40px 40px 40px;background:#f1f1f1;">
+<div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:48px;">
+<p style="position:relative;width:700px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:64px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:var(--colors-gf-ink);white-space:pre-wrap;overflow-wrap:break-word;">a real design tool. 
+that also happens 
+to be your code.</p>
+<p style="position:relative;flex:1 1 0;min-width:0;font-family:'Inter', system-ui, sans-serif;font-size:21px;line-height:1.45;color:var(--colors-gf-ink-2);white-space:pre-wrap;overflow-wrap:break-word;">frames, auto layout, components, grids, masks, effects that move and device frames. everything you expect, and every screen can become real code.</p>
+</div>
+<div style="position:relative;align-self:stretch;flex-shrink:0;display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));align-items:stretch;gap:16px 16px;">
+<div data-cell="wide" data-rv="" style="position:relative;width:672px;height:328px;display:flex;flex-direction:column;align-items:center;justify-content:center;grid-column:span 2;padding:28px;background:#ffffff;border-radius:8px;overflow:hidden;;--d:0ms;--cw:672px">
+<div data-ch="" style="position:absolute;left:22px;top:22px;width:628px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;">
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;">
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;">
+<img alt="devices" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2022%2018%22%20shape-rendering%3D%22crispEdges%22%20preserveAspectRatio%3D%22none%22%20width%3D%22176%22%20height%3D%22144%22%3E%3Ctitle%3Edevices%3C%2Ftitle%3E%3Cpath%20fill%3D%22%23303030%22%20d%3D%22M2%200h15v1h-15zM1%201h17v1h-17zM0%202h19v1h-19zM0%203h21v1h-21zM0%204h22v1h-22zM0%205h22v1h-22zM0%206h22v1h-22zM0%207h22v1h-22zM0%208h22v1h-22zM0%209h22v1h-22zM0%2010h22v1h-22zM0%2011h22v1h-22zM0%2012h22v1h-22zM1%2013h21v1h-21zM2%2014h20v1h-20zM5%2015h17v1h-17zM5%2016h17v1h-17zM6%2017h6v1h-6zM13%2017h8v1h-8z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M3%202h13v1h-13zM2%203h15v1h-15zM2%204h16v1h-16zM2%205h18v1h-18zM2%206h12v1h-12zM19%206h1v1h-1zM2%207h12v1h-12zM16%207h2v1h-2zM19%207h1v1h-1zM2%208h12v1h-12zM19%208h1v1h-1zM2%209h12v1h-12zM19%209h1v1h-1zM2%2010h12v1h-12zM19%2010h1v1h-1zM2%2011h12v1h-12zM19%2011h1v1h-1zM3%2012h11v1h-11zM19%2012h1v1h-1zM13%2013h1v1h-1zM19%2013h1v1h-1zM13%2014h2v1h-2zM19%2014h1v1h-1zM7%2015h4v1h-4zM14%2015h6v1h-6z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:34.46px;height:28px;flex-shrink:0;display:block;object-fit:fill;"/>
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:20px;font-weight:500;letter-spacing:-0.3px;color:#000000;white-space:pre;">show it on a real device</p>
+<p style="position:relative;flex-shrink:0;opacity:0.6;font-family:Inter, sans-serif;font-size:15px;font-weight:500;color:#0f0f0f;white-space:pre;">iphone · pixel · ipad · mac</p>
+</div>
+</div>
+</div>
+</div>
+<img alt="" decoding="async" loading="lazy" src="/img/next/win-devices.webp" style="position:absolute;left:56px;top:88px;width:559px;height:360px;background:#ffffff;border-radius:8px;display:block;object-fit:cover;"/>
+</div>
+<div data-cell="small" data-rv="" style="position:relative;width:328px;height:328px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;background:#ddff97;border-radius:8px;overflow:hidden;;--d:90ms;--cw:328px">
+<img alt="" decoding="async" loading="lazy" src="/img/next/panel-golive.webp" style="position:absolute;left:28px;top:131px;width:272px;height:197px;border-radius:8px;display:block;object-fit:cover;"/>
+<div data-ch="" style="position:absolute;left:22px;top:22px;width:284px;display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;">
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:11px;">
+<img alt="rocket launch" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2019%2019%22%20shape-rendering%3D%22crispEdges%22%20preserveAspectRatio%3D%22none%22%20width%3D%22152%22%20height%3D%22152%22%3E%3Ctitle%3Erocket%20launch%3C%2Ftitle%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M11%200h7v1h-7zM10%201h9v1h-9zM4%202h15v1h-15zM3%203h16v1h-16zM2%204h17v1h-17zM1%205h18v1h-18zM0%206h19v1h-19zM0%207h19v1h-19zM0%208h18v1h-18zM0%209h17v1h-17zM1%2010h16v1h-16zM1%2011h16v1h-16zM1%2012h16v1h-16zM1%2013h16v1h-16zM1%2014h16v1h-16zM1%2015h15v1h-15zM1%2016h14v1h-14zM2%2017h12v1h-12zM9%2018h4v1h-4z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M12%202h5v1h-5zM11%203h6v1h-6zM5%204h3v1h-3zM10%204h7v1h-7zM4%205h3v1h-3zM9%205h8v1h-8zM3%206h3v1h-3zM8%206h9v1h-9zM2%207h4v1h-4zM7%207h9v1h-9zM2%208h13v1h-13zM5%209h9v1h-9zM7%2010h6v1h-6zM4%2011h2v1h-2zM8%2011h4v1h-4zM14%2011h1v1h-1zM3%2012h2v1h-2zM9%2012h2v1h-2zM13%2012h2v1h-2zM3%2013h1v1h-1zM7%2013h1v1h-1zM9%2013h6v1h-6zM3%2014h1v1h-1zM6%2014h2v1h-2zM10%2014h4v1h-4zM3%2015h4v1h-4zM10%2015h3v1h-3zM10%2016h2v1h-2z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:32px;height:32px;flex-shrink:0;display:block;object-fit:fill;"/>
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.3px;color:#0b0b0c;white-space:pre;">go live, when you say</p>
+</div>
+<p style="position:relative;flex-shrink:0;opacity:0.6;font-family:'Inter', system-ui, sans-serif;font-size:24px;font-weight:500;color:#0b0b0c;white-space:pre;">⌘s</p>
+</div>
+</div>
+<div data-cell="small" data-rv="" style="position:relative;width:328px;height:328px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 28px 0px 28px;background:#ffd5f9;border-radius:8px;overflow:hidden;;--d:180ms;--cw:328px">
+<img alt="" decoding="async" loading="lazy" src="/img/next/panel-autolayout.webp" style="position:absolute;left:11px;top:83px;width:306px;height:314px;border-radius:8px;display:block;object-fit:cover;"/>
+<div data-float="" style="position:absolute;left:190px;top:140px;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:2px;">
+<img alt="SVG" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2020%2022%22%20preserveAspectRatio%3D%22none%22%20width%3D%2220%22%20height%3D%2222%22%3E%3Cpath%20d%3D%22M2%202l15%208-7%202-3%207z%22%20fill%3D%22%23146ef4%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:20px;height:22px;flex-shrink:0;display:block;object-fit:fill;"/>
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:3px 8px;background:#146ef4;border-radius:6px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:12px;font-weight:600;color:#ffffff;white-space:pre;">@andrea</p>
+</div>
+</div>
+<div data-ch="" style="position:absolute;left:22px;top:22px;width:284px;display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;">
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:18px;">
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:12px;">
+<img alt="rows" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2020%2016%22%20shape-rendering%3D%22crispEdges%22%20preserveAspectRatio%3D%22none%22%20width%3D%22160%22%20height%3D%22128%22%3E%3Ctitle%3Erows%3C%2Ftitle%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M2%200h16v1h-16zM1%201h18v1h-18zM0%202h20v1h-20zM0%203h20v1h-20zM0%204h20v1h-20zM0%205h20v1h-20zM0%206h20v1h-20zM1%207h18v1h-18zM1%208h18v1h-18zM0%209h20v1h-20zM0%2010h20v1h-20zM0%2011h20v1h-20zM0%2012h20v1h-20zM0%2013h20v1h-20zM1%2014h18v1h-18zM2%2015h16v1h-16z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%23343434%22%20d%3D%22M3%202h14v1h-14zM2%203h16v1h-16zM2%204h16v1h-16zM2%205h16v1h-16zM3%206h14v1h-14zM3%209h14v1h-14zM2%2010h16v1h-16zM2%2011h16v1h-16zM2%2012h16v1h-16zM3%2013h14v1h-14z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:32.5px;height:26px;flex-shrink:0;display:block;object-fit:fill;"/>
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.3px;color:#0b0b0c;white-space:pre;">auto layout</p>
+</div>
+</div>
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:0px;">
+<img alt="SVG" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23000000%22%20viewBox%3D%220%200%20256%20256%22%20preserveAspectRatio%3D%22none%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20d%3D%22M229.66%2C114.34l-96-96a8%2C8%2C0%2C0%2C0-11.32%2C0l-96%2C96A8%2C8%2C0%2C0%2C0%2C32%2C128H72v80a16%2C16%2C0%2C0%2C0%2C16%2C16h80a16%2C16%2C0%2C0%2C0%2C16-16V128h40a8%2C8%2C0%2C0%2C0%2C5.66-13.66ZM176%2C112a8%2C8%2C0%2C0%2C0-8%2C8v88H88V120a8%2C8%2C0%2C0%2C0-8-8H51.31L128%2C35.31%2C204.69%2C112Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:24px;height:24px;flex-shrink:0;display:block;object-fit:fill;"/>
+<p style="position:relative;flex-shrink:0;opacity:0.6;font-family:'Inter', system-ui, sans-serif;font-size:24px;font-weight:500;color:#0b0b0c;white-space:pre;">a</p>
+</div>
+</div>
+</div>
+<div data-cell="small" data-rv="" style="position:relative;width:328px;height:328px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;background:#d9ffda;border-radius:8px;overflow:hidden;;--d:270ms;--cw:328px">
+<img alt="" decoding="async" loading="lazy" src="/img/next/panel-layers.webp" style="position:absolute;left:51px;top:102px;width:227px;height:226px;border-radius:8px;display:block;object-fit:cover;"/>
+<div data-ch="" style="position:absolute;left:22px;top:22px;width:284px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;">
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;">
+<img alt="stack" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2020%2022%22%20shape-rendering%3D%22crispEdges%22%20preserveAspectRatio%3D%22none%22%20width%3D%22160%22%20height%3D%22176%22%3E%3Ctitle%3Estack%3C%2Ftitle%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M8%200h4v1h-4zM7%201h6v1h-6zM5%202h10v1h-10zM3%203h14v1h-14zM2%204h16v1h-16zM1%205h18v1h-18zM0%206h20v1h-20zM0%207h20v1h-20zM0%208h20v1h-20zM0%209h20v1h-20zM0%2010h20v1h-20zM0%2011h20v1h-20zM0%2012h20v1h-20zM0%2013h20v1h-20zM0%2014h20v1h-20zM0%2015h20v1h-20zM1%2016h18v1h-18zM2%2017h16v1h-16zM3%2018h14v1h-14zM5%2019h10v1h-10zM7%2020h6v1h-6zM8%2021h4v1h-4z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%231f1f1f%22%20d%3D%22M9%202h2v1h-2zM8%203h4v1h-4zM6%204h8v1h-8zM4%205h12v1h-12zM3%206h14v1h-14zM2%207h16v1h-16zM3%208h14v1h-14zM5%209h10v1h-10zM2%2010h1v1h-1zM7%2010h6v1h-6zM17%2010h1v1h-1zM2%2011h3v1h-3zM9%2011h2v1h-2zM15%2011h3v1h-3zM4%2012h2v1h-2zM14%2012h2v1h-2zM6%2013h2v1h-2zM12%2013h2v1h-2zM2%2014h1v1h-1zM7%2014h6v1h-6zM17%2014h1v1h-1zM3%2015h2v1h-2zM9%2015h2v1h-2zM15%2015h2v1h-2zM4%2016h3v1h-3zM13%2016h3v1h-3zM6%2017h2v1h-2zM12%2017h2v1h-2zM8%2018h4v1h-4zM9%2019h2v1h-2z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:29.09px;height:32px;flex-shrink:0;display:block;object-fit:fill;"/>
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.3px;color:#1b1b1b;white-space:pre;">pages and layers</p>
+</div>
+<p style="position:relative;flex-shrink:0;opacity:0.6;font-family:'Inter', system-ui, sans-serif;font-size:23px;font-weight:500;color:#000000;white-space:pre;">⌥1</p>
+</div>
+</div>
+<div data-cell="small" data-rv="" style="position:relative;width:328px;height:328px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;background:#ffd897;border-radius:8px;overflow:hidden;;--d:360ms;--cw:328px">
+<div data-ch="" style="position:absolute;left:22px;top:22px;width:284px;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:12px;">
+<img alt="code block" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2020%2019%22%20shape-rendering%3D%22crispEdges%22%20preserveAspectRatio%3D%22none%22%20width%3D%22160%22%20height%3D%22152%22%3E%3Ctitle%3Ecode%20block%3C%2Ftitle%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M1%200h14v1h-14zM0%201h18v1h-18zM0%202h19v1h-19zM0%203h20v1h-20zM0%204h20v1h-20zM0%205h20v1h-20zM0%206h20v1h-20zM0%207h20v1h-20zM0%208h20v1h-20zM0%209h20v1h-20zM0%2010h20v1h-20zM1%2011h19v1h-19zM2%2012h18v1h-18zM2%2013h18v1h-18zM2%2014h18v1h-18zM2%2015h18v1h-18zM2%2016h18v1h-18zM3%2017h16v1h-16zM4%2018h14v1h-14z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%23121212%22%20d%3D%22M2%202h12v1h-12zM2%203h15v1h-15zM2%204h4v1h-4zM7%204h2v1h-2zM11%204h3v1h-3zM16%204h2v1h-2zM2%205h3v1h-3zM6%205h4v1h-4zM12%205h2v1h-2zM17%205h1v1h-1zM2%206h2v1h-2zM6%206h4v1h-4zM12%206h2v1h-2zM17%206h1v1h-1zM2%207h3v1h-3zM7%207h3v1h-3zM11%207h3v1h-3zM17%207h1v1h-1zM2%208h4v1h-4zM7%208h2v1h-2zM10%208h4v1h-4zM17%208h1v1h-1zM2%209h12v1h-12zM17%209h1v1h-1zM3%2010h10v1h-10zM17%2010h1v1h-1zM4%2011h1v1h-1zM17%2011h1v1h-1zM4%2012h1v1h-1zM17%2012h1v1h-1zM4%2013h1v1h-1zM17%2013h1v1h-1zM4%2014h1v1h-1zM17%2014h1v1h-1zM4%2015h2v1h-2zM16%2015h2v1h-2zM5%2016h12v1h-12z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:33.68px;height:32px;flex-shrink:0;display:block;object-fit:fill;"/>
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.3px;color:#0e0e0e;white-space:pre;">every edit, a real line</p>
+<p style="position:relative;flex-shrink:0;opacity:0.6;font-family:'Inter', system-ui, sans-serif;font-size:11px;font-weight:500;color:#3c3c3c;white-space:pre;">.tsx · .html · .css</p>
+</div>
+</div>
+<img alt="" decoding="async" loading="lazy" src="/img/next/deco-files.webp" style="position:absolute;left:36px;top:79px;width:256px;height:282px;border-radius:8px;display:block;object-fit:cover;"/>
+<div style="position:absolute;left:134px;top:129px;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:6px;padding:6px 10px;background:#0b0b0c;border-radius:8px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:12px;color:#f5f5f3;white-space:pre;">pricing.tsx</p>
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:12px;color:#c8f560;white-space:pre;">line 42</p>
+</div>
+</div>
+<div data-cell="wide" data-rv="" style="position:relative;width:672px;height:328px;display:flex;flex-direction:column;align-items:center;justify-content:center;grid-column:span 2;padding:28px;background:#d6d6d6;border-radius:8px;overflow:hidden;;--d:450ms;--cw:672px">
+<div data-ch="" style="position:absolute;left:22px;top:22px;width:628px;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:18px;">
+<img alt="chats circle" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2022%2020%22%20shape-rendering%3D%22crispEdges%22%20preserveAspectRatio%3D%22none%22%20width%3D%22176%22%20height%3D%22160%22%3E%3Ctitle%3Echats%20circle%3C%2Ftitle%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M5%200h7v1h-7zM3%201h11v1h-11zM2%202h13v1h-13zM1%203h15v1h-15zM1%204h17v1h-17zM0%205h19v1h-19zM0%206h20v1h-20zM0%207h21v1h-21zM0%208h21v1h-21zM0%209h22v1h-22zM0%2010h22v1h-22zM0%2011h22v1h-22zM0%2012h22v1h-22zM0%2013h22v1h-22zM0%2014h22v1h-22zM1%2015h21v1h-21zM6%2016h16v1h-16zM7%2017h15v1h-15zM8%2018h14v1h-14zM10%2019h11v1h-11z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M6%202h5v1h-5zM4%203h9v1h-9zM3%204h11v1h-11zM3%205h11v1h-11zM2%206h15v1h-15zM2%207h13v1h-13zM16%207h2v1h-2zM2%208h13v1h-13zM17%208h2v1h-2zM2%209h13v1h-13zM18%209h1v1h-1zM3%2010h11v1h-11zM18%2010h2v1h-2zM3%2011h11v1h-11zM18%2011h2v1h-2zM2%2012h11v1h-11zM18%2012h2v1h-2zM2%2013h10v1h-10zM18%2013h2v1h-2zM8%2014h2v1h-2zM18%2014h1v1h-1zM8%2015h2v1h-2zM18%2015h1v1h-1zM9%2016h3v1h-3zM15%2016h2v1h-2zM18%2016h2v1h-2zM11%2017h9v1h-9z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:35.2px;height:32px;flex-shrink:0;display:block;object-fit:fill;"/>
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.3px;color:#0b0b0c;white-space:pre;">everyone, live</p>
+<p style="position:relative;flex-shrink:0;opacity:0.6;font-family:'Inter', system-ui, sans-serif;font-size:11px;font-weight:500;color:#0b0b0c;white-space:pre;">cursors · chat · comments</p>
+</div>
+</div>
+<div data-float="" style="position:absolute;left:200px;top:98px;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:2px;">
+<img alt="SVG" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2020%2022%22%20preserveAspectRatio%3D%22none%22%20width%3D%2220%22%20height%3D%2222%22%3E%3Cpath%20d%3D%22M2%202l15%208-7%202-3%207z%22%20fill%3D%22%23c8f560%22%20stroke%3D%22%23111%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:20px;height:22px;flex-shrink:0;display:block;object-fit:fill;"/>
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:3px 8px;background:#111;border-radius:6px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:12px;font-weight:600;color:#ffffff;white-space:pre;">@tural</p>
+</div>
+</div>
+<img alt="" decoding="async" loading="lazy" src="/img/next/win-chat.webp" style="position:absolute;left:174px;top:77px;width:324px;height:226px;border-radius:8px;display:block;object-fit:cover;"/>
+</div>
+</div>
+</div>
+</div>
+<div data-sec="stats" style="position:absolute;left:0px;top:4413px;width:100%;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:0px;padding:160px 40px 0px 40px;">
+<div data-rv="" style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;padding:40px 32px 0px 0px;border-top:1px solid #26262a;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:160px;font-weight:600;line-height:0.9;letter-spacing:-0.06em;color:#c8f560;white-space:pre;">4</p>
+<p style="position:relative;width:300px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:18px;line-height:1.45;color:#a1a1a6;white-space:pre-wrap;overflow-wrap:break-word;">agents that work on your canvas today: claude, claude code, codex and gemini.</p>
+</div>
+<div data-rv="" style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;padding:40px 32px 0px 32px;border-top:1px solid #26262a;border-left:1px solid #26262a;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:160px;font-weight:600;line-height:0.9;letter-spacing:-0.06em;color:#ff8ad8;white-space:pre;">0</p>
+<p style="position:relative;width:300px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:18px;line-height:1.45;color:#a1a1a6;white-space:pre-wrap;overflow-wrap:break-word;">extra api keys. your agents run on the plan you already pay for.</p>
+</div>
+<div data-rv="" style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;padding:40px 32px 0px 32px;border-top:1px solid #26262a;border-left:1px solid #26262a;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:160px;font-weight:600;line-height:0.9;letter-spacing:-0.06em;color:#1f9aff;white-space:pre;">1</p>
+<p style="position:relative;width:300px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:18px;line-height:1.45;color:#a1a1a6;white-space:pre-wrap;overflow-wrap:break-word;">repo, one canvas, one source of truth. no “final_v7_REAL” anywhere.</p>
+</div>
+</div>
+<div data-sec="board" style="position:absolute;left:0px;top:4878px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px;padding:140px 40px 0px 40px;">
+<div data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:48px;padding:0px 0px 28px 0px;">
+<p style="position:relative;width:700px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:64px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#f5f5f3;white-space:pre-wrap;overflow-wrap:break-word;">every change, from 
+“can we…” to live.</p>
+<p style="position:relative;flex:1 1 0;min-width:0;font-family:'Inter', system-ui, sans-serif;font-size:21px;line-height:1.45;color:#a1a1a6;white-space:pre-wrap;overflow-wrap:break-word;">one shared board for the whole team. give a task to a teammate or an agent, add a due date, drag it along. the pull request comes right back to the card.</p>
+</div>
+<div data-fit="" data-rv="" style='position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:72px;background:url("/img/next/abstract.jpg") center / cover no-repeat;border-radius:8px;overflow:hidden;'>
+<img alt="Board" decoding="async" loading="lazy" src="/img/next/app-board.webp" style="position:relative;width:1100px;height:688px;flex-shrink:0;border-radius:8px;filter:drop-shadow(0 30px 60px rgba(0,0,0,0.5));display:block;object-fit:cover;"/>
+</div>
+</div>
+<div data-sec="demos" style="position:absolute;left:0px;top:6045px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:28px;padding:140px 40px 0px 40px;">
+<h2 data-rv="" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:72px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#f5f5f3;text-align:center;white-space:pre;">see it move.</h2>
+<p data-rv="" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:21px;color:#a1a1a6;text-align:center;white-space:pre;">recorded in the real product. no voiceover, no mockups.</p>
+<div data-rv="" style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:8px;">
+<button aria-label="agents at work" data-tab="agents" style="position:relative;flex-shrink:0" type="button"><img alt="" class="k-off" decoding="async" src="/img/next/keys/agents-at-work-unselected.webp?v=2" width="364"/><img alt="" class="k-on" decoding="async" src="/img/next/keys/agents-at-work-selected.webp?v=2" width="364"/></button>
+<button aria-label="design system" data-tab="design-system" style="position:relative;flex-shrink:0" type="button"><img alt="" class="k-off" decoding="async" src="/img/next/keys/design-system-unselected.webp?v=2" width="364"/><img alt="" class="k-on" decoding="async" src="/img/next/keys/design-system-selected.webp?v=2" width="364"/></button>
+<button aria-label="terminal + claude code" data-tab="terminal" style="position:relative;flex-shrink:0" type="button"><img alt="" class="k-off" decoding="async" src="/img/next/keys/terminal-claude-code-unselected.webp?v=2" width="364"/><img alt="" class="k-on" decoding="async" src="/img/next/keys/terminal-claude-code-selected.webp?v=2" width="364"/></button>
+<button aria-label="effects" data-tab="effects" style="position:relative;flex-shrink:0" type="button"><img alt="" class="k-off" decoding="async" src="/img/next/keys/effects-unselected.webp?v=2" width="364"/><img alt="" class="k-on" decoding="async" src="/img/next/keys/effects-selected.webp?v=2" width="364"/></button>
+<button aria-label="design to code" data-tab="design" style="position:relative;flex-shrink:0" type="button"><img alt="" class="k-off" decoding="async" src="/img/next/keys/design-to-code-unselected.webp?v=2" width="364"/><img alt="" class="k-on" decoding="async" src="/img/next/keys/design-to-code-selected.webp?v=2" width="364"/></button>
+<button aria-label="preview" data-tab="prototype" style="position:relative;flex-shrink:0" type="button"><img alt="" class="k-off" decoding="async" src="/img/next/keys/preview-unselected.webp?v=2" width="364"/><img alt="" class="k-on" decoding="async" src="/img/next/keys/preview-selected.webp?v=2" width="364"/></button>
+</div>
+<div data-fit="" data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:72px;background:#9a7bff;border-radius:8px;overflow:hidden;">
+<svg aria-hidden="true" height="0" style="position:absolute;width:0;height:0;overflow:hidden" width="0"><filter color-interpolation-filters="sRGB" height="100%" id="fx-0thd18vb" width="100%" x="0" y="0"><fecolormatrix in="SourceGraphic" result="f0_l" type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 0 1"></fecolormatrix><feimage height="8" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(247%2C247%2C247)%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(120%2C120%2C120)%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(215%2C215%2C215)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(88%2C88%2C88)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(56%2C56%2C56)%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(183%2C183%2C183)%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(24%2C24%2C24)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(151%2C151%2C151)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(199%2C199%2C199)%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(72%2C72%2C72)%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(231%2C231%2C231)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(104%2C104%2C104)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(8%2C8%2C8)%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(135%2C135%2C135)%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(40%2C40%2C40)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(167%2C167%2C167)%22%2F%3E%3C%2Fsvg%3E" preserveaspectratio="none" result="f0_i" width="8" x="0" y="0"></feimage><fetile in="f0_i" result="f0_t"></fetile><fecomposite in="f0_l" in2="f0_t" k2="0.5" k3="0.5" operator="arithmetic" result="f0_s"></fecomposite><fecomponenttransfer in="f0_s" result="f0_h"><fefuncr intercept="-29.5" slope="60" type="linear"></fefuncr><fefuncg intercept="-29.5" slope="60" type="linear"></fefuncg><fefuncb intercept="-29.5" slope="60" type="linear"></fefuncb><fefunca intercept="1" slope="0" type="linear"></fefunca></fecomponenttransfer><fecomponenttransfer in="f0_h" result="f0_m"><fefuncr tablevalues="0.165 0.788" type="table"></fefuncr><fefuncg tablevalues="0.086 0.714" type="table"></fefuncg><fefuncb tablevalues="0.314 1" type="table"></fefuncb></fecomponenttransfer><fecomposite in="f0_m" in2="SourceGraphic" operator="in" result="f0_k"></fecomposite><fecomposite in="f0_k" in2="SourceGraphic" k2="1" k3="0" operator="arithmetic" result="f0"></fecomposite></filter></svg>
+<div style="position:absolute;left:-16px;top:2px;width:1392px;height:760px;isolation:isolate;background:#c9b6ff;filter:url(#fx-0thd18vb);">
+<div aria-hidden="true" style='position:absolute;left:0;top:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;background:url("/img/next/mesh-blue.webp") center / 100% 100% no-repeat, linear-gradient(135deg, #0d1b3e 0%, #3b5bff 35%, #ff6fae 70%, #ffd27a 100%);mix-blend-mode:overlay;opacity:0.7;'></div>
+</div>
+<video aria-label="a short film recorded in gitfri" id="demo" muted="" playsinline="" poster="/video/agents.jpg" preload="metadata" src="/video/agents.mp4" style="position:relative;width:1100px;height:619px;flex-shrink:0;border-radius:8px;filter:drop-shadow(0 30px 60px rgba(0,0,0,0.5));display:block;object-fit:cover;"></video>
+</div>
+<p data-rv="" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:18px;color:#a1a1a6;text-align:center;white-space:pre;">ask claude about any part of the design and watch it build, live. every change lands in the agent log.</p>
+</div>
+<div data-sec="news" style="position:absolute;left:0px;top:7245px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:48px;padding:140px 40px 0px 40px;">
+<div data-rv="" id="news" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:24px;;scroll-margin-top:150px">
+<h2 style="position:relative;width:700px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:72px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#f5f5f3;text-align:center;white-space:pre-wrap;overflow-wrap:break-word;">fresh out of the oven.</h2>
+<p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:21px;color:#a1a1a6;text-align:center;white-space:pre-wrap;overflow-wrap:break-word;">we ship most days. here’s the latest.</p>
+</div>
+<div data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:stretch;justify-content:flex-start;gap:16px;">
+<div data-rv="" style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;padding:32px;background:#141416;border:1px solid #26262a;border-radius:8px;;--d:0ms">
+<img alt="sticker-hand-coins" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2023%2019%22%20shape-rendering%3D%22crispEdges%22%20preserveAspectRatio%3D%22none%22%20width%3D%22184%22%20height%3D%22152%22%3E%3Ctitle%3Ehand%20coins%3C%2Ftitle%3E%3Cpath%20fill%3D%22%23F5AD7A%22%20d%3D%22M12%200h5v1h-5zM11%201h7v1h-7zM10%202h11v1h-11zM10%203h12v1h-12zM10%204h13v1h-13zM10%205h13v1h-13zM10%206h13v1h-13zM6%207h17v1h-17zM5%208h18v1h-18zM2%209h20v1h-20zM1%2010h21v1h-21zM0%2011h23v1h-23zM0%2012h23v1h-23zM0%2013h23v1h-23zM0%2014h22v1h-22zM0%2015h21v1h-21zM0%2016h20v1h-20zM0%2017h18v1h-18zM1%2018h13v1h-13z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%23121212%22%20d%3D%22M13%202h3v1h-3zM12%203h3v1h-3zM12%204h2v1h-2zM16%204h4v1h-4zM12%205h2v1h-2zM15%205h6v1h-6zM13%206h1v1h-1zM15%206h6v1h-6zM15%207h6v1h-6zM16%208h4v1h-4zM7%209h8v1h-8zM6%2010h2v1h-2zM14%2010h1v1h-1zM3%2011h4v1h-4zM14%2011h6v1h-6zM2%2012h4v1h-4zM10%2012h6v1h-6zM19%2012h2v1h-2zM2%2013h4v1h-4zM18%2013h2v1h-2zM2%2014h4v1h-4zM16%2014h3v1h-3zM2%2015h5v1h-5zM12%2015h5v1h-5zM2%2016h11v1h-11z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:29.05px;height:24px;flex-shrink:0;display:block;object-fit:fill;"/>
+<p style="position:relative;flex-shrink:0;font-family:Inter, sans-serif;font-size:12px;color:#c8f560;white-space:pre;">new · dec 10</p>
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.03em;color:#f5f5f3;white-space:pre;">quiet suggestions</p>
+<p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:16px;line-height:1.5;color:#a1a1a6;white-space:pre-wrap;overflow-wrap:break-word;">a tiny gitfri mark under what you select, with ideas: name your layers, link colours to your styles, write the copy, turn a screen into html and css.</p>
+</div>
+<div data-rv="" style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;padding:32px;background:#141416;border:1px solid #26262a;border-radius:8px;;--d:90ms">
+<img alt="monitor play" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2020%2019%22%20shape-rendering%3D%22crispEdges%22%20preserveAspectRatio%3D%22none%22%20width%3D%22160%22%20height%3D%22152%22%3E%3Ctitle%3Emonitor%20play%3C%2Ftitle%3E%3Cpath%20fill%3D%22%23EE6A4D%22%20d%3D%22M2%200h16v1h-16zM1%201h18v1h-18zM0%202h20v1h-20zM0%203h20v1h-20zM0%204h20v1h-20zM0%205h20v1h-20zM0%206h20v1h-20zM0%207h20v1h-20zM0%208h20v1h-20zM0%209h20v1h-20zM0%2010h20v1h-20zM0%2011h20v1h-20zM0%2012h20v1h-20zM0%2013h20v1h-20zM0%2014h20v1h-20zM1%2015h18v1h-18zM2%2016h16v1h-16zM5%2017h10v1h-10zM6%2018h8v1h-8z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%23121212%22%20d%3D%22M3%202h14v1h-14zM2%203h16v1h-16zM2%204h16v1h-16zM2%205h16v1h-16zM2%206h6v1h-6zM11%206h7v1h-7zM2%207h6v1h-6zM12%207h6v1h-6zM2%208h6v1h-6zM13%208h5v1h-5zM2%209h6v1h-6zM12%209h6v1h-6zM2%2010h6v1h-6zM10%2010h8v1h-8zM2%2011h16v1h-16zM2%2012h16v1h-16zM2%2013h16v1h-16zM3%2014h14v1h-14zM7%2016h6v1h-6z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:25.26px;height:24px;flex-shrink:0;display:block;object-fit:fill;"/>
+<p style="position:relative;flex-shrink:0;font-family:Inter, sans-serif;font-size:12px;color:#5ce1e6;white-space:pre;">new · dec 5</p>
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.03em;color:#f5f5f3;white-space:pre;">preview it anywhere</p>
+<p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:16px;line-height:1.5;color:#a1a1a6;white-space:pre-wrap;overflow-wrap:break-word;">click through your screens in a phone, tablet, laptop or a safari window, light or dark, and send the view-only link to try it on your phone.</p>
+</div>
+<div data-rv="" style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;padding:32px;background:#141416;border:1px solid #26262a;border-radius:8px;;--d:180ms">
+<img alt="chalkboard simple" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2022%2017%22%20shape-rendering%3D%22crispEdges%22%20preserveAspectRatio%3D%22none%22%20width%3D%22176%22%20height%3D%22136%22%3E%3Ctitle%3Echalkboard%20simple%3C%2Ftitle%3E%3Cpath%20fill%3D%22%2358d8dc%22%20d%3D%22M2%200h18v1h-18zM1%201h20v1h-20zM1%202h20v1h-20zM1%203h20v1h-20zM1%204h20v1h-20zM1%205h20v1h-20zM1%206h20v1h-20zM1%207h20v1h-20zM1%208h20v1h-20zM1%209h20v1h-20zM1%2010h20v1h-20zM1%2011h20v1h-20zM1%2012h20v1h-20zM0%2013h22v1h-22zM0%2014h22v1h-22zM0%2015h22v1h-22zM1%2016h20v1h-20z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%23121212%22%20d%3D%22M3%202h16v1h-16zM3%203h16v1h-16zM3%204h16v1h-16zM3%205h16v1h-16zM3%206h16v1h-16zM3%207h16v1h-16zM3%208h16v1h-16zM3%209h16v1h-16zM3%2010h16v1h-16zM3%2011h16v1h-16zM3%2012h9v1h-9zM18%2012h1v1h-1zM3%2013h9v1h-9zM18%2013h1v1h-1zM2%2014h18v1h-18z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:31.06px;height:24px;flex-shrink:0;display:block;object-fit:fill;"/>
+<p style="position:relative;flex-shrink:0;font-family:Inter, sans-serif;font-size:12px;color:#ffd84d;white-space:pre;">new · dec 5</p>
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.03em;color:#f5f5f3;white-space:pre;">the board</p>
+<p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:16px;line-height:1.5;color:#a1a1a6;white-space:pre-wrap;overflow-wrap:break-word;">changes is now the board: tasks with owners and due dates, sticky notes into tasks, and agents that add their own.</p>
+</div>
+</div>
+</div>
+<div id="tail" style="position:absolute;left:0;top:7848px;width:100%"><section class="faq" data-sec="faq" id="faq">
+<div class="wrap"><div class="inner">
+<div class="side" data-rv="">
+<h2>questions, answered</h2>
+<p>anything else? write to <a href="mailto:hello@gitfri.com">hello@gitfri.com</a> or read how to <a href="/claude">connect claude</a>.</p>
+</div>
+<div class="list">
+<details open=""><summary>what is gitfri?</summary><p>a design canvas for your websites and apps that lives on your github repo. your real pages and app screens show up on it, and every change you make edits the code, live, with your whole team. gitfri saves to its own branch, the board shows what’s asked, in progress, ready and live, and nothing goes live until you press go live.</p></details>
+<details><summary>do i need to know how to code?</summary><p>no. you design with frames, text and auto layout like in any design tool, and gitfri writes the code: html and css, react or react native. developers see every change as a normal commit and can jump to the exact line.</p></details>
+<details><summary>what can i build with it today?</summary><p>websites: any html + css site in a github repo, or one you design in gitfri. web apps: next.js + react, every page on the canvas, edits written into your .tsx files. phone apps: react native (expo), every screen on the canvas as an iphone, or drawn here and turned into code. vite + react is next on the list.</p></details>
+<details><summary>which ai agents work with gitfri?</summary><p>claude, claude code, codex and gemini, plus nano banana for pictures. add gitfri as a connector once and they can open your projects, read designs and pages, and edit them live on the canvas. in the mac app they run right inside gitfri’s terminal. they work on drafts only, so nothing goes live without you.</p></details>
+<details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request. only people you invite get in.</p></details>
+<details><summary>how is gitfri different from figma?</summary><p>figma is a design tool whose files sit next to your code. in gitfri the canvas is your code: your real pages and app screens, edited in place and shipped with go live. figma still wins for brand work, whiteboards and advanced prototypes. the <a href="/compare/figma">full comparison</a> has the details.</p></details>
+<details><summary>does gitfri have its own ai?</summary><p>no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part, on the plan you already have. every change it makes is one undo away.</p></details>
+<details><summary>can i use it today?</summary><p>yes. <a href="https://app.gitfri.com/login">sign up free</a> with github, google or email and you’re in. it’s free to get started, no card needed. on a really busy day we let a set number of new people in, and anyone after that gets a link the next morning.</p></details>
+</div>
+</div></div>
+</section><div data-sec="cta" style="position:relative;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:160px 40px 0px 40px;">
+<div data-rv="" style='position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:28px;padding:120px 80px;background:url("/img/next/cta.jpg") center / cover no-repeat;border-radius:8px;'>
+<h2 style="position:relative;width:1000px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:80px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#ffffff;text-align:center;white-space:pre-wrap;overflow-wrap:break-word;">design tools and code have been long-distance for way too long.</h2>
+<p style="position:relative;width:560px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:20px;line-height:1.45;color:rgba(255,255,255,0.85);text-align:center;white-space:pre-wrap;overflow-wrap:break-word;">designers redraw what engineers built. engineers rebuild what designers drew. we think the canvas should be the code.</p>
+<a href="https://app.gitfri.com/login" style="position:relative;height:48px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 24px;background:#ffffff;border-radius:8px;">
+<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:16px;font-weight:600;color:#09090a;white-space:pre;">get started free</p>
+</a>
+</div>
+</div><div data-sec="foot" style="position:relative;width:100%;display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;padding:120px 40px 24px 40px;">
+<div data-rv="" style="position:relative;width:320px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:16px;">
+<div style="position:relative;width:67px;height:28px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;padding:4px 0px 0px 0px;">
+<img alt="Asset 2" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23ffffff%22%20id%3D%22Layer_2%22%20viewBox%3D%220%200%20676.92%20278.2%22%20preserveAspectRatio%3D%22none%22%20width%3D%22676.92%22%20height%3D%22278.2%22%3E%0A%20%20%3Cg%20id%3D%22Layer_1-2%22%3E%0A%20%20%20%20%3Cg%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M399.36%2C25.92c0%2C9.86-7.83%2C17.29-18.21%2C17.29s-18.2-7.43-18.2-17.29%2C7.65-17.28%2C18.2-17.28S399.36%2C15.91%2C399.36%2C25.92Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%3Cg%3E%0A%20%20%20%20%20%20%20%20%3Cg%20id%3D%22uuid-33b7a094-7026-48e3-be0f-c67fec225d34%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cg%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%2284.91%2013.26%2029.73%20218.24%200%20218.24%2055.18%2013.26%2084.91%2013.26%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22168.13%20125.43%20168.93%20125.07%20168.13%20126.43%20168.13%20125.43%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22168.93%20124.43%20168.13%20124.07%20168.13%20122.98%20168.93%20124.43%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M86.2%2C57.63v33.46l73.79%2C33.66-73.79%2C33.58v33.53l114.69-55.61v-23.01L86.2%2C57.63ZM168.13%2C125.43l.8-.36-.8%2C1.36V125.43ZM168.13%2C124.07v-1.09l.8%2C1.45L168.13%2C124.07Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22168.13%20125.43%20168.93%20125.07%20168.13%20126.43%20168.13%20125.43%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22168.93%20124.43%20168.13%20124.07%20168.13%20122.98%20168.93%20124.43%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M537.28%2C24.75c3.98%2C0%2C8.16.96%2C12.08%2C2.77l4.28%2C1.98%2C6.53-23.63-3.24-1.37c-3.98-1.68-12.11-4.5-21.73-4.5-25.16%2C0-39.59%2C16.18-39.59%2C44.39v15.8h-44.41V26.11h-24.9l-2.45%2C33.83h-28.57v-.02h-71.98c-6.3-2.3-13.74-3.56-21.05-3.56-15.58%2C0-30.02%2C5.28-40.66%2C14.87-11.21%2C10.11-17.38%2C24.47-17.38%2C40.43%2C0%2C17.12%2C8.31%2C30.91%2C17.04%2C39.11-13.14%2C10.94-14.23%2C23.62-14.23%2C27.47%2C0%2C9.76%2C3.81%2C18.17%2C10.83%2C24.13-12.33%2C9.24-19.06%2C20.9-19.06%2C33.22%2C0%2C26.28%2C24.37%2C42.61%2C63.59%2C42.61%2C22.08%2C0%2C41.24-5.4%2C55.43-15.62%2C13.79-9.93%2C21.38-23.49%2C21.38-38.18%2C0-25.83-17.76-38.39-54.31-38.39h-28.03c-21.23%2C0-21.23-8.15-21.23-11.63%2C0-5.38%2C2.2-8.89%2C5.87-12.32%2C6.4%2C2.67%2C13.82%2C4.18%2C20.76%2C4.18%2C15.6%2C0%2C29.84-5.13%2C40.09-14.44%2C10.89-9.88%2C16.64-23.54%2C16.64-39.49%2C0-9.29-2.66-18.37-7.33-25.63h15.06v103.03h28.57v-103.19h27.35v61.62c0%2C29.57%2C13%2C44.57%2C38.63%2C44.57%2C6.73%2C0%2C14.52-1.54%2C23.83-4.71l3.5-1.2-6.03-23.57-4.26%2C1.77c-3.3%2C1.36-8.5%2C2.96-12.31%2C2.96-8.88%2C0-14.79-3.31-14.79-19.47v-63.55h44.41v104.17h28.56v-104.77h25.74v-24.75h-25.74v-15.12C524.17%2C35.29%2C525.66%2C24.75%2C537.28%2C24.75ZM297.45%2C214.17h24.84c20.77%2C0%2C25.03%2C5.55%2C25.03%2C13.88%2C0%2C15.66-21.55%2C25.35-41.51%2C25.35-23.3%2C0-37.77-8.13-37.77-21.23%2C0-7.19%2C4-14.03%2C11.59-19.84C287.02%2C213.92%2C293.87%2C214.17%2C297.45%2C214.17ZM302.25%2C141.88c-15.41%2C0-26.6-12.71-26.6-30.22s10.69-29.63%2C26.6-29.63%2C26.61%2C11.91%2C26.61%2C29.63S317.67%2C141.88%2C302.25%2C141.88Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M635.54%2C60.84l-5.41%2C25.43-4.2-1.33c-3.92-1.23-6.24-1.81-10.59-1.81-5.02%2C0-17.59%2C2.43-26.74%2C24.73v81.25h-28.57V59.59h24.69l1.18%2C15.03c8.91-11.58%2C20.23-18.03%2C32.09-18.03%2C6.14%2C0%2C10.4.84%2C14.7%2C2.89L635.54%2C60.84Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M676.92%2C25.32c0%2C9.86-7.83%2C17.29-18.2%2C17.29s-18.2-7.43-18.2-17.29%2C7.65-17.28%2C18.2-17.28S676.92%2C15.31%2C676.92%2C25.32Z%22%3E%3C%2Fpath%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22644.28%22%20y%3D%2259.59%22%20width%3D%2228.56%22%20height%3D%22129.52%22%3E%3C%2Frect%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%2Fg%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E" style="position:relative;width:67px;height:28px;flex-shrink:0;display:block;object-fit:fill;"/>
+</div>
+<p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:16px;line-height:1.6;color:#a1a1a6;white-space:pre-wrap;overflow-wrap:break-word;">gitfri works only on repos you connect, on its own branch. it never pushes to main.</p>
+<div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:12px;">
+<a aria-label="gitfri on x" class="soc" href="https://x.com/gitfri" rel="noopener" style="display:block;flex-shrink:0" target="_blank"><img alt="" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23ffffff80%22%20viewBox%3D%220%200%20256%20256%22%20preserveAspectRatio%3D%22none%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20d%3D%22M215%2C219.85a8%2C8%2C0%2C0%2C1-7%2C4.15H160a8%2C8%2C0%2C0%2C1-6.75-3.71l-40.49-63.63L53.92%2C221.38a8%2C8%2C0%2C0%2C1-11.84-10.76l61.77-68L41.25%2C44.3A8%2C8%2C0%2C0%2C1%2C48%2C32H96a8%2C8%2C0%2C0%2C1%2C6.75%2C3.71l40.49%2C63.63%2C58.84-64.72a8%2C8%2C0%2C0%2C1%2C11.84%2C10.76l-61.77%2C67.95%2C62.6%2C98.38A8%2C8%2C0%2C0%2C1%2C215%2C219.85Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:32px;height:32px;flex-shrink:0;display:block;object-fit:fill;"/></a>
+<a aria-label="gitfri on instagram" class="soc" href="https://www.instagram.com/gitfri_/" rel="noopener" style="display:block;flex-shrink:0" target="_blank"><img alt="" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23ffffff80%22%20viewBox%3D%220%200%20256%20256%22%20preserveAspectRatio%3D%22none%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20d%3D%22M176%2C24H80A56.06%2C56.06%2C0%2C0%2C0%2C24%2C80v96a56.06%2C56.06%2C0%2C0%2C0%2C56%2C56h96a56.06%2C56.06%2C0%2C0%2C0%2C56-56V80A56.06%2C56.06%2C0%2C0%2C0%2C176%2C24ZM128%2C176a48%2C48%2C0%2C1%2C1%2C48-48A48.05%2C48.05%2C0%2C0%2C1%2C128%2C176Zm60-96a12%2C12%2C0%2C1%2C1%2C12-12A12%2C12%2C0%2C0%2C1%2C188%2C80Zm-28%2C48a32%2C32%2C0%2C1%2C1-32-32A32%2C32%2C0%2C0%2C1%2C160%2C128Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:32px;height:32px;flex-shrink:0;display:block;object-fit:fill;"/></a>
+<a aria-label="gitfri on discord" class="soc" href="https://discord.gg/KmukUEWfgh" rel="noopener" style="display:block;flex-shrink:0" target="_blank"><img alt="" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23ffffff80%22%20viewBox%3D%220%200%20256%20256%22%20preserveAspectRatio%3D%22none%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20d%3D%22M247.51%2C174.39%2C218%2C58a16.08%2C16.08%2C0%2C0%2C0-13-11.88l-36.06-5.92a16.22%2C16.22%2C0%2C0%2C0-18.26%2C11.88l-.21.85a4%2C4%2C0%2C0%2C0%2C3.27%2C4.93%2C155.62%2C155.62%2C0%2C0%2C1%2C24.41%2C5.62%2C8.2%2C8.2%2C0%2C0%2C1%2C5.62%2C9.7%2C8%2C8%2C0%2C0%2C1-10.19%2C5.64%2C155.4%2C155.4%2C0%2C0%2C0-90.8-.1%2C8.22%2C8.22%2C0%2C0%2C1-10.28-4.81%2C8%2C8%2C0%2C0%2C1%2C5.08-10.33%2C156.85%2C156.85%2C0%2C0%2C1%2C24.72-5.72%2C4%2C4%2C0%2C0%2C0%2C3.27-4.93l-.21-.85A16.21%2C16.21%2C0%2C0%2C0%2C87.08%2C40.21L51%2C46.13A16.08%2C16.08%2C0%2C0%2C0%2C38%2C58L8.49%2C174.39a15.94%2C15.94%2C0%2C0%2C0%2C9.06%2C18.51l67%2C29.71a16.17%2C16.17%2C0%2C0%2C0%2C21.71-9.1l3.49-9.45a4%2C4%2C0%2C0%2C0-3.27-5.35%2C158.13%2C158.13%2C0%2C0%2C1-28.63-6.2%2C8.2%2C8.2%2C0%2C0%2C1-5.61-9.67%2C8%2C8%2C0%2C0%2C1%2C10.2-5.66%2C155.59%2C155.59%2C0%2C0%2C0%2C91.12%2C0%2C8%2C8%2C0%2C0%2C1%2C10.19%2C5.65%2C8.19%2C8.19%2C0%2C0%2C1-5.61%2C9.68%2C157.84%2C157.84%2C0%2C0%2C1-28.62%2C6.2%2C4%2C4%2C0%2C0%2C0-3.27%2C5.35l3.49%2C9.45a16.18%2C16.18%2C0%2C0%2C0%2C21.71%2C9.1l67-29.71A15.94%2C15.94%2C0%2C0%2C0%2C247.51%2C174.39ZM92%2C152a12%2C12%2C0%2C1%2C1%2C12-12A12%2C12%2C0%2C0%2C1%2C92%2C152Zm72%2C0a12%2C12%2C0%2C1%2C1%2C12-12A12%2C12%2C0%2C0%2C1%2C164%2C152Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:32px;height:32px;flex-shrink:0;display:block;object-fit:fill;"/></a>
+</div>
+<p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;font-weight:300;line-height:1.6;color:#3f3f3f;white-space:pre-wrap;overflow-wrap:break-word;">© gitfri 2026 All Rights Reserved.
+</p>
+</div>
+<div data-rv="" style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:96px;">
+<p style="position:relative;flex-shrink:0;font-family:Inter, sans-serif;font-size:15px;line-height:2.1;color:#a1a1a6;white-space:pre;"><span style="color:#f5f5f3;font-weight:600">product</span><br/><a href="/#features">./features</a><br/><a href="/#news">./whats-new</a><br/><a href="/visual-editor">./visual-editor</a><br/><a href="/figma-to-code">./figma-to-code</a><br/><a href="/compare/figma">./vs-figma</a></p>
+<p style="position:relative;flex-shrink:0;font-family:Inter, sans-serif;font-size:15px;line-height:2.1;color:#a1a1a6;white-space:pre;"><span style="color:#f5f5f3;font-weight:600">resources</span><br/><a href="/help">./help</a><br/><a href="/#faq">./faq</a><br/><a href="/mcp">./mcp</a><br/><a href="/claude">./connect-claude</a><br/><a href="/support">./support</a><br/><a href="https://discord.gg/KmukUEWfgh">./discord</a></p>
+<p style="position:relative;flex-shrink:0;font-family:Inter, sans-serif;font-size:15px;line-height:2.1;color:#a1a1a6;white-space:pre;"><span style="color:#f5f5f3;font-weight:600">legal</span><br/><a href="/privacy">./privacy</a><br/><a href="/terms">./terms</a></p>
+</div>
+</div></div>
 
-<main>
-<!-- hero -->
-<section class="hero" id="join">
-  <div class="dots" aria-hidden="true"><canvas></canvas></div>
-  <div class="wrap"><div class="inner">
-    <a class="news-pill" href="#news"><b>[new]</b> agents in the terminal, right over the canvas →</a>
-    <h1>design in your<br>real code</h1>
-    <p class="sub">the shared canvas for teams shipping with agents</p>
-    <p class="lede">gitfri puts your real website or app on one canvas, backed by your github repo. your team designs together, your own agents do the heavy lifting, and nothing gets lost in translation.</p>
-    <div class="cta-row">
-      <a class="btn btn-ink" href="https://app.gitfri.com/login">get started free ↵</a>
-      <a class="btn btn-line" href="#demos">$ see-it-move</a>
-    </div>
-    <p class="note"># free to start · sign up with github, google or email · no card</p>
-    <div class="win lift film">
-      <div class="bar"><span>gitfri — ~/bread-club-site — canvas</span></div>
-      <video muted loop playsinline preload="auto" poster="/video/hero.jpg?v=1206g" width="1440" height="810" aria-label="video: a team connects its github repo, edits the real page and its code on the gitfri canvas, asks claude code for a change, and presses go live">
-        <source src="/video/hero.mp4?v=1206g" type="video/mp4">
-      </video>
-      <div class="status" aria-hidden="true"><span><i class="g">●</i> main &nbsp; <i class="g">✓</i> saved to gitfri/working &nbsp; <i class="b">claude:</i> editing hero</span><span>3 live · nothing goes live without you · ⌘k</span></div>
-      <button class="vplay" type="button" aria-pressed="true">pause</button>
-    </div>
-  </div></div>
-</section>
-
-<!-- agents -->
-<section class="agents" id="agents">
-  <div class="wrap">
-    <p>works with the agents you already pay for</p>
-    <div class="agent-row" aria-label="claude, claude code, codex, gemini, nano banana and github">
-      <span><img src="/img/agents/claude-color.svg" alt="" width="36" height="36">claude</span>
-      <span><img src="/img/agents/claudecode-color.svg" alt="" width="36" height="36">claude code</span>
-      <span><img src="/img/agents/codex-color.svg" alt="" width="36" height="36">codex</span>
-      <span><img src="/img/agents/gemini-color.svg" alt="" width="36" height="36">gemini</span>
-      <span><img src="/img/agents/nanobanana-color.svg" alt="" width="36" height="36">nano banana</span>
-      <span><img src="/img/agents/github.svg" alt="" width="36" height="36">github</span>
-    </div>
-  </div>
-</section>
-
-<!-- design to code -->
-<section class="sec" id="features">
-  <div class="wrap"><div class="inner">
-    <div class="sec-head rv">
-      <span class="eyebrow">design to code and back</span>
-      <h2>your real site or app, <br>not a picture of it</h2>
-      <p>connect a repo and your pages or screens show up live on the canvas. click any element, change it in the inspector, and gitfri rewrites that exact line of code.</p>
-    </div>
-    <div class="win rv"><div class="bar"><span>split view — design + code</span></div><img src="/img/app-twoviews.webp?v=1206g" alt="the gitfri editor in split view: a page selected on the canvas, its line highlighted in the code and its type in the panel" width="2880" height="1800" loading="lazy"></div>
-    <div class="cols rv">
-      <div><h3>websites and native apps</h3><p>html and css sites, next.js and react apps, plus react native (expo) phone screens. all from the repo you already have.</p></div>
-      <div><h3>design mode, one click away</h3><p>flip any page into design mode, explore freely, then put it back into code with one click. new projects start from a brief.</p></div>
-    </div>
-  </div></div>
-</section>
-
-<!-- agents at work -->
-<section class="sec">
-  <div class="wrap"><div class="inner">
-    <div class="sec-head rv">
-      <span class="eyebrow">agents at work</span>
-      <h2>watch your agent work, <br>right where your team is</h2>
-      <p>bring the claude, codex or gemini plan you already have. gitfri is the canvas; your agents do the heavy lifting. no extra api key, no extra bill.</p>
-    </div>
-    <div class="win rv"><div class="bar"><span>agent log — claude</span></div><img src="/img/app-claude.webp?v=1206g" alt="claude laying out plan cards through the gitfri connector, its cursor building them live on the canvas" width="2880" height="1800" loading="lazy"></div>
-    <div class="cols rv">
-      <div><h3>press m, draw, pick an agent</h3><p>mark the area you want changed and hand it to claude, codex, gemini, or nano banana for pictures. the team watches it happen live.</p></div>
-      <div><h3>stay in control</h3><p>every step lands in the agent log and undoes with ⌘z. nothing goes live until a person presses go live.</p></div>
-    </div>
-  </div></div>
-</section>
-
-<!-- changes -->
-<section class="sec">
-  <div class="wrap"><div class="inner">
-    <div class="sec-head rv">
-      <span class="eyebrow">asked → in progress → review → live</span>
-      <h2>every change, from <br>“can we…” to live</h2>
-      <p>one shared board for the whole team. give a task to a teammate or an agent, add a due date, drag it along. hand it to claude or claude code in one click, and the pull request comes right back to the card.</p>
-    </div>
-    <div class="win rv"><div class="bar"><span>board — moonbake</span></div><img src="/img/app-changes.webp?v=1206g" alt="the gitfri board: tasks with owners and due dates, pull requests, edits waiting to go live and what’s already live, in four columns" width="2880" height="1800" loading="lazy"></div>
-    <div class="cols rv">
-      <div><h3>talk it through on the canvas</h3><p>each project gets its own team chat with @mentions and attachments, plus sticky notes with pictures and emojis. comments belong to the layer they’re about and wait in one side panel, so nobody misses one.</p></div>
-      <div><h3>everyone, live</h3><p>see every cursor and every edit as it happens. no more “final_v7_REAL” files flying around.</p></div>
-    </div>
-  </div></div>
-</section>
-
-<!-- design tool -->
-<section class="sec">
-  <div class="wrap"><div class="inner">
-    <div class="sec-head rv">
-      <span class="eyebrow">a real design tool, not a jpeg</span>
-      <h2>frames, auto layout, components <br>and effects that move</h2>
-      <p>everything you expect from a design tool: grids, masks, previews, styles and comments, plus shader, picture, video and pattern fills. and every screen can become real code.</p>
-    </div>
-    <div class="win rv"><div class="bar"><span>present — device frames</span></div><img src="/img/app-devices.webp?v=1206g" alt="the gitfri editor: a page next to its phone version, shown inside an iphone, with the device picker in the design panel" width="2880" height="1800" loading="lazy"></div>
-    <div class="cols rv">
-      <div><h3>effects that move</h3><p>halftone, grain, duotone, fluted glass, glow, and ten moving shader fills on any layer.</p></div>
-      <div><h3>show it on a real device</h3><p>drop any frame into an iphone, pixel, galaxy, ipad, macbook or imac and present it the way people will use it.</p></div>
-    </div>
-  </div></div>
-</section>
-
-<!-- demos -->
-<section class="sec" id="demos" data-sx>
-  <div class="wrap"><div class="inner">
-    <div class="sec-head rv">
-      <span class="eyebrow">see it move</span>
-      <h2>watch it, start to finish</h2>
-      <p>recorded in the real product. no voiceover, no mockups.</p>
-    </div>
-    <div class="win stage">
-      <div class="bar"><div class="tabs" role="tablist" aria-label="gitfri demos">
-      <button type="button" role="tab" aria-selected="true" data-say="ask claude about any part of the design and watch it build, live. every change lands in the agent log.">1:agents-at-work</button>
-      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-say="drop in your team’s design tokens and DESIGN.md. gitfri writes them into your repo, and every agent follows them from then on. no more mystery hex codes.">2:design-system</button>
-      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-say="in the mac app, draw an area and claude code opens right beside it. say what you want and the design changes live.">3:terminal+claude-code</button>
-      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-say="halftone, duotone, fluted glass, and shader fills that actually move. on any layer, right in the panel.">4:effects</button>
-      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-say="frames, text and shapes, like the design tool you know. add a phone size in a click, then hand it to claude to write the real code.">5:design-to-code</button>
-      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-say="press preview and click through your screens in a phone or a safari window. close it to link buttons to screens. or send the view-only link and try it on your own phone.">6:preview</button>
-      </div></div>
-      <video class="on" muted playsinline preload="metadata" poster="/video/agents.jpg?v=1206g" src="/video/agents.mp4?v=1206g" width="1440" height="810" aria-label="video: drawing an area on the canvas, asking claude code for three plan cards, watching it build them live, then undoing and redoing its change from the agent log"></video>
-      <video muted playsinline preload="none" poster="/video/design-system.jpg?v=1209a" src="/video/design-system.mp4?v=1209a" width="1440" height="810" aria-label="video: three files from a team’s design folder, a tokens file, its dark values and a DESIGN.md, dropped on the theme tab and brought in; claude then gives the plan cards oat fills, rounder corners and a honey badge from the design system, and the files show up in the repo as design-system/DESIGN.md and tokens.json"></video>
-      <video muted playsinline preload="none" poster="/video/terminal.jpg?v=1206g" src="/video/terminal.mp4?v=1206g" width="1440" height="810" aria-label="video: typing claude in the gitfri mac app’s terminal, and claude code making the selected headline warmer, live on the canvas"></video>
-      <video muted playsinline preload="none" poster="/video/effects.jpg?v=1206g" src="/video/effects.mp4?v=1206g" width="1440" height="810" aria-label="video: adding a halftone effect to a card, switching its fill to a moving shader and speeding it up"></video>
-      <video muted playsinline preload="none" poster="/video/design.jpg?v=1206g" src="/video/design.mp4?v=1206g" width="1440" height="810" aria-label="video: drawing a frame, typing a heading, adding a button, turning on auto layout and turning the screen into next.js code"></video>
-      <video muted playsinline preload="none" poster="/video/prototype.jpg?v=1206g" src="/video/prototype.mp4?v=1206g" width="1440" height="810" aria-label="video: four bread club phone screens linked in preview mode, then preview: tap a plan, pick up, pay, back to plans, then the same screens in a safari window and back in the phone"></video>
-      <button class="vplay" type="button" aria-pressed="true">pause</button>
-    </div>
-    <p class="say">ask claude about any part of the design and watch it build, live. every change lands in the agent log.</p>
-  </div></div>
-</section>
-
-<!-- why -->
-<section class="why">
-  <div class="wrap"><div class="inner">
-    <div class="why-card rv">
-      <canvas data-glow aria-hidden="true"></canvas>
-      <span class="label">why gitfri</span>
-      <h2>design tools and code have been in a long-distance relationship for way too long</h2>
-      <p>designers redraw what engineers built. engineers rebuild what designers drew. we think the canvas should be the code.</p>
-      <a class="btn btn-white" href="https://app.gitfri.com/login">get started free ↵</a>
-    </div>
-  </div></div>
-</section>
-
-<!-- what's new -->
-<section class="news" id="news">
-  <div class="wrap"><div class="inner">
-    <div class="news-head rv">
-      <h2>what’s new in gitfri</h2>
-      <a href="#news">changelog →</a>
-    </div>
-    <div class="cards rv">
-      <article class="card"><time datetime="2026-12-10"><b>[merged]</b> dec 10</time><h3>quiet suggestions</h3><p>a tiny gitfri mark under what you select, with ideas: name your layers, link colours to your styles, write the copy, turn a screen into html and css. nothing changes until you press one. (we checked.) <a href="/help/suggestions">how it works →</a></p></article>
-      <article class="card"><time datetime="2026-12-05"><b>[merged]</b> dec 5</time><h3>preview it anywhere</h3><p>click through your screens in a phone, tablet, laptop or a safari window, light or dark. send the view-only link to try it on your phone, and testers can leave comments per screen.</p></article>
-      <article class="card"><time datetime="2026-12-05"><b>[merged]</b> dec 5</time><h3>the board</h3><p>changes is now the board: tasks with owners and due dates, sticky notes into tasks, and agents that add their own.</p></article>
-    </div>
-  </div></div>
-</section>
-
-<!-- pricing: hidden for now (dec 5, founders' choice). to bring it back, delete this comment's first and last lines, and put the ./pricing links back in the nav and footer.
-<section class="pricing" id="pricing">
-  <div class="wrap"><div class="inner">
-    <h2 class="rv">gitfri, your way</h2>
-    <p>planned pricing. paid plans aren’t live yet, so everyone starts free.</p>
-    <div class="bill" role="group" aria-label="billing period">
-      <button type="button" data-bill="yearly" aria-pressed="true">yearly <span class="save">−20%</span></button>
-      <button type="button" data-bill="monthly" aria-pressed="false">monthly</button>
-    </div>
-    <div class="plans">
-      <div class="plan">
-        <h3>free</h3>
-        <p class="tl">date one repo before you commit.</p>
-        <p class="price">$0</p>
-        <p class="per">free forever, no card needed</p>
-        <a class="btn btn-line" href="https://app.gitfri.com/login">start free ↵</a>
-        <ul><li>includes</li><li>1 repo, 2 collaborators</li><li>canvas + code editor, side by side</li><li>live cursors and edits</li><li>save to a working branch</li><li>works with your own ai agents</li></ul>
-      </div>
-      <div class="plan pop">
-        <div class="top"><h3>pro</h3><span class="tag">popular</span></div>
-        <p class="tl">design and ship all day. snacks not included.</p>
-        <p class="price" data-y="$8" data-m="$10">$8</p>
-        <p class="per" data-y="per month, billed yearly" data-m="per month, billed monthly">per month, billed yearly</p>
-        <a class="btn btn-white" href="https://app.gitfri.com/login">start free ↵</a>
-        <ul><li>everything in free, plus</li><li>unlimited repos</li><li>build it with claude, on every screen</li><li>go live or open pull requests</li><li>early access to new features</li><li>priority support</li></ul>
-      </div>
-      <div class="plan">
-        <h3>team</h3>
-        <p class="tl">one canvas. zero “final_v7_REAL”.</p>
-        <p class="price" data-y="$16" data-m="$20">$16</p>
-        <p class="per" data-y="per person / month, billed yearly" data-m="per person / month, billed monthly">per person / month, billed yearly</p>
-        <a class="btn btn-line" href="https://app.gitfri.com/login">start free ↵</a>
-        <ul><li>everything in pro, plus</li><li>shared projects for the team</li><li>review design PRs together</li><li>admin controls</li><li>one bill for the whole team</li><li>an onboarding call (we’re nice)</li></ul>
-      </div>
-    </div>
-  </div></div>
-</section>
-end of hidden pricing -->
-
-<!-- faq -->
-<section class="faq" id="faq">
-  <div class="wrap"><div class="inner">
-    <div class="side rv">
-      <h2>questions, answered</h2>
-      <p>anything else? write to <a href="mailto:hello@gitfri.com">hello@gitfri.com</a> or read how to <a href="/claude">connect claude</a>.</p>
-    </div>
-    <div class="list">
-      <details open><summary>what is gitfri?</summary><p>a design canvas for your websites and apps that lives on your github repo. your real pages and app screens show up on it, and every change you make edits the code, live, with your whole team. gitfri saves to its own branch, the board shows what’s asked, in progress, ready and live, and nothing goes live until you press go live.</p></details>
-      <details><summary>do i need to know how to code?</summary><p>no. you design with frames, text and auto layout like in any design tool, and gitfri writes the code: html and css, react or react native. developers see every change as a normal commit and can jump to the exact line.</p></details>
-      <details><summary>what can i build with it today?</summary><p>websites: any html + css site in a github repo, or one you design in gitfri. web apps: next.js + react, every page on the canvas, edits written into your .tsx files. phone apps: react native (expo), every screen on the canvas as an iphone, or drawn here and turned into code. vite + react is next on the list.</p></details>
-      <details><summary>which ai agents work with gitfri?</summary><p>claude, claude code, codex and gemini, plus nano banana for pictures. add gitfri as a connector once and they can open your projects, read designs and pages, and edit them live on the canvas. in the mac app they run right inside gitfri’s terminal. they work on drafts only, so nothing goes live without you.</p></details>
-      <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request. only people you invite get in.</p></details>
-      <details><summary>how is gitfri different from figma?</summary><p>figma is a design tool whose files sit next to your code. in gitfri the canvas is your code: your real pages and app screens, edited in place and shipped with go live. figma still wins for brand work, whiteboards and advanced prototypes. the <a href="/compare/figma">full comparison</a> has the details.</p></details>
-      <details><summary>does gitfri have its own ai?</summary><p>no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part, on the plan you already have. every change it makes is one undo away.</p></details>
-      <details><summary>can i use it today?</summary><p>yes. <a href="https://app.gitfri.com/login">sign up free</a> with github, google or email and you’re in. it’s free to get started, no card needed. on a really busy day we let a set number of new people in, and anyone after that gets a link the next morning.</p></details>
-    </div>
-  </div></div>
-</section>
-</main>
-
-
-<footer>
-  <div class="wrap"><div class="inner">
-    <div class="rule"></div>
-    <div class="foot">
-      <div>
-        <a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="71" height="28"></a>
-        <p class="about">gitfri works only on repos you connect, on its own branch. it never pushes to main.</p>
-        <div class="socials"><a href="https://x.com/gitfri" target="_blank" rel="noopener" aria-label="gitfri on x" title="x"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.instagram.com/gitfri_/" target="_blank" rel="noopener" aria-label="gitfri on instagram" title="instagram"><svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg></a><a href="https://discord.gg/KmukUEWfgh" target="_blank" rel="noopener" aria-label="gitfri on discord" title="discord"><svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M104,140a12,12,0,1,1-12-12A12,12,0,0,1,104,140Zm60-12a12,12,0,1,0,12,12A12,12,0,0,0,164,128Zm74.45,64.9-67,29.71a16.17,16.17,0,0,1-21.71-9.1l-8.11-22q-6.72.45-13.63.46t-13.63-.46l-8.11,22a16.18,16.18,0,0,1-21.71,9.1l-67-29.71a15.93,15.93,0,0,1-9.06-18.51L38,58A16.07,16.07,0,0,1,51,46.14l36.06-5.93a16.22,16.22,0,0,1,18.26,11.88l3.26,12.84Q118.11,64,128,64t19.4.93l3.26-12.84a16.21,16.21,0,0,1,18.26-11.88L205,46.14A16.07,16.07,0,0,1,218,58l29.53,116.38A15.93,15.93,0,0,1,238.45,192.9ZM232,178.28,202.47,62s0,0-.08,0L166.33,56a.17.17,0,0,0-.17,0l-2.83,11.14c5,.94,10,2.06,14.83,3.42A8,8,0,0,1,176,86.31a8.09,8.09,0,0,1-2.16-.3A172.25,172.25,0,0,0,128,80a172.25,172.25,0,0,0-45.84,6,8,8,0,1,1-4.32-15.4c4.82-1.36,9.78-2.48,14.82-3.42L89.83,56s0,0-.12,0h0L53.61,61.93a.17.17,0,0,0-.09,0L24,178.33,91,208a.23.23,0,0,0,.22,0L98,189.72a173.2,173.2,0,0,1-20.14-4.32A8,8,0,0,1,82.16,170,171.85,171.85,0,0,0,128,176a171.85,171.85,0,0,0,45.84-6,8,8,0,0,1,4.32,15.41A173.2,173.2,0,0,1,158,189.72L164.75,208a.22.22,0,0,0,.21,0Z"/></svg></a></div>
-      </div>
-      <div class="foot-cols">
-        <div><b>product</b><a href="#features">./features</a><a href="#news">./whats-new</a><a href="/visual-editor">./visual-editor</a><a href="/figma-to-code">./figma-to-code</a><a href="/compare/figma">./vs-figma</a></div>
-        <div><b>resources</b><a href="/help">./help</a><a href="#faq">./faq</a><a href="/mcp">./mcp</a><a href="/claude">./connect-claude</a><a href="/support">./support</a><a href="https://discord.gg/KmukUEWfgh" rel="noopener">./discord</a></div>
-        <div><b>legal</b><a href="/privacy">./privacy</a><a href="/terms">./terms</a></div>
-      </div>
-    </div>
-    <div class="legal"><span>© gitfri 2026 · made with too much coffee</span><span class="legal-r"><a class="discord" href="https://discord.gg/KmukUEWfgh" rel="noopener"><svg viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M104,140a12,12,0,1,1-12-12A12,12,0,0,1,104,140Zm60-12a12,12,0,1,0,12,12A12,12,0,0,0,164,128Zm74.45,64.9-67,29.71a16.17,16.17,0,0,1-21.71-9.1l-8.11-22q-6.72.45-13.63.46t-13.63-.46l-8.11,22a16.18,16.18,0,0,1-21.71,9.1l-67-29.71a15.93,15.93,0,0,1-9.06-18.51L38,58A16.07,16.07,0,0,1,51,46.14l36.06-5.93a16.22,16.22,0,0,1,18.26,11.88l3.26,12.84Q118.11,64,128,64t19.4.93l3.26-12.84a16.21,16.21,0,0,1,18.26-11.88L205,46.14A16.07,16.07,0,0,1,218,58l29.53,116.38A15.93,15.93,0,0,1,238.45,192.9ZM232,178.28,202.47,62s0,0-.08,0L166.33,56a.17.17,0,0,0-.17,0l-2.83,11.14c5,.94,10,2.06,14.83,3.42A8,8,0,0,1,176,86.31a8.09,8.09,0,0,1-2.16-.3A172.25,172.25,0,0,0,128,80a172.25,172.25,0,0,0-45.84,6,8,8,0,1,1-4.32-15.4c4.82-1.36,9.78-2.48,14.82-3.42L89.83,56s0,0-.12,0h0L53.61,61.93a.17.17,0,0,0-.09,0L24,178.33,91,208a.23.23,0,0,0,.22,0L98,189.72a173.2,173.2,0,0,1-20.14-4.32A8,8,0,0,1,82.16,170,171.85,171.85,0,0,0,128,176a171.85,171.85,0,0,0,45.84-6,8,8,0,0,1,4.32,15.41A173.2,173.2,0,0,1,158,189.72L164.75,208a.22.22,0,0,0,.21,0Z"/></svg>come hang out on discord</a><a href="mailto:hello@gitfri.com">hello@gitfri.com</a></span></div>
-  </div></div>
-</footer>
-
+</div>
+</div></main>
 <script>
-{
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* nav gets a hairline once the page scrolls */
-const nav = $('.nav');
-const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-/* sections fade in as they arrive */
-if (!reduce && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.rv').forEach(el => io.observe(el));
-} else $$('.rv').forEach(el => el.classList.add('in'));
-
-/* yearly / monthly */
-$$('.bill button').forEach(b => b.addEventListener('click', () => {
-  const m = b.dataset.bill;
-  $$('.bill button').forEach(o => o.setAttribute('aria-pressed', o === b));
-  $$('[data-y]').forEach(el => el.textContent = el.dataset[m === 'monthly' ? 'm' : 'y']);
-}));
-
-/* faq: one open at a time */
-$$('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.faq details').forEach(o => o !== d && (o.open = false)); }));
-
-/* films: autoplay muted while on screen, a pause button, demo tabs move on when a film ends */
-const wire = (box, getVideo) => {
-  const btn = $('.vplay', box); let user = reduce, seen = false;
-  const sync = () => { const on = !getVideo().paused; btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'pause' : 'play'; };
-  const go = () => { const v = getVideo(); if (seen && !user) v.play().catch(() => {}); else v.pause(); sync(); };
-  btn.addEventListener('click', () => { const v = getVideo(); user = !v.paused; if (user) v.pause(); else v.play().catch(() => {}); sync(); });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { threshold: .3 }).observe(box);
-  return { go, sync };
-};
-const film = $('.film');
-if (film) { const v = $('video', film); const w = wire(film, () => v); v.addEventListener('play', w.sync); v.addEventListener('pause', w.sync); }
-const sx = $('[data-sx]');
-if (sx) {
-  const tabs = $$('[role=tab]', sx), vids = $$('.stage video', sx), sayEl = $('.say', sx);
-  let cur = 0;
-  const w = wire($('.stage', sx), () => vids[cur]);
-  const pick = (i, focus) => {
-    vids[cur].pause(); cur = i;
-    tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; t.style.setProperty('--p', 0); });
-    vids.forEach((v, j) => v.classList.toggle('on', j === i));
-    sayEl.textContent = tabs[i].dataset.say; vids[i].preload = 'auto'; vids[i].currentTime = 0;
-    if (focus) tabs[i].focus(); w.go();
-  };
-  vids.forEach((v, j) => {
-    v.addEventListener('timeupdate', () => { if (j === cur && v.duration) tabs[j].style.setProperty('--p', (v.currentTime / v.duration).toFixed(3)); });
-    v.addEventListener('ended', () => { if (j === cur) pick((cur + 1) % vids.length); });
-    v.addEventListener('play', w.sync); v.addEventListener('pause', w.sync);
-  });
-  tabs.forEach((t, j) => { t.addEventListener('click', () => pick(j));
-    t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick((j + d + tabs.length) % tabs.length, true); } }); });
-}
-}
-
-// hero dot grid (the page's 24px dots): dots near the pointer brighten, grow and drift outward, then ease back.
-// static on touch and with reduced motion.
-(() => {
-  const box = document.querySelector('.dots'); if (!box) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const cv = box.querySelector('canvas'), cx = cv.getContext('2d');
-  const STEP = 24, R = 200, BG = '#0e0e0d';
-  let w = 0, h = 0, dpr = 1, ox = 0, oy = 0, dots = new Map(), mx = -1e4, my = -1e4, on = 0, target = 0, raf = 0;
-  const size = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2); w = box.clientWidth; h = box.clientHeight;
-    cv.width = w * dpr; cv.height = h * dpr;
-    const r = box.getBoundingClientRect(); ox = r.left + scrollX; oy = r.top + scrollY; // dots sit where page x, y are multiples of 24
-  };
-  const draw = () => {
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
-    if (on > .01) {
-      const g = cx.createRadialGradient(mx, my, 0, mx, my, 240);
-      g.addColorStop(0, `rgba(140,180,255,${.07 * on})`); g.addColorStop(1, 'rgba(140,180,255,0)');
-      cx.fillStyle = g; cx.fillRect(mx - 240, my - 240, 480, 480);
-    }
-    // visit every dot near the pointer (and the ones still easing back)
-    const keys = new Set(dots.keys());
-    if (target > 0) {
-      const x0 = Math.ceil((mx + ox - R) / STEP), x1 = Math.floor((mx + ox + R) / STEP);
-      const y0 = Math.ceil((my + oy - R) / STEP), y1 = Math.floor((my + oy + R) / STEP);
-      for (let i = x0; i <= x1; i++) for (let j = y0; j <= y1; j++) keys.add(i + ',' + j);
-    }
-    let busy = false;
-    for (const key of keys) {
-      const [i, j] = key.split(',').map(Number);
-      const x = i * STEP - ox, y = j * STEP - oy;
-      const dx = x - mx, dy = y - my, dist = Math.hypot(dx, dy);
-      const want = dist < R ? (1 - dist / R) ** 1.4 * target : 0;
-      let k = dots.get(key) || 0;
-      k += (want - k) * (want > k ? .25 : .09);
-      if (k < .003 && want === 0) { dots.delete(key); continue; }
-      dots.set(key, k); busy = true;
-      const n = dist || 1, px = x + dx / n * 16 * k, py = y + dy / n * 16 * k;
-      cx.fillStyle = BG; cx.beginPath(); cx.arc(x, y, 1.3, 0, 6.2832); cx.fill(); // hide the still dot underneath
-      cx.fillStyle = `rgba(255,255,255,${.14 + .71 * k})`;
-      cx.beginPath(); cx.arc(px, py, .55 + 1.95 * k, 0, 6.2832); cx.fill();
-    }
-    on += (target - on) * .1; if (Math.abs(target - on) > .005) busy = true;
-    raf = busy ? requestAnimationFrame(draw) : 0;
-  };
-  const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
-  size(); new ResizeObserver(size).observe(box); addEventListener('scroll', size, { passive: true });
-  const hero = box.parentElement;
-  hero.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; target = 1; kick(); });
-  hero.addEventListener('pointerleave', () => { target = 0; kick(); });
+(function(){
+  var r=document.documentElement;
+  function fit(){ var w=r.clientWidth, m=w<900; r.classList.toggle('m', m); r.style.setProperty('--z', m ? 1 : Math.min(w/1440, 1.25).toFixed(4)); document.querySelectorAll('[data-fit]').forEach(function(el){ el.style.zoom=''; if(!m) return; var pe=el.parentElement, ps=getComputedStyle(pe), av=pe.clientWidth-parseFloat(ps.paddingLeft)-parseFloat(ps.paddingRight); var nw=el.offsetWidth; if(nw>av) el.style.zoom=(av/nw).toFixed(4); }); document.querySelectorAll('[data-cell=wide]').forEach(function(c){ var cw=parseFloat(c.style.getPropertyValue('--cw'))||672, z=m?Math.min(1,c.clientWidth/cw):1; [].forEach.call(c.children,function(k){ if(k.hasAttribute('data-ch')) return; if(k.dataset.t===undefined) k.dataset.t=parseFloat(k.style.top)||0; k.style.zoom=m&&z<1?z.toFixed(4):''; k.style.marginTop=m&&z<1?(k.dataset.t*(1-z)/z)+'px':''; }); c.style.height=!m?'':(z<1?Math.round(88+240*z+16)+'px':'328px'); }); }
+  fit(); addEventListener('resize', fit);
 })();
-
-// the why card's moving glow: gitfri's own "glowing border" shader fill (canvas-code lib/design/shader-gl.ts),
-// with the settings from the design: colours #0d1b3e #3b5bff #ff6fae #36f8ff, speed 30, scale 50, grain 49, overlay at 70%.
-(() => {
-  const cv = document.querySelector('[data-glow]'); if (!cv) return;
-  const gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false }); if (!gl) return;
-  const FRAG = `precision highp float;
-uniform vec2 res; uniform float time, scale, grain; uniform vec3 c0, c1, c2, c3;
-float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-vec3 pal(float t){ t = clamp(t, 0., 1.) * 3.; return t < 1. ? mix(c0, c1, t) : t < 2. ? mix(c1, c2, t - 1.) : mix(c2, c3, t - 2.); }
-void main(){
-  vec2 frag = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y); vec2 uv = frag / res; float m = min(res.x, res.y); float t = time;
-  vec2 px = uv * res;
-  float d = min(min(px.x, res.x - px.x), min(px.y, res.y - px.y));
-  float w = m * (.02 + .08 * scale / 4.);
-  float a = atan(uv.y - .5, uv.x - .5) / 6.2832 + .5;
-  float ft = fract(a + t * .15);
-  vec3 rim = pal(.34 + .66 * (ft < .5 ? ft * 2. : 2. - ft * 2.));
-  float g = exp(-d / w) * (.85 + .15 * sin(t * 2.));
-  vec3 col = mix(c0, rim, clamp(g * 1.5, 0., 1.));
-  col += (hash(frag + fract(t) * 91.) - .5) * grain * .3;
-  gl_FragColor = vec4(clamp(col, 0., 1.), 1.);
-}`;
-  const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; };
-  const prog = gl.createProgram();
-  gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }'));
-  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
-  gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-  gl.useProgram(prog);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const ap = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-  const U = n => gl.getUniformLocation(prog, n);
-  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-  ['#0d1b3e', '#3b5bff', '#ff6fae', '#36f8ff'].forEach((c, i) => gl.uniform3fv(U('c' + i), rgb(c)));
-  gl.uniform1f(U('scale'), .5 + .5 * 3.5); gl.uniform1f(U('grain'), .49);
-  const SPEED = .3 * 3, still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
-  let seen = false, last = 0;
-  const fit = () => {
-    const r = cv.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2, 720 / Math.max(r.width, r.height, 1));
-    const W = Math.max(1, Math.round(r.width * k)), H = Math.max(1, Math.round(r.height * k));
-    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); gl.uniform2f(U('res'), W, H); }
-  };
-  const frame = now => {
-    fit(); gl.uniform1f(U('time'), (still ? 4 : (now - t0) / 1000) * SPEED); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  };
-  const loop = now => { if (!seen || still) return; requestAnimationFrame(loop); if (now - last < 33) return; last = now; frame(now); };
-  frame(t0);
-  new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(loop); }).observe(cv);
-  new ResizeObserver(() => frame(performance.now())).observe(cv);
+</script>
+<script>
+(function(){
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // nav frosts once the page scrolls
+  var hd=document.querySelector('#page>div>header'); if(hd){ var st=function(){ var z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1; hd.style.transform='translateY('+(scrollY/z)+'px)'; hd.classList.toggle('stuck', scrollY>8); }; addEventListener('resize', st); st(); addEventListener('scroll', st, {passive:true}); }
+  // reveal on scroll
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('[data-rv]').forEach(function(el){ rm ? el.classList.add('in') : io.observe(el); });
+  // hero story: each agent in turn takes an ask and works on the real canvas (screens from the gitfri editor)
+  var app = document.getElementById('app'), pq = document.getElementById('pq'), ps = document.getElementById('pstat'), pico = document.getElementById('pico');
+  function fit(){ if(!pq) return; pq.scrollLeft = pq.scrollWidth; pq.classList.toggle('clip', pq.scrollLeft > 0); }
+  if (app && pq && ps && !rm) {
+    var ICON = {}; [].forEach.call(document.querySelectorAll('.agents img'), function(i){ ICON[i.dataset.agent] = i.src; });
+    var STORIES = [
+      {a:'claude', n:'claude', c:'217 119 87', ask:'make the hero warmer', s:'claude', box:[24.2,13.3,34.7,27.9],
+        read:'is reading your design…', work:'is changing the hero…', done:'finished · the hero is warmer'},
+      {a:'codex', n:'codex', c:'200 200 196', ask:'add a fourth plan for cafés', s:'codex', box:[25.9,45.1,31.4,17.2],
+        read:'is reading the plans…', work:'is adding a plan…', done:'finished · a café box, €79 a week'},
+      {a:'gemini', n:'gemini', c:'26 115 232', ask:'rewrite the hero copy, warmer', s:'gemini', box:[25.9,19.3,15.8,18.4],
+        read:'is reading the hero text…', work:'is writing new copy…', done:'finished · new headline and intro'},
+      {a:'banana', n:'nano banana', c:'247 197 49', ask:'make the loaf golden, fresh out of the oven', s:'banana', box:[43,18.9,14.3,19.3],
+        read:'has the picture…', work:'is painting the loaf…', done:'finished · a golden loaf, in place'}
+    ];
+    var SP = '<span class="spin"></span>', OK = '<span class="tick"></span>';
+    function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+    function say(h, cls){ ps.innerHTML = h; ps.className = cls || ''; }
+    function show(k){ [].forEach.call(app.querySelectorAll('img'), function(i){ var s = i.dataset.shot; i.classList.toggle('on', s === k || s === 'before'); }); app.dataset.s = k; }
+    (async function story(){
+      app.classList.add('js'); show('before'); pq.textContent = '';
+      for (var i = 0; ; i = (i + 1) % STORIES.length) {
+        var st = STORIES[i], b = st.box, who = '<b>' + st.n + '</b> ';
+        app.style.setProperty('--ag', st.c);
+        var sc = app.querySelector('.scan'); sc.style.left = b[0]+'%'; sc.style.top = b[1]+'%'; sc.style.width = b[2]+'%'; sc.style.height = b[3]+'%';
+        pico.src = ICON[st.a];
+        [].forEach.call(document.querySelectorAll('.agents img'), function(im){ im.classList.toggle('on', im.dataset.agent === st.a); });
+        say('<span>ask ' + who + 'about this canvas</span>'); await wait(800);
+        for (var k = 1; k <= st.ask.length; k++) { pq.textContent = st.ask.slice(0,k); fit(); await wait(42 + Math.random()*36); }
+        await wait(600);
+        show(st.s + '-working'); app.classList.add('busy'); say(SP + '<span>' + who + st.read + '</span>', 'busy'); await wait(1600);
+        say(SP + '<span>' + who + st.work + '</span>', 'busy'); await wait(1400);
+        show(st.s + '-done'); app.classList.remove('busy'); say(OK + '<span>' + who + st.done + '</span>', 'ok'); await wait(4200);
+        var t = pq.textContent; while (t.length) { t = t.slice(0,-1); pq.textContent = t; fit(); await wait(14); }
+        show('before'); await wait(650);
+      }
+    })();
+  }
+  // films play only while on screen
+  var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting && !rm){ v.play().catch(function(){}); } else { v.pause(); } }); }, {threshold:.25});
+  document.querySelectorAll('video').forEach(function(v){ v.muted = true; vio.observe(v); });
+  // faq: one answer open at a time; the page grows with the tail (faq, cta, footer)
+  var tail = document.getElementById('tail');
+  if (tail) {
+    var droot = tail.parentElement;
+    var grow = function(){ droot.style.height = document.documentElement.classList.contains('m') ? '' : (tail.offsetTop + tail.offsetHeight) + 'px'; };
+    if (window.ResizeObserver) new ResizeObserver(grow).observe(tail); addEventListener('resize', grow); grow();
+    var ds = [].slice.call(tail.querySelectorAll('.faq details'));
+    ds.forEach(function(d){ d.addEventListener('toggle', function(){ if (d.open) ds.forEach(function(o){ if (o !== d) o.open = false; }); }); });
+  }
+  // demo tabs
+  var demo = document.getElementById('demo'), tabs = [].slice.call(document.querySelectorAll('[data-tab]'));
+  if (demo && tabs.length) {
+    function pick(tab, play){
+      tabs.forEach(function(t){ var me = t === tab; t.classList.toggle('on', me); t.setAttribute('aria-pressed', me); });
+      var f = tab.getAttribute('data-tab');
+      demo.poster = '/video/' + f + '.jpg'; demo.src = '/video/' + f + '.mp4';
+      if (play && !rm) demo.play().catch(function(){});
+    }
+    tabs.forEach(function(t){ t.addEventListener('click', function(){ pick(t, true); }); });
+    tabs[0].classList.add('on'); tabs[0].setAttribute('aria-pressed', 'true');
+    demo.addEventListener('ended', function(){ var i = tabs.findIndex(function(t){ return t.classList.contains('on'); }); pick(tabs[(i + 1) % tabs.length], true); });
+  }
 })();
 </script>
 </body>
