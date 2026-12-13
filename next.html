@@ -90,8 +90,19 @@ h1 [data-hero]:nth-child(2){animation-delay:.08s}
 @keyframes float{0%,100%{translate:0 0}33%{translate:14px -10px}66%{translate:-8px 8px}}
 [data-rv]{opacity:0;translate:0 32px;transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms),translate .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
 [data-rv].in{opacity:1;translate:0 0}
-[data-tab]{cursor:pointer;font:inherit;transition:background .2s,border-color .2s}
-[data-tab]:not(.on):hover{border-color:#5a5a60 !important}
+/* demo tabs as keycaps: a light key with a lip underneath, the chosen one pink; pressing pushes it down */
+[data-tab]{cursor:pointer;font:inherit;height:50px !important;padding:0 22px 6px !important;border:none !important;border-radius:8px !important;
+  background:linear-gradient(180deg,#f4f3f1,#e4e1de) !important;
+  box-shadow:inset 0 -7px 0 #c3bfbb,inset 0 2px 0 rgb(255 255 255/.9),inset 0 0 0 1px rgb(0 0 0/.08),0 8px 16px -4px rgb(0 0 0/.55) !important;
+  transition:transform .12s cubic-bezier(.3,1.4,.5,1),box-shadow .12s,background .2s}
+[data-tab]>*{color:#1b1b1d !important;font-weight:500 !important}
+[data-tab]:hover{transform:translateY(-1px)}
+[data-tab]:active,[data-tab].press{transform:translateY(4px);box-shadow:inset 0 -3px 0 #c3bfbb,inset 0 2px 0 rgb(255 255 255/.9),inset 0 0 0 1px rgb(0 0 0/.08),0 3px 6px -2px rgb(0 0 0/.5) !important}
+[data-tab].on{background:linear-gradient(180deg,#ff5fae,#ec3d93) !important;
+  box-shadow:inset 0 -7px 0 #b8226b,inset 0 2px 0 rgb(255 255 255/.35),inset 0 0 0 1px rgb(0 0 0/.12),0 8px 18px -4px rgb(236 61 147/.45) !important}
+[data-tab].on>*{color:#fff !important}
+[data-tab].on:active{box-shadow:inset 0 -3px 0 #b8226b,inset 0 2px 0 rgb(255 255 255/.35),0 3px 6px -2px rgb(236 61 147/.4) !important}
+[data-tab]:focus-visible{outline:2px solid #1f9aff;outline-offset:3px}
 a[href^="https://app"]{transition:transform .15s,filter .2s}
 a[href^="https://app"]:hover{filter:brightness(1.08)}
 a[href^="https://app"]:active{transform:scale(.97)}
