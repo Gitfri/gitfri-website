@@ -102,6 +102,8 @@ h1 [data-hero]:nth-child(2){animation-delay:.08s}
 [data-tile]:nth-child(2){animation-delay:.12s}[data-tile]:nth-child(3){animation-delay:.24s}
 [data-drift]{animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{to{translate:-90px 0}}
+#pq{align-self:stretch;max-width:100%;overflow:hidden;padding-right:8px}
+#pq.clip{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
 #pq::after{content:"";display:inline-block;width:2px;height:.9em;margin-left:4px;vertical-align:-.1em;background:#1f9aff;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 [data-float]{animation:float 6s ease-in-out infinite}
@@ -473,6 +475,7 @@ a[href]:focus-visible{outline:2px solid #1f9aff;outline-offset:3px;border-radius
   document.querySelectorAll('[data-rv]').forEach(function(el){ rm ? el.classList.add('in') : io.observe(el); });
   // hero story: each agent in turn takes an ask and works on the real canvas (screens from the gitfri editor)
   var app = document.getElementById('app'), pq = document.getElementById('pq'), ps = document.getElementById('pstat'), pico = document.getElementById('pico');
+  function fit(){ if(!pq) return; pq.scrollLeft = pq.scrollWidth; pq.classList.toggle('clip', pq.scrollLeft > 0); }
   if (app && pq && ps && !rm) {
     var ICON = {}; [].forEach.call(document.querySelectorAll('.agents img'), function(i){ ICON[i.dataset.agent] = i.src; });
     var STORIES = [
@@ -498,12 +501,12 @@ a[href]:focus-visible{outline:2px solid #1f9aff;outline-offset:3px;border-radius
         pico.src = ICON[st.a];
         [].forEach.call(document.querySelectorAll('.agents img'), function(im){ im.classList.toggle('on', im.dataset.agent === st.a); });
         say('<span>ask ' + who + 'about this canvas</span>'); await wait(800);
-        for (var k = 1; k <= st.ask.length; k++) { pq.textContent = st.ask.slice(0,k); await wait(42 + Math.random()*36); }
+        for (var k = 1; k <= st.ask.length; k++) { pq.textContent = st.ask.slice(0,k); fit(); await wait(42 + Math.random()*36); }
         await wait(600);
         show(st.s + '-working'); app.classList.add('busy'); say(SP + '<span>' + who + st.read + '</span>', 'busy'); await wait(1600);
         say(SP + '<span>' + who + st.work + '</span>', 'busy'); await wait(1400);
         show(st.s + '-done'); app.classList.remove('busy'); say(OK + '<span>' + who + st.done + '</span>', 'ok'); await wait(4200);
-        var t = pq.textContent; while (t.length) { t = t.slice(0,-1); pq.textContent = t; await wait(14); }
+        var t = pq.textContent; while (t.length) { t = t.slice(0,-1); pq.textContent = t; fit(); await wait(14); }
         show('before'); await wait(650);
       }
     })();
