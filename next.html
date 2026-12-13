@@ -106,23 +106,13 @@ h1 [data-hero]:nth-child(2){animation-delay:.08s}
 @keyframes float{0%,100%{translate:0 0}33%{translate:14px -10px}66%{translate:-8px 8px}}
 [data-rv]{opacity:0;translate:0 32px;transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms),translate .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
 [data-rv].in{opacity:1;translate:0 0}
-/* demo tabs as keycaps: sloped walls all round (light at the top, darker at the sides and bottom) and a dished
-   top face sitting inside them, like a real key; the chosen one pink; pressing pushes it down */
-[data-tab]{cursor:pointer;font:inherit;position:relative;isolation:isolate;height:58px !important;padding:0 30px 5px !important;border:none !important;border-radius:8px !important;
-  background:linear-gradient(180deg,#f2f0ee 0%,#d9d5d1 55%,#bdb8b3 100%) !important;
-  box-shadow:inset 0 1px 0 rgb(255 255 255/.8),inset 1px 0 0 rgb(255 255 255/.35),inset -1px 0 0 rgb(0 0 0/.08),inset 0 -1px 0 rgb(0 0 0/.18),0 10px 18px -6px rgb(0 0 0/.6) !important;
-  transition:transform .12s cubic-bezier(.3,1.4,.5,1),box-shadow .12s}
-[data-tab]::before{content:"";position:absolute;z-index:-1;inset:5px 7px 10px;border-radius:8px;
-  background:radial-gradient(120% 140% at 50% 20%,#fbfaf9 0%,#efedeb 60%,#e3e0dd 100%);
-  box-shadow:0 0 0 1px rgb(0 0 0/.05),0 3px 5px rgb(0 0 0/.12),0 -1px 2px rgb(255 255 255/.6),inset 0 1px 1px rgb(255 255 255/.9),inset 0 -2px 4px rgb(0 0 0/.05)}
-[data-tab]>*{color:#1b1b1d !important;font-weight:500 !important;position:relative}
-[data-tab]:hover{transform:translateY(-1px)}
-[data-tab]:active{transform:translateY(3px) scale(.98);box-shadow:inset 0 1px 0 rgb(255 255 255/.8),inset 0 -1px 0 rgb(0 0 0/.18),0 4px 8px -4px rgb(0 0 0/.6) !important}
-[data-tab].on{background:linear-gradient(180deg,#ff73b6 0%,#e8408f 55%,#c92a74 100%) !important;
-  box-shadow:inset 0 1px 0 rgb(255 255 255/.45),inset 0 -1px 0 rgb(0 0 0/.2),0 10px 22px -6px rgb(232 64 143/.55) !important}
-[data-tab].on::before{background:radial-gradient(120% 140% at 50% 20%,#ff8cc4 0%,#f45ba3 60%,#e6488f 100%);
-  box-shadow:0 0 0 1px rgb(0 0 0/.06),0 3px 5px rgb(120 0 50/.25),0 -1px 2px rgb(255 255 255/.25),inset 0 1px 1px rgb(255 255 255/.35),inset 0 -2px 4px rgb(0 0 0/.06)}
-[data-tab].on>*{color:#fff !important}
+/* demo tabs: tural's keycap pictures, unselected and selected; pressing pushes the key down */
+[data-tab]{cursor:pointer;font:inherit;background:none;border:none;padding:0;display:block;transition:transform .12s cubic-bezier(.3,1.4,.5,1)}
+[data-tab] img{display:block;width:150px;height:auto;pointer-events:none;-webkit-user-drag:none}
+[data-tab] .k-on,[data-tab].on .k-off{display:none}
+[data-tab].on .k-on{display:block}
+[data-tab]:hover{transform:translateY(-2px)}
+[data-tab]:active{transform:translateY(3px) scale(.98)}
 [data-tab]:focus-visible{outline:2px solid #1f9aff;outline-offset:3px}
 a[href^="https://app"]{transition:transform .15s,filter .2s}
 a[href^="https://app"]:hover{filter:brightness(1.08)}
@@ -389,25 +379,13 @@ a[href]:focus-visible{outline:2px solid #1f9aff;outline-offset:3px;border-radius
 <div style="position:absolute;left:0px;top:6045px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:28px;padding:140px 40px 0px 40px;">
 <h2 data-rv="" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:72px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#f5f5f3;text-align:center;white-space:pre;">see it move.</h2>
 <p data-rv="" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:21px;color:#a1a1a6;text-align:center;white-space:pre;">recorded in the real product. no voiceover, no mockups.</p>
-<div data-rv="" style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:8px;">
-<button data-tab="agents" style="position:relative;height:40px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 18px;background:#f5f5f3;border-radius:8px;" type="button">
-<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:15px;font-weight:550;color:#09090a;white-space:pre;">agents at work</p>
-</button>
-<button data-tab="design-system" style="position:relative;height:40px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 18px;border:1px solid #26262a;border-radius:8px;" type="button">
-<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:15px;font-weight:550;color:#a1a1a6;white-space:pre;">design system</p>
-</button>
-<button data-tab="terminal" style="position:relative;height:40px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 18px;border:1px solid #26262a;border-radius:8px;" type="button">
-<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:15px;font-weight:550;color:#a1a1a6;white-space:pre;">terminal + claude code</p>
-</button>
-<button data-tab="effects" style="position:relative;height:40px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 18px;border:1px solid #26262a;border-radius:8px;" type="button">
-<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:15px;font-weight:550;color:#a1a1a6;white-space:pre;">effects</p>
-</button>
-<button data-tab="design" style="position:relative;height:40px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 18px;border:1px solid #26262a;border-radius:8px;" type="button">
-<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:15px;font-weight:550;color:#a1a1a6;white-space:pre;">design to code</p>
-</button>
-<button data-tab="prototype" style="position:relative;height:40px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 18px;border:1px solid #26262a;border-radius:8px;" type="button">
-<p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:15px;font-weight:550;color:#a1a1a6;white-space:pre;">preview</p>
-</button>
+<div data-rv="" style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:8px;">
+<button aria-label="agents at work" data-tab="agents" style="position:relative;flex-shrink:0" type="button"><img alt="" class="k-off" decoding="async" src="/img/next/keys/agents-at-work-unselected.webp" width="364"/><img alt="" class="k-on" decoding="async" src="/img/next/keys/agents-at-work-selected.webp" width="364"/></button>
+<button aria-label="design system" data-tab="design-system" style="position:relative;flex-shrink:0" type="button"><img alt="" class="k-off" decoding="async" src="/img/next/keys/design-system-unselected.webp" width="364"/><img alt="" class="k-on" decoding="async" src="/img/next/keys/design-system-selected.webp" width="364"/></button>
+<button aria-label="terminal + claude code" data-tab="terminal" style="position:relative;flex-shrink:0" type="button"><img alt="" class="k-off" decoding="async" src="/img/next/keys/terminal-claude-code-unselected.webp" width="364"/><img alt="" class="k-on" decoding="async" src="/img/next/keys/terminal-claude-code-selected.webp" width="364"/></button>
+<button aria-label="effects" data-tab="effects" style="position:relative;flex-shrink:0" type="button"><img alt="" class="k-off" decoding="async" src="/img/next/keys/effects-unselected.webp" width="364"/><img alt="" class="k-on" decoding="async" src="/img/next/keys/effects-selected.webp" width="364"/></button>
+<button aria-label="design to code" data-tab="design" style="position:relative;flex-shrink:0" type="button"><img alt="" class="k-off" decoding="async" src="/img/next/keys/design-to-code-unselected.webp" width="364"/><img alt="" class="k-on" decoding="async" src="/img/next/keys/design-to-code-selected.webp" width="364"/></button>
+<button aria-label="preview" data-tab="prototype" style="position:relative;flex-shrink:0" type="button"><img alt="" class="k-off" decoding="async" src="/img/next/keys/preview-unselected.webp" width="364"/><img alt="" class="k-on" decoding="async" src="/img/next/keys/preview-selected.webp" width="364"/></button>
 </div>
 <div data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:72px;background:#9a7bff;border-radius:8px;overflow:hidden;">
 <svg aria-hidden="true" height="0" style="position:absolute;width:0;height:0;overflow:hidden" width="0"><filter color-interpolation-filters="sRGB" height="100%" id="fx-0thd18vb" width="100%" x="0" y="0"><fecolormatrix in="SourceGraphic" result="f0_l" type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 0 1"></fecolormatrix><feimage height="8" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(247%2C247%2C247)%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(120%2C120%2C120)%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(215%2C215%2C215)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(88%2C88%2C88)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(56%2C56%2C56)%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(183%2C183%2C183)%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(24%2C24%2C24)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(151%2C151%2C151)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(199%2C199%2C199)%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(72%2C72%2C72)%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(231%2C231%2C231)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(104%2C104%2C104)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(8%2C8%2C8)%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(135%2C135%2C135)%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(40%2C40%2C40)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22rgb(167%2C167%2C167)%22%2F%3E%3C%2Fsvg%3E" preserveaspectratio="none" result="f0_i" width="8" x="0" y="0"></feimage><fetile in="f0_i" result="f0_t"></fetile><fecomposite in="f0_l" in2="f0_t" k2="0.5" k3="0.5" operator="arithmetic" result="f0_s"></fecomposite><fecomponenttransfer in="f0_s" result="f0_h"><fefuncr intercept="-29.5" slope="60" type="linear"></fefuncr><fefuncg intercept="-29.5" slope="60" type="linear"></fefuncg><fefuncb intercept="-29.5" slope="60" type="linear"></fefuncb><fefunca intercept="1" slope="0" type="linear"></fefunca></fecomponenttransfer><fecomponenttransfer in="f0_h" result="f0_m"><fefuncr tablevalues="0.165 0.788" type="table"></fefuncr><fefuncg tablevalues="0.086 0.714" type="table"></fefuncg><fefuncb tablevalues="0.314 1" type="table"></fefuncb></fecomponenttransfer><fecomposite in="f0_m" in2="SourceGraphic" operator="in" result="f0_k"></fecomposite><fecomposite in="f0_k" in2="SourceGraphic" k2="1" k3="0" operator="arithmetic" result="f0"></fecomposite></filter></svg>
@@ -517,10 +495,8 @@ a[href]:focus-visible{outline:2px solid #1f9aff;outline-offset:3px;border-radius
   // demo tabs
   var demo = document.getElementById('demo'), tabs = [].slice.call(document.querySelectorAll('[data-tab]'));
   if (demo && tabs.length) {
-    var on = tabs[0].getAttribute('style'), off = tabs[1].getAttribute('style');
-    var onText = tabs[0].firstElementChild.getAttribute('style'), offText = tabs[1].firstElementChild.getAttribute('style');
     function pick(tab, play){
-      tabs.forEach(function(t){ var me = t === tab; t.classList.toggle('on', me); t.setAttribute('style', me ? on : off); t.firstElementChild.setAttribute('style', me ? onText : offText); t.setAttribute('aria-pressed', me); });
+      tabs.forEach(function(t){ var me = t === tab; t.classList.toggle('on', me); t.setAttribute('aria-pressed', me); });
       var f = tab.getAttribute('data-tab');
       demo.poster = '/video/' + f + '.jpg'; demo.src = '/video/' + f + '.mp4';
       if (play && !rm) demo.play().catch(function(){});
