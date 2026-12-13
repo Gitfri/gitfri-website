@@ -467,6 +467,14 @@
           "body": "Drag a layer inside an auto layout: a blue line shows where it will land. Drag it out and it's free again."
         },
         {
+          "title": "Group inside it",
+          "body": "Select a few layers in an auto layout and press ⌘G. They become one group that takes a single place in the row or column, each kept where it is inside. ⇧⌘G puts them back.",
+          "keys": [
+            "⌘",
+            "G"
+          ]
+        },
+        {
           "title": "Grids",
           "body": "Pick Grid in Auto layout and set columns and rows. Layers fill the cells, and can span more than one."
         },
