@@ -191,6 +191,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .founding{display:block;width:fit-content;margin:18px auto 0;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:#141413;font-size:14px;color:var(--muted)}
 .founding b{font-family:var(--mono);font-weight:500;color:var(--accent);margin-right:6px}
 .tag{padding:3px 8px;border-radius:4px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:11px;font-weight:600}
+.ent{display:grid;grid-template-columns:220px 1fr auto;gap:32px;align-items:center;margin-top:20px;padding:28px 32px;background:#141413;border:1px solid var(--line);border-radius:14px;text-align:left}
+.ent h3{font-family:var(--mono);font-size:16px;font-weight:500}
+.ent .price{margin-top:8px;font-size:40px;font-weight:500;letter-spacing:-1.5px;line-height:1.1}
+.ent .per{font-size:14px;color:var(--muted)}
+.ent ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;font-size:15px;line-height:1.7;letter-spacing:-.5px}
+.ent .btn{padding:12px 20px;border-radius:6px;white-space:nowrap}
+@media (max-width:900px){.ent{grid-template-columns:1fr;gap:20px}.ent ul{grid-template-columns:1fr}}
 
 /* faq */
 .faq{padding:100px 0 40px}
@@ -491,6 +498,11 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
         <ul><li>everything in pro, plus</li><li>unlimited editors</li><li>teams, roles and the board</li><li>review before anything goes live</li><li>invite links for clients</li><li>an onboarding call (we’re nice)</li></ul>
       </div>
     </div>
+    <div class="ent rv">
+      <div><h3>enterprise</h3><p class="price">$75</p><p class="per">per editor / month, billed yearly</p></div>
+      <ul><li>everything in team</li><li>pay by invoice or bank transfer</li><li>security review, dpa and a contract</li><li>onboarding for your design system</li><li>sso (coming soon)</li><li>a direct line to the founders</li></ul>
+      <a class="btn btn-line" href="mailto:hello@gitfri.com?subject=gitfri%20enterprise">talk to us ↵</a>
+    </div>
   </div></div>
 </section>
 
@@ -509,7 +521,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
       <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request. only people you invite get in.</p></details>
       <details><summary>how is gitfri different from figma?</summary><p>figma is a design tool whose files sit next to your code. in gitfri the canvas is your code: your real pages and app screens, edited in place and shipped with go live. figma still wins for brand work, whiteboards and advanced prototypes. the <a href="/compare/figma">full comparison</a> has the details.</p></details>
       <details><summary>does gitfri have its own ai?</summary><p>no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part, on the plan you already have. every change it makes is one undo away.</p></details>
-      <details><summary>what does it cost?</summary><p>free for one project on github and two editors. pro is $12 and team is $24 per editor a month, billed yearly ($15 and $30 monthly). viewers, commenters and agents never count, so your clients and your claude are free. the first 50 teams to pay get 40% off their first year, until 28 february. see <a href="#pricing">pricing</a>.</p></details>
+      <details><summary>what does it cost?</summary><p>free for one project on github and two editors. pro is $12 and team is $24 per editor a month, billed yearly ($15 and $30 monthly). viewers, commenters and agents never count, so your clients and your claude are free. the first 50 teams to pay get 40% off their first year, until 28 february. bigger companies can get enterprise at $75 per editor a month, billed yearly by invoice. see <a href="#pricing">pricing</a>.</p></details>
       <details><summary>can i use it today?</summary><p>yes. <a href="https://app.gitfri.com/login">sign up free</a> with github, google or email and you’re in. it’s free to get started, no card needed. on a really busy day we let a set number of new people in, and anyone after that gets a link the next morning.</p></details>
     </div>
   </div></div>
