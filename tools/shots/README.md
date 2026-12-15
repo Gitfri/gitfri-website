@@ -19,4 +19,8 @@ To take them again after the editor changes:
 5. `python3 tools/shots/frame.py` adds the window corners and shadow and writes the `.webp`s to
    `/tmp/out`; copy them into `img/`.
 
+The dark shots on the home page's "a closer look" chapters (`img/feat-*.webp`) come from
+`capture-dark.py` (same setup, `MONACO` set, scenes `split changes claude design device team`,
+written to `/tmp/shots2`), resized to 1760 wide with no frame; the page draws the corners.
+
 `tools/mockups/` is the older hand-drawn version, kept for the decorative pieces.

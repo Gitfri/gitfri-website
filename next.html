@@ -124,6 +124,34 @@ html.m .pricing{padding:96px 20px 0!important}
 html.m .pricing .inner{grid-template-columns:1fr}
 html.m .pricing .inner>p:not(.founding){grid-column:1;margin-top:16px;font-size:17px}
 html.m .pricing h2{font-size:clamp(36px,9vw,56px)}
+
+.chs{padding:40px 40px 0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;color:#f5f5f3}
+.chs-in{height:120px}
+.chs-in .chip{color:#a1a1a6}
+.chs-in h2{margin-top:12px;font-size:48px;font-weight:600;line-height:1.05;letter-spacing:-.04em}
+.ch{display:grid;grid-template-columns:400px minmax(0,1fr);gap:80px;align-items:center;height:546px;margin-top:120px}
+.chs-in+.ch{margin-top:56px}
+.ch.rev{grid-template-columns:minmax(0,1fr) 400px}
+.ch.rev .ch-t{order:2}
+.ch-n{font:500 14px var(--mono,ui-monospace,monospace);color:#6e6e73}
+.ch h3{margin-top:14px;font-size:36px;font-weight:600;line-height:1.08;letter-spacing:-.035em}
+.ch-p{margin-top:16px;font-size:17px;line-height:1.55;color:#a1a1a6}
+.ch ul{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ch li{display:flex;gap:10px;font-size:15px;line-height:1.4;color:#e5e5e7}
+.ch li::before{content:"";flex:none;width:18px;height:16px;margin-top:2px;background:url(/img/px/check.svg) center/contain no-repeat;image-rendering:pixelated}
+.ch-more{display:inline-flex;align-items:center;gap:6px;margin-top:28px;font-size:15px;font-weight:600;color:#f5f5f3}
+.ch-more svg{transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.ch-more:hover svg,.ch-more:focus-visible svg{transform:translateX(3px)}
+.ch-i{margin:0;border:1px solid #232326;border-radius:8px;overflow:hidden;background:#121214;box-shadow:0 30px 80px -40px rgba(0,0,0,.9)}
+.ch-i img{display:block;width:100%;height:auto}
+html.m .chs{height:auto!important;padding:88px 20px 0!important}
+html.m .chs-in{height:auto}
+html.m .chs-in h2{font-size:clamp(32px,8vw,48px)!important}
+html.m .ch{grid-template-columns:1fr!important;gap:24px;height:auto;margin-top:64px!important}
+html.m .ch .ch-t{order:2!important}
+html.m [data-sec=chapters]{order:5}
+html.m .ch h3{font-size:28px}
+@media (prefers-reduced-motion:reduce){.ch-more svg{transition:none}}
 [id]{scroll-margin-top:68px}
 .faq{padding:140px 40px 0}
 .faq .inner{display:grid;grid-template-columns:440px 1fr;gap:64px}
@@ -450,7 +478,7 @@ html.gm-open,html.gm-open body{overflow:hidden}
 <p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:17px;line-height:1.5;color:var(--colors-gf-ink-2);white-space:pre-wrap;overflow-wrap:break-word;">explore freely with frames and auto layout, then put it back into code with one click.</p>
 </div>
 </div>
-</div>
+</div><section aria-labelledby="chs-h" class="chs" data-sec="chapters" style="position:absolute;left:0px;top:2218px;width:1440px;height:4232px"><div class="chs-in"><p class="chip">a closer look</p><h2 id="chs-h">everything it takes to ship the real thing.</h2></div><article class="ch"><div class="ch-t"><p class="ch-n">01</p><h3>click it. change it. that line changes.</h3><p class="ch-p">pick anything on your live page, nudge it in the panel, and gitfri rewrites the exact line in your repo. split view keeps the code right beside it, so nothing happens behind your back.</p><ul><li>html, next.js, react and react native</li><li>panel edits become real css and tailwind</li><li>type straight onto the page</li></ul><a class="ch-more" href="/help/design-and-code">see how it works<svg aria-hidden="true" height="16" viewbox="0 0 256 256" width="16"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" fill="currentColor"></path></svg></a></div><figure class="ch-i"><img alt="split view: the moonbake site on the canvas with its h1 selected, the html beside it and the text panel on the right" decoding="async" height="1095" loading="lazy" src="/img/feat-code.webp" width="1760"/></figure></article><article class="ch rev"><div class="ch-t"><p class="ch-n">02</p><h3>sketch freely, then make it real.</h3><p class="ch-p">frames, auto layout, grids, components and styles, the way you already design. when it looks right, your agent turns it into code using your own theme names.</p><ul><li>auto layout, grids and components</li><li>your design system, linked to code</li><li>turn into code on any screen</li></ul><a class="ch-more" href="/help/auto-layout">see how it works<svg aria-hidden="true" height="16" viewbox="0 0 256 256" width="16"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" fill="currentColor"></path></svg></a></div><figure class="ch-i"><img alt="a bread club pricing design with its plans selected and the auto layout panel open" decoding="async" height="1095" loading="lazy" src="/img/feat-design.webp" width="1760"/></figure></article><article class="ch"><div class="ch-t"><p class="ch-n">03</p><h3>your agents, on the same canvas.</h3><p class="ch-p">claude, codex and gemini work right on the canvas through the gitfri mcp. you watch them build live, undo anything with ⌘z, and they tell you when they’re done.</p><ul><li>bring the agent you already pay for</li><li>every agent change is undoable</li><li>point at an area, say what to change</li></ul><a class="ch-more" href="/mcp">connect your agent<svg aria-hidden="true" height="16" viewbox="0 0 256 256" width="16"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" fill="currentColor"></path></svg></a></div><figure class="ch-i"><img alt="claude laying out the bread club plans live on the canvas, with its name pill beside the cursor" decoding="async" height="1095" loading="lazy" src="/img/feat-agents.webp" width="1760"/></figure></article><article class="ch rev"><div class="ch-t"><p class="ch-n">04</p><h3>every screen size, one design.</h3><p class="ch-p">add phone and tablet sizes in a click and gitfri adapts the layout for you. show screens inside an iphone, ipad or macbook for previews and exports.</p><ul><li>phone and tablet drafts in one click</li><li>17 device mockups, drawn by gitfri</li><li>view links that play on a real phone</li></ul><a class="ch-more" href="/help/devices-export">see how it works<svg aria-hidden="true" height="16" viewbox="0 0 256 256" width="16"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" fill="currentColor"></path></svg></a></div><figure class="ch-i"><img alt="the bread club design next to its phone version inside an iphone 16 pro mockup" decoding="async" height="1095" loading="lazy" src="/img/feat-devices.webp" width="1760"/></figure></article><article class="ch"><div class="ch-t"><p class="ch-n">05</p><h3>make it together, live.</h3><p class="ch-p">see everyone’s cursor, chat right inside the project, leave comments on any layer and @mention people. nobody waits on a handoff file.</p><ul><li>live cursors and follow mode</li><li>comments, mentions and team chat</li><li>full access, can edit or can view</li></ul><a class="ch-more" href="/help/comments-chat">see how it works<svg aria-hidden="true" height="16" viewbox="0 0 256 256" width="16"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" fill="currentColor"></path></svg></a></div><figure class="ch-i"><img alt="team chat open beside the moonbake pages, with maya’s cursor and a sticky note on the canvas" decoding="async" height="1095" loading="lazy" src="/img/feat-team.webp" width="1760"/></figure></article><article class="ch rev"><div class="ch-t"><p class="ch-n">06</p><h3>nothing goes live until you say so.</h3><p class="ch-p">every change saves to its own branch first. the board tracks each request from asked to live, teammates review before and after, and go live ships it in one click.</p><ul><li>saves to its own branch, never main</li><li>review with before and after</li><li>one board for people and agents</li></ul><a class="ch-more" href="/help/go-live">see how it works<svg aria-hidden="true" height="16" viewbox="0 0 256 256" width="16"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" fill="currentColor"></path></svg></a></div><figure class="ch-i"><img alt="the board with columns asked, in progress, ready to review and live" decoding="async" height="1095" loading="lazy" src="/img/feat-board.webp" width="1760"/></figure></article></section>
 <div data-sec="site2" style="position:absolute;left:1669px;top:1653px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px;padding:140px 40px 40px 40px;overflow:hidden;">
 <div data-rv="" style="position:absolute;left:-109px;top:-36px;width:1658px;height:1309px;background:#0d98ff;"></div>
 <img alt="universtock-abstract-10120559_1920" decoding="async" loading="lazy" src="/img/next/abstract.jpg" style="position:absolute;left:-432px;top:-29px;width:2324px;height:1306px;mix-blend-mode:multiply;display:block;object-fit:cover;"/>
@@ -484,7 +512,7 @@ html.gm-open,html.gm-open body{overflow:hidden}
 </div>
 </div>
 </div>
-<div data-sec="agents" id="agents" style="position:absolute;left:0px;top:2218px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
+<div data-sec="agents" id="agents" style="position:absolute;left:0px;top:6450px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
 <div data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px;padding:140px 40px 40px 40px;background:#f1f1f1;">
 <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:48px;padding:0px 0px 28px 0px;">
 <h2 style="position:relative;width:700px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:64px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:var(--colors-gf-ink);white-space:pre-wrap;overflow-wrap:break-word;">watch your agent work, right where your team is.</h2>
@@ -595,7 +623,7 @@ to be your code.</p>
 </div>
 </div>
 </div>
-<div data-sec="stats" style="position:absolute;left:0px;top:4413px;width:100%;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:0px;padding:160px 40px 0px 40px;">
+<div data-sec="stats" style="position:absolute;left:0px;top:8645px;width:100%;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:0px;padding:160px 40px 0px 40px;">
 <div data-rv="" style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;padding:40px 32px 0px 0px;border-top:1px solid #26262a;">
 <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:160px;font-weight:600;line-height:0.9;letter-spacing:-0.06em;color:#c8f560;white-space:pre;">4</p>
 <p style="position:relative;width:300px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:18px;line-height:1.45;color:#a1a1a6;white-space:pre-wrap;overflow-wrap:break-word;">agents that work on your canvas today: claude, claude code, codex and gemini.</p>
@@ -609,7 +637,7 @@ to be your code.</p>
 <p style="position:relative;width:300px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:18px;line-height:1.45;color:#a1a1a6;white-space:pre-wrap;overflow-wrap:break-word;">repo, one canvas, one source of truth. no “final_v7_REAL” anywhere.</p>
 </div>
 </div>
-<div data-sec="board" style="position:absolute;left:0px;top:4878px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px;padding:140px 40px 0px 40px;">
+<div data-sec="board" style="position:absolute;left:0px;top:9110px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px;padding:140px 40px 0px 40px;">
 <div data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:48px;padding:0px 0px 28px 0px;">
 <p style="position:relative;width:700px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:64px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#f5f5f3;white-space:pre-wrap;overflow-wrap:break-word;">every change, from 
 “can we…” to live.</p>
@@ -619,7 +647,7 @@ to be your code.</p>
 <img alt="Board" decoding="async" loading="lazy" src="/img/next/app-board.webp" style="position:relative;width:1100px;height:688px;flex-shrink:0;border-radius:8px;filter:drop-shadow(0 30px 60px rgba(0,0,0,0.5));display:block;object-fit:cover;"/>
 </div>
 </div>
-<div data-sec="demos" id="demos" style="position:absolute;left:0px;top:6045px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:28px;padding:140px 40px 0px 40px;">
+<div data-sec="demos" id="demos" style="position:absolute;left:0px;top:10277px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:28px;padding:140px 40px 0px 40px;">
 <h2 data-rv="" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:72px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#f5f5f3;text-align:center;white-space:pre;">see it move.</h2>
 <p data-rv="" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:21px;color:#a1a1a6;text-align:center;white-space:pre;">recorded in the real product. no voiceover, no mockups.</p>
 <div data-rv="" style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:8px;">
@@ -639,7 +667,7 @@ to be your code.</p>
 </div>
 <p data-rv="" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:18px;color:#a1a1a6;text-align:center;white-space:pre;">ask claude about any part of the design and watch it build, live. every change lands in the agent log.</p>
 </div>
-<div data-sec="news" style="position:absolute;left:0px;top:7245px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:48px;padding:140px 40px 0px 40px;">
+<div data-sec="news" style="position:absolute;left:0px;top:11477px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:48px;padding:140px 40px 0px 40px;">
 <div data-rv="" id="news" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:24px;;scroll-margin-top:150px">
 <h2 style="position:relative;width:700px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:72px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#f5f5f3;text-align:center;white-space:pre-wrap;overflow-wrap:break-word;">fresh out of the oven.</h2>
 <p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:21px;color:#a1a1a6;text-align:center;white-space:pre-wrap;overflow-wrap:break-word;">we ship most days. here’s the latest.</p>
@@ -665,7 +693,7 @@ to be your code.</p>
 </div>
 </div>
 </div>
-<div id="tail" style="position:absolute;left:0;top:7848px;width:100%"><section class="pricing" data-sec="pricing" id="pricing">
+<div id="tail" style="position:absolute;left:0;top:12080px;width:100%"><section class="pricing" data-sec="pricing" id="pricing">
 <div class="wrap"><div class="inner">
 <h2 class="" data-rv="">pay for editors. that’s it.</h2>
 <p>viewers, commenters and your agents are always free. clients, testers and claude don’t need a seat.</p>
