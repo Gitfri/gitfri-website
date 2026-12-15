@@ -239,3 +239,4 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 .gnav{zoom:var(--gz,1)}
 @media (min-width:900px){.gnav .gnav-links,.gnav .gnav-soc{display:flex!important}.gnav-in{padding:0 40px!important;gap:40px!important}.gnav .gbtn{padding:0 18px!important}}
 @media (max-width:899px){.gnav .gnav-links,.gnav .gnav-soc{display:none!important}.gnav-in{padding:0 16px!important;gap:12px!important}.gnav .gbtn{padding:0 14px!important}.gnav .gbtn-line{display:inline-flex!important}}
+.hsearch{background:#09090a!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
