@@ -217,8 +217,8 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 .gnav-logo{display:block;padding-top:4px}
 .gnav-logo img{width:67px!important;height:28px!important}
 .gnav-links{gap:28px!important;align-items:flex-start}
-.gnav-links a{font-size:15px!important;font-weight:400!important;color:#d9d9d9!important;letter-spacing:normal}
-.gnav-links a:hover{color:#fff!important}
+.gnav-links a{font-size:15px!important;font-weight:400!important;color:#a1a1a6!important;letter-spacing:normal;transition:color .2s ease!important}
+.gnav-links a:hover,.gnav-links a:focus-visible,.gnav-links a[aria-current]{color:#fff!important}
 .gnav-r{gap:39px!important}
 .gnav-soc{display:flex;gap:12px}
 .gnav-soc a,.gnav-soc img{display:block;width:24px;height:24px}

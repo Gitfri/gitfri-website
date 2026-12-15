@@ -138,6 +138,8 @@ html.m [data-sec=head]>div>div:first-child>div:nth-child(2),html.m [data-sec=hea
 html.m [data-sec=head] a[href*="app.gitfri.com/login"]{padding:0 14px!important}
 html.m [data-sec=head] div[style*="border:1px"]:has(>a){display:none!important}
 html.m #page>div>header{gap:12px!important}
+[data-sec=head] a[href^="/"]:not([aria-label]){color:#a1a1a6!important;transition:color .2s ease}
+[data-sec=head] a[href^="/"]:not([aria-label]):hover,[data-sec=head] a[href^="/"]:not([aria-label]):focus-visible{color:#fff!important}
 html.m [data-sec=head] div[style*="border:1px"]>a{padding:0!important}
 html.m [data-sec=site2]{display:none!important}
 html.m [data-sec=hero]{order:1} html.m [data-sec=app]{order:2} html.m [data-sec=askbox]{order:3}
