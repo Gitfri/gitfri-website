@@ -152,6 +152,8 @@ html.m [data-sec=head]{position:absolute!important;top:0!important;left:0!import
 html.m [data-sec=head]>div{gap:12px!important}
 html.m [data-sec=head]>div>div:first-child>div:nth-child(2),html.m [data-sec=head]>div>div:last-child>div>div:first-child{display:none!important}
 html.m [data-sec=head] a[href*="app.gitfri.com/login"]{padding:0 14px!important}
+html.m [data-sec=head] div[style*="border:1px"]:has(>a){padding:0 14px!important}
+html.m [data-sec=head] div[style*="border:1px"]>a{padding:0!important}
 html.m [data-sec=site2]{display:none!important}
 html.m [data-sec=hero]{order:1} html.m [data-sec=app]{order:2} html.m [data-sec=askbox]{order:3}
 html.m [data-sec=logos]{order:4} html.m [data-sec=site]{order:5} html.m [data-sec=agents]{order:6} html.m [data-sec=stats]{order:7}
@@ -214,7 +216,9 @@ html.m [data-sec=foot]>div:first-child{width:auto!important}
 #page{width:1440px;margin:0 auto;zoom:var(--z,1);font-family:system-ui,sans-serif;color:#000}
 header a:hover,footer a:hover{color:#fff}
 /* nav: fixed and solid, so it never moves or flickers while scrolling */
-#page>div>header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:auto!important;z-index:50;background:#09090a!important;padding-left:max(40px,calc(50% - 680px))!important;padding-right:max(40px,calc(50% - 680px))!important}
+#page>div>header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:auto!important;z-index:50;background:#09090a!important}
+html:not(.m) #page>div>header{padding-left:max(40px,calc(50% - 680px))!important;padding-right:max(40px,calc(50% - 680px))!important}
+html.m #page>div>header{padding:0 16px!important}
 .soc{transition:opacity .2s,transform .2s}.soc:hover{opacity:.75;transform:translateY(-1px)}
 
 /* hero: the real editor, three moments crossfading */
