@@ -269,3 +269,13 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 .btn:not(.wht),.mail{box-sizing:border-box!important;height:38px!important;padding:0 18px!important;font-size:14px!important;font-weight:600!important;line-height:1!important;border-radius:8px!important}
 .mail{height:auto!important;min-height:38px!important}
 .btn.wht,.btn.btn-white{box-sizing:border-box!important;height:48px!important;padding:0 24px!important;font-size:16px!important;border-radius:8px!important}
+/* footer socials, the same icons as the home page's footer */
+.gfsoc{display:flex;gap:12px;margin-top:4px}
+.gfsoc .soc{display:block;flex-shrink:0;transition:opacity .2s,transform .2s}
+.gfsoc .soc:hover{opacity:.75;transform:translateY(-1px)}
+.gfsoc img{display:block;width:32px;height:32px}
+/* footer links fade like the nav links */
+.gfoot-r a{transition:color .6s cubic-bezier(.22,.61,.36,1) .15s!important}
+.gfoot-r a:hover,.gfoot-r a:focus-visible{color:#fff!important;transition:color .35s cubic-bezier(.22,.61,.36,1) 0s!important}
+@media (prefers-reduced-motion:reduce){.gfoot-r a{transition:none!important}}
+.gcopy{color:#3f3f3f!important;font-size:14px!important;font-weight:300!important}
