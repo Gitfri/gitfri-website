@@ -89,44 +89,58 @@ a{color:inherit;text-decoration:none}
 .pricing .inner{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);column-gap:64px;align-items:end}
 .pricing h2{font-size:64px;font-weight:600;line-height:.96;letter-spacing:-.048em}
 .pricing .inner>p:not(.founding){grid-column:2;font-size:21px;line-height:1.45;color:#a1a1a6}
-.pricing .bill,.pricing .founding,.pricing .plans,.pricing .ent{grid-column:1/-1}
-.pricing .bill{justify-self:start;display:inline-flex;margin-top:56px;padding:3px;border:1px solid #26262a;border-radius:8px;background:#141416}
-.pricing .bill button{padding:8px 14px;border-radius:8px;font:600 14px Inter,system-ui,sans-serif;color:#a1a1a6;background:none;border:0;cursor:pointer}
-.pricing .bill button[aria-pressed=true]{background:#f5f5f3;color:#09090a}
-.pricing .save{color:#1f9aff;margin-left:4px}
-.pricing .founding{justify-self:start;margin-top:16px;font-size:15px;color:#a1a1a6}
-.pricing .founding b{display:inline-flex;align-items:center;height:24px;padding:0 8px;margin-right:8px;border-radius:8px;background:#ddff97;color:#09090a;font-weight:600;font-size:13px}
-.pricing .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-.pricing .plan{display:flex;flex-direction:column;gap:16px;padding:32px;border-radius:8px;background:#141416;border:1px solid #26262a}
-.pricing .plan .top{display:flex;align-items:center;justify-content:space-between}
-.pricing .plan h3,.pricing .ent h3{font-size:20px;font-weight:600;letter-spacing:-.02em}
-.pricing .tag{padding:4px 8px;border-radius:8px;background:rgba(9,9,10,.1);font-size:13px;font-weight:600}
-.pricing .tl{font-size:16px;color:#a1a1a6}
-.pricing .price{font-size:64px;font-weight:600;letter-spacing:-.045em;line-height:1}
-.pricing .per{font-size:14px;color:#a1a1a6;margin-top:-8px}
-.pricing .btn{display:flex;align-items:center;justify-content:center;height:44px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid #3a3a3e;color:#f5f5f3}
-.pricing .btn:hover{background:#1a1a1c}
-.pricing ul{list-style:none;padding:0;margin:0;font-size:15px;line-height:1.9;color:#c7c7cc}
-.pricing li:first-child{color:#6e6e73}
-.pricing .plan.pop{background:#ddff97;border-color:#ddff97;color:#09090a}
-.pricing .plan.pop .tl,.pricing .plan.pop .per,.pricing .plan.pop li:first-child{color:rgba(9,9,10,.6)}
-.pricing .plan.pop ul{color:#09090a}
-.pricing .plan.pop .btn{background:#09090a;border-color:#09090a;color:#fff}
-.pricing .ent{display:grid;grid-template-columns:260px 1fr auto;gap:40px;align-items:center;margin-top:16px;padding:16px 32px 16px 16px;border-radius:8px;background:#141416;border:1px solid #26262a}
-.pricing .ent>div:first-child{padding:24px;border-radius:8px;background:#0b5ad6 url(/img/next/bg-blue.webp) center/cover;color:#fff;text-shadow:0 1px 10px rgba(0,40,120,.5)}
-.pricing .ent>*{position:relative}
-.pricing .ent .price{margin-top:10px;font-size:48px}
-.pricing .ent .per{margin-top:6px;color:rgba(255,255,255,.9)}
-.pricing .ent ul{display:grid;grid-template-columns:1fr 1fr;gap:2px 32px}
-.pricing .ent .btn{padding:0 22px;background:#f5f5f3;color:#09090a;border-color:#f5f5f3}
+.pr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin:48px 0 20px}
+.pr-bill{display:inline-flex;padding:3px;border:1px solid #26262a;border-radius:8px;background:#141416}
+.pr-bill button{padding:8px 14px;border:0;border-radius:8px;background:none;font:600 14px Inter,system-ui,sans-serif;color:#a1a1a6;cursor:pointer}
+.pr-bill button[aria-pressed=true]{background:#f5f5f3;color:#09090a}
+.pr-bill .save{margin-left:4px;color:#1f9aff}
+.pr-bill button[aria-pressed=true] .save{color:#0a6cff}
+.pr-found{margin:0;font-size:15px;color:#a1a1a6}
+.pr-found b{display:inline-flex;align-items:center;height:24px;margin-right:8px;padding:0 8px;border-radius:8px;background:#ddff97;color:#09090a;font-size:13px;font-weight:600}
+.pr-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pr-plan{display:flex;flex-direction:column;padding:24px;border:1px solid #232326;border-radius:8px;background:#121214}
+.pr-plan.pop{border-color:#f5f5f3;box-shadow:0 0 0 1px #f5f5f3 inset}
+.pr-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px}
+.pr-top h3{margin:0;font-size:24px;font-weight:600;letter-spacing:-.03em}
+.pr-tag{padding:5px 10px;border-radius:999px;background:#f5f5f3;color:#09090a;font-size:12px;font-weight:600;white-space:nowrap}
+.pr-tl{margin:14px 0 0;min-height:72px;font-size:15px;color:#a1a1a6}
+.pr-price{display:flex;align-items:baseline;gap:8px;margin-top:20px}
+.pr-price b{font-size:48px;font-weight:600;line-height:1;letter-spacing:-.045em}
+.pr-price span{font-size:14px;color:#a1a1a6}
+.pr-per{margin:8px 0 0;min-height:21px;font-size:13px;color:#6e6e73}
+.pr-checks{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.pr-checks li{display:flex;gap:10px;font-size:15px;line-height:1.4;color:#e5e5e7}
+.pr-checks li::before{content:"";flex:none;width:18px;height:16px;margin-top:2px;background:url(/img/px/check.svg) center/contain no-repeat;image-rendering:pixelated}
+.pr-box{margin-top:24px;padding-top:20px;border-top:1px solid #232326}
+.pr-box h3{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:0;color:#f5f5f3}
+.pr-box ul{list-style:none;margin:0;padding:0}
+.pr-box li{position:relative;padding-left:12px;font-size:13px;line-height:1.6;color:#8e8e93}
+.pr-box li::before{content:"•";position:absolute;left:0;color:#55555a}
+.pr-inc{display:flex;flex-direction:column;margin-top:auto;padding-top:16px}
+.pr-inc div{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #1d1d20;font-size:13px;font-weight:600}
+.pr-inc i{font-style:normal;padding:2px 8px;border-radius:999px;background:rgba(31,154,255,.14);color:#4fb0ff;font-size:11px;font-weight:600}
+.pr-inc i.no{background:#1c1c1f;color:#6e6e73}
+.pr-go{display:flex;align-items:center;justify-content:center;height:44px;margin-top:16px;border:1px solid #3a3a3e;border-radius:8px;color:#f5f5f3;font-size:15px;font-weight:600;text-decoration:none;transition:background .2s ease,border-color .2s ease}
+.pr-go:hover{background:#1a1a1c;border-color:#55555a}
+.pr-plan.pop .pr-go{background:#f9f9f9;border-color:#f9f9f9;color:#09090a}
+.pr-plan.pop .pr-go:hover{background:#fff}
+.pr-trial{margin:10px 0 0;text-align:center;font-size:12px;color:#6e6e73}
+.pr-wrap{max-width:1360px;margin:0 auto}
+.pr-bar{margin-top:56px}
+.pr-more{margin-top:24px;font-size:15px}
+.pr-more a{display:inline-flex;align-items:center;gap:6px;color:#a1a1a6;transition:color .3s}
+.pr-more a:hover{color:#fff}
+.pr-more svg{transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.pr-more a:hover svg{transform:translateX(3px)}
+@media (max-width:1180px){.pr-plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html.m .pr-plans{grid-template-columns:1fr}
+html.m .pr-tl{min-height:0}
+html.m .pr-bar{margin-top:32px}
+
 html.m .pricing{padding:96px 20px 0!important}
 html.m .pricing .inner{grid-template-columns:1fr}
 html.m .pricing .inner>p:not(.founding){grid-column:1;margin-top:16px;font-size:17px}
 html.m .pricing h2{font-size:clamp(36px,9vw,56px)}
-html.m .pricing .bill{margin-top:32px}
-html.m .pricing .plans{grid-template-columns:1fr}
-html.m .pricing .ent{grid-template-columns:1fr;gap:20px;padding:16px 16px 24px}
-html.m .pricing .ent ul{grid-template-columns:1fr}
 [id]{scroll-margin-top:68px}
 .faq{padding:140px 40px 0}
 .faq .inner{display:grid;grid-template-columns:440px 1fr;gap:64px}
@@ -380,7 +394,7 @@ html.gm-open,html.gm-open body{overflow:hidden}
 @keyframes gm-in{from{opacity:0;transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.gm:not([hidden]){animation:none}.gm-btn span{transition:none}}
 }
-</style><script>(function(){var b=document.currentScript.parentNode.querySelector('.gm-btn'),m=document.getElementById('gm'),r=document.documentElement;function set(o){b.setAttribute('aria-expanded',o);m.hidden=!o;r.classList.toggle('gm-open',o)}b.addEventListener('click',function(){set(m.hidden)});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});addEventListener('resize',function(){if(r.clientWidth>=900&&!m.hidden)set(false)})})()</script><script>(function(){var g=document.currentScript.parentNode.querySelector('.gres');if(!g)return;var b=g.querySelector('.gres-b'),t;function set(o){clearTimeout(t);g.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}g.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)set(true)});g.addEventListener('mouseleave',function(){clearTimeout(t);t=setTimeout(function(){set(false)},160)});b.addEventListener('click',function(){set(!g.classList.contains('open'))});g.addEventListener('focusout',function(e){if(!g.contains(e.relatedTarget))set(false)});g.addEventListener('keydown',function(e){if(e.key==='Escape'&&g.classList.contains('open')){set(false);b.focus()}});document.addEventListener('click',function(e){if(!g.contains(e.target))set(false)})})()</script></header>
+</style><script>(function(){var b=document.currentScript.parentNode.querySelector('.gm-btn'),m=document.getElementById('gm'),r=document.documentElement;function set(o){b.setAttribute('aria-expanded',o);m.hidden=!o;r.classList.toggle('gm-open',o)}b.addEventListener('click',function(){set(m.hidden)});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});addEventListener('resize',function(){if(r.clientWidth>=900&&!m.hidden)set(false)})})()</script><script>(function(){var g=document.currentScript.parentNode.querySelector('.gres');if(!g)return;var b=g.querySelector('.gres-b'),t;function set(o){clearTimeout(t);g.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}g.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)set(true)});g.addEventListener('mouseleave',function(){clearTimeout(t);t=setTimeout(function(){set(false)},160)});b.addEventListener('click',function(){set(!g.classList.contains('open'))});g.addEventListener('focusout',function(e){if(!g.contains(e.relatedTarget))set(false)});g.addEventListener('keydown',function(e){if(e.key==='Escape'&&g.classList.contains('open')){set(false);b.focus()}});document.addEventListener('click',function(e){if(!g.contains(e.target))set(false)})})()</script><script>(function(){var E='cubic-bezier(.22,.61,.36,1)';document.addEventListener('click',function(e){var s=e.target.closest('summary'),d=s&&s.parentNode;if(!d||d.tagName!=='DETAILS'||s!==d.firstElementChild)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!d.animate)return;e.preventDefault();var closing=d.open&&!d.classList.contains('fx-shut'),start=d.offsetHeight,end;if(d._fx)d._fx.cancel();if(closing){d.classList.add('fx-shut');d.open=false;end=d.offsetHeight;d.open=true}else{d.classList.remove('fx-shut');d.open=true;end=d.offsetHeight}d.style.overflow='hidden';var kids=[].slice.call(d.children,1);kids.forEach(function(k){k.animate(closing?{opacity:[1,0],transform:['none','translateY(-4px)']}:{opacity:[0,1],transform:['translateY(-6px)','none']},{duration:closing?260:420,easing:E,delay:closing?0:60,fill:'both'}).onfinish=function(){this.cancel()}});var a=d._fx=d.animate({height:[start+'px',end+'px']},{duration:closing?360:440,easing:E});a.onfinish=function(){d._fx=null;d.style.overflow='';if(closing){d.open=false;d.classList.remove('fx-shut')}}})})()</script></header>
 <div data-sec="hero" style="position:absolute;left:0px;top:68px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:48px;">
 <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:22px;padding:56px 40px 0px 40px;">
 <a data-hero="" href="#news" style="position:relative;height:34px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:0px 4px 0px 14px;background:#151517;border:1px solid #26262a;border-radius:8px;">
@@ -673,43 +687,62 @@ to be your code.</p>
 <div class="wrap"><div class="inner">
 <h2 class="" data-rv="">pay for editors. that’s it.</h2>
 <p>viewers, commenters and your agents are always free. clients, testers and claude don’t need a seat.</p>
-<div aria-label="billing period" class="bill" role="group">
+
+
+
+
+</div><div class="pr-wrap"><div class="pr-bar">
+<div aria-label="billing period" class="pr-bill bill" role="group">
 <button aria-pressed="true" data-bill="yearly" type="button">yearly <span class="save">−20%</span></button>
 <button aria-pressed="false" data-bill="monthly" type="button">monthly</button>
 </div>
-<p class="founding" data-rv=""><b>founding teams</b> the first 50 teams to pay get 40% off their first year. ends 28 february, then it’s gone.</p>
-<div class="plans">
-<div class="plan">
-<h3>free</h3>
-<p class="tl">date one repo before you commit.</p>
-<p class="price">$0</p>
-<p class="per">free for good, no card needed</p>
-<a class="btn btn-line" href="https://app.gitfri.com/login">start free</a>
-<ul><li>includes</li><li>1 project on github, unlimited sketches</li><li>2 editors</li><li>canvas + code, side by side</li><li>any agent: claude, codex, gemini</li><li>go live and view links</li></ul>
+<p class="pr-found"><b>founding teams</b>the first 50 teams to pay get 40% off their first year. ends 28 february.</p>
 </div>
-<div class="plan">
-<h3>pro</h3>
-<p class="tl">one designer, every repo.</p>
-<p class="price" data-m="$15" data-y="$12">$12</p>
-<p class="per" data-m="per editor / month, billed monthly" data-y="per editor / month, billed yearly">per editor / month, billed yearly</p>
-<a class="btn btn-line" href="https://app.gitfri.com/billing?plan=pro">get pro</a>
-<ul><li>everything in free, plus</li><li>unlimited projects on github</li><li>turn into code, on every screen</li><li>bring in your design system</li><li>version history beyond 30 days</li><li>50 mb videos</li></ul>
+<div class="pr-plans">
+<article class="pr-plan">
+<div class="pr-top"><h3>free</h3></div>
+<p class="pr-tl">date one repo before you commit. everything you need to design your real site or app, at no cost.</p>
+<div class="pr-price"><b>$0</b><span>forever</span></div>
+<p class="pr-per">no card needed</p>
+<ul class="pr-checks"><li>ideal for trying it on one project</li><li>help on discord and by email</li><li>nothing goes live until you say so</li></ul>
+<div class="pr-box"><h3>what you get</h3><ul><li>1 project on github</li><li>unlimited sketches</li><li>2 editors</li><li>canvas and code, side by side</li><li>go live and view links</li><li>30 days of version history</li><li>10 mb videos</li></ul></div>
+<div class="pr-inc"><div>any agent <i>included</i></div><div>viewers &amp; comments <i>free</i></div><div>turn into code <i class="no">pro and up</i></div></div>
+<a class="pr-go btn" href="https://app.gitfri.com/login">start free</a>
+</article>
+<article class="pr-plan">
+<div class="pr-top"><h3>pro</h3></div>
+<p class="pr-tl">one designer, every repo. for freelancers and makers who live in more than one project.</p>
+<div class="pr-price"><b data-m="$15" data-y="$12">$12</b><span>/ editor / mo</span></div>
+<p class="pr-per" data-m="billed monthly" data-y="billed yearly">billed yearly</p>
+<ul class="pr-checks"><li>ideal for one or two designers</li><li>help on discord and by email</li><li>14 days free the first time</li></ul>
+<div class="pr-box"><h3>everything in free, plus</h3><ul><li>unlimited projects on github</li><li>2 editors</li><li>turn into code, on every screen</li><li>bring in your design system</li><li>version history beyond 30 days</li><li>50 mb videos</li></ul></div>
+<div class="pr-inc"><div>any agent <i>included</i></div><div>viewers &amp; comments <i>free</i></div><div>turn into code <i>included</i></div></div>
+<a class="pr-go btn" href="https://app.gitfri.com/billing?plan=pro">get pro</a>
+<p class="pr-trial">try it free for 14 days</p>
+</article>
+<article class="pr-plan pop">
+<div class="pr-top"><h3>team</h3><span class="pr-tag">most popular</span></div>
+<p class="pr-tl">one canvas. zero “final_v7_REAL”. for teams of three or more designing and shipping together.</p>
+<div class="pr-price"><b data-m="$30" data-y="$24">$24</b><span>/ editor / mo</span></div>
+<p class="pr-per" data-m="billed monthly" data-y="billed yearly">billed yearly</p>
+<ul class="pr-checks"><li>ideal for product teams and studios</li><li>an onboarding call (we’re nice)</li><li>14 days free the first time</li></ul>
+<div class="pr-box"><h3>everything in pro, plus</h3><ul><li>unlimited editors</li><li>teams, roles and the board</li><li>review before anything goes live</li><li>invite links for clients</li><li>full access, can edit, can view</li></ul></div>
+<div class="pr-inc"><div>any agent <i>included</i></div><div>viewers &amp; comments <i>free</i></div><div>turn into code <i>included</i></div></div>
+<a class="pr-go btn" href="https://app.gitfri.com/billing?plan=team">get team</a>
+<p class="pr-trial">try it free for 14 days</p>
+</article>
+<article class="pr-plan">
+<div class="pr-top"><h3>enterprise</h3></div>
+<p class="pr-tl">for bigger companies that need a contract, a security review and a direct line to us.</p>
+<div class="pr-price"><b>$75</b><span>/ editor / mo</span></div>
+<p class="pr-per">billed yearly, by invoice</p>
+<ul class="pr-checks"><li>everything in team</li><li>a direct line to the founders</li><li>security review, dpa and a contract</li></ul>
+<div class="pr-box"><h3>everything in team, plus</h3><ul><li>pay by invoice or bank transfer</li><li>onboarding for your design system</li><li>an activity log you can download</li><li>sso (coming soon)</li></ul></div>
+<div class="pr-inc"><div>any agent <i>included</i></div><div>viewers &amp; comments <i>free</i></div><div>turn into code <i>included</i></div></div>
+<a class="pr-go btn" href="https://app.gitfri.com/billing?talk=1">talk to us</a>
+</article>
 </div>
-<div class="plan pop">
-<div class="top"><h3>team</h3><span class="tag">for 3+</span></div>
-<p class="tl">one canvas. zero “final_v7_REAL”.</p>
-<p class="price" data-m="$30" data-y="$24">$24</p>
-<p class="per" data-m="per editor / month, billed monthly" data-y="per editor / month, billed yearly">per editor / month, billed yearly</p>
-<a class="btn btn-white" href="https://app.gitfri.com/billing?plan=team">get team</a>
-<ul><li>everything in pro, plus</li><li>unlimited editors</li><li>teams, roles and the board</li><li>review before anything goes live</li><li>invite links for clients</li><li>an onboarding call (we’re nice)</li></ul>
-</div>
-</div>
-<div class="ent" data-rv="">
-<div><h3>enterprise</h3><p class="price">$75</p><p class="per">per editor / month, billed yearly</p></div>
-<ul><li>everything in team</li><li>pay by invoice or bank transfer</li><li>security review, dpa and a contract</li><li>onboarding for your design system</li><li>sso (coming soon)</li><li>a direct line to the founders</li></ul>
-<a class="btn btn-line" href="https://app.gitfri.com/billing?talk=1">talk to us</a>
-</div>
-</div></div>
+<p class="pr-more"><a href="/pricing#cmp">compare every plan, side by side<svg aria-hidden="true" height="16" viewbox="0 0 256 256" width="16"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" fill="currentColor"></path></svg></a></p></div></div>
 </section><section class="faq" data-sec="faq" id="faq">
 <div class="wrap"><div class="inner">
 <div class="side" data-rv="">
