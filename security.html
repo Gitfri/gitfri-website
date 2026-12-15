@@ -49,6 +49,7 @@
 <li><b>roles.</b> owner, full access, can edit and can view. people who can view can look and preview, but the database refuses their writes.</li>
 <li><b>invite links</b> are long random keys, can expire after 7 or 30 days, and can be reset at any time (the old link dies). someone with the link can only ask to join. an owner or admin still has to let them in.</li>
 <li><b>view links</b> for previews are signed, and switching one off stops every copy of it working.</li>
+<li><b>an activity log.</b> owners and people with full access can see who added or removed people, changed roles, went live or connected a repo, and download it as a csv. nobody can edit or delete it, not even the owner.</li>
 <li><b>us.</b> the gitfri team can see who has an account and which projects exist, for running the service. we don’t look inside your designs, and our dashboard doesn’t show them.</li>
 </ul>
 
@@ -94,7 +95,7 @@
 <ul>
 <li>no SOC 2 or ISO 27001 report yet.</li>
 <li>no single sign-on (SAML or OIDC) yet. it’s planned for Enterprise.</li>
-<li>no audit log you can download yet. it’s being built.</li>
+<li>no log yet of each edit an agent makes. the activity log covers people, access and going live.</li>
 <li>no outside penetration test yet.</li>
 </ul>
 <p>if your team needs any of these, tell us at <a href="mailto:hello@gitfri.com?subject=security">hello@gitfri.com</a>. it helps us decide what comes first.</p>
