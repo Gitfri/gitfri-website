@@ -253,10 +253,6 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 /* login: a quiet text link beside the one real button (get started free) */
 .gnav .gbtn-line{border-color:transparent!important;background:none!important;color:#a1a1a6!important;padding:0 8px!important;transition:color .2s ease!important}
 .gnav .gbtn-line:hover,.gnav .gbtn-line:focus-visible{color:#fff!important;background:none!important}
-/* nav links: an eased fade to white and a hairline that grows from the middle */
-.gnav-links a{position:relative;transition:color .35s cubic-bezier(.22,.61,.36,1)!important}
-@media (min-width:900px){
-.gnav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;opacity:.7;transform:scaleX(0);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-.gnav-links a:hover::after,.gnav-links a:focus-visible::after{transform:scaleX(1)}
-}
-@media (prefers-reduced-motion:reduce){.gnav-links a,.gnav-links a::after{transition:none!important}}
+/* nav links: an eased fade to white */
+.gnav-links a{transition:color .35s cubic-bezier(.22,.61,.36,1)!important}
+@media (prefers-reduced-motion:reduce){.gnav-links a{transition:none!important}}
