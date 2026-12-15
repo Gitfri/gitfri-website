@@ -3,6 +3,9 @@
 // Content: guides.json (synced from the app's Learn guides, see sync.mjs) + extras.json (website-only tips and videos).
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+// the site's header and footer, shared with the other pages (tools/site/restyle.py)
+const SITE_HEAD = readFileSync(new URL("../site/header.html", import.meta.url), "utf8").trim().replace('<a href="/help">', '<a href="/help" aria-current="page">');
+const SITE_FOOT = readFileSync(new URL("../site/footer.html", import.meta.url), "utf8").trim();
 
 const read = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
 const { categories, guides } = read("./guides.json");
@@ -29,8 +32,7 @@ const head = ({ title, description, path, type = "article", ld = null }) => `<!d
 <meta name="description" content="${description}">
 <link rel="canonical" href="https://www.gitfri.com${path}">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#0e0e0d">
+<meta name="theme-color" content="#09090a">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="${type}">
@@ -47,15 +49,16 @@ const head = ({ title, description, path, type = "article", ld = null }) => `<!d
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/legal.css">
 <link rel="stylesheet" href="/help.css">
+<link rel="stylesheet" href="/kit.css">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ""}<!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<header class="nav"><a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="71" height="28"></a><span class="nav-r"><a class="nav-link" href="/help">./help</a><a class="cta" href="${APP}/login">get --started</a></span></header>
+${SITE_HEAD}
 `;
 
-const foot = `<footer><a href="/">home</a><a href="/help">help</a><a href="/mcp">mcp</a><a href="/claude">claude</a><a href="/figma-to-code">figma to code</a><a href="/compare/figma">vs figma</a><a href="/privacy">privacy</a><a href="/security">security</a><a href="/terms">terms</a><a href="/support">support</a><a href="https://discord.gg/KmukUEWfgh" rel="noopener">discord</a><div class="socials"><a href="https://x.com/gitfri" target="_blank" rel="noopener" aria-label="gitfri on x" title="x"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.instagram.com/gitfri_/" target="_blank" rel="noopener" aria-label="gitfri on instagram" title="instagram"><svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg></a><a href="https://discord.gg/KmukUEWfgh" target="_blank" rel="noopener" aria-label="gitfri on discord" title="discord"><svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M104,140a12,12,0,1,1-12-12A12,12,0,0,1,104,140Zm60-12a12,12,0,1,0,12,12A12,12,0,0,0,164,128Zm74.45,64.9-67,29.71a16.17,16.17,0,0,1-21.71-9.1l-8.11-22q-6.72.45-13.63.46t-13.63-.46l-8.11,22a16.18,16.18,0,0,1-21.71,9.1l-67-29.71a15.93,15.93,0,0,1-9.06-18.51L38,58A16.07,16.07,0,0,1,51,46.14l36.06-5.93a16.22,16.22,0,0,1,18.26,11.88l3.26,12.84Q118.11,64,128,64t19.4.93l3.26-12.84a16.21,16.21,0,0,1,18.26-11.88L205,46.14A16.07,16.07,0,0,1,218,58l29.53,116.38A15.93,15.93,0,0,1,238.45,192.9ZM232,178.28,202.47,62s0,0-.08,0L166.33,56a.17.17,0,0,0-.17,0l-2.83,11.14c5,.94,10,2.06,14.83,3.42A8,8,0,0,1,176,86.31a8.09,8.09,0,0,1-2.16-.3A172.25,172.25,0,0,0,128,80a172.25,172.25,0,0,0-45.84,6,8,8,0,1,1-4.32-15.4c4.82-1.36,9.78-2.48,14.82-3.42L89.83,56s0,0-.12,0h0L53.61,61.93a.17.17,0,0,0-.09,0L24,178.33,91,208a.23.23,0,0,0,.22,0L98,189.72a173.2,173.2,0,0,1-20.14-4.32A8,8,0,0,1,82.16,170,171.85,171.85,0,0,0,128,176a171.85,171.85,0,0,0,45.84-6,8,8,0,0,1,4.32,15.41A173.2,173.2,0,0,1,158,189.72L164.75,208a.22.22,0,0,0,.21,0Z"/></svg></a></div></footer>
+const foot = `${SITE_FOOT}
 </body>
 </html>
 `;
@@ -120,7 +123,7 @@ function indexPage() {
 <h1>how do i…?</h1>
 <p class="lead">short guides for every corner of gitfri. most take two minutes, so you’ll be done before your coffee’s cold.</p>
 <div class="hsearch">
-<label class="search"><span aria-hidden="true">$ find</span><input type="search" placeholder="auto layout, go live, invite…" aria-label="search the guides" data-help-search autocomplete="off"></label>
+<label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input type="search" placeholder="auto layout, go live, invite…" aria-label="search the guides" data-help-search autocomplete="off"></label>
 <div class="cats" role="group" aria-label="categories"><button type="button" class="on" data-help-cat="">all</button>${categories.map((c) => `<button type="button" data-help-cat="${catSlug(c)}">${t(c)}</button>`).join("")}</div>
 </div>
 <a class="hero-card" href="/help/${start.slug}"><span class="chip">new here? start with this</span><span class="hero-t">${t(start.title)}</span><span class="hero-b">${t(start.blurb)}</span><span class="hero-go">read it · ${start.minutes} min →</span></a>
