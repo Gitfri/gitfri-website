@@ -228,6 +228,9 @@ html.m [data-sec=cta] p{font-size:16px!important}
 html.m [data-sec=foot]{flex-direction:column!important;gap:48px!important;padding-top:80px!important}
 html.m [data-sec=foot]>div:last-child{flex-wrap:wrap!important;gap:40px!important}
 html.m [data-sec=foot]>div:first-child{width:auto!important}
+[data-sec=foot] p a{color:inherit;text-decoration:none;transition:color .6s cubic-bezier(.22,.61,.36,1) .15s}
+[data-sec=foot] p a:hover,[data-sec=foot] p a:focus-visible{color:#fff;transition:color .35s cubic-bezier(.22,.61,.36,1) 0s}
+@media (prefers-reduced-motion:reduce){[data-sec=foot] p a{transition:none}}
 #page{width:1440px;margin:0 auto;zoom:var(--z,1);font-family:system-ui,sans-serif;color:#000}
 header a:hover,footer a:hover{color:#fff}
 /* nav: fixed and solid, so it never moves or flickers while scrolling */
