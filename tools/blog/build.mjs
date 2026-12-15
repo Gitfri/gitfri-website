@@ -12,8 +12,7 @@ const SITE_HEAD = readFileSync(new URL("../site/header.html", import.meta.url), 
 const SITE_FOOT = readFileSync(new URL("../site/footer.html", import.meta.url), "utf8").trim();
 
 export const AUTHORS = {
-  tural: { name: "tural", role: "co-founder, gitfri", url: "https://x.com/gitfri" },
-  team: { name: "the gitfri team", role: "gitfri", url: SITE },
+  marketing: { name: "gitfri marketing", role: "the gitfri team", url: SITE },
 };
 // audience filters on the index, in this order
 export const AUDIENCES = ["vibe coders", "founders", "marketers", "designers", "developers"];
@@ -186,7 +185,7 @@ const tryBox = `<aside class="btry">
 function postPage(p, posts) {
   const { html, toc } = markdown(p.body, p.slug);
   const url = `${SITE}/blog/${p.slug}`;
-  const author = AUTHORS[p.author] ?? AUTHORS.team;
+  const author = AUTHORS[p.author] ?? AUTHORS.marketing;
   const more = posts.filter((o) => o.slug !== p.slug)
     .map((o) => ({ o, score: o.audience.filter((a) => p.audience.includes(a)).length }))
     .sort((a, b) => b.score - a.score || b.o.date.localeCompare(a.o.date)).slice(0, 3).map((x) => x.o);
@@ -194,7 +193,7 @@ function postPage(p, posts) {
   const ld = { "@context": "https://schema.org", "@graph": [
     { "@type": "BlogPosting", headline: p.title, description: p.description, url, mainEntityOfPage: url, inLanguage: "en",
       datePublished: p.date, dateModified: p.date, wordCount: p.words, keywords: p.keyword, image: `${SITE}${image}`,
-      author: { "@type": author.name === "tural" ? "Person" : "Organization", name: author.name, url: author.url },
+      author: { "@type": "Organization", name: author.name, url: author.url },
       publisher: { "@type": "Organization", "@id": `${SITE}/#org`, name: "gitfri", logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png` } },
       isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "the gitfri blog" } },
     { "@type": "BreadcrumbList", itemListElement: [
