@@ -18,7 +18,7 @@ body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg)!i
 code,kbd,pre,.cmd,.addr,.term{font-family:var(--code)!important;letter-spacing:0}
 
 /* no more code-comment decorations */
-.chip::before,h2::before,.updated::before,.eyebrow::before,.agents p::before,.why-card .label::before,.mail::after{content:none!important;display:none!important}
+.chip::before,h2::before,.updated::before,.eyebrow::before,.agents p::before,.why-card .label::before{content:none!important;display:none!important}
 .chip,.eyebrow,.why-card .label{font-size:14px;color:var(--muted)}
 .chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r);background:#151517}
 
@@ -238,5 +238,15 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 /* the nav scales with the window exactly like the home page's (same --z rule: width / 1440, at most 1.25, from 900 up) */
 .gnav{zoom:var(--gz,1)}
 @media (min-width:900px){.gnav .gnav-links,.gnav .gnav-soc{display:flex!important}.gnav-in{padding:0 40px!important;gap:40px!important}.gnav .gbtn{padding:0 18px!important}}
-@media (max-width:899px){.gnav .gnav-links,.gnav .gnav-soc{display:none!important}.gnav-in{padding:0 16px!important;gap:12px!important}.gnav .gbtn{padding:0 14px!important}.gnav .gbtn-line{display:inline-flex!important}}
+@media (max-width:899px){.gnav .gnav-links,.gnav .gnav-soc{display:none!important}.gnav-in{padding:0 16px!important;gap:12px!important}.gnav .gbtn{padding:0 14px!important}.gnav .gbtn-line{display:none!important}.gnav .gnav-r{margin-left:auto}.gnav .gm-btn{margin-left:0}}
 .hsearch{background:#09090a!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* action links (.mail) are buttons: sized to their words, text centred, an arrow saying where they go.
+   inside the docs grid they would otherwise stretch across the whole column */
+.mail{justify-self:start;align-self:start;width:fit-content;max-width:100%;box-sizing:border-box;justify-content:center;gap:10px;min-height:44px;padding:0 20px!important;font-size:15px!important;line-height:1.2;text-align:center}
+.mail::after{content:"→"!important;display:inline!important;margin:0!important;opacity:.8;transition:transform .15s}
+.mail[download]::after{content:"↓"!important}
+.mail[href^="mailto:"]::after{content:none!important}
+.mail:hover::after{transform:translateX(2px)}
+.mail[download]:hover::after{transform:translateY(2px)}
+.mail+.mail{margin-left:0}

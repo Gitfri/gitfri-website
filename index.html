@@ -153,7 +153,8 @@ html.m [data-sec=head]{position:absolute!important;top:0!important;left:0!import
 html.m [data-sec=head]>div{gap:12px!important}
 html.m [data-sec=head]>div>div:first-child>div:nth-child(2),html.m [data-sec=head]>div>div:last-child>div>div:first-child{display:none!important}
 html.m [data-sec=head] a[href*="app.gitfri.com/login"]{padding:0 14px!important}
-html.m [data-sec=head] div[style*="border:1px"]:has(>a){padding:0 14px!important}
+html.m [data-sec=head] div[style*="border:1px"]:has(>a){display:none!important}
+html.m #page>div>header{gap:12px!important}
 html.m [data-sec=head] div[style*="border:1px"]>a{padding:0!important}
 html.m [data-sec=site2]{display:none!important}
 html.m [data-sec=hero]{order:1} html.m [data-sec=app]{order:2} html.m [data-sec=askbox]{order:3}
@@ -323,7 +324,28 @@ html{overflow-y:scroll}
 </div>
 </div>
 </div>
-</header>
+<button class="gm-btn" type="button" aria-label="menu" aria-expanded="false" aria-controls="gm"><span></span><span></span><span></span></button><div class="gm" id="gm" hidden><nav class="gm-links" aria-label="menu"><a href="/#features">features</a><a href="/visual-editor">design tools</a><a href="/#demos">demos</a><a href="/mcp">mcp</a><a href="/help">help</a><a href="/#news">what’s new</a></nav><div class="gm-soc"><a href="https://x.com/gitfri" target="_blank" rel="noopener">x</a><a href="https://www.instagram.com/gitfri_/" target="_blank" rel="noopener">instagram</a><a href="https://discord.gg/KmukUEWfgh" target="_blank" rel="noopener">discord</a></div><div class="gm-btns"><a class="gm-line" href="https://app.gitfri.com/login">login</a><a class="gm-white" href="https://app.gitfri.com/login">get started free</a></div></div><style>
+.gm-btn,.gm{display:none}
+@media (max-width:899px){
+.gm-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;flex-shrink:0;width:38px;height:38px;margin-left:auto;padding:0;border:1px solid #333;border-radius:8px;background:#09090a;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gm-btn span{display:block;width:18px;height:2px;border-radius:1px;background:#f5f5f3;transition:transform .2s,opacity .2s}
+.gm-btn[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.gm-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.gm-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.gm:not([hidden]){display:flex;flex-direction:column;position:fixed;left:0;right:0;top:68px;bottom:0;z-index:60;overflow-y:auto;padding:24px 16px 32px;background:#09090a;font-family:Inter,system-ui,sans-serif;animation:gm-in .18s ease-out}
+.gm-links{display:flex;flex-direction:column}
+.gm-links a{padding:14px 0;border-bottom:1px solid #1f1f22;font-size:24px;font-weight:500;letter-spacing:-.02em;color:#f5f5f3;text-decoration:none}
+.gm-soc{display:flex;gap:20px;padding:22px 0}
+.gm-soc a{font-size:15px;color:#a1a1a6;text-decoration:none}
+.gm-btns{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:24px}
+.gm-btns a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none}
+.gm-line{border:1px solid #f5f5f3;color:#f5f5f3}
+.gm-white{background:#f9f9f9;color:#09090a}
+html.gm-open,html.gm-open body{overflow:hidden}
+@keyframes gm-in{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.gm:not([hidden]){animation:none}.gm-btn span{transition:none}}
+}
+</style><script>(function(){var b=document.currentScript.parentNode.querySelector('.gm-btn'),m=document.getElementById('gm'),r=document.documentElement;function set(o){b.setAttribute('aria-expanded',o);m.hidden=!o;r.classList.toggle('gm-open',o)}b.addEventListener('click',function(){set(m.hidden)});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});addEventListener('resize',function(){if(r.clientWidth>=900&&!m.hidden)set(false)})})()</script></header>
 <div data-sec="hero" style="position:absolute;left:0px;top:68px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:48px;">
 <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:22px;padding:56px 40px 0px 40px;">
 <a data-hero="" href="#news" style="position:relative;height:34px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:0px 4px 0px 14px;background:#151517;border:1px solid #26262a;border-radius:8px;">
