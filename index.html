@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gitfri: design in your real code</title>
-<meta name="description" content="gitfri puts your real website or app on one canvas, backed by your github repo. your team designs together, your own ai agents do the heavy lifting, and nothing gets lost in translation. free to start.">
+<title>gitfri: design in your real code, with your ai agents</title>
+<meta name="description" content="gitfri is a design canvas on your real website or app code: html, react, next.js and react native from your github repo. your team and your ai agents design it live. free to start.">
 <link rel="canonical" href="https://www.gitfri.com/">
-<meta property="og:title" content="gitfri: design in your real code">
+<meta property="og:title" content="gitfri: design in your real code, with your ai agents">
 <meta property="og:description" content="the shared canvas for teams shipping with agents. your real website or app on one canvas, backed by your github repo.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gitfri">
 <meta property="og:url" content="https://www.gitfri.com/">
-<meta property="og:image" content="https://www.gitfri.com/brand/og-gitfri-1206.png">
+<meta property="og:image" content="https://www.gitfri.com/brand/og-gitfri-1212.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="gitfri: your real website or app on one shared canvas, backed by your github repo.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="gitfri: design in your real code">
+<meta name="twitter:title" content="gitfri: design in your real code, with your ai agents">
 <meta name="twitter:description" content="the shared canvas for teams shipping with agents. your real website or app on one canvas, backed by your github repo.">
-<meta name="twitter:image" content="https://www.gitfri.com/brand/og-gitfri-1206.png">
+<meta name="twitter:image" content="https://www.gitfri.com/brand/og-gitfri-1212.png">
 <meta name="theme-color" content="#0e0e0d">
 <meta name="color-scheme" content="dark">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://www.gitfri.com/#org","name":"gitfri","url":"https://www.gitfri.com/","logo":"https://www.gitfri.com/brand/gitfri-logomark-512.png","sameAs":["https://github.com/Gitfri"]},
+{"@type":"Organization","@id":"https://www.gitfri.com/#org","name":"gitfri","url":"https://www.gitfri.com/","logo":"https://www.gitfri.com/brand/gitfri-logomark-512.png","email":"hello@gitfri.com","sameAs":["https://github.com/Gitfri","https://x.com/gitfri","https://www.instagram.com/gitfri_/","https://discord.gg/KmukUEWfgh"]},
 {"@type":"WebSite","@id":"https://www.gitfri.com/#site","name":"gitfri","url":"https://www.gitfri.com/","publisher":{"@id":"https://www.gitfri.com/#org"}},
-{"@type":"SoftwareApplication","name":"gitfri","applicationCategory":"DesignApplication","operatingSystem":"Web, macOS","url":"https://app.gitfri.com","description":"a shared design canvas for websites and apps, backed by your github repo. your team and your own ai agents design in the real code.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://www.gitfri.com/#org"}}
+{"@type":"SoftwareApplication","@id":"https://www.gitfri.com/#app","name":"gitfri","applicationCategory":"DesignApplication","applicationSubCategory":"visual editor and design canvas for code","operatingSystem":"Web, macOS","url":"https://app.gitfri.com","image":"https://www.gitfri.com/brand/og-gitfri-1212.png","description":"a shared design canvas for websites and apps that lives on your github repo. your real html, next.js, react and react native pages show up on the canvas, every change edits the real code, and your own ai agents (claude, claude code, codex, gemini, cursor) work on it through the gitfri mcp server.","featureList":["design on your real html, next.js, react and react native code","visual edits rewrite the exact line in your repo","mcp server for claude, claude code, codex, gemini cli, cursor and vs code","live multiplayer: cursors, comments, team chat and a board","saves to its own branch; go live or review a pull request","frames, auto layout, grids, components and variants","mac app with a terminal over the canvas"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"free to start"},"publisher":{"@id":"https://www.gitfri.com/#org"}}
 ]}
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -74,8 +74,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav{position:sticky;top:0;z-index:30;background:rgba(14,14,13,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--bar)}
 .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
 .brand{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:20px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
-.brand img{width:auto;height:27px;display:block}
-.brand-glyph{font-family:Inter,system-ui,sans-serif;font-size:17.23px;font-weight:700;letter-spacing:-.04em;line-height:1;color:#006eff}
+.brand img{width:auto;height:28px;display:block}
 .nav-links{display:flex;gap:28px;font-family:var(--mono);font-size:13px;color:var(--muted)}
 .nav-links a:hover{color:var(--ink)}
 .nav-right{display:flex;justify-content:flex-end}
@@ -228,6 +227,11 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 .legal .discord{display:inline-flex;align-items:center;gap:6px}
 .legal .discord svg{flex:none;transition:transform .2s}
 .legal .discord:hover svg{transform:rotate(-8deg) scale(1.1)}
+.socials{display:flex;gap:10px;margin-top:24px}
+.socials a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#2a2927;color:var(--ink);transition:background .2s,color .2s,transform .15s}
+.socials a:hover{background:var(--ink);color:#0e0e0d}
+.socials a:active{transform:scale(.94)}
+.socials a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 .fine{font-size:13px;color:var(--muted)}
 .fine a{text-decoration:underline;text-underline-offset:2px}
@@ -282,12 +286,13 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 <!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json" id="faq-ld">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"what is gitfri?","acceptedAnswer":{"@type":"Answer","text":"a design canvas for your websites and apps that lives on your github repo. your real pages and app screens show up on it, and every change you make edits the code, live, with your whole team. gitfri saves to its own branch, the board shows what’s asked, in progress, ready and live, and nothing goes live until you press go live."}},{"@type":"Question","name":"do i need to know how to code?","acceptedAnswer":{"@type":"Answer","text":"no. you design with frames, text and auto layout like in any design tool, and gitfri writes the code: html and css, react or react native. developers see every change as a normal commit and can jump to the exact line."}},{"@type":"Question","name":"what can i build with it today?","acceptedAnswer":{"@type":"Answer","text":"websites: any html + css site in a github repo, or one you design in gitfri. web apps: next.js + react, every page on the canvas, edits written into your .tsx files. phone apps: react native (expo), every screen on the canvas as an iphone, or drawn here and turned into code. vite + react is next on the list."}},{"@type":"Question","name":"which ai agents work with gitfri?","acceptedAnswer":{"@type":"Answer","text":"claude, claude code, codex and gemini, plus nano banana for pictures. add gitfri as a connector once and they can open your projects, read designs and pages, and edit them live on the canvas. in the mac app they run right inside gitfri’s terminal. they work on drafts only, so nothing goes live without you."}},{"@type":"Question","name":"is my code private?","acceptedAnswer":{"@type":"Answer","text":"yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request. only people you invite get in."}},{"@type":"Question","name":"how is gitfri different from figma?","acceptedAnswer":{"@type":"Answer","text":"figma is a design tool whose files sit next to your code. in gitfri the canvas is your code: your real pages and app screens, edited in place and shipped with go live. figma still wins for brand work, whiteboards and advanced prototypes. the full comparison has the details."}},{"@type":"Question","name":"does gitfri have its own ai?","acceptedAnswer":{"@type":"Answer","text":"no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part, on the plan you already have. every change it makes is one undo away."}},{"@type":"Question","name":"can i use it today?","acceptedAnswer":{"@type":"Answer","text":"yes. sign up free with github, google or email and you’re in. it’s free to get started, no card needed. on a really busy day we let a set number of new people in, and anyone after that gets a link the next morning."}}]}</script>
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="gitfri home"><span class="brand-glyph" aria-hidden="true">/&gt;</span><span aria-hidden="true">gitfri</span></a>
+    <a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="71" height="28"></a>
     <nav class="nav-links" aria-label="main">
       <a href="#features">./features</a>
       <a href="#demos">./demos</a>
@@ -534,12 +539,13 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
     <div class="rule"></div>
     <div class="foot">
       <div>
-        <a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="88" height="27"></a>
+        <a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="71" height="28"></a>
         <p class="about">gitfri works only on repos you connect, on its own branch. it never pushes to main.</p>
+        <div class="socials"><a href="https://x.com/gitfri" target="_blank" rel="noopener" aria-label="gitfri on x" title="x"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.instagram.com/gitfri_/" target="_blank" rel="noopener" aria-label="gitfri on instagram" title="instagram"><svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg></a><a href="https://discord.gg/KmukUEWfgh" target="_blank" rel="noopener" aria-label="gitfri on discord" title="discord"><svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M104,140a12,12,0,1,1-12-12A12,12,0,0,1,104,140Zm60-12a12,12,0,1,0,12,12A12,12,0,0,0,164,128Zm74.45,64.9-67,29.71a16.17,16.17,0,0,1-21.71-9.1l-8.11-22q-6.72.45-13.63.46t-13.63-.46l-8.11,22a16.18,16.18,0,0,1-21.71,9.1l-67-29.71a15.93,15.93,0,0,1-9.06-18.51L38,58A16.07,16.07,0,0,1,51,46.14l36.06-5.93a16.22,16.22,0,0,1,18.26,11.88l3.26,12.84Q118.11,64,128,64t19.4.93l3.26-12.84a16.21,16.21,0,0,1,18.26-11.88L205,46.14A16.07,16.07,0,0,1,218,58l29.53,116.38A15.93,15.93,0,0,1,238.45,192.9ZM232,178.28,202.47,62s0,0-.08,0L166.33,56a.17.17,0,0,0-.17,0l-2.83,11.14c5,.94,10,2.06,14.83,3.42A8,8,0,0,1,176,86.31a8.09,8.09,0,0,1-2.16-.3A172.25,172.25,0,0,0,128,80a172.25,172.25,0,0,0-45.84,6,8,8,0,1,1-4.32-15.4c4.82-1.36,9.78-2.48,14.82-3.42L89.83,56s0,0-.12,0h0L53.61,61.93a.17.17,0,0,0-.09,0L24,178.33,91,208a.23.23,0,0,0,.22,0L98,189.72a173.2,173.2,0,0,1-20.14-4.32A8,8,0,0,1,82.16,170,171.85,171.85,0,0,0,128,176a171.85,171.85,0,0,0,45.84-6,8,8,0,0,1,4.32,15.41A173.2,173.2,0,0,1,158,189.72L164.75,208a.22.22,0,0,0,.21,0Z"/></svg></a></div>
       </div>
       <div class="foot-cols">
-        <div><b>product</b><a href="#features">./features</a><a href="#news">./whats-new</a><a href="#pricing">./pricing</a><a href="/compare/figma">./vs-figma</a></div>
-        <div><b>resources</b><a href="/help">./help</a><a href="#faq">./faq</a><a href="/claude">./connect-claude</a><a href="/support">./support</a><a href="https://discord.gg/KmukUEWfgh" rel="noopener">./discord</a></div>
+        <div><b>product</b><a href="#features">./features</a><a href="#news">./whats-new</a><a href="#pricing">./pricing</a><a href="/visual-editor">./visual-editor</a><a href="/figma-to-code">./figma-to-code</a><a href="/compare/figma">./vs-figma</a></div>
+        <div><b>resources</b><a href="/help">./help</a><a href="#faq">./faq</a><a href="/mcp">./mcp</a><a href="/claude">./connect-claude</a><a href="/support">./support</a><a href="https://discord.gg/KmukUEWfgh" rel="noopener">./discord</a></div>
         <div><b>legal</b><a href="/privacy">./privacy</a><a href="/terms">./terms</a></div>
       </div>
     </div>
