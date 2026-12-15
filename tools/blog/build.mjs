@@ -234,7 +234,7 @@ ${rest.map(card).join("\n")}
 </div>
 </section>
 <p class="none" data-none hidden>nothing for that crowd yet. it’s coming, we promise.</p>
-<p class="brss"><a href="/blog/rss.xml">./rss</a> · new post every week</p>
+<p class="brss">new post every week</p>
 </main>
 <script>
 (() => {
