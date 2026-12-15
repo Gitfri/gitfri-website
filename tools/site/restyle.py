@@ -7,7 +7,7 @@ import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HEAD = (ROOT / "tools/site/header.html").read_text().strip()
 FOOT = (ROOT / "tools/site/footer.html").read_text().strip()
-PAGES = ["claude.html", "mcp.html", "privacy.html", "support.html", "terms.html",
+PAGES = ["claude.html", "mcp.html", "privacy.html", "security.html", "support.html", "terms.html",
          "visual-editor.html", "figma-to-code.html", "compare/figma.html"]
 CURRENT = {"mcp.html": "/mcp", "visual-editor.html": "/visual-editor"}
 

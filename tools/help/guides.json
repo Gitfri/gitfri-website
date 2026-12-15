@@ -954,6 +954,10 @@
         {
           "title": "A link for clients",
           "body": "The view-only link lets anyone click through your screens without an account. Turn it off and old links stop working."
+        },
+        {
+          "title": "See who changed what",
+          "body": "Owners and people with full access can open Activity log from the project name's menu: who was added or removed, role changes, invite links, going live and the repo, with a CSV download. Nobody can edit or delete it."
         }
       ]
     },

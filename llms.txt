@@ -44,6 +44,7 @@
 ## optional
 - [support](https://www.gitfri.com/support)
 - [privacy](https://www.gitfri.com/privacy)
+- [security](https://www.gitfri.com/security)
 - [terms](https://www.gitfri.com/terms)
 
 ## elsewhere
