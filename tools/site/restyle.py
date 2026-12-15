@@ -8,8 +8,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 HEAD = (ROOT / "tools/site/header.html").read_text().strip()
 FOOT = (ROOT / "tools/site/footer.html").read_text().strip()
 PAGES = ["claude.html", "mcp.html", "privacy.html", "security.html", "support.html", "terms.html",
-         "visual-editor.html", "figma-to-code.html", "compare/figma.html"]
-CURRENT = {"mcp.html": "/mcp", "visual-editor.html": "/visual-editor"}
+         "visual-editor.html", "figma-to-code.html", "compare/figma.html", "pricing.html"]
+CURRENT = {"mcp.html": "/mcp", "visual-editor.html": "/visual-editor", "pricing.html": "/pricing"}
 
 
 def tidy(s: str) -> str:

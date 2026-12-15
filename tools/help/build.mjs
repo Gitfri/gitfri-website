@@ -185,7 +185,7 @@ console.log(`built help/index.html and ${guides.length} guides`);
 // sitemap.xml for search engines: the site's own pages plus every help page, each with the date its file last changed.
 // Add a new top-level page to SITE_PAGES when you make one.
 const ROOT = new URL("../../", import.meta.url);
-const SITE_PAGES = ["/", "/figma-to-code", "/visual-editor", "/mcp", "/claude", "/compare/figma", "/support", "/privacy", "/security", "/terms"];
+const SITE_PAGES = ["/", "/figma-to-code", "/visual-editor", "/mcp", "/claude", "/compare/figma", "/pricing", "/support", "/privacy", "/security", "/terms"];
 const fileOf = (u) => (u === "/" ? "index.html" : u === "/help" ? "help/index.html" : `${u.slice(1)}.html`);
 for (const u of SITE_PAGES) if (!existsSync(new URL(fileOf(u), ROOT))) throw new Error(`SITE_PAGES: no file for ${u}`);
 const today = new Date().toISOString().slice(0, 10);
@@ -235,6 +235,7 @@ const llms = `# gitfri
 - [figma to code, without the handoff](https://www.gitfri.com/figma-to-code): design on the real code, or have an agent rebuild figma frames in your repo
 - [visual editor for your code](https://www.gitfri.com/visual-editor): edit html, react, next.js and react native visually; gitfri rewrites the exact line
 - [gitfri vs figma](https://www.gitfri.com/compare/figma): an honest side-by-side comparison
+- [pricing](https://www.gitfri.com/pricing): free, pro ($12), team ($24) and enterprise ($75) per editor a month billed yearly; viewers, commenters and agents are free
 
 ## agents and mcp
 - [the gitfri mcp](https://www.gitfri.com/mcp): mcp server address https://app.gitfri.com/api/mcp, setup for claude, claude code, codex, gemini cli, cursor, vs code and windsurf, and every tool an agent can use
