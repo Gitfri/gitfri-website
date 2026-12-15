@@ -32,6 +32,8 @@ def restyle(path: pathlib.Path, current: str | None = None) -> str:
     head = HEAD
     if current:
         head = head.replace(f'<a href="{current}">', f'<a href="{current}" aria-current="page">', 1)
+    # the header starts with the --gz script; drop copies left by earlier runs so it isn't stacked
+    s = re.sub(r'(?:<script>\(function\(\)\{var r=document\.documentElement;function f\(\)\{var w=r\.clientWidth;r\.style\.setProperty\("--gz".*?</script>)+(?=<header class="(?:nav|gnav)")', '', s, flags=re.S)
     s, n1 = re.subn(r'<header class="(?:nav|gnav)".*?</header>', lambda m: head, s, count=1, flags=re.S)
     s, n2 = re.subn(r'<footer( class="gfoot")?>.*?</footer>', lambda m: FOOT, s, count=1, flags=re.S)
     assert n1 == 1 and n2 == 1, f"{path}: header {n1} footer {n2}"
