@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>security · gitfri</title>
+<meta name="description" content="how gitfri keeps your work and your repos safe: where data lives, who can reach it, what agents can touch, and what we don’t have yet.">
+<link rel="canonical" href="https://www.gitfri.com/security">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0e0e0d">
+<meta property="og:title" content="security · gitfri">
+<meta property="og:description" content="how gitfri keeps your work and your repos safe: where data lives, who can reach it, what agents can touch, and what we don’t have yet.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gitfri">
+<meta property="og:url" content="https://www.gitfri.com/security">
+<meta property="og:image" content="https://www.gitfri.com/brand/og-gitfri-1212.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="security · gitfri">
+<meta name="twitter:description" content="how gitfri keeps your work and your repos safe: where data lives, who can reach it, what agents can touch, and what we don’t have yet.">
+<meta name="twitter:image" content="https://www.gitfri.com/brand/og-gitfri-1212.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/legal.css">
+<!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="71" height="28"></a><a class="cta" href="https://app.gitfri.com/login">get --started</a></header>
+<main>
+<h1>security</h1>
+<p class="lead">short version: your work lives in Frankfurt, only the people in a project can reach it, gitfri writes to a working branch and never to your live site, and agents only get in when you press Allow. here’s the longer version, including what we don’t have yet.</p>
+<p class="updated">last updated: 15 December 2026</p>
+
+<h2>where your data lives</h2>
+<ul>
+<li><b>the database</b> (accounts, projects, designs, comments, chat, connections) is Supabase in Frankfurt, Germany, encrypted at rest by Supabase.</li>
+<li><b>the app’s servers</b> run on Vercel, also in Frankfurt, right next to the database.</li>
+<li><b>your code</b> stays in your GitHub repos. gitfri reads the files it needs to show your pages and keeps unsaved changes as drafts until they’re saved back to your repo.</li>
+<li>everything travels over https only, with strict transport security switched on.</li>
+</ul>
+
+<h2>who can see a project</h2>
+<ul>
+<li><b>only its members.</b> every table in the database has row level security: the database itself refuses to hand a project’s rows to anyone who isn’t in it, whatever the app asks.</li>
+<li><b>roles.</b> owner, full access, can edit and can view. people who can view can look and preview, but the database refuses their writes.</li>
+<li><b>invite links</b> are long random keys, can expire after 7 or 30 days, and can be reset at any time (the old link dies). someone with the link can only ask to join. an owner or admin still has to let them in.</li>
+<li><b>view links</b> for previews are signed, and switching one off stops every copy of it working.</li>
+<li><b>us.</b> the gitfri team can see who has an account and which projects exist, for running the service. we don’t look inside your designs, and our dashboard doesn’t show them.</li>
+</ul>
+
+<h2>your repos and your live site</h2>
+<ul>
+<li>gitfri reaches only the repos you install the gitfri GitHub app on, and you can remove it from any repo on GitHub at any time.</li>
+<li>saves go to a working branch for each project. <b>your live branch only changes when someone in the project presses Go live, or merges a pull request.</b> nothing else in gitfri writes to it.</li>
+<li>Go live never force-pushes your live branch. if it’s protected, gitfri asks for a review instead.</li>
+<li>your GitHub sign-in key lasts 8 hours. the key that renews it is encrypted (AES-GCM) before it’s stored in your browser.</li>
+<li>live previews of your pages run in sandboxed frames from signed addresses that expire after 4 hours. they carry no cookies, so a page can’t act as you.</li>
+</ul>
+
+<h2>agents and the gitfri MCP</h2>
+<ul>
+<li><b>nothing connects until you press Allow</b> on gitfri’s own page. disconnecting from the app ends the connection straight away.</li>
+<li>connections use OAuth 2.1 with PKCE. sign-in codes last 10 minutes and work once, access tokens last 1 hour, refresh tokens 30 days and change every time they’re used. we store only fingerprints (hashes) of tokens, never the tokens themselves.</li>
+<li>an agent can reach only the projects you’re a member of, with your role. viewers’ agents can read but not change anything.</li>
+<li>agents’ changes are drafts everyone in the project sees live, can undo, and can review before going live. agents never commit to your live branch.</li>
+<li>gitfri refuses to read or write secret files such as <code>.env</code>, private keys, certificates and Firebase configs, and git’s own files.</li>
+<li>gitfri doesn’t see your chats with your agent, and doesn’t train any AI model on your work.</li>
+</ul>
+
+<h2>signing in</h2>
+<ul>
+<li>sign in with GitHub, Google or email. there are no gitfri passwords to leak.</li>
+<li>email sign-in sends a one-time link or code, limited to 5 an hour and 15 a day for each address. the link opens a page with a sign-in button, so email scanners that open links can’t use it up.</li>
+<li>sessions are kept in secure, http-only cookies. signing out of one account leaves your other accounts alone.</li>
+</ul>
+
+<h2>the app itself</h2>
+<ul>
+<li>the app sends strict security headers: it can’t be framed by other sites, content types aren’t guessed, and camera, microphone and location are switched off.</li>
+<li>secrets (database keys, the GitHub app key, email keys) live only in our hosting settings, never in code or in your browser.</li>
+<li>pasted pictures and SVGs are cleaned before they’re drawn: scripts, event handlers and outside links are stripped. picture links are fetched only from public addresses.</li>
+<li>when something breaks in your browser, we keep the error message, the page path and the build, so we can fix it. never the page’s query string or your work.</li>
+</ul>
+
+<h2>deleting your data</h2>
+<p>“delete account” in the app removes your account, the projects you own (with their pictures and files) and your agent connections in one go. your GitHub repos are yours and stay untouched. the <a href="/privacy">privacy policy</a> has the full list of what we keep and for how long.</p>
+
+<h2>what we don’t have yet</h2>
+<p>we’d rather say it than have you find out later:</p>
+<ul>
+<li>no SOC 2 or ISO 27001 report yet.</li>
+<li>no single sign-on (SAML or OIDC) yet. it’s planned for Enterprise.</li>
+<li>no audit log you can download yet. it’s being built.</li>
+<li>no outside penetration test yet.</li>
+</ul>
+<p>if your team needs any of these, tell us at <a href="mailto:hello@gitfri.com?subject=security">hello@gitfri.com</a>. it helps us decide what comes first.</p>
+
+<h2>found a security issue?</h2>
+<p>thank you for looking. please email <a href="mailto:hello@gitfri.com?subject=security">hello@gitfri.com</a> with “security” in the subject and give us a chance to fix it before telling anyone else. we’ll reply quickly and credit you if you’d like. our <a href="/.well-known/security.txt">security.txt</a> says the same.</p>
+</main>
+<footer><a href="/">home</a><a href="/help">help</a><a href="/mcp">mcp</a><a href="/claude">claude</a><a href="/visual-editor">visual editor</a><a href="/figma-to-code">figma to code</a><a href="/compare/figma">vs figma</a><a href="/privacy">privacy</a><a href="/security">security</a><a href="/terms">terms</a><a href="/support">support</a><a href="https://discord.gg/KmukUEWfgh" rel="noopener">discord</a><div class="socials"><a href="https://x.com/gitfri" target="_blank" rel="noopener" aria-label="gitfri on x" title="x"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.instagram.com/gitfri_/" target="_blank" rel="noopener" aria-label="gitfri on instagram" title="instagram"><svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg></a><a href="https://discord.gg/KmukUEWfgh" target="_blank" rel="noopener" aria-label="gitfri on discord" title="discord"><svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M104,140a12,12,0,1,1-12-12A12,12,0,0,1,104,140Zm60-12a12,12,0,1,0,12,12A12,12,0,0,0,164,128Zm74.45,64.9-67,29.71a16.17,16.17,0,0,1-21.71-9.1l-8.11-22q-6.72.45-13.63.46t-13.63-.46l-8.11,22a16.18,16.18,0,0,1-21.71,9.1l-67-29.71a15.93,15.93,0,0,1-9.06-18.51L38,58A16.07,16.07,0,0,1,51,46.14l36.06-5.93a16.22,16.22,0,0,1,18.26,11.88l3.26,12.84Q118.11,64,128,64t19.4.93l3.26-12.84a16.21,16.21,0,0,1,18.26-11.88L205,46.14A16.07,16.07,0,0,1,218,58l29.53,116.38A15.93,15.93,0,0,1,238.45,192.9ZM232,178.28,202.47,62s0,0-.08,0L166.33,56a.17.17,0,0,0-.17,0l-2.83,11.14c5,.94,10,2.06,14.83,3.42A8,8,0,0,1,176,86.31a8.09,8.09,0,0,1-2.16-.3A172.25,172.25,0,0,0,128,80a172.25,172.25,0,0,0-45.84,6,8,8,0,1,1-4.32-15.4c4.82-1.36,9.78-2.48,14.82-3.42L89.83,56s0,0-.12,0h0L53.61,61.93a.17.17,0,0,0-.09,0L24,178.33,91,208a.23.23,0,0,0,.22,0L98,189.72a173.2,173.2,0,0,1-20.14-4.32A8,8,0,0,1,82.16,170,171.85,171.85,0,0,0,128,176a171.85,171.85,0,0,0,45.84-6,8,8,0,0,1,4.32,15.41A173.2,173.2,0,0,1,158,189.72L164.75,208a.22.22,0,0,0,.21,0Z"/></svg></a></div></footer>
+</body>
+</html>
