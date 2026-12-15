@@ -12,7 +12,7 @@ const SITE_HEAD = readFileSync(new URL("../site/header.html", import.meta.url), 
 const SITE_FOOT = readFileSync(new URL("../site/footer.html", import.meta.url), "utf8").trim();
 
 export const AUTHORS = {
-  tural: { name: "tural", role: "co-founder, gitfri", url: "https://x.com/gitfri" },
+  marketing: { name: "gitfri marketing", role: "the gitfri team", url: SITE },
   team: { name: "the gitfri team", role: "gitfri", url: SITE },
 };
 // audience filters on the index, in this order
@@ -194,7 +194,7 @@ function postPage(p, posts) {
   const ld = { "@context": "https://schema.org", "@graph": [
     { "@type": "BlogPosting", headline: p.title, description: p.description, url, mainEntityOfPage: url, inLanguage: "en",
       datePublished: p.date, dateModified: p.date, wordCount: p.words, keywords: p.keyword, image: `${SITE}${image}`,
-      author: { "@type": author.name === "tural" ? "Person" : "Organization", name: author.name, url: author.url },
+      author: { "@type": "Organization", name: author.name, url: author.url },
       publisher: { "@type": "Organization", "@id": `${SITE}/#org`, name: "gitfri", logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png` } },
       isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "the gitfri blog" } },
     { "@type": "BreadcrumbList", itemListElement: [

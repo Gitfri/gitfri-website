@@ -25,7 +25,7 @@ export function parsePost(text, file = "post") {
     title: meta.title.replace(/'/g, "’"),
     description: meta.description.replace(/'/g, "’"),
     audience: meta.audience.split(",").map((a) => a.trim()).filter(Boolean),
-    author: meta.author || "tural",
+    author: meta.author || "marketing",
     body: m[2],
     words,
     minutes: Math.max(1, Math.round(words / 220)),
