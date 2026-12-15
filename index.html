@@ -83,6 +83,50 @@ html,body{background:#09090a}
 body{font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;color:#f5f5f3;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 /* faq */
+
+/* pricing (from main, Dec 15) */
+.pricing{padding:140px 40px 0;font-family:Inter,system-ui,sans-serif;color:#f5f5f3}
+.pricing .inner{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);column-gap:64px;align-items:end}
+.pricing h2{font-size:64px;font-weight:600;line-height:.96;letter-spacing:-.048em}
+.pricing .inner>p:not(.founding){grid-column:2;font-size:21px;line-height:1.45;color:#a1a1a6}
+.pricing .bill,.pricing .founding,.pricing .plans,.pricing .ent{grid-column:1/-1}
+.pricing .bill{justify-self:start;display:inline-flex;margin-top:56px;padding:3px;border:1px solid #26262a;border-radius:8px;background:#141416}
+.pricing .bill button{padding:8px 14px;border-radius:6px;font:600 14px Inter,system-ui,sans-serif;color:#a1a1a6;background:none;border:0;cursor:pointer}
+.pricing .bill button[aria-pressed=true]{background:#f5f5f3;color:#09090a}
+.pricing .save{color:#1f9aff;margin-left:4px}
+.pricing .founding{justify-self:start;margin-top:16px;font-size:15px;color:#a1a1a6}
+.pricing .founding b{display:inline-flex;align-items:center;height:24px;padding:0 8px;margin-right:8px;border-radius:8px;background:#ddff97;color:#09090a;font-weight:600;font-size:13px}
+.pricing .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.pricing .plan{display:flex;flex-direction:column;gap:16px;padding:32px;border-radius:8px;background:#141416;border:1px solid #26262a}
+.pricing .plan .top{display:flex;align-items:center;justify-content:space-between}
+.pricing .plan h3,.pricing .ent h3{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.pricing .tag{padding:4px 8px;border-radius:8px;background:rgba(9,9,10,.1);font-size:13px;font-weight:600}
+.pricing .tl{font-size:16px;color:#a1a1a6}
+.pricing .price{font-size:64px;font-weight:600;letter-spacing:-.045em;line-height:1}
+.pricing .per{font-size:14px;color:#a1a1a6;margin-top:-8px}
+.pricing .btn{display:flex;align-items:center;justify-content:center;height:44px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid #3a3a3e;color:#f5f5f3}
+.pricing .btn:hover{background:#1a1a1c}
+.pricing ul{list-style:none;padding:0;margin:0;font-size:15px;line-height:1.9;color:#c7c7cc}
+.pricing li:first-child{color:#6e6e73}
+.pricing .plan.pop{background:#ddff97;border-color:#ddff97;color:#09090a}
+.pricing .plan.pop .tl,.pricing .plan.pop .per,.pricing .plan.pop li:first-child{color:rgba(9,9,10,.6)}
+.pricing .plan.pop ul{color:#09090a}
+.pricing .plan.pop .btn{background:#09090a;border-color:#09090a;color:#fff}
+.pricing .ent{display:grid;grid-template-columns:260px 1fr auto;gap:40px;align-items:center;margin-top:16px;padding:16px 32px 16px 16px;border-radius:8px;background:#141416;border:1px solid #26262a}
+.pricing .ent>div:first-child{padding:24px;border-radius:8px;background:#0b5ad6 url(/img/next/bg-blue.webp) center/cover;color:#fff;text-shadow:0 1px 10px rgba(0,40,120,.5)}
+.pricing .ent>*{position:relative}
+.pricing .ent .price{margin-top:10px;font-size:48px}
+.pricing .ent .per{margin-top:6px;color:rgba(255,255,255,.9)}
+.pricing .ent ul{display:grid;grid-template-columns:1fr 1fr;gap:2px 32px}
+.pricing .ent .btn{padding:0 22px;background:#f5f5f3;color:#09090a;border-color:#f5f5f3}
+html.m .pricing{padding:96px 20px 0!important}
+html.m .pricing .inner{grid-template-columns:1fr}
+html.m .pricing .inner>p:not(.founding){grid-column:1;margin-top:16px;font-size:17px}
+html.m .pricing h2{font-size:clamp(36px,9vw,56px)}
+html.m .pricing .bill{margin-top:32px}
+html.m .pricing .plans{grid-template-columns:1fr}
+html.m .pricing .ent{grid-template-columns:1fr;gap:20px;padding:16px 16px 24px}
+html.m .pricing .ent ul{grid-template-columns:1fr}
 .faq{padding:140px 40px 0}
 .faq .inner{display:grid;grid-template-columns:440px 1fr;gap:64px}
 .faq h2{font-size:64px;font-weight:600;line-height:.96;letter-spacing:-.048em;color:#f5f5f3}
@@ -111,7 +155,7 @@ html.m [data-sec=head] a[href*="app.gitfri.com/login"]{padding:0 14px!important}
 html.m [data-sec=site2]{display:none!important}
 html.m [data-sec=hero]{order:1} html.m [data-sec=app]{order:2} html.m [data-sec=askbox]{order:3}
 html.m [data-sec=logos]{order:4} html.m [data-sec=site]{order:5} html.m [data-sec=agents]{order:6} html.m [data-sec=stats]{order:7}
-html.m [data-sec=board]{order:8} html.m [data-sec=demos]{order:9} html.m [data-sec=news]{order:10} html.m [data-sec=faq]{order:11} html.m [data-sec=cta]{order:12} html.m [data-sec=foot]{order:13}
+html.m [data-sec=board]{order:8} html.m [data-sec=demos]{order:9} html.m [data-sec=news]{order:10} html.m [data-sec=pricing]{order:11} html.m [data-sec=faq]{order:11} html.m [data-sec=cta]{order:12} html.m [data-sec=foot]{order:13}
 html.m #tail{display:contents} html.m .faq .inner{grid-template-columns:1fr!important;gap:28px!important} html.m [data-sec=faq]{padding-top:96px!important} html.m .faq summary{font-size:17px;padding:20px 0} html.m .faq details p{font-size:16px}
 html.m [data-sec]:not([data-sec=head]):not([data-sec=app]):not([data-sec=askbox]){overflow:hidden;padding-left:20px!important;padding-right:20px!important}
 html.m [data-sec] *:not([data-fit]):not([data-fit] *){max-width:100%}
@@ -169,8 +213,8 @@ html.m [data-sec=foot]>div:last-child{flex-wrap:wrap!important;gap:40px!importan
 html.m [data-sec=foot]>div:first-child{width:auto!important}
 #page{width:1440px;margin:0 auto;zoom:var(--z,1);font-family:system-ui,sans-serif;color:#000}
 header a:hover,footer a:hover{color:#fff}
-#page>div>header{z-index:50;will-change:transform;transition:background .3s,backdrop-filter .3s}
-#page>div>header.stuck{background:rgb(9 9 10/.78)!important;backdrop-filter:blur(14px) saturate(1.4)}
+/* nav: fixed and solid, so it never moves or flickers while scrolling */
+#page>div>header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:auto!important;z-index:50;background:#09090a!important;padding-left:max(40px,calc(50% - 680px))!important;padding-right:max(40px,calc(50% - 680px))!important}
 .soc{transition:opacity .2s,transform .2s}.soc:hover{opacity:.75;transform:translateY(-1px)}
 
 /* hero: the real editor, three moments crossfading */
@@ -233,7 +277,6 @@ a[href]:focus-visible{outline:2px solid #1f9aff;outline-offset:3px;border-radius
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script type="application/ld+json" id="faq-ld">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"what is gitfri?","acceptedAnswer":{"@type":"Answer","text":"a design canvas for your websites and apps that lives on your github repo. your real pages and app screens show up on it, and every change you make edits the code, live, with your whole team. gitfri saves to its own branch, the board shows what’s asked, in progress, ready and live, and nothing goes live until you press go live."}},{"@type":"Question","name":"do i need to know how to code?","acceptedAnswer":{"@type":"Answer","text":"no. you design with frames, text and auto layout like in any design tool, and gitfri writes the code: html and css, react or react native. developers see every change as a normal commit and can jump to the exact line."}},{"@type":"Question","name":"what can i build with it today?","acceptedAnswer":{"@type":"Answer","text":"websites: any html + css site in a github repo, or one you design in gitfri. web apps: next.js + react, every page on the canvas, edits written into your .tsx files. phone apps: react native (expo), every screen on the canvas as an iphone, or drawn here and turned into code. vite + react is next on the list."}},{"@type":"Question","name":"which ai agents work with gitfri?","acceptedAnswer":{"@type":"Answer","text":"claude, claude code, codex and gemini, plus nano banana for pictures. add gitfri as a connector once and they can open your projects, read designs and pages, and edit them live on the canvas. in the mac app they run right inside gitfri’s terminal. they work on drafts only, so nothing goes live without you."}},{"@type":"Question","name":"is my code private?","acceptedAnswer":{"@type":"Answer","text":"yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request. only people you invite get in."}},{"@type":"Question","name":"how is gitfri different from figma?","acceptedAnswer":{"@type":"Answer","text":"figma is a design tool whose files sit next to your code. in gitfri the canvas is your code: your real pages and app screens, edited in place and shipped with go live. figma still wins for brand work, whiteboards and advanced prototypes. the full comparison has the details."}},{"@type":"Question","name":"does gitfri have its own ai?","acceptedAnswer":{"@type":"Answer","text":"no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part, on the plan you already have. every change it makes is one undo away."}},{"@type":"Question","name":"can i use it today?","acceptedAnswer":{"@type":"Answer","text":"yes. sign up free with github, google or email and you’re in. it’s free to get started, no card needed. on a really busy day we let a set number of new people in, and anyone after that gets a link the next morning."}}]}</script>
 </head>
 <body>
 <main id="stage"><div id="page">
@@ -561,7 +604,48 @@ to be your code.</p>
 </div>
 </div>
 </div>
-<div id="tail" style="position:absolute;left:0;top:7848px;width:100%"><section class="faq" data-sec="faq" id="faq">
+<div id="tail" style="position:absolute;left:0;top:7848px;width:100%"><section class="pricing" data-sec="pricing" id="pricing">
+<div class="wrap"><div class="inner">
+<h2 class="" data-rv="">pay for editors. that’s it.</h2>
+<p>viewers, commenters and your agents are always free. clients, testers and claude don’t need a seat.</p>
+<div aria-label="billing period" class="bill" role="group">
+<button aria-pressed="true" data-bill="yearly" type="button">yearly <span class="save">−20%</span></button>
+<button aria-pressed="false" data-bill="monthly" type="button">monthly</button>
+</div>
+<p class="founding" data-rv=""><b>founding teams</b> the first 50 teams to pay get 40% off their first year. ends 28 february, then it’s gone.</p>
+<div class="plans">
+<div class="plan">
+<h3>free</h3>
+<p class="tl">date one repo before you commit.</p>
+<p class="price">$0</p>
+<p class="per">free for good, no card needed</p>
+<a class="btn btn-line" href="https://app.gitfri.com/login">start free</a>
+<ul><li>includes</li><li>1 project on github, unlimited sketches</li><li>2 editors</li><li>canvas + code, side by side</li><li>any agent: claude, codex, gemini</li><li>go live and view links</li></ul>
+</div>
+<div class="plan">
+<h3>pro</h3>
+<p class="tl">one designer, every repo.</p>
+<p class="price" data-m="$15" data-y="$12">$12</p>
+<p class="per" data-m="per editor / month, billed monthly" data-y="per editor / month, billed yearly">per editor / month, billed yearly</p>
+<a class="btn btn-line" href="https://app.gitfri.com/billing?plan=pro">get pro</a>
+<ul><li>everything in free, plus</li><li>unlimited projects on github</li><li>turn into code, on every screen</li><li>bring in your design system</li><li>version history beyond 30 days</li><li>50 mb videos</li></ul>
+</div>
+<div class="plan pop">
+<div class="top"><h3>team</h3><span class="tag">for 3+</span></div>
+<p class="tl">one canvas. zero “final_v7_REAL”.</p>
+<p class="price" data-m="$30" data-y="$24">$24</p>
+<p class="per" data-m="per editor / month, billed monthly" data-y="per editor / month, billed yearly">per editor / month, billed yearly</p>
+<a class="btn btn-white" href="https://app.gitfri.com/billing?plan=team">get team</a>
+<ul><li>everything in pro, plus</li><li>unlimited editors</li><li>teams, roles and the board</li><li>review before anything goes live</li><li>invite links for clients</li><li>an onboarding call (we’re nice)</li></ul>
+</div>
+</div>
+<div class="ent" data-rv="">
+<div><h3>enterprise</h3><p class="price">$75</p><p class="per">per editor / month, billed yearly</p></div>
+<ul><li>everything in team</li><li>pay by invoice or bank transfer</li><li>security review, dpa and a contract</li><li>onboarding for your design system</li><li>sso (coming soon)</li><li>a direct line to the founders</li></ul>
+<a class="btn btn-line" href="mailto:hello@gitfri.com?subject=gitfri%20enterprise">talk to us</a>
+</div>
+</div></div>
+</section><section class="faq" data-sec="faq" id="faq">
 <div class="wrap"><div class="inner">
 <div class="side" data-rv="">
 <h2>questions, answered</h2>
@@ -575,6 +659,7 @@ to be your code.</p>
 <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request. only people you invite get in.</p></details>
 <details><summary>how is gitfri different from figma?</summary><p>figma is a design tool whose files sit next to your code. in gitfri the canvas is your code: your real pages and app screens, edited in place and shipped with go live. figma still wins for brand work, whiteboards and advanced prototypes. the <a href="/compare/figma">full comparison</a> has the details.</p></details>
 <details><summary>does gitfri have its own ai?</summary><p>no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part, on the plan you already have. every change it makes is one undo away.</p></details>
+<details><summary>what does it cost?</summary><p>free for one project on github and two editors. pro is $12 and team is $24 per editor a month, billed yearly ($15 and $30 monthly). viewers, commenters and agents never count, so your clients and your claude are free. the first 50 teams to pay get 40% off their first year, until 28 february. bigger companies can get enterprise at $75 per editor a month, billed yearly by invoice. see <a href="#pricing">pricing</a>.</p></details>
 <details><summary>can i use it today?</summary><p>yes. <a href="https://app.gitfri.com/login">sign up free</a> with github, google or email and you’re in. it’s free to get started, no card needed. on a really busy day we let a set number of new people in, and anyone after that gets a link the next morning.</p></details>
 </div>
 </div></div>
@@ -620,7 +705,6 @@ to be your code.</p>
 (function(){
   var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // nav frosts once the page scrolls
-  var hd=document.querySelector('#page>div>header'); if(hd){ var st=function(){ var z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1; hd.style.transform='translateY('+(scrollY/z)+'px)'; hd.classList.toggle('stuck', scrollY>8); }; addEventListener('resize', st); st(); addEventListener('scroll', st, {passive:true}); }
   // reveal on scroll
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('[data-rv]').forEach(function(el){ rm ? el.classList.add('in') : io.observe(el); });
@@ -665,6 +749,12 @@ to be your code.</p>
   // films play only while on screen
   var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting && !rm){ v.play().catch(function(){}); } else { v.pause(); } }); }, {threshold:.25});
   document.querySelectorAll('video').forEach(function(v){ v.muted = true; vio.observe(v); });
+  // pricing: yearly / monthly
+  [].forEach.call(document.querySelectorAll('.bill button'), function(b){ b.addEventListener('click', function(){
+    var m = b.dataset.bill;
+    [].forEach.call(document.querySelectorAll('.bill button'), function(o){ o.setAttribute('aria-pressed', o === b); });
+    [].forEach.call(document.querySelectorAll('[data-y]'), function(el){ el.textContent = el.dataset[m === 'monthly' ? 'm' : 'y']; });
+  }); });
   // faq: one answer open at a time; the page grows with the tail (faq, cta, footer)
   var tail = document.getElementById('tail');
   if (tail) {
