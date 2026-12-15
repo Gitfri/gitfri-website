@@ -9,7 +9,7 @@
   --r:8px;
   color-scheme:dark
 }
-html{background:var(--bg)}
+html{background:var(--bg);overflow-y:scroll}
 body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg)!important;color:var(--ink);letter-spacing:-.011em}
 .dots{display:none!important}
 ::selection{background:rgba(59,139,255,.35)}
