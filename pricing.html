@@ -33,11 +33,15 @@ main.pr{max-width:none;margin:0;padding:0;font-family:Inter,system-ui,sans-serif
 .pr-wrap{max-width:1440px;margin:0 auto;padding:0 40px}
 
 /* hero band */
-.pr-hero{position:relative;overflow:hidden;height:440px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;text-align:center;background:#0b5ad6 url(/img/next/bg-blue.webp) center/cover;border-bottom:1px solid #1f1f22}
-.pr-hero::before{content:"";position:absolute;left:50%;top:58%;width:820px;height:820px;border-radius:120px;transform:translate(-50%,0) rotate(45deg);background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.04) 60%);border:1px solid rgba(255,255,255,.25)}
+.pr-hero{position:relative;overflow:hidden;height:440px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;text-align:center;background:#00663d;border-bottom:1px solid #1f1f22}
 .pr-hero>*{position:relative}
-.pr-hero h1{margin:0;font-size:clamp(44px,6.4vw,88px);font-weight:600;line-height:.96;letter-spacing:-.048em;color:#fff;text-shadow:0 2px 30px rgba(0,30,100,.35)}
+.pr-hero h1{margin:0;font-size:clamp(44px,6.4vw,88px);font-weight:600;line-height:.96;letter-spacing:-.048em;color:#fff;}
 .pr-hero p{margin:0;max-width:560px;padding:0 20px;font-size:19px;color:rgba(255,255,255,.88)}
+
+/* pixel stickers */
+.pr-sts{position:absolute;inset:0;pointer-events:none}
+.pr-st{position:absolute;width:var(--w);height:auto;image-rendering:pixelated;transform:rotate(var(--r));filter:drop-shadow(0 10px 16px rgba(0,0,0,.35))}
+.pr-hero>.pr-sts{position:absolute}
 
 /* billing switch */
 .pr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin:48px 0 20px}
@@ -63,7 +67,7 @@ main.pr{max-width:none;margin:0;padding:0;font-family:Inter,system-ui,sans-serif
 .pr-per{margin:8px 0 0;min-height:21px;font-size:13px;color:#6e6e73}
 .pr-checks{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
 .pr-checks li{display:flex;gap:10px;font-size:15px;line-height:1.4;color:#e5e5e7}
-.pr-checks li::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;background:#f5f5f3;-webkit-mask:var(--pr-check) center/16px no-repeat;mask:var(--pr-check) center/16px no-repeat}
+.pr-checks li::before{content:"";flex:none;width:18px;height:16px;margin-top:2px;background:url(/img/px/check.svg) center/contain no-repeat;image-rendering:pixelated}
 .pr-box{margin-top:24px;padding-top:20px;border-top:1px solid #232326}
 .pr-box h3{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:0;color:#f5f5f3}
 .pr-box ul{list-style:none;margin:0;padding:0}
@@ -93,15 +97,17 @@ main.pr{max-width:none;margin:0;padding:0;font-family:Inter,system-ui,sans-serif
 .pr-table tbody tr.grp th{padding-top:32px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#6e6e73;border-bottom-color:#232326}
 .pr-table tbody tr:last-child>*{border-bottom:0}
 .pr-table sup{margin-left:2px;font-size:10px;color:#6e6e73}
-.pr-y,.pr-n{display:inline-block;width:16px;height:16px;vertical-align:-3px;-webkit-mask:var(--pr-check) center/16px no-repeat;mask:var(--pr-check) center/16px no-repeat;background:#f5f5f3}
-.pr-n{-webkit-mask-image:var(--pr-x);mask-image:var(--pr-x);background:#4a4a4f}
+.pr-y,.pr-n{display:inline-block;width:18px;height:16px;vertical-align:-3px;background:url(/img/px/check.svg) center/contain no-repeat;image-rendering:pixelated}
+.pr-n{width:16px;height:16px;background-image:url(/img/px/x.svg)}
 .pr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .pr-notes{margin:20px 12px 0;padding:0;list-style:none;font-size:13px;line-height:1.7;color:#6e6e73}
 
 /* seats */
 .pr-seats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
 .pr-seat{padding:28px;border:1px solid #232326;border-radius:8px;background:#121214}
-.pr-seat .ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:#1a1a1d;font-size:18px}
+.pr-seat .ico{display:block;width:40px;height:40px;background:center/contain no-repeat;image-rendering:pixelated}
+.pr-seat .ico.pen{background-image:url(/img/px/pencil.svg)}
+.pr-seat .ico.eye{width:44px;height:32px;background-image:url(/img/px/eye.svg)}
 .pr-seat h3{margin:20px 0 8px;font-size:20px;font-weight:600;letter-spacing:-.02em}
 .pr-seat p{margin:0;font-size:16px;line-height:1.6;color:#a1a1a6}
 
@@ -113,18 +119,18 @@ main.pr{max-width:none;margin:0;padding:0;font-family:Inter,system-ui,sans-serif
 .pr-qs details:last-child{border-bottom:0}
 .pr-qs summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;list-style:none;cursor:pointer;font-size:17px;font-weight:600;letter-spacing:-.01em;color:#f5f5f3}
 .pr-qs summary::-webkit-details-marker{display:none}
-.pr-qs summary::after{content:"";flex:none;width:14px;height:14px;background:#8e8e93;-webkit-mask:var(--pr-chev) center/14px no-repeat;mask:var(--pr-chev) center/14px no-repeat;transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+.pr-qs summary::after{content:"";flex:none;width:18px;height:11px;background:url(/img/px/caret-down.svg) center/contain no-repeat;image-rendering:pixelated;transition:transform .3s cubic-bezier(.22,.61,.36,1)}
 .pr-qs details[open] summary::after{transform:rotate(180deg)}
 .pr-qs details p{margin:-6px 0 20px;max-width:680px;font-size:16px;line-height:1.6;color:#a1a1a6}
 .pr-qs a{color:#4fb0ff}
 
 /* closing band */
-.pr-end{position:relative;margin-top:140px;padding:120px 20px;overflow:hidden;text-align:center;background:repeating-linear-gradient(180deg,transparent 0 40px,rgba(255,255,255,.1) 40px 41px),linear-gradient(180deg,#bfe0ff 0%,#7fbdff 22%,#3b8bff 48%,#146ef4 66%,#0b5ad6 82%,#ddff97 100%)}
-.pr-end h2{margin:0;font-size:clamp(36px,4.6vw,60px);font-weight:600;line-height:1;letter-spacing:-.045em;color:#09090a}
-.pr-end p{margin:16px auto 0;max-width:520px;font-size:18px;color:rgba(9,9,10,.72)}
-.pr-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:32px}
+.pr-end{position:relative;margin:140px 40px 80px;padding:120px 80px;overflow:hidden;text-align:center;background:#ef845c;border-radius:8px}
+.pr-end h2{position:relative;margin:0 auto;max-width:1000px;font-size:clamp(40px,5.6vw,80px);font-weight:600;line-height:.96;letter-spacing:-.048em;color:#fff}
+.pr-end p{position:relative;margin:28px auto 0;max-width:560px;font-size:20px;line-height:1.45;color:rgba(255,255,255,.85)}
+.pr-btns{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
 .pr-btns a{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none}
-.pr-btns .ink{background:#09090a;color:#fff}
+.pr .pr-end .pr-btns a.wht{border-radius:999px!important;padding:0 24px;font-size:16px;background:#fff;color:#09090a}
 .pr-btns .line{background:rgba(255,255,255,.85);color:#09090a;border:1px solid rgba(9,9,10,.12)}
 
 :root{--pr-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32z'/%3E%3C/svg%3E");--pr-x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128 50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128z'/%3E%3C/svg%3E");--pr-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32z'/%3E%3C/svg%3E")}
@@ -133,10 +139,13 @@ main.pr{max-width:none;margin:0;padding:0;font-family:Inter,system-ui,sans-serif
 @media (max-width:720px){
 .pr-wrap{padding:0 16px}
 .pr-hero{height:340px}
-.pr-hero::before{width:560px;height:560px;border-radius:90px}
 .pr-plans,.pr-seats{grid-template-columns:1fr}
 .pr-tl{min-height:0}
-.pr-sec,.pr-faq,.pr-end{margin-top:96px}
+.pr-sec,.pr-faq{margin-top:96px}
+.pr-end{margin:96px 16px 56px;padding:96px 20px}
+.pr-st{width:calc(var(--w)*.62)}
+.pr-st-m{display:none}
+.pr-end .pr-st[src*="github"],.pr-end .pr-st[src*="star"]{display:none}
 .pr-card,.pr-qs{padding-left:16px;padding-right:16px}
 }
 @media (prefers-reduced-motion:reduce){.pr-qs summary::after,.pr-go{transition:none}}
@@ -168,7 +177,7 @@ html.gm-open,html.gm-open body{overflow:hidden}
 </style><script>(function(){var b=document.currentScript.parentNode.querySelector('.gm-btn'),m=document.getElementById('gm'),r=document.documentElement;function set(o){b.setAttribute('aria-expanded',o);m.hidden=!o;r.classList.toggle('gm-open',o)}b.addEventListener('click',function(){set(m.hidden)});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});addEventListener('resize',function(){if(r.clientWidth>=900&&!m.hidden)set(false)})})()</script></div></header>
 <main class="pr">
 
-<section class="pr-hero">
+<section class="pr-hero"><div class="pr-sts" aria-hidden="true"><img class="pr-st" src="/img/px/piggy-bank.svg" alt="" width="92" height="72" loading="lazy" style="left:8.33%;top:14.55%;--w:92px;--r:-12deg"><img class="pr-st pr-st-m" src="/img/px/heart.svg" alt="" width="66" height="57" loading="lazy" style="left:26.39%;top:9.09%;--w:66px;--r:-6deg"><img class="pr-st pr-st-m" src="/img/px/cursor-click.svg" alt="" width="80" height="80" loading="lazy" style="left:17.36%;top:56.82%;--w:80px;--r:10deg"><img class="pr-st" src="/img/px/coins.svg" alt="" width="66" height="54" loading="lazy" style="left:4.86%;top:68.18%;--w:66px;--r:8deg"><img class="pr-st pr-st-m" src="/img/px/sparkle.svg" alt="" width="66" height="66" loading="lazy" style="left:69.44%;top:10.45%;--w:66px;--r:10deg"><img class="pr-st" src="/img/px/rocket-launch.svg" alt="" width="76" height="76" loading="lazy" style="left:84.03%;top:13.64%;--w:76px;--r:12deg"><img class="pr-st pr-st-m" src="/img/px/crown.svg" alt="" width="88" height="72" loading="lazy" style="left:73.61%;top:56.82%;--w:88px;--r:-8deg"><img class="pr-st" src="/img/px/gift.svg" alt="" width="60" height="60" loading="lazy" style="left:88.19%;top:68.18%;--w:60px;--r:-10deg"><img class="pr-st pr-st-m" src="/img/px/code.svg" alt="" width="60" height="54" loading="lazy" style="left:38.89%;top:79.55%;--w:60px;--r:-5deg"><img class="pr-st pr-st-m" src="/img/px/tag.svg" alt="" width="63" height="63" loading="lazy" style="left:56.94%;top:77.27%;--w:63px;--r:9deg"></div>
 <h1>unlock all of gitfri</h1>
 <p>pay for editors. that’s it. viewers, commenters and your agents are always free.</p>
 </section>
@@ -271,15 +280,15 @@ html.gm-open,html.gm-open body{overflow:hidden}
 <p class="pr-eyebrow">how seats work</p>
 <h2 class="pr-h" id="seats">who takes a seat?</h2>
 <div class="pr-seats">
-<div class="pr-seat"><div class="ico" aria-hidden="true">✏️</div><h3>editors (you pay for these)</h3><p>the people who can change a project: the owner, anyone with full access and anyone who can edit. one person counts once, however many of your projects they’re in.</p></div>
-<div class="pr-seat"><div class="ico" aria-hidden="true">👀</div><h3>everyone else (always free)</h3><p>viewers, commenters, clients on an invite link, testers on a view link and every agent you connect. bring the whole company to review, and claude too, at no extra cost.</p></div>
+<div class="pr-seat"><div class="ico pen" aria-hidden="true"></div><h3>editors (you pay for these)</h3><p>the people who can change a project: the owner, anyone with full access and anyone who can edit. one person counts once, however many of your projects they’re in.</p></div>
+<div class="pr-seat"><div class="ico eye" aria-hidden="true"></div><h3>everyone else (always free)</h3><p>viewers, commenters, clients on an invite link, testers on a view link and every agent you connect. bring the whole company to review, and claude too, at no extra cost.</p></div>
 </div>
 </section>
 
 <section class="pr-faq" aria-labelledby="faq">
 <h2 class="pr-h" id="faq">questions, answered</h2>
 <div class="pr-qs">
-<details><summary>who counts as an editor?</summary><p>anyone who can change a project: the owner, full access and can edit. viewers, commenters, testers on a view link and your agents never count, so clients and claude are free.</p></details>
+<details open><summary>who counts as an editor?</summary><p>anyone who can change a project: the owner, full access and can edit. viewers, commenters, testers on a view link and your agents never count, so clients and claude are free.</p></details>
 <details><summary>is there a free trial?</summary><p>yes. pro and team come with 14 days free the first time you pay. you add a card, nothing is charged until the trial ends, and you can cancel any time before.</p></details>
 <details><summary>can i switch plans or cancel?</summary><p>any time. move between pro and team, yearly and monthly, or cancel from plan and billing in the app. changes are prorated, so you only pay for what you use.</p></details>
 <details><summary>what happens to my work if i stop paying?</summary><p>nothing gets deleted. your code was always in your own github repo, and your projects stay in gitfri. you just can’t add more editors or github projects than the free plan allows.</p></details>
@@ -289,10 +298,10 @@ html.gm-open,html.gm-open body{overflow:hidden}
 </section>
 </div>
 
-<section class="pr-end">
-<h2>start building with gitfri today</h2>
+<section class="pr-end"><div class="pr-sts" aria-hidden="true"><img class="pr-st" src="/img/px/github-logo.svg" alt="" width="84" height="84" loading="lazy" style="left:6.62%;top:12.59%;--w:84px;--r:-10deg"><img class="pr-st pr-st-m" src="/img/px/git-branch.svg" alt="" width="72" height="72" loading="lazy" style="left:22.06%;top:68.35%;--w:72px;--r:8deg"><img class="pr-st" src="/img/px/coffee.svg" alt="" width="84" height="84" loading="lazy" style="left:8.09%;top:59.35%;--w:84px;--r:6deg"><img class="pr-st pr-st-m" src="/img/px/pen-nib.svg" alt="" width="60" height="60" loading="lazy" style="left:19.12%;top:21.58%;--w:60px;--r:12deg"><img class="pr-st" src="/img/px/star.svg" alt="" width="88" height="84" loading="lazy" style="left:82.35%;top:12.59%;--w:88px;--r:10deg"><img class="pr-st" src="/img/px/chat-circle-dots.svg" alt="" width="80" height="80" loading="lazy" style="left:86.76%;top:57.55%;--w:80px;--r:-8deg"><img class="pr-st pr-st-m" src="/img/px/users-three.svg" alt="" width="66" height="54" loading="lazy" style="left:70.59%;top:75.54%;--w:66px;--r:6deg"><img class="pr-st pr-st-m" src="/img/px/cursor.svg" alt="" width="54" height="54" loading="lazy" style="left:73.53%;top:19.78%;--w:54px;--r:-14deg"></div>
+<h2>start building<br>with gitfri today</h2>
 <p>free for your first project. no card, no catch, just your repo on a canvas.</p>
-<div class="pr-btns"><a class="ink btn" href="https://app.gitfri.com/login">start for free</a><a class="line btn" href="https://app.gitfri.com/billing?talk=1">talk to the founders</a></div>
+<div class="pr-btns"><a class="wht btn" href="https://app.gitfri.com/login">start for free</a></div>
 </section>
 
 </main>
