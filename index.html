@@ -11,20 +11,20 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gitfri">
 <meta property="og:url" content="https://www.gitfri.com/">
-<meta property="og:image" content="https://www.gitfri.com/brand/og-gitfri-1212.png">
+<meta property="og:image" content="https://www.gitfri.com/brand/og-gitfri-1215.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="gitfri: your real website or app on one shared canvas, backed by your github repo.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="gitfri: design in your real code, with your ai agents">
 <meta name="twitter:description" content="the shared canvas for teams shipping with agents. your real website or app on one canvas, backed by your github repo.">
-<meta name="twitter:image" content="https://www.gitfri.com/brand/og-gitfri-1212.png">
+<meta name="twitter:image" content="https://www.gitfri.com/brand/og-gitfri-1215.png">
 <meta name="theme-color" content="#09090a">
 <meta name="color-scheme" content="dark">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://www.gitfri.com/#org","name":"gitfri","url":"https://www.gitfri.com/","logo":"https://www.gitfri.com/brand/gitfri-logomark-512.png","email":"hello@gitfri.com","sameAs":["https://github.com/Gitfri","https://x.com/gitfri","https://www.instagram.com/gitfri_/","https://discord.gg/KmukUEWfgh"]},
 {"@type":"WebSite","@id":"https://www.gitfri.com/#site","name":"gitfri","url":"https://www.gitfri.com/","publisher":{"@id":"https://www.gitfri.com/#org"}},
-{"@type":"SoftwareApplication","@id":"https://www.gitfri.com/#app","name":"gitfri","applicationCategory":"DesignApplication","applicationSubCategory":"visual editor and design canvas for code","operatingSystem":"Web, macOS","url":"https://app.gitfri.com","image":"https://www.gitfri.com/brand/og-gitfri-1212.png","description":"a shared design canvas for websites and apps that lives on your github repo. your real html, next.js, react and react native pages show up on the canvas, every change edits the real code, and your own ai agents (claude, claude code, codex, gemini, cursor) work on it through the gitfri mcp server.","featureList":["design on your real html, next.js, react and react native code","visual edits rewrite the exact line in your repo","mcp server for claude, claude code, codex, gemini cli, cursor and vs code","live multiplayer: cursors, comments, team chat and a board","saves to its own branch; go live or review a pull request","frames, auto layout, grids, components and variants","mac app with a terminal over the canvas"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"free to start"},"publisher":{"@id":"https://www.gitfri.com/#org"}}
+{"@type":"SoftwareApplication","@id":"https://www.gitfri.com/#app","name":"gitfri","applicationCategory":"DesignApplication","applicationSubCategory":"visual editor and design canvas for code","operatingSystem":"Web, macOS","url":"https://app.gitfri.com","image":"https://www.gitfri.com/brand/og-gitfri-1215.png","description":"a shared design canvas for websites and apps that lives on your github repo. your real html, next.js, react and react native pages show up on the canvas, every change edits the real code, and your own ai agents (claude, claude code, codex, gemini, cursor) work on it through the gitfri mcp server.","featureList":["design on your real html, next.js, react and react native code","visual edits rewrite the exact line in your repo","mcp server for claude, claude code, codex, gemini cli, cursor and vs code","live multiplayer: cursors, comments, team chat and a board","saves to its own branch; go live or review a pull request","frames, auto layout, grids, components and variants","mac app with a terminal over the canvas"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"free to start"},"publisher":{"@id":"https://www.gitfri.com/#org"}}
 ]}
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -155,7 +155,12 @@ html.m [data-sec=head]>div>div:first-child>div:nth-child(2),html.m [data-sec=hea
 html.m [data-sec=head] a[href*="app.gitfri.com/login"]{padding:0 14px!important}
 html.m [data-sec=head] div[style*="border:1px"]:has(>a){display:none!important}
 html.m #page>div>header{gap:12px!important}
-[data-sec=head] a[href^="/"]:not([aria-label]){color:#a1a1a6!important;transition:color .2s ease}
+[data-sec=head] a[href^="/"]:not([aria-label]){color:#a1a1a6!important;transition:color .35s cubic-bezier(.22,.61,.36,1)}
+@media (min-width:900px){html:not(.m) [data-sec=head] a[href^="/"]:not([aria-label]):not(.gm a){position:relative}html:not(.m) [data-sec=head] a[href^="/"]:not([aria-label]):not(.gm a)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;opacity:.7;transform:scaleX(0);transition:transform .35s cubic-bezier(.22,.61,.36,1)}html:not(.m) [data-sec=head] a[href^="/"]:not([aria-label]):not(.gm a):hover::after,html:not(.m) [data-sec=head] a[href^="/"]:not([aria-label]):not(.gm a):focus-visible::after{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){[data-sec=head] a,[data-sec=head] a::after{transition:none!important}}
+[data-sec=head] div[style*="border:1px"]:has(>a){border-color:transparent!important;padding:0 8px!important}
+[data-sec=head] div[style*="border:1px"]>a{color:#a1a1a6!important;transition:color .2s ease}
+[data-sec=head] div[style*="border:1px"]>a:hover,[data-sec=head] div[style*="border:1px"]>a:focus-visible{color:#fff!important}
 [data-sec=head] a[href^="/"]:not([aria-label]):hover,[data-sec=head] a[href^="/"]:not([aria-label]):focus-visible{color:#fff!important}
 html.m [data-sec=head] div[style*="border:1px"]>a{padding:0!important}
 html.m [data-sec=site2]{display:none!important}
