@@ -1,6 +1,7 @@
 /* blog: /blog and /blog/<post>. sits on top of legal.css + help.css (same dark paper, same type). */
 main.blog-index{max-width:1440px;padding:140px 40px 96px}
 main.blog-index>h1,main.blog-post>h1{font-size:clamp(48px,7vw,96px);line-height:.96;letter-spacing:-.048em;margin:20px 0 24px;max-width:1100px}
+main.blog-index>.chip{height:auto;padding:0;border:0;background:none;color:var(--muted);font-size:16px}
 main.blog-index>.lead{max-width:720px;font-size:21px;line-height:1.5}
 .blog-index .cats{margin:36px 0 8px}
 /* a post: title across, then the contents on the left and the text on the right (like the help center) */
@@ -31,17 +32,17 @@ main.blog-post>.bbody{grid-row:5}
 .bfeat .bcard-t{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.03em;max-width:760px}
 .bfeat .bcard-b{font-size:17px;max-width:640px}
 .bmeta{font:500 12px var(--mono);color:var(--faint)}
-.btags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.btag{padding:3px 9px;border-radius:999px;background:var(--tag,#2a2927);font:500 11.5px var(--mono);color:#09090a}
+.btags{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+.btag{font:500 13.5px var(--mono);color:var(--tag,var(--muted))}
 /* one colour per audience, from the site's card pastels */
 [data-aud-tag="vibe-coders"]{--tag:#ddff97}
 [data-aud-tag="founders"]{--tag:#ffd897}
 [data-aud-tag="marketers"]{--tag:#ffd5f9}
 [data-aud-tag="designers"]{--tag:#c9b6ff}
 [data-aud-tag="developers"]{--tag:#d9ffda}
-.cats button[data-aud-tag]::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--tag);vertical-align:1px}
+.blog-index .cats button{font-size:14.5px}
+.cats button[data-aud-tag]{color:var(--tag)}
 .cats button[data-aud-tag].on{background:var(--tag)!important;border-color:var(--tag)!important;color:#09090a!important}
-.cats button[data-aud-tag].on::before{background:#09090a}
 .brss{margin-top:40px;text-align:center;font:500 13px var(--mono);color:var(--faint)}
 
 /* a post */
