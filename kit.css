@@ -235,3 +235,7 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 .gnav .gbtn{box-sizing:content-box}
 .gnav .gbtn-white{height:38px}
 .gnav .gbtn{letter-spacing:normal}
+/* the nav scales with the window exactly like the home page's (same --z rule: width / 1440, at most 1.25, from 900 up) */
+.gnav{zoom:var(--gz,1)}
+@media (min-width:900px){.gnav .gnav-links,.gnav .gnav-soc{display:flex!important}.gnav-in{padding:0 40px!important;gap:40px!important}.gnav .gbtn{padding:0 18px!important}}
+@media (max-width:899px){.gnav .gnav-links,.gnav .gnav-soc{display:none!important}.gnav-in{padding:0 16px!important;gap:12px!important}.gnav .gbtn{padding:0 14px!important}.gnav .gbtn-line{display:inline-flex!important}}
