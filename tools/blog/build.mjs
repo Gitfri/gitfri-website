@@ -167,7 +167,7 @@ const foot = `${SITE_FOOT}
 </html>
 `;
 
-const tags = (p) => p.audience.map((a) => `<span class="btag">${esc(a)}</span>`).join("");
+const tags = (p) => p.audience.map((a) => `<span class="btag" data-aud-tag="${slugify(a)}">${esc(a)}</span>`).join("");
 const meta = (p) => `<span class="bmeta"><time datetime="${p.date}">${niceDate(p.date)}</time> · ${p.minutes} min read</span>`;
 const card = (p) => `<a class="bcard" href="/blog/${p.slug}" data-post data-aud="${esc(p.audience.join("|"))}">
 ${p.cover ? `<img src="${p.cover}" alt="" width="${imageSize(p.cover)[0]}" height="${imageSize(p.cover)[1]}" loading="lazy" decoding="async">` : ""}<span class="bcard-in">${meta(p)}
@@ -226,7 +226,7 @@ function indexPage(posts) {
 <span class="chip">blog</span>
 <h1>design on the real thing</h1>
 <p class="lead">notes on designing and editing real websites and apps, with your team and your own ai agents. no mockups were harmed in the making of this blog.</p>
-<div class="cats" role="group" aria-label="who it's for"><button type="button" class="on" data-aud-pick="">everyone</button>${AUDIENCES.map((a) => `<button type="button" data-aud-pick="${esc(a)}">${esc(a)}</button>`).join("")}</div>
+<div class="cats" role="group" aria-label="who it's for"><button type="button" class="on" data-aud-pick="">everyone</button>${AUDIENCES.map((a) => `<button type="button" data-aud-pick="${esc(a)}" data-aud-tag="${slugify(a)}">${esc(a)}</button>`).join("")}</div>
 ${first ? `<div class="bfeat">${card(first)}</div>` : ""}
 <section class="bposts">
 <div class="bgrid" data-posts>

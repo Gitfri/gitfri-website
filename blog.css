@@ -32,7 +32,16 @@ main.blog-post>.bbody{grid-row:5}
 .bfeat .bcard-b{font-size:17px;max-width:640px}
 .bmeta{font:500 12px var(--mono);color:var(--faint)}
 .btags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.btag{padding:3px 9px;border-radius:999px;border:1px solid var(--line);font:500 11.5px var(--mono);color:var(--muted)}
+.btag{padding:3px 9px;border-radius:999px;background:var(--tag,#2a2927);font:500 11.5px var(--mono);color:#09090a}
+/* one colour per audience, from the site's card pastels */
+[data-aud-tag="vibe-coders"]{--tag:#ddff97}
+[data-aud-tag="founders"]{--tag:#ffd897}
+[data-aud-tag="marketers"]{--tag:#ffd5f9}
+[data-aud-tag="designers"]{--tag:#c9b6ff}
+[data-aud-tag="developers"]{--tag:#d9ffda}
+.cats button[data-aud-tag]::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--tag);vertical-align:1px}
+.cats button[data-aud-tag].on{background:var(--tag)!important;border-color:var(--tag)!important;color:#09090a!important}
+.cats button[data-aud-tag].on::before{background:#09090a}
 .brss{margin-top:40px;text-align:center;font:500 13px var(--mono);color:var(--faint)}
 .brss a{color:var(--muted);text-decoration:none}.brss a:hover{color:var(--ink)}
 
