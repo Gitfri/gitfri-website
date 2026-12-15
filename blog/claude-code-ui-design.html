@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>how to make claude code design like a designer (on your real site) · gitfri blog</title>
+<meta name="description" content="claude code writes great code and bland ui. here’s why it happens, and a workflow that gets it designing on your real react, next.js or html site with taste, a design system and a human pointing at things.">
+<link rel="canonical" href="https://www.gitfri.com/blog/claude-code-ui-design">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#09090a">
+<meta property="og:title" content="how to make claude code design like a designer (on your real site) · gitfri blog">
+<meta property="og:description" content="claude code writes great code and bland ui. here’s why it happens, and a workflow that gets it designing on your real react, next.js or html site with taste, a design system and a human pointing at things.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gitfri">
+<meta property="og:url" content="https://www.gitfri.com/blog/claude-code-ui-design">
+<meta property="og:image" content="https://www.gitfri.com/img/app-claude.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="how to make claude code design like a designer (on your real site) · gitfri blog">
+<meta name="twitter:description" content="claude code writes great code and bland ui. here’s why it happens, and a workflow that gets it designing on your real react, next.js or html site with taste, a design system and a human pointing at things.">
+<meta name="twitter:image" content="https://www.gitfri.com/img/app-claude.webp">
+<meta property="article:published_time" content="2026-12-15">
+<meta name="author" content="tural">
+<link rel="alternate" type="application/rss+xml" title="the gitfri blog" href="/blog/rss.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/help.css">
+<link rel="stylesheet" href="/blog.css">
+<link rel="stylesheet" href="/kit.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"how to make claude code design like a designer (on your real site)","description":"claude code writes great code and bland ui. here’s why it happens, and a workflow that gets it designing on your real react, next.js or html site with taste, a design system and a human pointing at things.","url":"https://www.gitfri.com/blog/claude-code-ui-design","mainEntityOfPage":"https://www.gitfri.com/blog/claude-code-ui-design","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","wordCount":1146,"keywords":"claude code ui design","image":"https://www.gitfri.com/img/app-claude.webp","author":{"@type":"Person","name":"tural","url":"https://x.com/gitfri"},"publisher":{"@type":"Organization","@id":"https://www.gitfri.com/#org","name":"gitfri","logo":{"@type":"ImageObject","url":"https://www.gitfri.com/apple-touch-icon.png"}},"isPartOf":{"@type":"Blog","@id":"https://www.gitfri.com/blog#blog","name":"the gitfri blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"gitfri","item":"https://www.gitfri.com/"},{"@type":"ListItem","position":2,"name":"blog","item":"https://www.gitfri.com/blog"},{"@type":"ListItem","position":3,"name":"how to make claude code design like a designer (on your real site)","item":"https://www.gitfri.com/blog/claude-code-ui-design"}]}]}</script>
+<!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<script>(function(){var r=document.documentElement;function f(){var w=r.clientWidth;r.style.setProperty("--gz",w<900?1:Math.min(w/1440,1.25).toFixed(4))}f();addEventListener("resize",f)})()</script><header class="gnav"><div class="gnav-in"><a class="gnav-logo" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-nav.svg" alt="gitfri" width="67" height="28"></a><nav class="gnav-links" aria-label="main"><a href="/#features">features</a><a href="/visual-editor">design tools</a><a href="/#demos">demos</a><a href="/mcp">mcp</a><a href="/help">help</a><a href="/blog" aria-current="page">blog</a></nav><div class="gnav-r"><span class="gnav-soc"><a href="https://x.com/gitfri" target="_blank" rel="noopener" aria-label="gitfri on x"><img src="/img/nav/x.svg" alt="" width="24" height="24"></a><a href="https://www.instagram.com/gitfri_/" target="_blank" rel="noopener" aria-label="gitfri on instagram"><img src="/img/nav/instagram.svg" alt="" width="24" height="24"></a><a href="https://discord.gg/KmukUEWfgh" target="_blank" rel="noopener" aria-label="gitfri on discord"><img src="/img/nav/discord.svg" alt="" width="24" height="24"></a></span><span class="gnav-btns"><a class="gbtn gbtn-line" href="https://app.gitfri.com/login">login</a><a class="gbtn gbtn-white" href="https://app.gitfri.com/login">get started free</a></span></div><button class="gm-btn" type="button" aria-label="menu" aria-expanded="false" aria-controls="gm"><span></span><span></span><span></span></button><div class="gm" id="gm" hidden><nav class="gm-links" aria-label="menu"><a href="/#features">features</a><a href="/visual-editor">design tools</a><a href="/#demos">demos</a><a href="/mcp">mcp</a><a href="/help">help</a><a href="/blog">blog</a><a href="/#news">what’s new</a></nav><div class="gm-soc"><a href="https://x.com/gitfri" target="_blank" rel="noopener">x</a><a href="https://www.instagram.com/gitfri_/" target="_blank" rel="noopener">instagram</a><a href="https://discord.gg/KmukUEWfgh" target="_blank" rel="noopener">discord</a></div><div class="gm-btns"><a class="gm-line" href="https://app.gitfri.com/login">login</a><a class="gm-white" href="https://app.gitfri.com/login">get started free</a></div></div><style>
+.gm-btn,.gm{display:none}
+@media (max-width:899px){
+.gm-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;flex-shrink:0;width:38px;height:38px;margin-left:auto;padding:0;border:1px solid #333;border-radius:8px;background:#09090a;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gm-btn span{display:block;width:18px;height:2px;border-radius:1px;background:#f5f5f3;transition:transform .2s,opacity .2s}
+.gm-btn[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.gm-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.gm-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.gm:not([hidden]){display:flex;flex-direction:column;position:fixed;left:0;right:0;top:68px;bottom:0;z-index:60;overflow-y:auto;padding:24px 16px 32px;background:#09090a;font-family:Inter,system-ui,sans-serif;animation:gm-in .18s ease-out}
+.gm-links{display:flex;flex-direction:column}
+.gm-links a{padding:14px 0;border-bottom:1px solid #1f1f22;font-size:24px;font-weight:500;letter-spacing:-.02em;color:#f5f5f3;text-decoration:none}
+.gm-soc{display:flex;gap:20px;padding:22px 0}
+.gm-soc a{font-size:15px;color:#a1a1a6;text-decoration:none}
+.gm-btns{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:24px}
+.gm-btns a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none}
+.gm-line{border:1px solid #f5f5f3;color:#f5f5f3}
+.gm-white{background:#f9f9f9;color:#09090a}
+html.gm-open,html.gm-open body{overflow:hidden}
+@keyframes gm-in{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.gm:not([hidden]){animation:none}.gm-btn span{transition:none}}
+}
+</style><script>(function(){var b=document.currentScript.parentNode.querySelector('.gm-btn'),m=document.getElementById('gm'),r=document.documentElement;function set(o){b.setAttribute('aria-expanded',o);m.hidden=!o;r.classList.toggle('gm-open',o)}b.addEventListener('click',function(){set(m.hidden)});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});addEventListener('resize',function(){if(r.clientWidth>=900&&!m.hidden)set(false)})})()</script></div></header>
+<main class="blog-post">
+<nav class="crumbs" aria-label="breadcrumb"><a href="/blog">blog</a><span>/</span><span>developers</span></nav>
+<h1>how to make claude code design like a designer (on your real site)</h1>
+<p class="lead">claude code writes great code and bland ui. here’s why it happens, and a workflow that gets it designing on your real react, next.js or html site with taste, a design system and a human pointing at things.</p>
+<div class="byline"><img src="/apple-touch-icon.png" alt="" width="36" height="36"><span><b>tural</b><span>co-founder, gitfri</span></span><span class="bmeta"><time datetime="2026-12-15">15 dec 2026</time> · 5 min read</span></div>
+<details class="btoc" open><summary>in this post</summary><ol><li><a href="#why-claude-code-ui-looks-generic">why claude code ui looks generic</a></li><li><a href="#step-1-write-your-design-system-down-where-agents-read-it">step 1: write your design system down where agents read it</a></li><li><a href="#step-2-let-it-see-what-it-made">step 2: let it see what it made</a></li><li><a href="#step-3-point-instead-of-describing">step 3: point instead of describing</a></li><li><a href="#step-4-ask-for-small-specific-changes">step 4: ask for small, specific changes</a></li><li><a href="#step-5-review-it-like-a-pull-request-because-it-is-one">step 5: review it like a pull request (because it is one)</a></li><li><a href="#a-15-minute-routine-that-works">a 15-minute routine that works</a></li><li><a href="#faq">faq</a></li></ol></details>
+<article class="bbody">
+<p>you ask claude code for a pricing page. it comes back fast, it compiles, the buttons work. and it looks like every other pricing page on the internet: a purple gradient, three cards, one of them &quot;most popular&quot;, inter at 16px everywhere.</p>
+<p>that’s not claude being bad at design. it’s claude being blind. this post is about fixing that, on the site you actually ship, not in a throwaway demo.</p>
+<h2 id="why-claude-code-ui-looks-generic">why claude code ui looks generic</h2>
+<p>an agent in a terminal designs with three handicaps:</p>
+<ol><li><strong>it can’t see the page.</strong> it reads your files and guesses how they’ll look. no eyes, no feedback loop, so it plays safe.</li><li><strong>it doesn’t know your taste.</strong> unless your colours, type and spacing are written down somewhere it reads, it falls back to the average of the internet. the average of the internet is a purple gradient.</li><li><strong>you can’t point.</strong> &quot;make the second card stand out more&quot; is a sentence. in a design tool you’d just click the card. in a terminal you describe it, claude guesses which card, and you go back and forth.</li></ol>
+<p>every tip you’ll read online, from &quot;give it a style guide&quot; to &quot;ask for screenshots&quot;, is a workaround for one of those three. so let’s fix them properly.</p>
+<h2 id="step-1-write-your-design-system-down-where-agents-read-it">step 1: write your design system down where agents read it</h2>
+<p>agents follow rules they can read. so give them some:</p>
+<ul><li>your colours, with names (<code>primary</code>, <code>surface</code>, <code>ink</code>), not just hex codes</li><li>your type scale (display, h1, body, small) with sizes and weights</li><li>your spacing steps and corner radius</li><li>a few sentences of taste: &quot;lots of white space, no gradients, one accent colour, buttons are rectangles not pills&quot;</li></ul>
+<p>put it in a <code>DESIGN.md</code> or your <code>CLAUDE.md</code> / <code>AGENTS.md</code>, and keep tokens in a real file (a tailwind <code>@theme</code>, css variables, a <code>tokens.json</code>). the important part is that the agent uses <strong>names</strong>, not one-off values. <code>bg-primary</code> survives a rebrand. <code>#7c3aed</code> doesn’t.</p>
+<p>in gitfri this happens by itself: bring your styles in (from your code, a tokens file or a design-system doc) and gitfri writes <code>design-system/DESIGN.md</code> and <code>tokens.json</code> into your repo, adds a short &quot;design system&quot; block to <code>CLAUDE.md</code> and <code>AGENTS.md</code>, and the gitfri mcp hands the same rules to any agent before it designs. when an agent reaches for a raw colour, it gets told which style to use instead.</p>
+<h2 id="step-2-let-it-see-what-it-made">step 2: let it see what it made</h2>
+<p>the fastest way to better agent ui is a feedback loop: change, look, fix. a human designer does this a hundred times an hour.</p>
+<p>you can rig this up with a headless browser and screenshots, and plenty of people do. or you put the agent on a canvas that draws your real pages. gitfri opens your github repo and shows every page and screen side by side, running for real: your next.js routes inside their layouts, your html pages, your expo screens as iphones. when claude changes a file through the gitfri mcp, the page redraws for everyone looking, and claude can take a screenshot of what it just did with <code>get_screenshot</code> and check its own work.</p>
+<figure class="shot"><img src="/img/app-claude.webp" alt="the gitfri canvas with claude laying out the plans section of a bakery website, the agent log on the right listing what claude, codex and claude code did" width="2880" height="1800" loading="lazy" decoding="async"><figcaption>claude working on a real site in gitfri, with the log of what each agent did</figcaption></figure>
+<h2 id="step-3-point-instead-of-describing">step 3: point instead of describing</h2>
+<p>this one is the biggest quality jump, and the least talked about. agents are much better when they know exactly which thing you mean.</p>
+<p>in gitfri you select the thing (a card, a heading, a whole screen) and ask. the request carries a link to that exact element, with its file and line, so &quot;make this warmer&quot; means <em>this</em>, not &quot;some card on the pricing page&quot;. in the gitfri mac app, the built-in terminal goes one further: whatever you have selected on the canvas rides along with every message to claude code, so you can click, type &quot;tighter, and drop the shadow&quot;, click the next thing, type again.</p>
+<pre><code>claude mcp add --transport http gitfri https://app.gitfri.com/api/mcp</code></pre>
+<p>that one line connects claude code to gitfri. the <a href="/mcp">mcp page</a> has the same for codex, gemini cli, cursor and vs code.</p>
+<h2 id="step-4-ask-for-small-specific-changes">step 4: ask for small, specific changes</h2>
+<p>the &quot;build me a landing page&quot; prompt is where the purple gradients come from. design is a hundred small decisions, and agents make better ones when you hand them one or two at a time:</p>
+<ul><li>&quot;the hero headline is too long. try three versions under eight words, keep our display style.&quot;</li><li>&quot;the cards feel cramped. use the <code>lg</code> spacing step between them and inside them.&quot;</li><li>&quot;this section has three accent colours. bring it down to one, use <code>primary</code>.&quot;</li><li>&quot;make a phone version of this screen next to it.&quot;</li></ul>
+<p>notice each one names a thing, a goal and a constraint from the design system. that’s the whole trick.</p>
+<h2 id="step-5-review-it-like-a-pull-request-because-it-is-one">step 5: review it like a pull request (because it is one)</h2>
+<p>agent changes should be easy to see and easy to undo. in gitfri, every change claude makes is a shared draft on gitfri’s own branch: your team watches it happen, any step can be taken back with ⌘z, and the live site doesn’t change until someone presses go live. you can also ask a teammate to review first, with before and after side by side.</p>
+<p>that last part matters more than it sounds. people let agents do bigger things when they know nothing ships by accident.</p>
+<h2 id="a-15-minute-routine-that-works">a 15-minute routine that works</h2>
+<ol><li>connect your repo to gitfri and open the page you want to improve.</li><li>bring in your styles once (or press &quot;use the starter theme&quot; if you have none yet).</li><li>connect claude code with the line above.</li><li>select the section, ask for one change, look, ask for the next.</li><li>when it looks right, press go live, or send it for review.</li></ol>
+<p>you’ll still want a designer’s eye for the big moves. but claude stops being the intern who only knows one template, and starts being a fast pair of hands that knows your brand.</p>
+<h2 id="faq">faq</h2>
+<h3 id="can-claude-code-design-a-whole-site-from-scratch">can claude code design a whole site from scratch?</h3>
+<p>yes, and it’s decent at structure. it’s the polish (rhythm, contrast, restraint) where the loop above makes the difference.</p>
+<h3 id="does-this-work-with-codex-and-gemini-too">does this work with codex and gemini too?</h3>
+<p>yes. the same rules, canvas and mcp work for codex, gemini cli, cursor and others. a side-by-side test of all three is coming soon on this blog.</p>
+<h3 id="do-i-need-to-change-my-code-to-use-gitfri">do i need to change my code to use gitfri?</h3>
+<p>no. nothing to install in your project. gitfri reads the repo as it is and writes normal code back: html, css, tailwind classes or style objects, depending on what you already use.</p>
+</article>
+<aside class="btry">
+<span class="btry-k">// try it on your own repo</span>
+<h2>open your site in gitfri</h2>
+<p>connect a github repo and your pages show up on one canvas. click anything to change it, bring claude, codex or gemini along, and nothing goes live until you press go live.</p>
+<div class="btry-row"><a class="mail" href="https://app.gitfri.com/login">get started free</a><a class="ghost" href="/#pricing">see pricing</a><a class="ghost" href="/mcp">set up your agent</a></div>
+</aside>
+<section class="bmore"><h2>keep reading</h2><div class="bgrid">
+<a class="bcard" href="/blog/design-mcp-server" data-post data-aud="developers|designers|vibe coders">
+<img src="/img/next/app-agents.webp" alt="" width="2200" height="1375" loading="lazy" decoding="async"><span class="bcard-in"><span class="bmeta"><time datetime="2026-12-15">15 dec 2026</time> · 4 min read</span>
+<span class="bcard-t">what is a design mcp server, and why your agent needs one</span>
+<span class="bcard-b">mcp lets claude, codex, gemini and cursor use real tools instead of guessing. a plain explainer of what a design mcp server does, what to look for, and how to connect one in a line.</span>
+<span class="btags"><span class="btag">developers</span><span class="btag">designers</span><span class="btag">vibe coders</span></span></span>
+</a>
+<a class="bcard" href="/blog/designing-in-code" data-post data-aud="designers|developers">
+<img src="/img/win-devices.webp" alt="" width="2544" height="1637" loading="lazy" decoding="async"><span class="bcard-in"><span class="bmeta"><time datetime="2026-12-15">15 dec 2026</time> · 4 min read</span>
+<span class="bcard-t">designing in code in 2026: what designers actually need to know</span>
+<span class="bcard-b">&quot;production-ready&quot; is turning into a design deliverable. you don’t need to learn to code, but you do need to design on it. tokens, components, real breakpoints and agents, explained for designers.</span>
+<span class="btags"><span class="btag">designers</span><span class="btag">developers</span></span></span>
+</a>
+<a class="bcard" href="/blog/non-technical-founder-edit-website" data-post data-aud="founders|vibe coders">
+<img src="/img/next/app-board.webp" alt="" width="2200" height="1375" loading="lazy" decoding="async"><span class="bcard-in"><span class="bmeta"><time datetime="2026-12-15">15 dec 2026</time> · 4 min read</span>
+<span class="bcard-t">the non-technical founder’s guide to changing your own website</span>
+<span class="bcard-b">your site was built by a developer, an agency or an ai, and now it lives in a github repo you’re scared to touch. what that actually means, and how to change your own website safely.</span>
+<span class="btags"><span class="btag">founders</span><span class="btag">vibe coders</span></span></span>
+</a>
+</div></section>
+</main>
+<footer class="gfoot"><div class="gfoot-in"><div class="gfoot-l"><a href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="68" height="27" loading="lazy"></a><p>gitfri works only on repos you connect, on its own branch. it never pushes to main.</p><span class="gsoc"><a href="https://x.com/gitfri" target="_blank" rel="noopener" aria-label="gitfri on x" title="x"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.instagram.com/gitfri_/" target="_blank" rel="noopener" aria-label="gitfri on instagram" title="instagram"><svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg></a><a href="https://discord.gg/KmukUEWfgh" target="_blank" rel="noopener" aria-label="gitfri on discord" title="discord"><svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M104,140a12,12,0,1,1-12-12A12,12,0,0,1,104,140Zm60-12a12,12,0,1,0,12,12A12,12,0,0,0,164,128Zm74.45,64.9-67,29.71a16.17,16.17,0,0,1-21.71-9.1l-8.11-22q-6.72.45-13.63.46t-13.63-.46l-8.11,22a16.18,16.18,0,0,1-21.71,9.1l-67-29.71a15.93,15.93,0,0,1-9.06-18.51L38,58A16.07,16.07,0,0,1,51,46.14l36.06-5.93a16.22,16.22,0,0,1,18.26,11.88l3.26,12.84Q118.11,64,128,64t19.4.93l3.26-12.84a16.21,16.21,0,0,1,18.26-11.88L205,46.14A16.07,16.07,0,0,1,218,58l29.53,116.38A15.93,15.93,0,0,1,238.45,192.9ZM232,178.28,202.47,62s0,0-.08,0L166.33,56a.17.17,0,0,0-.17,0l-2.83,11.14c5,.94,10,2.06,14.83,3.42A8,8,0,0,1,176,86.31a8.09,8.09,0,0,1-2.16-.3A172.25,172.25,0,0,0,128,80a172.25,172.25,0,0,0-45.84,6,8,8,0,1,1-4.32-15.4c4.82-1.36,9.78-2.48,14.82-3.42L89.83,56s0,0-.12,0h0L53.61,61.93a.17.17,0,0,0-.09,0L24,178.33,91,208a.23.23,0,0,0,.22,0L98,189.72a173.2,173.2,0,0,1-20.14-4.32A8,8,0,0,1,82.16,170,171.85,171.85,0,0,0,128,176a171.85,171.85,0,0,0,45.84-6,8,8,0,0,1,4.32,15.41A173.2,173.2,0,0,1,158,189.72L164.75,208a.22.22,0,0,0,.21,0Z"/></svg></a></span><p class="gcopy">© gitfri 2026 · <a href="mailto:hello@gitfri.com">hello@gitfri.com</a></p></div><nav class="gfoot-r" aria-label="footer"><div><b>product</b><a href="/#features">./features</a><a href="/#news">./whats-new</a><a href="/visual-editor">./visual-editor</a><a href="/figma-to-code">./figma-to-code</a><a href="/compare/figma">./vs-figma</a></div><div><b>resources</b><a href="/help">./help</a><a href="/blog">./blog</a><a href="/#faq">./faq</a><a href="/mcp">./mcp</a><a href="/claude">./connect-claude</a><a href="/support">./support</a><a href="https://discord.gg/KmukUEWfgh" rel="noopener">./discord</a></div><div><b>legal</b><a href="/privacy">./privacy</a><a href="/security">./security</a><a href="/terms">./terms</a></div></nav></div></footer>
+</body>
+</html>

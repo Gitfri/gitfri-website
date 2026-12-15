@@ -3,6 +3,7 @@
 // Content: guides.json (synced from the app's Learn guides, see sync.mjs) + extras.json (website-only tips and videos).
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { loadPosts } from "../blog/posts.mjs";
 // the site's header and footer, shared with the other pages (tools/site/restyle.py)
 const SITE_HEAD = readFileSync(new URL("../site/header.html", import.meta.url), "utf8").trim().replace('<a href="/help">', '<a href="/help" aria-current="page">');
 const SITE_FOOT = readFileSync(new URL("../site/footer.html", import.meta.url), "utf8").trim();
@@ -194,10 +195,14 @@ const changed = (...files) => {
   catch { return today; }
 };
 const helpDate = changed("tools/help/guides.json", "tools/help/extras.json", "tools/help/build.mjs");
-const urls = [...SITE_PAGES, "/help", ...guides.map((g) => `/help/${g.slug}`)];
+// blog posts (tools/blog): each with its own date; the index with the newest one
+const posts = loadPosts();
+const blogDates = Object.fromEntries(posts.map((p) => [`/blog/${p.slug}`, changed(`tools/blog/posts/${p.slug}.md`) > p.date ? changed(`tools/blog/posts/${p.slug}.md`) : p.date]));
+if (posts.length) blogDates["/blog"] = Object.values(blogDates).sort().at(-1);
+const urls = [...SITE_PAGES, "/help", ...guides.map((g) => `/help/${g.slug}`), ...Object.keys(blogDates).sort((a, b) => a.length - b.length)];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>https://www.gitfri.com${u}</loc><lastmod>${u.startsWith("/help") ? helpDate : changed(fileOf(u))}</lastmod></url>`).join("\n")}
+${urls.map((u) => `  <url><loc>https://www.gitfri.com${u}</loc><lastmod>${u.startsWith("/help") ? helpDate : blogDates[u] ?? changed(fileOf(u))}</lastmod></url>`).join("\n")}
 </urlset>
 `;
 writeFileSync(new URL("sitemap.xml", ROOT), sitemap);
@@ -234,6 +239,10 @@ const llms = `# gitfri
 ## agents and mcp
 - [the gitfri mcp](https://www.gitfri.com/mcp): mcp server address https://app.gitfri.com/api/mcp, setup for claude, claude code, codex, gemini cli, cursor, vs code and windsurf, and every tool an agent can use
 - [connect claude](https://www.gitfri.com/claude): connect claude desktop, web and claude code to gitfri
+
+## blog
+- [the gitfri blog](https://www.gitfri.com/blog): guides on designing and editing real websites and apps with your team and your ai agents
+${posts.map((p) => `- [${p.title}](https://www.gitfri.com/blog/${p.slug}): ${p.description}`).join("\n")}
 
 ## help center
 ${guides.map((g) => `- [${lc(g.title)}](https://www.gitfri.com/help/${g.slug}): ${lc(g.blurb)}`).join("\n")}
