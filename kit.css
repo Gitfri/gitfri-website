@@ -48,8 +48,9 @@ h3,.cols h3,.card h3{letter-spacing:-.02em}
 .why-card .btn{background:#fff;color:#09090a}
 
 /* faq toggles: plus and minus instead of [+] */
-.faq summary::after{content:""!important;flex:none;width:18px;height:11px;background:url(/img/px/caret-down.svg) center/contain no-repeat;image-rendering:pixelated;transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+.faq summary::after{content:""!important;flex:none;width:18px;height:11px;background:url(/img/px/caret-down.svg) center/contain no-repeat;image-rendering:pixelated;transition:transform .4s cubic-bezier(.22,.61,.36,1)}
 .faq details[open] summary::after{content:""!important;transform:rotate(180deg)}
+details[open].fx-shut summary::after{transform:none!important}
 @media (prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
 .faq summary{font-weight:600;letter-spacing:-.015em}
 
