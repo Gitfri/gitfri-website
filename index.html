@@ -187,7 +187,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .plan.pop .tl,.plan.pop .per,.plan.pop li:first-child{color:#6f6e69}
 .plan.pop .btn-white{background:#141413;color:#fff}
 .plan.pop .btn-white:hover{background:#2c2b29}
+.founding{display:block;width:fit-content;margin:18px auto 0;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:#141413;font-size:14px;color:var(--muted)}
+.founding b{font-family:var(--mono);font-weight:500;color:var(--accent);margin-right:6px}
 .tag{padding:3px 8px;border-radius:4px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:11px;font-weight:600}
+.ent{display:grid;grid-template-columns:220px 1fr auto;gap:32px;align-items:center;margin-top:20px;padding:28px 32px;background:#141413;border:1px solid var(--line);border-radius:14px;text-align:left}
+.ent h3{font-family:var(--mono);font-size:16px;font-weight:500}
+.ent .price{margin-top:8px;font-size:40px;font-weight:500;letter-spacing:-1.5px;line-height:1.1}
+.ent .per{font-size:14px;color:var(--muted)}
+.ent ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;font-size:15px;line-height:1.7;letter-spacing:-.5px}
+.ent .btn{padding:12px 20px;border-radius:6px;white-space:nowrap}
+@media (max-width:900px){.ent{grid-template-columns:1fr;gap:20px}.ent ul{grid-template-columns:1fr}}
 
 /* faq */
 .faq{padding:100px 0 40px}
@@ -288,6 +297,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
       <a href="#features">./features</a>
       <a href="#demos">./demos</a>
       <a href="#agents">./agents</a>
+      <a href="#pricing">./pricing</a>
       <a href="/help">./help</a>
     </nav>
     <div class="nav-right">
@@ -457,44 +467,49 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
   </div></div>
 </section>
 
-<!-- pricing: hidden for now (dec 5, founders' choice). to bring it back, delete this comment's first and last lines, and put the ./pricing links back in the nav and footer.
+<!-- pricing (back dec 12 with the plan the founders agreed: per editor, viewers and agents free, founding teams 40% off) -->
 <section class="pricing" id="pricing">
   <div class="wrap"><div class="inner">
-    <h2 class="rv">gitfri, your way</h2>
-    <p>planned pricing. paid plans aren’t live yet, so everyone starts free.</p>
+    <h2 class="rv">pay for editors. that’s it.</h2>
+    <p>viewers, commenters and your agents are always free. clients, testers and claude don’t need a seat.</p>
     <div class="bill" role="group" aria-label="billing period">
       <button type="button" data-bill="yearly" aria-pressed="true">yearly <span class="save">−20%</span></button>
       <button type="button" data-bill="monthly" aria-pressed="false">monthly</button>
     </div>
+    <p class="founding rv"><b>[founding teams]</b> the first 50 teams to pay get 40% off their first year. ends 28 february, then it’s gone.</p>
     <div class="plans">
       <div class="plan">
         <h3>free</h3>
         <p class="tl">date one repo before you commit.</p>
         <p class="price">$0</p>
-        <p class="per">free forever, no card needed</p>
+        <p class="per">free for good, no card needed</p>
         <a class="btn btn-line" href="https://app.gitfri.com/login">start free ↵</a>
-        <ul><li>includes</li><li>1 repo, 2 collaborators</li><li>canvas + code editor, side by side</li><li>live cursors and edits</li><li>save to a working branch</li><li>works with your own ai agents</li></ul>
-      </div>
-      <div class="plan pop">
-        <div class="top"><h3>pro</h3><span class="tag">popular</span></div>
-        <p class="tl">design and ship all day. snacks not included.</p>
-        <p class="price" data-y="$8" data-m="$10">$8</p>
-        <p class="per" data-y="per month, billed yearly" data-m="per month, billed monthly">per month, billed yearly</p>
-        <a class="btn btn-white" href="https://app.gitfri.com/login">start free ↵</a>
-        <ul><li>everything in free, plus</li><li>unlimited repos</li><li>build it with claude, on every screen</li><li>go live or open pull requests</li><li>early access to new features</li><li>priority support</li></ul>
+        <ul><li>includes</li><li>1 project on github, unlimited sketches</li><li>2 editors</li><li>canvas + code, side by side</li><li>any agent: claude, codex, gemini</li><li>go live and view links</li></ul>
       </div>
       <div class="plan">
-        <h3>team</h3>
-        <p class="tl">one canvas. zero “final_v7_REAL”.</p>
-        <p class="price" data-y="$16" data-m="$20">$16</p>
-        <p class="per" data-y="per person / month, billed yearly" data-m="per person / month, billed monthly">per person / month, billed yearly</p>
-        <a class="btn btn-line" href="https://app.gitfri.com/login">start free ↵</a>
-        <ul><li>everything in pro, plus</li><li>shared projects for the team</li><li>review design PRs together</li><li>admin controls</li><li>one bill for the whole team</li><li>an onboarding call (we’re nice)</li></ul>
+        <h3>pro</h3>
+        <p class="tl">one designer, every repo.</p>
+        <p class="price" data-y="$12" data-m="$15">$12</p>
+        <p class="per" data-y="per editor / month, billed yearly" data-m="per editor / month, billed monthly">per editor / month, billed yearly</p>
+        <a class="btn btn-line" href="https://app.gitfri.com/billing?plan=pro">get pro ↵</a>
+        <ul><li>everything in free, plus</li><li>unlimited projects on github</li><li>turn into code, on every screen</li><li>bring in your design system</li><li>version history beyond 30 days</li><li>50 mb videos</li></ul>
       </div>
+      <div class="plan pop">
+        <div class="top"><h3>team</h3><span class="tag">for 3+</span></div>
+        <p class="tl">one canvas. zero “final_v7_REAL”.</p>
+        <p class="price" data-y="$24" data-m="$30">$24</p>
+        <p class="per" data-y="per editor / month, billed yearly" data-m="per editor / month, billed monthly">per editor / month, billed yearly</p>
+        <a class="btn btn-white" href="https://app.gitfri.com/billing?plan=team">get team ↵</a>
+        <ul><li>everything in pro, plus</li><li>unlimited editors</li><li>teams, roles and the board</li><li>review before anything goes live</li><li>invite links for clients</li><li>an onboarding call (we’re nice)</li></ul>
+      </div>
+    </div>
+    <div class="ent rv">
+      <div><h3>enterprise</h3><p class="price">$75</p><p class="per">per editor / month, billed yearly</p></div>
+      <ul><li>everything in team</li><li>pay by invoice or bank transfer</li><li>security review, dpa and a contract</li><li>onboarding for your design system</li><li>sso (coming soon)</li><li>a direct line to the founders</li></ul>
+      <a class="btn btn-line" href="mailto:hello@gitfri.com?subject=gitfri%20enterprise">talk to us ↵</a>
     </div>
   </div></div>
 </section>
-end of hidden pricing -->
 
 <!-- faq -->
 <section class="faq" id="faq">
@@ -511,6 +526,7 @@ end of hidden pricing -->
       <details><summary>is my code private?</summary><p>yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request. only people you invite get in.</p></details>
       <details><summary>how is gitfri different from figma?</summary><p>figma is a design tool whose files sit next to your code. in gitfri the canvas is your code: your real pages and app screens, edited in place and shipped with go live. figma still wins for brand work, whiteboards and advanced prototypes. the <a href="/compare/figma">full comparison</a> has the details.</p></details>
       <details><summary>does gitfri have its own ai?</summary><p>no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part, on the plan you already have. every change it makes is one undo away.</p></details>
+      <details><summary>what does it cost?</summary><p>free for one project on github and two editors. pro is $12 and team is $24 per editor a month, billed yearly ($15 and $30 monthly). viewers, commenters and agents never count, so your clients and your claude are free. the first 50 teams to pay get 40% off their first year, until 28 february. bigger companies can get enterprise at $75 per editor a month, billed yearly by invoice. see <a href="#pricing">pricing</a>.</p></details>
       <details><summary>can i use it today?</summary><p>yes. <a href="https://app.gitfri.com/login">sign up free</a> with github, google or email and you’re in. it’s free to get started, no card needed. on a really busy day we let a set number of new people in, and anyone after that gets a link the next morning.</p></details>
     </div>
   </div></div>
@@ -528,7 +544,7 @@ end of hidden pricing -->
         <div class="socials"><a href="https://x.com/gitfri" target="_blank" rel="noopener" aria-label="gitfri on x" title="x"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.instagram.com/gitfri_/" target="_blank" rel="noopener" aria-label="gitfri on instagram" title="instagram"><svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg></a><a href="https://discord.gg/KmukUEWfgh" target="_blank" rel="noopener" aria-label="gitfri on discord" title="discord"><svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M104,140a12,12,0,1,1-12-12A12,12,0,0,1,104,140Zm60-12a12,12,0,1,0,12,12A12,12,0,0,0,164,128Zm74.45,64.9-67,29.71a16.17,16.17,0,0,1-21.71-9.1l-8.11-22q-6.72.45-13.63.46t-13.63-.46l-8.11,22a16.18,16.18,0,0,1-21.71,9.1l-67-29.71a15.93,15.93,0,0,1-9.06-18.51L38,58A16.07,16.07,0,0,1,51,46.14l36.06-5.93a16.22,16.22,0,0,1,18.26,11.88l3.26,12.84Q118.11,64,128,64t19.4.93l3.26-12.84a16.21,16.21,0,0,1,18.26-11.88L205,46.14A16.07,16.07,0,0,1,218,58l29.53,116.38A15.93,15.93,0,0,1,238.45,192.9ZM232,178.28,202.47,62s0,0-.08,0L166.33,56a.17.17,0,0,0-.17,0l-2.83,11.14c5,.94,10,2.06,14.83,3.42A8,8,0,0,1,176,86.31a8.09,8.09,0,0,1-2.16-.3A172.25,172.25,0,0,0,128,80a172.25,172.25,0,0,0-45.84,6,8,8,0,1,1-4.32-15.4c4.82-1.36,9.78-2.48,14.82-3.42L89.83,56s0,0-.12,0h0L53.61,61.93a.17.17,0,0,0-.09,0L24,178.33,91,208a.23.23,0,0,0,.22,0L98,189.72a173.2,173.2,0,0,1-20.14-4.32A8,8,0,0,1,82.16,170,171.85,171.85,0,0,0,128,176a171.85,171.85,0,0,0,45.84-6,8,8,0,0,1,4.32,15.41A173.2,173.2,0,0,1,158,189.72L164.75,208a.22.22,0,0,0,.21,0Z"/></svg></a></div>
       </div>
       <div class="foot-cols">
-        <div><b>product</b><a href="#features">./features</a><a href="#news">./whats-new</a><a href="/visual-editor">./visual-editor</a><a href="/figma-to-code">./figma-to-code</a><a href="/compare/figma">./vs-figma</a></div>
+        <div><b>product</b><a href="#features">./features</a><a href="#news">./whats-new</a><a href="#pricing">./pricing</a><a href="/visual-editor">./visual-editor</a><a href="/figma-to-code">./figma-to-code</a><a href="/compare/figma">./vs-figma</a></div>
         <div><b>resources</b><a href="/help">./help</a><a href="#faq">./faq</a><a href="/mcp">./mcp</a><a href="/claude">./connect-claude</a><a href="/support">./support</a><a href="https://discord.gg/KmukUEWfgh" rel="noopener">./discord</a></div>
         <div><b>legal</b><a href="/privacy">./privacy</a><a href="/terms">./terms</a></div>
       </div>
