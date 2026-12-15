@@ -20,7 +20,7 @@ code,kbd,pre,.cmd,.addr,.term{font-family:var(--code)!important;letter-spacing:0
 /* no more code-comment decorations */
 .chip::before,h2::before,.updated::before,.eyebrow::before,.agents p::before,.why-card .label::before{content:none!important;display:none!important}
 .chip,.eyebrow,.why-card .label{font-size:14px;color:var(--muted)}
-.chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r);background:#151517}
+.chip{display:inline-block;height:auto;padding:0;border:0;border-radius:0;background:none;font-size:16px}
 
 /* type: inter 600, tight */
 h1,h2,h3,.hero h1,.cmp-hero h1,.sec-head h2,.why-card h2,.faq h2,.news-head h2,.pricing h2{font-weight:600!important;letter-spacing:-.045em}

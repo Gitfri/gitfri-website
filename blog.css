@@ -1,7 +1,6 @@
 /* blog: /blog and /blog/<post>. sits on top of legal.css + help.css (same dark paper, same type). */
 main.blog-index{max-width:1440px;padding:140px 40px 96px}
 main.blog-index>h1,main.blog-post>h1{font-size:clamp(48px,7vw,96px);line-height:.96;letter-spacing:-.048em;margin:20px 0 24px;max-width:1100px}
-main.blog-index>.chip{height:auto;padding:0;border:0;background:none;color:var(--muted);font-size:16px}
 main.blog-index>.lead{max-width:720px;font-size:21px;line-height:1.5}
 .blog-index .cats{margin:36px 0 8px}
 /* a post: title across, then the contents on the left and the text on the right (like the help center) */
