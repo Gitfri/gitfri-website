@@ -11,7 +11,7 @@
   audience: marketers, founders   (any of: vibe coders, founders, marketers, designers, developers; the first one shows in the breadcrumb)
   keyword: the search phrase the post is written for
   cover: /img/app-twoviews.webp   (optional; card picture and link preview)
-  author: tural                   (optional; tural or team, default tural)
+  author: tural                   (optional; marketing or team, default marketing = "gitfri marketing")
   ---
   ```
   Body: `##` / `###` headings (the title is the h1), paragraphs, `-` and `1.` lists, `**bold**`, `*italic*`, `` `code` ``, links, ``` code blocks, `>` quotes, `|` tables, and pictures on their own line: `![alt text](/img/x.webp "caption")` (alt text required; the size is read from the file).
