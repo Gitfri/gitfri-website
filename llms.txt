@@ -13,6 +13,15 @@
 - [the gitfri mcp](https://www.gitfri.com/mcp): mcp server address https://app.gitfri.com/api/mcp, setup for claude, claude code, codex, gemini cli, cursor, vs code and windsurf, and every tool an agent can use
 - [connect claude](https://www.gitfri.com/claude): connect claude desktop, web and claude code to gitfri
 
+## blog
+- [the gitfri blog](https://www.gitfri.com/blog): guides on designing and editing real websites and apps with your team and your ai agents
+- [how to make claude code design like a designer (on your real site)](https://www.gitfri.com/blog/claude-code-ui-design): claude code writes great code and bland ui. here’s why it happens, and a workflow that gets it designing on your real react, next.js or html site with taste, a design system and a human pointing at things.
+- [what is a design mcp server, and why your agent needs one](https://www.gitfri.com/blog/design-mcp-server): mcp lets claude, codex, gemini and cursor use real tools instead of guessing. a plain explainer of what a design mcp server does, what to look for, and how to connect one in a line.
+- [designing in code in 2026: what designers actually need to know](https://www.gitfri.com/blog/designing-in-code): "production-ready" is turning into a design deliverable. you don’t need to learn to code, but you do need to design on it. tokens, components, real breakpoints and agents, explained for designers.
+- [how to edit a next.js website without a developer (and without a cms)](https://www.gitfri.com/blog/edit-nextjs-site-without-developer): your company site is built in next.js and every headline change is a ticket. here are your real options as a marketer, from headless cms to visual editing on the code, and how to pick.
+- [the non-technical founder’s guide to changing your own website](https://www.gitfri.com/blog/non-technical-founder-edit-website): your site was built by a developer, an agency or an ai, and now it lives in a github repo you’re scared to touch. what that actually means, and how to change your own website safely.
+- [your vibe coded site looks like everyone else’s. here’s how to fix it](https://www.gitfri.com/blog/vibe-coded-website-design): lovable, bolt, v0 and claude code all ship the same look by default. a practical guide to making a vibe coded website look like yours, with fixes you can make in an afternoon.
+
 ## help center
 - [gitfri in five minutes](https://www.gitfri.com/help/start): make a project, design a screen, ask claude for help and put it live.
 - [find your way around home](https://www.gitfri.com/help/home): recents, starred projects, search and everything a project's ⋯ menu can do.

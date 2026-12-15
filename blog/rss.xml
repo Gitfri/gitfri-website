@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>the gitfri blog</title>
+<link>https://www.gitfri.com/blog</link>
+<atom:link href="https://www.gitfri.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
+<description>design, code and ai agents, on your real website or app.</description>
+<language>en</language>
+<item>
+<title>how to make claude code design like a designer (on your real site)</title>
+<link>https://www.gitfri.com/blog/claude-code-ui-design</link>
+<guid>https://www.gitfri.com/blog/claude-code-ui-design</guid>
+<pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+<description>claude code writes great code and bland ui. here’s why it happens, and a workflow that gets it designing on your real react, next.js or html site with taste, a design system and a human pointing at things.</description>
+</item>
+<item>
+<title>what is a design mcp server, and why your agent needs one</title>
+<link>https://www.gitfri.com/blog/design-mcp-server</link>
+<guid>https://www.gitfri.com/blog/design-mcp-server</guid>
+<pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+<description>mcp lets claude, codex, gemini and cursor use real tools instead of guessing. a plain explainer of what a design mcp server does, what to look for, and how to connect one in a line.</description>
+</item>
+<item>
+<title>designing in code in 2026: what designers actually need to know</title>
+<link>https://www.gitfri.com/blog/designing-in-code</link>
+<guid>https://www.gitfri.com/blog/designing-in-code</guid>
+<pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+<description>&quot;production-ready&quot; is turning into a design deliverable. you don’t need to learn to code, but you do need to design on it. tokens, components, real breakpoints and agents, explained for designers.</description>
+</item>
+<item>
+<title>how to edit a next.js website without a developer (and without a cms)</title>
+<link>https://www.gitfri.com/blog/edit-nextjs-site-without-developer</link>
+<guid>https://www.gitfri.com/blog/edit-nextjs-site-without-developer</guid>
+<pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+<description>your company site is built in next.js and every headline change is a ticket. here are your real options as a marketer, from headless cms to visual editing on the code, and how to pick.</description>
+</item>
+<item>
+<title>the non-technical founder’s guide to changing your own website</title>
+<link>https://www.gitfri.com/blog/non-technical-founder-edit-website</link>
+<guid>https://www.gitfri.com/blog/non-technical-founder-edit-website</guid>
+<pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+<description>your site was built by a developer, an agency or an ai, and now it lives in a github repo you’re scared to touch. what that actually means, and how to change your own website safely.</description>
+</item>
+<item>
+<title>your vibe coded site looks like everyone else’s. here’s how to fix it</title>
+<link>https://www.gitfri.com/blog/vibe-coded-website-design</link>
+<guid>https://www.gitfri.com/blog/vibe-coded-website-design</guid>
+<pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+<description>lovable, bolt, v0 and claude code all ship the same look by default. a practical guide to making a vibe coded website look like yours, with fixes you can make in an afternoon.</description>
+</item>
+</channel>
+</rss>
