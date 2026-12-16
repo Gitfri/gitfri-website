@@ -542,6 +542,39 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 .dg-try .dgc-sel{border-radius:calc(var(--rad) + 3px)}
 .dgt-name{outline:none;border-radius:3px;cursor:text}
 .dgt-name:hover,.dgt-name:focus{box-shadow:0 0 0 1.5px rgba(47,111,228,.5)}
+/* blueprint style (tural's look): deep blue grid board, light blue canvas card, dark hub */
+.dg-bp{--wire:#e8895f;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;background:
+  linear-gradient(rgba(214,232,255,.34) 1px,transparent 1px) -1px -1px/26px 26px,
+  linear-gradient(90deg,rgba(214,232,255,.34) 1px,transparent 1px) -1px -1px/26px 26px,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px,
+  radial-gradient(120% 90% at 30% 20%,#11498f 0%,#0b3b78 55%,#082f62 100%)}
+.dg-bp .dg-cap{color:#fff;font-weight:700}
+.dg-bp.dg-try .dg-cap::before{background:#ffe45c}
+.dg-bp .dg-wires circle{fill:#ffe45c;filter:drop-shadow(0 0 6px rgba(255,228,92,.9))}
+.dg-bp .dgc-canvas{background:#d1e7ff;color:#050557;overflow:hidden}
+.dg-bp .dgc-canvas::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:multiply;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/140px 140px}
+.dg-bp .dgc-canvas > p{color:#050557}
+.dg-bp .dgc-board{background:#f6f5f2}
+.dg-bp .dgc-plan b{font-weight:700}
+.dg-bp .dgt-row > span:first-child{color:#1f1f1f}
+.dg-bp .dgt-out{color:#1d1c1a}
+.dg-bp .dgt-range::-webkit-slider-runnable-track{height:4px;background:#fff;border-radius:2px}
+.dg-bp .dgt-range::-moz-range-track{height:4px;background:#fff;border-radius:2px}
+.dg-bp .dgt-range::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px;background:#ffe45c;border:1.5px solid #c9795a;box-shadow:none}
+.dg-bp .dgt-range::-moz-range-thumb{width:16px;height:16px;background:#ffe45c;border:1.5px solid #c9795a;box-shadow:none}
+.dg-bp .dgc-sw.pick{box-shadow:inset 0 0 0 2px #2f6fe4;transform:none}
+.dg-bp .dg-hub{background:#171717;box-shadow:0 24px 50px -20px rgba(0,10,40,.8)}
+.dg-bp .dg-hub.ping{animation:dgpingbp .6s cubic-bezier(.22,.61,.36,1)}
+@keyframes dgpingbp{40%{transform:scale(1.03);box-shadow:0 0 0 2px #ffe45c,0 24px 50px -20px rgba(0,10,40,.8)}}
+.dg-bp .dgc-code{box-shadow:0 24px 50px -24px rgba(0,10,40,.7)}
+.dgb-cur{position:absolute;left:0;top:0;z-index:4;width:22px;height:22px;pointer-events:none;opacity:0;transition:transform .65s cubic-bezier(.22,.61,.36,1),opacity .3s;filter:drop-shadow(0 2px 3px rgba(0,0,30,.35))}
+.dgb-cur.show{opacity:1}
+.dgb-cur.tap svg{animation:dgtap .3s}
+.dgb-cur.drag{transition:opacity .3s}
+.dgb-hint{position:absolute;right:20px;top:42px;z-index:2;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.7);opacity:0;transition:opacity .4s}
+.dg-bp.yours .dgb-hint{opacity:1}
+@media (max-width:899px){.dgb-hint{display:none}}
+
 .dgt-ctrls{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .dgt-row{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--dmut)}
 .dgt-row > span:first-child{width:62px}
@@ -650,7 +683,37 @@ html.gm-open,html.gm-open body{overflow:hidden}
 
 <section class="sec">
   <div class="wrap"><div class="inner">
-    <div class="sec-head rv"><span class="eyebrow">1 · design to code</span><h2>change the card. <br>watch the code.</h2><p>pick a colour, drag a slider or click the title and type. every change rewrites the exact line it came from.</p></div>
+    <div class="sec-head rv"><span class="eyebrow">1 · blueprint style</span><h2>change the card. <br>watch the code.</h2><p>it plays by itself until you grab a control, then it’s yours.</p></div>
+    <figure class="dg dg-code dg-try dg-bp rv" data-try="code" data-auto data-wires="canvas>hub hub>code">
+      <figcaption class="dg-cap">change the card, watch the code</figcaption><span class="dgb-hint">your turn now</span>
+      <div class="dg-stage">
+        <div class="dg-card dgc-canvas" data-n="canvas"><span class="dgb-cur" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2.5 19.5 14l-7.1 1.2 4.1 7.3-2.9 1.6-4.1-7.4L4 21.5Z" fill="#fff" stroke="#050557" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+          <h4>the canvas</h4><p>this card is yours. go on.</p>
+          <div class="dgc-board">
+            <div class="dgc-plan"  style="--fill:#e1e1e1;--rad:24px;--pad:16px"><span class="dgc-sel"></span><small>bread club</small><b class="dgt-name" contenteditable="plaintext-only" spellcheck="false" aria-label="card title, click to type">the regular plus</b><em>£12 <span>/ month</span></em><i>join the club</i></div>
+          </div>
+          <div class="dgt-ctrls">
+            <div class="dgt-row"><span>fill</span><span class="dgt-sws"><button type="button" class="dgc-sw" style="--s:#fffaf2" aria-label="cream"></button><button type="button" class="dgc-sw" style="--s:#fbdcc8" aria-label="peach"></button><button type="button" class="dgc-sw" style="--s:#dbe8d4" aria-label="sage"></button><button type="button" class="dgc-sw" style="--s:#d8e6f6" aria-label="sky"></button><label class="dgc-sw dgt-any" aria-label="any colour"><input type="color" value="#e1e1e1"></label></span></div>
+            <label class="dgt-row"><span>corners</span><input class="dgt-range" type="range" min="0" max="28" value="24" data-k="rad"><b class="dgt-out">24</b></label>
+            <label class="dgt-row"><span>padding</span><input class="dgt-range" type="range" min="10" max="30" value="16" data-k="pad"><b class="dgt-out">16</b></label>
+          </div>
+        </div>
+        <div class="dg-hub" data-n="hub"><h4>gitfri</h4><p>finds the exact line each change came from and rewrites it</p></div>
+        <div class="dg-card dgc-code" data-n="code">
+          <div class="dgc-file"><span><b>styles/pricing.css</b></span></div>
+          <div class="dgc-lines"><div data-n="12"><span class="k">.plan-card</span> {</div><div data-n="13" data-l="pad">  <span class="p">padding</span>: <span class="v" data-v="pad">16px</span>;</div><div data-n="14" data-l="fill">  <span class="p">background</span>: <span class="dgc-sq" data-sq></span><span class="v" data-v="fill">#e1e1e1</span>;</div><div data-n="15" data-l="rad">  <span class="p">border-radius</span>: <span class="v" data-v="rad">24px</span>;</div><div data-n="16">}</div></div>
+          <div class="dgc-file dgt-file2"><span><b>pricing.html</b></span></div>
+          <div class="dgc-lines"><div data-n="31" data-l="name">  &lt;<span class="k">h3</span>&gt;<span class="v" data-v="name">the regular plus</span>&lt;/<span class="k">h3</span>&gt;</div></div>
+          <div class="dgc-foot"><span class="dg-chip"><span class="dg-dot" style="--c:#c9795a"></span><span class="dgt-status">no changes yet</span></span></div>
+        </div>
+      </div>
+    </figure>
+  </div></div>
+</section>
+
+<section class="sec">
+  <div class="wrap"><div class="inner">
+    <div class="sec-head rv"><span class="eyebrow">1 · design to code (paper)</span><h2>change the card. <br>watch the code.</h2><p>pick a colour, drag a slider or click the title and type. every change rewrites the exact line it came from.</p></div>
     <figure class="dg dg-code dg-try rv" data-try="code" data-wires="canvas>hub hub>code">
       <figcaption class="dg-cap">your turn: change the card</figcaption>
       <div class="dg-stage">
@@ -979,6 +1042,59 @@ const plays = {
   }
 };
 document.querySelectorAll('.dg[data-try]').forEach(fig => plays[fig.dataset.try](fig, setup(fig).kit));
+}
+</script>
+<script>
+{
+/* blueprint diagram: plays itself (cursor picks a fill, drags the sliders, retypes the title) until the visitor grabs a control */
+const fig = document.querySelector('.dg-bp[data-auto]');
+if (fig && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const card = fig.querySelector('.dgc-canvas'), cur = fig.querySelector('.dgb-cur'), name = fig.querySelector('.dgt-name');
+  const sws = [...fig.querySelectorAll('.dgt-sws button')], ranges = [...fig.querySelectorAll('.dgt-range')];
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let shown = false, idleUntil = 0, run = 0, typingTo = null;
+  const live = id => id === run && shown && Date.now() >= idleUntil;
+  const at = (x, y) => { cur.style.transform = `translate(${x}px,${y}px)`; };
+  const pos = el => { const c = card.getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - c.left + r.width * .55, r.top - c.top + r.height * .55]; };
+  const thumb = (r, v) => { const c = card.getBoundingClientRect(), b = r.getBoundingClientRect(), k = (v - r.min) / (r.max - r.min); return [b.left - c.left + 8 + k * (b.width - 16) + 2, b.top - c.top + b.height / 2 + 2]; };
+  const tap = async () => { cur.classList.add('tap'); await sleep(300); cur.classList.remove('tap'); };
+  const fire = (el, t) => el.dispatchEvent(new Event(t, { bubbles: true }));
+  const fills = ['#dbe8d4', '#fbdcc8', '#d8e6f6', '#fffaf2'], names = ['the big loaf', 'weekend crumb', 'the regular plus'], rads = [8, 28, 16, 24], pads = [24, 12, 20, 16];
+  let i = 0;
+  async function drag(r, to, id) {
+    at(...thumb(r, r.value)); await sleep(700); if (!live(id)) return;
+    await tap(); cur.classList.add('drag');
+    const from = +r.value, t0 = performance.now(), ms = 900;
+    await new Promise(done => { const step = t => { if (!live(id)) return done(); const k = Math.min((t - t0) / ms, 1), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, v = Math.round(from + (to - from) * e); if (+r.value !== v) { r.value = v; fire(r, 'input'); } at(...thumb(r, r.value)); k < 1 ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); });
+    cur.classList.remove('drag');
+  }
+  async function scene(id) {
+    const n = i++;
+    cur.classList.add('show'); await sleep(500); if (!live(id)) return;
+    const sw = sws[sws.findIndex(b => getComputedStyle(b).getPropertyValue('--s').trim() === fills[n % fills.length])];
+    at(...pos(sw)); await sleep(800); if (!live(id)) return;
+    await tap(); sw.click(); await sleep(1500); if (!live(id)) return;
+    await drag(ranges[0], rads[n % rads.length], id); await sleep(1200); if (!live(id)) return;
+    await drag(ranges[1], pads[n % pads.length], id); await sleep(1200); if (!live(id)) return;
+    at(...pos(name)); await sleep(800); if (!live(id)) return;
+    await tap(); name.style.boxShadow = '0 0 0 1.5px rgba(47,111,228,.6)';
+    const text = names[n % names.length]; typingTo = text;
+    while (name.textContent.length > 1) { if (!live(id)) break; name.textContent = name.textContent.slice(0, -1); fire(name, 'input'); await sleep(35); }
+    for (let j = 1; j <= text.length && live(id); j++) { name.textContent = text.slice(0, j); fire(name, 'input'); await sleep(75); }
+    name.style.boxShadow = ''; typingTo = null;
+    await sleep(2200);
+  }
+  async function loop() {
+    const id = ++run;
+    while (live(id)) await scene(id);
+    if (id === run) cur.classList.remove('show');
+  }
+  const kick = () => { if (shown && Date.now() >= idleUntil) loop(); };
+  /* a real press or key inside the board hands it over; it starts playing again after 10 s of quiet */
+  const mine = e => { if (!e.isTrusted) return; idleUntil = Date.now() + 10000; run++; cur.classList.remove('show'); fig.classList.add('yours'); name.style.boxShadow = ''; if (typingTo) { name.textContent = typingTo; typingTo = null; fire(name, 'input'); } clearTimeout(fig._idle); fig._idle = setTimeout(() => { fig.classList.remove('yours'); kick(); }, 10100); };
+  ['pointerdown', 'keydown', 'input'].forEach(t => fig.addEventListener(t, mine, true));
+  new IntersectionObserver(es => es.forEach(e => { shown = e.isIntersecting; if (shown) kick(); else run++; }), { threshold: .4 }).observe(fig);
+}
 }
 </script>
 </body>
