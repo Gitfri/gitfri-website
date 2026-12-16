@@ -579,6 +579,28 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 .dgb-themes button[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 0 0 2px #0b3b78,0 0 0 3.5px #ffe45c}
 .dgb-hint{top:66px;right:48px}
 @media (max-width:899px){.dgb-themes{position:static;margin:-14px 0 22px}.dgb-themes span{margin-right:2px}}
+.dg-bp .dgb-drive{background:#1e1e1e;color:#dcdcdc;overflow:hidden}
+.dg-bp .dgb-drive::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;opacity:.12;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/140px 140px}
+.dg-bp .dgb-drive > *{position:relative;z-index:1}
+.dg-bp .dgb-drive h4{color:#e6e6e6}
+.dg-bp .dgb-drive p,.dg-bp .dgb-drive > p{color:rgba(220,220,220,.72)}
+.dg-bp .dgb-drive .n{color:#8b8b8b}
+.dg-bp .dgb-drive .dgt-draft b{color:#fff}
+.dg-bp .dgb-drive .dgt-btn{background:#2b2b2b;border-color:#3d3d3d;color:#ececec}
+.dg-bp .dgb-drive .dgt-btn:hover:not(:disabled){background:#353535;border-color:#4a4a4a}
+.dg-bp .dgb-drive .dgt-tokname{color:#e6e6e6}
+.dg-bp .dgb-drive .dgt-hex{color:#9a9a9a}
+.dg-bp .dgb-drive .dgt-seg{background:#2b2b2b}
+.dg-bp .dgb-drive .dgt-seg button{color:#a8a8a8}
+.dg-bp .dgb-drive .dgt-seg button[aria-pressed=true]{background:#ececec;color:#1d1c1a}
+.dg-bp .dgb-drive .dgt-hue::-webkit-slider-thumb{border-color:#ffe45c}
+.dg-bp .dgb-drive .dgt-hue::-moz-range-thumb{border-color:#ffe45c}
+.dg-bp .dgl-step.on{box-shadow:0 0 0 2px #ffe45c,0 14px 34px -14px rgba(0,10,40,.6)}
+.dg-bp .dgl-step.opt{background:rgba(255,255,255,.86);outline-color:rgba(255,255,255,.6)}
+.dg-bp .dgs-prod.flash{animation:dgflashbp .9s cubic-bezier(.22,.61,.36,1)}
+@keyframes dgflashbp{30%{box-shadow:0 0 0 2px #ffe45c,0 14px 34px -14px rgba(0,10,40,.6)}}
+.dg-bp .dg-card:not(.dgb-drive){box-shadow:0 24px 50px -24px rgba(0,10,40,.7)}
+.dg-bp .dg-stage > .dgb-cur{z-index:5}
 .dgb-cur{position:absolute;left:0;top:0;z-index:4;width:22px;height:22px;pointer-events:none;opacity:0;transition:transform .65s cubic-bezier(.22,.61,.36,1),opacity .3s;filter:drop-shadow(0 2px 3px rgba(0,0,30,.35))}
 .dgb-cur.show{opacity:1}
 .dgb-cur.tap svg{animation:dgtap .3s}
@@ -695,9 +717,9 @@ html.gm-open,html.gm-open body{overflow:hidden}
 
 <section class="sec">
   <div class="wrap"><div class="inner">
-    <div class="sec-head rv"><span class="eyebrow">1 · blueprint style</span><h2>change the card. <br>watch the code.</h2><p>it plays by itself until you grab a control, then it’s yours.</p></div>
+    <div class="sec-head rv"><span class="eyebrow">1 · design to code</span><h2>change the card. <br>watch the code.</h2><p>pick a colour, drag a slider or click the title and type. it plays by itself until you grab a control.</p></div>
     <figure class="dg dg-code dg-try dg-bp dark rv" data-try="code" data-auto data-wires="canvas>hub hub>code">
-      <figcaption class="dg-cap">change the card, watch the code</figcaption><span class="dgb-hint">your turn now</span><div class="dgb-themes" role="group" aria-label="canvas card colour"><span>card</span><button type="button" style="--t:#1e1e1e" data-t="dark" aria-label="dark" aria-pressed="true"></button><button type="button" style="--t:#fff1c9" data-t="butter" aria-label="butter" aria-pressed="false"></button><button type="button" style="--t:#d4f1e4" data-t="mint" aria-label="mint" aria-pressed="false"></button><button type="button" style="--t:#e4dcff" data-t="lilac" aria-label="lilac" aria-pressed="false"></button><button type="button" style="--t:#ffdccc" data-t="peach" aria-label="peach" aria-pressed="false"></button><button type="button" style="--t:#d6e6ff" data-t="sky" aria-label="sky" aria-pressed="false"></button></div>
+      <figcaption class="dg-cap">change the card, watch the code</figcaption><span class="dgb-hint">your turn now</span>
       <div class="dg-stage">
         <div class="dg-card dgc-canvas" data-n="canvas"><span class="dgb-cur" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2.5 19.5 14l-7.1 1.2 4.1 7.3-2.9 1.6-4.1-7.4L4 21.5Z" fill="#fff" stroke="#050557" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
           <h4>the canvas</h4><p>this card is yours. go on.</p>
@@ -725,41 +747,11 @@ html.gm-open,html.gm-open body{overflow:hidden}
 
 <section class="sec">
   <div class="wrap"><div class="inner">
-    <div class="sec-head rv"><span class="eyebrow">1 · design to code (paper)</span><h2>change the card. <br>watch the code.</h2><p>pick a colour, drag a slider or click the title and type. every change rewrites the exact line it came from.</p></div>
-    <figure class="dg dg-code dg-try rv" data-try="code" data-wires="canvas>hub hub>code">
-      <figcaption class="dg-cap">your turn: change the card</figcaption>
-      <div class="dg-stage">
-        <div class="dg-card dgc-canvas" data-n="canvas">
-          <h4>the canvas</h4><p>this card is yours. go on.</p>
-          <div class="dgc-board">
-            <div class="dgc-plan" style="--fill:#fffaf2;--rad:12px;--pad:16px"><span class="dgc-sel"></span><small>bread club</small><b class="dgt-name" contenteditable="plaintext-only" spellcheck="false" aria-label="card title, click to type">the regular</b><em>£12 <span>/ month</span></em><i>join the club</i></div>
-          </div>
-          <div class="dgt-ctrls">
-            <div class="dgt-row"><span>fill</span><span class="dgt-sws"><button type="button" class="dgc-sw pick" style="--s:#fffaf2" aria-label="cream"></button><button type="button" class="dgc-sw" style="--s:#fbdcc8" aria-label="peach"></button><button type="button" class="dgc-sw" style="--s:#dbe8d4" aria-label="sage"></button><button type="button" class="dgc-sw" style="--s:#d8e6f6" aria-label="sky"></button><label class="dgc-sw dgt-any" aria-label="any colour"><input type="color" value="#fffaf2"></label></span></div>
-            <label class="dgt-row"><span>corners</span><input class="dgt-range" type="range" min="0" max="28" value="12" data-k="rad"><b class="dgt-out">12</b></label>
-            <label class="dgt-row"><span>padding</span><input class="dgt-range" type="range" min="10" max="30" value="16" data-k="pad"><b class="dgt-out">16</b></label>
-          </div>
-        </div>
-        <div class="dg-hub" data-n="hub"><h4>gitfri</h4><p>finds the exact line each change came from and rewrites it</p></div>
-        <div class="dg-card dgc-code" data-n="code">
-          <div class="dgc-file"><span><b>styles/pricing.css</b></span></div>
-          <div class="dgc-lines"><div data-n="12"><span class="k">.plan-card</span> {</div><div data-n="13" data-l="pad">  <span class="p">padding</span>: <span class="v" data-v="pad">16px</span>;</div><div data-n="14" data-l="fill">  <span class="p">background</span>: <span class="dgc-sq" data-sq></span><span class="v" data-v="fill">#fffaf2</span>;</div><div data-n="15" data-l="rad">  <span class="p">border-radius</span>: <span class="v" data-v="rad">12px</span>;</div><div data-n="16">}</div></div>
-          <div class="dgc-file dgt-file2"><span><b>pricing.html</b></span></div>
-          <div class="dgc-lines"><div data-n="31" data-l="name">  &lt;<span class="k">h3</span>&gt;<span class="v" data-v="name">the regular</span>&lt;/<span class="k">h3</span>&gt;</div></div>
-          <div class="dgc-foot"><span class="dg-chip"><span class="dg-dot" style="--c:#c9795a"></span><span class="dgt-status">no changes yet</span></span></div>
-        </div>
-      </div>
-    </figure>
-  </div></div>
-</section>
-
-<section class="sec">
-  <div class="wrap"><div class="inner">
     <div class="sec-head rv"><span class="eyebrow">2 · going live</span><h2>you decide <br>when it goes live</h2><p>make a few changes. they save, but your live site doesn’t budge until you press go live.</p></div>
-    <figure class="dg dg-live dg-try rv" data-try="live" data-wires="edit>save save>review review>golive golive>site">
-      <figcaption class="dg-cap">your turn: change things, then go live</figcaption>
-      <div class="dg-stage">
-        <div class="dg-card dgl-step" data-n="edit"><span class="n">01</span><div><h4>you edit</h4><p class="dgt-draft">draft: <span class="dgt-dart"></span><b>bread, baked slowly</b></p></div><div class="x dgt-btns"><button type="button" class="dgt-btn" data-act="words">new headline</button><button type="button" class="dgt-btn" data-act="colour">new colour</button></div></div>
+    <figure class="dg dg-live dg-try dg-bp dark rv" data-try="live" data-auto2="live" data-wires="edit>save save>review review>golive golive>site">
+      <figcaption class="dg-cap">change things, then go live</figcaption><span class="dgb-hint">your turn now</span>
+      <div class="dg-stage"><span class="dgb-cur" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2.5 19.5 14l-7.1 1.2 4.1 7.3-2.9 1.6-4.1-7.4L4 21.5Z" fill="#fff" stroke="#050557" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+        <div class="dg-card dgl-step dgb-drive" data-n="edit"><span class="n">01</span><div><h4>you edit</h4><p class="dgt-draft">draft: <span class="dgt-dart"></span><b>bread, baked slowly</b></p></div><div class="x dgt-btns"><button type="button" class="dgt-btn" data-act="words">new headline</button><button type="button" class="dgt-btn" data-act="colour">new colour</button></div></div>
         <div class="dg-card dgl-step" data-n="save"><span class="n">02</span><div><h4>saving</h4><p>to gitfri’s own working copy, never your live site</p></div><div class="x"><span class="dg-chip dgt-saved">nothing to save yet</span></div></div>
         <div class="dg-card dgl-step opt" data-n="review"><span class="n">03 · optional</span><div><h4>ask a teammate first</h4><p>before and after, side by side</p></div><div class="x"><button type="button" class="dgt-btn" data-act="review" disabled>ask @maya</button></div></div>
         <div class="dg-card dgl-step" data-n="golive"><span class="n">04</span><div><h4>go live</h4><p>one button, one tidy commit</p></div><div class="x"><button type="button" class="dgl-btn dgt-go" data-act="go" disabled><svg width="14" height="14" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M152 224a8 8 0 0 1-8 8H112a8 8 0 0 1 0-16h32a8 8 0 0 1 8 8Zm71.62-68.17-12.36 55.63a16 16 0 0 1-25.51 9.11L158.51 200h-61l-27.26 20.57a16 16 0 0 1-25.51-9.11l-12.36-55.63a16.09 16.09 0 0 1 3.32-13.71l28.56-34.26a123.07 123.07 0 0 1 8.57-36.67c12.9-32.34 36-52.63 45.37-59.85a16 16 0 0 1 19.6 0c9.34 7.22 32.47 27.51 45.37 59.85a123.07 123.07 0 0 1 8.57 36.67l28.56 34.26a16.09 16.09 0 0 1 3.32 13.71ZM140 100a12 12 0 1 0-12 12 12 12 0 0 0 12-12Z"/></svg>Go live</button></div></div>
@@ -776,10 +768,10 @@ html.gm-open,html.gm-open body{overflow:hidden}
 <section class="sec">
   <div class="wrap"><div class="inner">
     <div class="sec-head rv"><span class="eyebrow">3 · one design system</span><h2>drag one colour. <br>both products follow.</h2><p>little ember has a website and a phone app. change a style once and watch both, and both theme files, keep up.</p></div>
-    <figure class="dg dg-sys dg-try rv" data-try="sys" data-wires="tokens>hub hub>web hub>app" style="--brand:#c2410c;--btn-r:999px;--disp:Inter,system-ui,sans-serif">
-      <figcaption class="dg-cap">your turn: change a style</figcaption>
-      <div class="dg-stage">
-        <div class="dg-card" data-n="tokens">
+    <figure class="dg dg-sys dg-try dg-bp dark rv" data-try="sys" data-auto2="sys" data-wires="tokens>hub hub>web hub>app" style="--brand:#c2410c;--btn-r:999px;--disp:Inter,system-ui,sans-serif">
+      <figcaption class="dg-cap">change a style once, every product follows</figcaption><span class="dgb-hint">your turn now</span>
+      <div class="dg-stage"><span class="dgb-cur" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2.5 19.5 14l-7.1 1.2 4.1 7.3-2.9 1.6-4.1-7.4L4 21.5Z" fill="#fff" stroke="#050557" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+        <div class="dg-card dgb-drive" data-n="tokens">
           <h4>your design system</h4><p>little ember coffee</p>
           <div class="dgt-ctrls dgt-sysctrls">
             <div class="dgt-tokname"><span class="s dgt-brandsw"></span><b>colors.ember</b><span class="dgt-hex">#c2410c</span></div>
@@ -1124,6 +1116,53 @@ if (fig && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   ['pointerdown', 'keydown', 'input'].forEach(t => fig.addEventListener(t, mine, true));
   new IntersectionObserver(es => es.forEach(e => { shown = e.isIntersecting; if (shown) kick(); else run++; }), { threshold: .4 }).observe(fig);
 }
+}
+</script>
+<script>
+{
+/* blueprint going-live and design-system diagrams: a cursor plays them until the visitor grabs a control */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.dg-bp[data-auto2]').forEach(fig => {
+  const stage = fig.querySelector('.dg-stage'), cur = stage.querySelector('.dgb-cur');
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let shown = false, idleUntil = 0, run = 0;
+  const live = id => id === run && shown && Date.now() >= idleUntil;
+  const at = (x, y) => { cur.style.transform = `translate(${x}px,${y}px)`; };
+  const pos = el => { const c = stage.getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - c.left + r.width * .55, r.top - c.top + r.height * .55]; };
+  const tap = async () => { cur.classList.add('tap'); await sleep(300); cur.classList.remove('tap'); };
+  const q = s => fig.querySelector(s);
+  const press = async (el, id, pause = 800) => { at(...pos(el)); await sleep(pause); if (!live(id)) return false; await tap(); if (!live(id)) return false; el.click(); return true; };
+  let n = 0;
+  const scenes = {
+    async live(id) {
+      if (!await press(q('[data-act=words]'), id)) return; await sleep(1400); if (!live(id)) return;
+      if (!await press(q('[data-act=colour]'), id)) return; await sleep(1400); if (!live(id)) return;
+      if (!await press(q('[data-act=review]'), id)) return; await sleep(2600); if (!live(id)) return;
+      if (!await press(q('.dgt-go'), id)) return; await sleep(4200);
+    },
+    async sys(id) {
+      const hue = q('.dgt-hue'), targets = [150, 330, 210, 20], to = targets[n % targets.length];
+      const c = stage.getBoundingClientRect(), thumb = v => { const b = hue.getBoundingClientRect(); return [b.left - c.left + 10 + (v / 359) * (b.width - 20) + 2, b.top - c.top + b.height / 2 + 2]; };
+      at(...thumb(+hue.value)); await sleep(800); if (!live(id)) return;
+      await tap(); cur.classList.add('drag');
+      const from = +hue.value, t0 = performance.now(), ms = 1200;
+      await new Promise(done => { const step = t => { if (!live(id)) return done(); const k = Math.min((t - t0) / ms, 1), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, v = Math.round(from + (to - from) * e); if (+hue.value !== v) { hue.value = v; hue.dispatchEvent(new Event('input', { bubbles: true })); } at(...thumb(v)); k < 1 ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); });
+      cur.classList.remove('drag'); await sleep(2200); if (!live(id)) return;
+      const r = [...q('.dgt-seg[data-k=r]').children], f = [...q('.dgt-seg[data-k=f]').children];
+      if (!await press(r[(n + 1) % 3], id)) return; await sleep(2200); if (!live(id)) return;
+      if (!await press(f[(n + 1) % 3], id)) return; await sleep(2600);
+    }
+  };
+  async function loop() {
+    const id = ++run;
+    cur.classList.add('show');
+    while (live(id)) { await scenes[fig.dataset.auto2](id); n++; }
+    if (id === run) cur.classList.remove('show');
+  }
+  const kick = () => { if (shown && Date.now() >= idleUntil) loop(); };
+  const mine = e => { if (!e.isTrusted) return; idleUntil = Date.now() + 10000; run++; cur.classList.remove('show'); fig.classList.add('yours'); clearTimeout(fig._idle); fig._idle = setTimeout(() => { fig.classList.remove('yours'); kick(); }, 10100); };
+  ['pointerdown', 'keydown', 'input'].forEach(t => fig.addEventListener(t, mine, true));
+  new IntersectionObserver(es => es.forEach(e => { shown = e.isIntersecting; if (shown) kick(); else run++; }), { threshold: .4 }).observe(fig);
+});
 }
 </script>
 </body>
