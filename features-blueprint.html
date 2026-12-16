@@ -799,6 +799,115 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
   .xs-scaf .sp,.xs-scaf.down .sp,.xe-page,.xe-img{transition:none!important}
   .dgx .dg-cap::before{animation:none}
 }
+/* design tools tiles: a small blueprint drawing in each */
+.tv{position:relative;height:184px;margin:-14px -14px 10px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:18px;color:#fff;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+  background:linear-gradient(rgba(214,232,255,.26) 1px,transparent 1px) -1px -1px/20px 20px,linear-gradient(90deg,rgba(214,232,255,.26) 1px,transparent 1px) -1px -1px/20px 20px,radial-gradient(120% 90% at 30% 20%,#11498f 0%,#0b3b78 55%,#082f62 100%)}
+.tv *{animation-play-state:paused!important}
+.tv-on .tv *{animation-play-state:running!important}
+.tv-tag{position:absolute;left:12px;bottom:10px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.tv-tag b{color:#ffe45c;font-weight:700}
+@keyframes tvhue{0%,22%{background:#e8895f}33%,55%{background:#ffe45c}66%,88%{background:#7fd1ff}100%{background:#e8895f}}
+@keyframes tvhuec{0%,22%{color:#e8895f}33%,55%{color:#ffe45c}66%,88%{color:#7fd1ff}100%{color:#e8895f}}
+/* components */
+.tvc-main{position:relative;padding:22px 16px 14px;border:1.5px dashed #b69cff;border-radius:6px}
+.tvc-main em,.tvc-insts span em{position:absolute;left:6px;top:4px;font-style:normal;font-size:10px;color:#cdbbff}
+.tvc-pill{display:inline-block;padding:6px 14px;border-radius:999px;background:#e8895f;color:#171717;font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:700;animation:tvhue 6s infinite}
+.tvc-insts{display:flex;flex-direction:column;gap:8px}
+.tvc-insts span{position:relative;padding:16px 8px 6px;border:1px solid rgba(205,187,255,.55);border-radius:6px}
+.tvc-insts span:nth-child(1) .tvc-pill{animation-delay:.25s}.tvc-insts span:nth-child(2) .tvc-pill{animation-delay:.4s}.tvc-insts span:nth-child(3) .tvc-pill{animation-delay:.55s}
+.tvc-insts .tvc-pill{padding:4px 10px;font-size:10px}
+.tvc-arrow{width:34px;height:1.5px;background:repeating-linear-gradient(90deg,#cdbbff 0 4px,transparent 4px 8px)}
+/* styles */
+.tv-sty{flex-direction:column;gap:0}
+.tvs-tok{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid rgba(255,255,255,.5);border-radius:5px;background:#0b3b78}
+.tvs-tok i{width:14px;height:14px;border-radius:3px;animation:tvhue 6s infinite}
+.tvs-wires{position:relative;width:62%;height:22px;border:1.5px solid rgba(255,228,92,.7);border-bottom:0;margin-top:12px}
+.tvs-wires::after{content:"";position:absolute;left:50%;top:-13px;bottom:0;width:1.5px;background:rgba(255,228,92,.7)}
+.tvs-row{display:flex;justify-content:space-between;align-items:center;width:calc(62% + 60px);margin-top:4px}
+.tvs-row > *{animation:tvhue 6s infinite}
+.tvs-h{width:60px;height:12px;border-radius:3px;animation-delay:.3s!important}
+.tvs-b{padding:5px 12px;border-radius:999px;color:#171717;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:11px;animation-delay:.45s!important}
+.tvs-i{width:22px;height:22px;border-radius:50%;animation-delay:.6s!important}
+.tvs-tok b{animation:tvhuec 6s infinite;font-weight:700}
+/* booleans */
+.tv-bool svg{width:200px;height:110px;overflow:visible}
+.tvb-g{opacity:0;transition:opacity .45s}
+.tvb-g.on{opacity:1}
+.tvb-o{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.2;stroke-dasharray:3 3}
+.tvb-f{fill:#ffe45c}
+.tvb-pen{fill:none;stroke:#fff;stroke-width:1.4}
+.tvb-h{fill:#0b3b78;stroke:#fff;stroke-width:1.2}
+.tvb-names{position:absolute;right:12px;bottom:10px;display:flex;gap:8px;font-size:10px;color:rgba(255,255,255,.5)}
+.tvb-names span.on{color:#ffe45c}
+/* text */
+.tv-text{flex-direction:column;align-items:flex-start;padding:0 26px;gap:10px}
+.tvt-p{margin:0;font-family:Inter,system-ui,sans-serif;font-size:22px;font-weight:700;letter-spacing:-.02em;color:#fff}
+.tvt-w{border-radius:2px;animation:tvsel 6s infinite}
+@keyframes tvsel{0%,12%{background:transparent;color:#fff;font-style:normal}18%,34%{background:rgba(127,209,255,.45);color:#fff;font-style:normal}40%,92%{background:transparent;color:#ffe45c;font-style:italic}100%{background:transparent;color:#fff}}
+.tvt-c{display:inline-block;width:1.5px;height:22px;margin-left:2px;vertical-align:-3px;background:#ffe45c;animation:tvblink 1s steps(1) infinite}
+@keyframes tvblink{50%{opacity:0}}
+.tvt-ul{margin:0;padding-left:18px;font-family:Inter,system-ui,sans-serif;font-size:13px;color:rgba(255,255,255,.85);list-style:none}
+.tvt-ul li{position:relative;opacity:0;animation:tvli 6s infinite}
+.tvt-ul li::before{content:"•";position:absolute;left:-14px;color:#ffe45c}
+.tvt-ul li:nth-child(2){animation-delay:.25s}.tvt-ul li:nth-child(3){animation-delay:.5s}
+@keyframes tvli{0%,48%{opacity:0;transform:translateX(-6px)}56%,92%{opacity:1;transform:none}100%{opacity:0}}
+/* pictures */
+.tvp-box{position:relative;width:170px;height:118px;border-radius:4px;background:conic-gradient(#d9dde6 25%,#fff 0 50%,#d9dde6 0 75%,#fff 0) 0 0/14px 14px}
+.tvp-bg{position:absolute;inset:0;border-radius:4px;background:linear-gradient(160deg,#f6d8b8,#c9795a);animation:tvbg 7s infinite}
+@keyframes tvbg{0%,48%{opacity:1}60%,90%{opacity:0}100%{opacity:1}}
+.tvp-loaf{position:absolute;left:50%;top:54%;width:92px;height:54px;margin:-27px 0 0 -46px;border-radius:50% 50% 42% 42%/60% 60% 40% 40%;background:radial-gradient(70% 60% at 45% 35%,#e3a463,#9c5a2a);box-shadow:inset 0 -6px 10px rgba(80,40,10,.35)}
+.tvp-loaf::before{content:"";position:absolute;inset:14px 18px auto;height:3px;border-radius:2px;background:rgba(255,220,170,.7);box-shadow:0 9px 0 rgba(255,220,170,.6)}
+.tvp-crop{position:absolute;inset:0;border:1.5px solid #fff;animation:tvcrop 7s infinite}
+.tvp-crop::before,.tvp-crop::after{content:"";position:absolute;width:12px;height:12px;border:3px solid #ffe45c}
+.tvp-crop::before{left:-3px;top:-3px;border-right:0;border-bottom:0}
+.tvp-crop::after{right:-3px;bottom:-3px;border-left:0;border-top:0}
+@keyframes tvcrop{0%,8%{inset:0}24%,44%{inset:10px 18px 12px 14px}56%,100%{inset:0}}
+.tvp-lab{position:absolute;right:12px;bottom:10px;font-size:10px;color:#ffe45c}
+.tvp-lab span{position:absolute;right:0;bottom:0;white-space:nowrap;animation:tvl1 7s infinite}
+.tvp-lab span+span{animation-name:tvl2;opacity:0}
+@keyframes tvl1{0%,46%{opacity:1}52%,100%{opacity:0}}
+@keyframes tvl2{0%,48%{opacity:0}54%,94%{opacity:1}100%{opacity:0}}
+/* effects */
+.tvf-card{position:relative;width:180px;height:120px;border-radius:8px;overflow:hidden;box-shadow:0 18px 30px -14px rgba(0,10,40,.8)}
+.tvf-sh{position:absolute;inset:-40%;background:radial-gradient(35% 35% at 30% 30%,#ff8fc2,transparent 70%),radial-gradient(40% 40% at 70% 60%,#7fd1ff,transparent 70%),radial-gradient(45% 45% at 40% 80%,#ffe45c,transparent 70%),#5b4bb7;animation:tvsh 8s ease-in-out infinite alternate}
+@keyframes tvsh{0%{transform:rotate(0) scale(1)}100%{transform:rotate(180deg) scale(1.25)}}
+.tvf-ht{position:absolute;inset:0;background:radial-gradient(circle,rgba(20,20,40,.55) 1.4px,transparent 1.8px) 0 0/7px 7px;mix-blend-mode:multiply;animation:tvht 8s infinite}
+@keyframes tvht{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.tvf-card b{position:absolute;left:12px;bottom:10px;font-family:Inter,system-ui,sans-serif;font-size:14px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+/* masks and layers */
+.tvm-list{display:flex;flex-direction:column;gap:4px;width:120px}
+.tvm-list span{position:relative;display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:4px;color:rgba(255,255,255,.85)}
+.tvm-list span i{margin-left:auto;font-style:normal;color:rgba(255,255,255,.5)}
+.tvm-sel{position:absolute;left:0;right:0;top:0;height:24px;border-radius:4px;background:rgba(255,228,92,.18);outline:1px solid rgba(255,228,92,.6);animation:tvsel2 6s infinite}
+@keyframes tvsel2{0%,28%{transform:translateY(0)}34%,62%{transform:translateY(28px)}68%,94%{transform:translateY(56px)}100%{transform:translateY(0)}}
+.tvm-wrap{position:relative}
+.tvm-mask{width:110px;height:110px;background:linear-gradient(160deg,#f6d8b8,#c9795a 60%,#7d3b1d);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:tvspin 10s linear infinite}
+@keyframes tvspin{to{transform:rotate(360deg)}}
+.tvm-ghost{position:absolute;inset:0;border:1px dashed rgba(255,255,255,.4);border-radius:4px}
+/* devices */
+.tvd-frame{position:relative;width:62px;height:118px;border:2.5px solid #fff;border-radius:14px;padding:5px;box-sizing:border-box;transition:width .6s cubic-bezier(.22,.61,.36,1),height .6s cubic-bezier(.22,.61,.36,1),border-radius .6s,margin .6s}
+.tvd-screen{display:flex;flex-direction:column;gap:5px;width:100%;height:100%;padding:7px;box-sizing:border-box;border-radius:9px;background:rgba(255,255,255,.1);transition:border-radius .6s}
+.tvd-screen i{height:6px;border-radius:3px;background:rgba(255,255,255,.55)}
+.tvd-screen i:first-child{height:16px;background:#ffe45c}
+.tvd-screen i:nth-child(3){width:60%}
+.tvd-frame::after{content:"";position:absolute;left:50%;bottom:-14px;width:130%;height:7px;transform:translateX(-50%);border:2.5px solid #fff;border-radius:0 0 8px 8px;opacity:0;transition:opacity .4s}
+.tv-dev[data-d=tablet] .tvd-frame{width:128px;height:96px;border-radius:12px}
+.tv-dev[data-d=laptop] .tvd-frame{width:150px;height:96px;border-radius:8px 8px 2px 2px;margin-bottom:12px}
+.tv-dev[data-d=laptop] .tvd-frame::after{opacity:1}
+.tv-dev[data-d=watch] .tvd-frame{width:62px;height:74px;border-radius:20px}
+.tv-dev[data-d=watch] .tvd-screen{border-radius:15px}
+.tvd-name{position:absolute;right:12px;bottom:10px;font-size:10px;color:#ffe45c}
+/* export */
+.tve-layer{display:grid;place-items:center;width:84px;height:84px;border:1.5px solid #fff;border-radius:6px;background:linear-gradient(160deg,rgba(255,228,92,.35),rgba(232,137,95,.35))}
+.tve-line{position:relative;width:44px;height:1.5px;background:repeating-linear-gradient(90deg,rgba(255,228,92,.8) 0 4px,transparent 4px 8px)}
+.tve-line::after{content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:#ffe45c;box-shadow:0 0 8px #ffe45c;animation:tvdot 1.5s ease-in infinite}
+@keyframes tvdot{to{left:100%;opacity:.2}}
+.tve-files{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tve-files i{display:grid;place-items:center;width:44px;height:52px;border:1.5px solid #fff;border-radius:3px 12px 3px 3px;font-style:normal;font-weight:700;color:#fff;opacity:0;animation:tvfile 6s infinite}
+.tve-files i:nth-child(2){animation-delay:.35s}.tve-files i:nth-child(3){animation-delay:.7s}.tve-files i:nth-child(4){animation-delay:1.05s;color:#ffe45c;border-color:#ffe45c}
+@keyframes tvfile{0%,8%{opacity:0;transform:translateY(8px) scale(.9)}16%,86%{opacity:1;transform:none}96%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tv *{animation:none!important;transition:none!important}.tvt-ul li,.tve-files i{opacity:1}}
+@media (max-width:820px){.tiles-tv .tile{display:flex;flex-direction:column;gap:8px}.tiles-tv .tile h3,.tiles-tv .tile p{align-self:stretch;text-align:left}.tiles-tv .tile p{font-size:15px}.tiles-tv .tv{margin:-6px -6px 8px;height:176px}}
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -935,7 +1044,7 @@ html.gm-open,html.gm-open body{overflow:hidden}
       </div>
     </figure>
     <div class="split rv"><div class="split-t"><h3>frames, auto layout and grids</h3><p>build the way you think, then let the layout keep up when the content changes.</p><ul class="ticks"><li><b>frames and presets</b> for phones, tablets, desktops, social posts and slides</li><li><b>auto layout</b> rows, columns and grids, with gaps, padding and spacing that respect each other</li><li><b>layout guides</b> to snap to, and one click to turn them into a real grid</li><li><b>smart guides</b>, equal spacing, alt to measure, and ⌘d that remembers your step</li></ul></div><div class="panel-shot lime small"><img src="/img/next/panel-autolayout.webp" alt="gitfri’s auto layout panel: direction, alignment grid, gap of 24 and spacing options" width="558" height="508" loading="lazy" decoding="async"></div></div>
-    <div class="tiles rv"><article class="tile"><img class="px" src="/img/px/star.svg" alt="" width="28" height="28" loading="lazy"><h3>components and variants</h3><p>make anything a component, add variants and properties, swap instances. purple means it’s a component, like you’d expect.</p></article><article class="tile"><img class="px" src="/img/px/heart.svg" alt="" width="28" height="28" loading="lazy"><h3>styles that mean something</h3><p>colours, text styles, spacing, corners and shadows, with light and dark values. link them from the panel in two clicks.</p></article><article class="tile"><img class="px" src="/img/px/pen-nib.svg" alt="" width="28" height="28" loading="lazy"><h3>pen, shapes and booleans</h3><p>pen paths with real handles, arcs and rings, union, subtract, intersect and exclude. outline text when you need to.</p></article><article class="tile"><img class="px" src="/img/px/tag.svg" alt="" width="28" height="28" loading="lazy"><h3>text, properly</h3><p>style a single word, add bullet or numbered lists, pick from every google font or the ones on your computer.</p></article><article class="tile"><img class="px" src="/img/px/eye.svg" alt="" width="28" height="28" loading="lazy"><h3>pictures that behave</h3><p>crop, fit, remove the background in your browser, or vectorize a picture into real shapes. nothing leaves your machine.</p></article><article class="tile"><img class="px" src="/img/px/sparkle.svg" alt="" width="28" height="28" loading="lazy"><h3>effects that move</h3><p>shadows, blurs, halftone, duotone, grain, fluted glass and live shader fills that actually animate on the canvas.</p></article><article class="tile"><img class="px" src="/img/px/cursor.svg" alt="" width="28" height="28" loading="lazy"><h3>masks and layers</h3><p>use any shape as a mask, lock, hide, group, and drag layers around a list that doesn’t fight you.</p></article><article class="tile"><img class="px" src="/img/px/gift.svg" alt="" width="28" height="28" loading="lazy"><h3>device mockups</h3><p>show a screen inside an iphone, pixel, ipad, macbook or watch, drawn by gitfri, in the finish you like.</p></article><article class="tile"><img class="px" src="/img/px/rocket-launch.svg" alt="" width="28" height="28" loading="lazy"><h3>export anything</h3><p>png, jpg, pdf and svg that illustrator can actually open. or copy any layer straight to the clipboard.</p></article></div>
+    <div class="tiles tiles-tv rv"><article class="tile"><div class="tv tv-comp" aria-hidden="true"><span class="tvc-main"><em>❖ button</em><i class="tvc-pill">order</i></span><span class="tvc-arrow"></span><span class="tvc-insts"><span><em>◇</em><i class="tvc-pill">order</i></span><span><em>◇</em><i class="tvc-pill">order</i></span><span><em>◇</em><i class="tvc-pill">order</i></span></span><span class="tv-tag">change the main, <b>every copy follows</b></span></div><h3>components and variants</h3><p>make anything a component, add variants and properties, swap instances. purple means it’s a component, like you’d expect.</p></article><article class="tile"><div class="tv tv-sty" aria-hidden="true"><span class="tvs-tok"><i></i><b>$colors.primary</b></span><span class="tvs-wires"></span><span class="tvs-row"><span class="tvs-h"></span><span class="tvs-b">order</span><span class="tvs-i"></span></span><span class="tv-tag">one style, <b>linked everywhere</b></span></div><h3>styles that mean something</h3><p>colours, text styles, spacing, corners and shadows, with light and dark values. link them from the panel in two clicks.</p></article><article class="tile"><div class="tv tv-bool" aria-hidden="true"><svg viewBox="0 0 200 110"><defs><mask id="tvb-m"><rect x="0" y="0" width="200" height="110" fill="#fff"/><circle cx="118" cy="55" r="32" fill="#000"/></mask><clipPath id="tvb-c"><circle cx="118" cy="55" r="32"/></clipPath></defs><g class="tvb-g on"><circle class="tvb-f" cx="82" cy="55" r="32"/><circle class="tvb-f" cx="118" cy="55" r="32"/></g><g class="tvb-g"><circle class="tvb-f" cx="82" cy="55" r="32" mask="url(#tvb-m)"/></g><g class="tvb-g"><circle class="tvb-f" cx="82" cy="55" r="32" clip-path="url(#tvb-c)"/></g><g class="tvb-g"><path class="tvb-f" fill-rule="evenodd" d="M50,55a32,32 0 1,0 64,0a32,32 0 1,0 -64,0ZM86,55a32,32 0 1,0 64,0a32,32 0 1,0 -64,0Z"/></g><circle class="tvb-o" cx="82" cy="55" r="32"/><circle class="tvb-o" cx="118" cy="55" r="32"/><path class="tvb-pen" d="M158,92 C168,62 186,70 192,40"/><line class="tvb-pen" x1="168" y1="62" x2="150" y2="70" stroke-opacity=".5"/><circle class="tvb-h" cx="150" cy="70" r="3"/><rect class="tvb-h" x="155" y="89" width="6" height="6"/><rect class="tvb-h" x="189" y="37" width="6" height="6"/></svg><span class="tvb-names"><span class="on">union</span><span>subtract</span><span>intersect</span><span>exclude</span></span></div><h3>pen, shapes and booleans</h3><p>pen paths with real handles, arcs and rings, union, subtract, intersect and exclude. outline text when you need to.</p></article><article class="tile"><div class="tv tv-text" aria-hidden="true"><p class="tvt-p">bread, <span class="tvt-w">baked</span> slowly<i class="tvt-c"></i></p><ul class="tvt-ul"><li>sourdough</li><li>rye</li><li>focaccia</li></ul></div><h3>text, properly</h3><p>style a single word, add bullet or numbered lists, pick from every google font or the ones on your computer.</p></article><article class="tile"><div class="tv tv-pic" aria-hidden="true"><span class="tvp-box"><span class="tvp-bg"></span><span class="tvp-loaf"></span><span class="tvp-crop"></span></span><span class="tvp-lab"><span>crop</span><span>remove the background</span></span></div><h3>pictures that behave</h3><p>crop, fit, remove the background in your browser, or vectorize a picture into real shapes. nothing leaves your machine.</p></article><article class="tile"><div class="tv tv-fx" aria-hidden="true"><span class="tvf-card"><span class="tvf-sh"></span><span class="tvf-ht"></span><b>shader fill</b></span><span class="tv-tag">shaders, <b>halftone</b>, grain</span></div><h3>effects that move</h3><p>shadows, blurs, halftone, duotone, grain, fluted glass and live shader fills that actually animate on the canvas.</p></article><article class="tile"><div class="tv tv-mask" aria-hidden="true"><span class="tvm-list"><span class="tvm-sel"></span><span>★ mask <i>◐</i></span><span>photo <i>◉</i></span><span>background <i>🔒︎</i></span></span><span class="tvm-wrap"><span class="tvm-ghost"></span><span class="tvm-mask" style="display:block"></span></span></div><h3>masks and layers</h3><p>use any shape as a mask, lock, hide, group, and drag layers around a list that doesn’t fight you.</p></article><article class="tile"><div class="tv tv-dev" data-d="phone" aria-hidden="true"><span class="tvd-frame"><span class="tvd-screen"><i></i><i></i><i></i><i></i></span></span><span class="tvd-name">iphone</span></div><h3>device mockups</h3><p>show a screen inside an iphone, pixel, ipad, macbook or watch, drawn by gitfri, in the finish you like.</p></article><article class="tile"><div class="tv tv-exp" aria-hidden="true"><span class="tve-layer">hero</span><span class="tve-line"></span><span class="tve-files"><i>png</i><i>jpg</i><i>pdf</i><i>svg</i></span></div><h3>export anything</h3><p>png, jpg, pdf and svg that illustrator can actually open. or copy any layer straight to the clipboard.</p></article></div>
     <figure aria-label="diagram: the little ember coffee design system changes its brand colour once, and both the website and the phone app update together" class="dg dg-sys dg-try dg-bp dark rv" data-try="sys" data-auto2="sys" data-wires="tokens>hub hub>web hub>app" style="--brand:#c2410c;--btn-r:999px;--disp:Inter,system-ui,sans-serif">
       <figcaption class="dg-cap">change a style once, every product follows</figcaption><span class="dgb-hint">your turn now</span>
       <div class="dg-stage"><span class="dgb-cur" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2.5 19.5 14l-7.1 1.2 4.1 7.3-2.9 1.6-4.1-7.4L4 21.5Z" fill="#fff" stroke="#050557" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
@@ -1714,5 +1823,22 @@ document.querySelectorAll('.dgx[data-x="section"]').forEach(fig => {
 
 })();
 </script>
+<script>
+/* design tools tiles: run the drawings only while the tiles are on screen */
+(() => {
+  const grid = document.querySelector('.tiles-tv'); if (!grid) return;
+  let on = false; new IntersectionObserver(es => { on = es[0].isIntersecting; grid.classList.toggle('tv-on', on); }, { threshold: .15 }).observe(grid);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const bool = grid.querySelector('.tv-bool'), dev = grid.querySelector('.tv-dev');
+  const gs = bool ? [...bool.querySelectorAll('.tvb-g')] : [], ns = bool ? [...bool.querySelectorAll('.tvb-names span')] : [];
+  const devs = [['phone', 'iphone'], ['tablet', 'ipad'], ['laptop', 'macbook'], ['watch', 'watch']];
+  let i = 0;
+  setInterval(() => { if (!on) return; i++;
+    if (gs.length) { const k = i % 4; gs.forEach((g, j) => g.classList.toggle('on', j === k)); ns.forEach((n, j) => n.classList.toggle('on', j === k)); }
+    if (dev && i % 2 === 0) { const [d, name] = devs[(i / 2) % 4]; dev.dataset.d = d; dev.querySelector('.tvd-name').textContent = name; }
+  }, 1500);
+})();
+</script>
+
 </body>
 </html>
