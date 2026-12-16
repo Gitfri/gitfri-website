@@ -7,6 +7,7 @@ The gitfri.com landing page: one static page, responsive for desktop, tablet and
 - `video/`: the hero film and the four "see it move" demos (MP4 + poster JPG), recorded in the real gitfri editor working on the demo bakery site (`tools/shots/demo-site/`). How to record them again is in `tools/films-real/README.md`. The older hand-built reenactments are still in `tools/films/`. The videos play muted, only while on screen, with a pause button; people who prefer reduced motion get the poster and a play button.
 - `tools/mockups/`: re-draws the product shots in `img/` when the gitfri UI changes.
 
+- `features.html` and `demos.html`: served as /features and /demos, the nav's features and demos links. features is the long tour of every feature (canvas, design tools, agents, team, going live, design to code); demos plays all nine films from `video/`, each with its steps and a link to its help guide (they play muted while on screen, one at a time). the home page's sections link to them as teasers. keep them true when a feature changes.
 - `compare/figma.html`: gitfri vs figma, served as /compare/figma, linked from the footer and the faq. the figma column was checked against figma's docs on dec 8, 2026; re-check it before big launches.
 
 - `privacy.html`, `terms.html`, `support.html` (+ `legal.css`): served as /privacy, /terms, /support.

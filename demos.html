@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demos · see gitfri move, in nine short films · gitfri</title>
+<meta name="description" content="nine short films recorded in the real gitfri editor: your site on the canvas, claude and claude code at work, design systems, design to code, effects, preview, frames and shapes.">
+<link rel="canonical" href="https://www.gitfri.com/demos">
+<meta property="og:title" content="demos · see gitfri move, in nine short films · gitfri">
+<meta property="og:description" content="nine short films recorded in the real gitfri editor: your site on the canvas, claude and claude code at work, design systems, design to code, effects, preview, frames and shapes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gitfri">
+<meta property="og:url" content="https://www.gitfri.com/demos">
+<meta property="og:image" content="https://www.gitfri.com/brand/og-gitfri-1215.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="demos · see gitfri move, in nine short films · gitfri">
+<meta name="twitter:description" content="nine short films recorded in the real gitfri editor: your site on the canvas, claude and claude code at work, design systems, design to code, effects, preview, frames and shapes.">
+<meta name="twitter:image" content="https://www.gitfri.com/brand/og-gitfri-1215.png">
+<meta name="theme-color" content="#09090a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2")}
+
+:root{
+  --bg:#0e0e0d; --surface:#171716; --ink:#f4f3ef; --muted:#a3a19a; --faint:#6f6e69; --line:#2a2927; --accent:#1f9aff;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; --win:#121211; --bar:#222220;
+  --frame-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:radial-gradient(circle,rgba(255,255,255,.14) 0 .55px,transparent .95px) -12px -12px/24px 24px,var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip;font-size:16px;line-height:1.5}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 40px}
+.inner{width:100%;max-width:1120px;margin:0 auto}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:17px 18px;border-radius:8px;font-family:var(--mono);font-size:14px;font-weight:500;line-height:1;white-space:nowrap;transition:background .2s,border-color .2s,transform .15s}
+.btn:active{transform:scale(.98)}
+.btn-ink{background:var(--ink);color:#0e0e0d}
+.btn-ink:hover{background:#fff}
+.btn-line{background:#141413;border:1px solid var(--line);color:var(--ink)}
+.btn-line:hover{border-color:#4a4845}
+.btn-white{background:#fff;color:#141413}
+.btn-white:hover{background:#efeee9}
+.btn-sm{padding:9px 14px;font-size:13px;border-radius:6px}
+
+/* eyebrow: a code comment */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;color:#8a8882}
+.eyebrow::before{content:"//";color:#4a4945}
+
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(14,14,13,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--bar)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:20px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.brand img{width:auto;height:28px;display:block}
+.nav-links{display:flex;gap:28px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav-right{display:flex;justify-content:flex-end}
+
+/* hero */
+.hero{position:relative;isolation:isolate;padding:88px 0 0;text-align:center}
+.dots{position:absolute;inset:0 0 auto;height:min(820px,100%);z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.dots canvas{display:block;width:100%;height:100%}
+.hero .inner{display:flex;flex-direction:column;align-items:center;gap:28px}
+.news-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 12px;background:#141413;border:1px solid var(--line);border-radius:6px;font-family:var(--mono);font-size:13px;color:#d8d6cf;transition:border-color .2s}
+.news-pill:hover{border-color:#4a4845}
+.news-pill b{font-weight:500;color:var(--accent)}
+
+.hero h1{font-size:clamp(56px,7.8vw,112px);font-weight:500;line-height:1;letter-spacing:-.045em}
+.hero .sub{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.027em;color:var(--muted);line-height:1.25}
+.hero .lede{max-width:620px;font-size:18px;line-height:1.55;color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding-top:8px}
+.note{font-family:var(--mono);font-size:12px;color:var(--faint)}
+.note a{text-decoration:underline;text-underline-offset:2px}
+
+/* product shots and films in terminal-style windows */
+.win{width:100%;background:var(--win);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;text-align:left}
+.win > img,.win > video{width:100%;height:auto;background:#1a1a18}
+.win.lift{box-shadow:var(--frame-shadow)}
+.hero .win{max-width:1200px;margin-top:40px}
+.bar{display:flex;align-items:center;height:34px;padding:0 14px;border-bottom:1px solid var(--bar);font-family:var(--mono);font-size:12px;color:var(--faint)}
+.bar > span{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar::before{content:"";flex:none;width:46px;height:10px;background:radial-gradient(circle,#3a3936 4.6px,transparent 5px) 0 0/17px 10px repeat-x}
+.bar::after{content:"";flex:none;width:46px}
+.hero .bar{height:38px}
+.status{display:flex;justify-content:space-between;gap:16px;height:30px;align-items:center;padding:0 14px;background:#161615;border-top:1px solid var(--bar);font-family:var(--mono);font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden}
+.status span:first-child{color:#8a8882}
+.status .g{color:#3ddc84;font-style:normal}
+.status .b{color:var(--accent);font-style:normal}
+.vplay{position:absolute;right:20px;bottom:46px;padding:7px 12px;border-radius:6px;background:rgba(20,20,19,.8);color:#fff;font-family:var(--mono);font-size:12px;font-weight:500;backdrop-filter:blur(8px);opacity:0;transition:opacity .2s}
+.win:hover .vplay,.vplay:focus-visible{opacity:1}
+.stage .vplay{bottom:20px}
+
+/* agents row */
+.agents{padding:40px 0 88px;text-align:center}
+.agents p{display:inline-flex;gap:8px;font-family:var(--mono);font-size:13px;color:#8a8882}
+.agents p::before{content:"//";color:#4a4945}
+.agent-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px 56px;margin-top:28px}
+.agent-row span{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:15px;color:#8a8882}
+.agent-row img{width:36px;height:36px}
+
+/* sections */
+.sec{padding:120px 0 40px}
+.sec-head{display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;margin-bottom:40px}
+.sec-head h2{text-wrap:balance;font-size:clamp(38px,4.5vw,64px);font-weight:500;line-height:1.04;letter-spacing:-.04em}
+.sec-head p{max-width:640px;font-size:19px;line-height:1.55;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-top:36px}
+.cols h3{font-size:22px;font-weight:500;letter-spacing:-.5px;line-height:1.25}
+.cols p{margin-top:10px;font-size:17px;line-height:1.55;color:var(--muted)}
+
+/* demos */
+.stage .bar{height:38px;padding-right:0;overflow-x:auto;scrollbar-width:none}
+.stage .bar::after{display:none}
+.tabs{display:flex;align-self:stretch}
+.tabs button{position:relative;overflow:hidden;padding:0 16px;font-family:var(--mono);font-size:12px;color:var(--faint);white-space:nowrap;border-bottom:1px solid transparent;transition:color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0)*100%);background:var(--accent)}
+.stage{position:relative}
+.stage video{display:none}
+.stage video.on{display:block}
+.say{margin-top:22px;text-align:center;font-size:17px;color:var(--muted);min-height:1.6em}
+
+/* why */
+.why{padding:140px 0 60px}
+.why-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-height:520px;padding:64px clamp(24px,8vw,120px);border-radius:16px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 50%,#363636 0%,#1c1b19 72%);border:1px solid var(--line);overflow:hidden;position:relative;isolation:isolate}
+.why-card canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mix-blend-mode:overlay;opacity:.7}
+.why-card .label{display:inline-flex;gap:8px;font-family:var(--mono);font-size:13px;color:rgba(255,255,255,.7)}
+.why-card .label::before{content:"//";color:rgba(255,255,255,.4)}
+.why-card .btn{padding:13px 18px;border-radius:6px}
+.why-card h2{text-wrap:balance;font-size:clamp(32px,3.6vw,52px);font-weight:500;line-height:1.06;letter-spacing:-.04em;max-width:900px}
+.why-card p{max-width:600px;font-size:19px;line-height:1.55;color:rgba(255,255,255,.75)}
+
+/* what's new */
+.news{padding:100px 0 40px}
+.news-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:40px}
+.news-head h2{font-size:clamp(32px,3.2vw,44px);font-weight:500;letter-spacing:-.036em}
+.news-head a{font-family:var(--mono);font-size:13px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{display:flex;flex-direction:column;gap:14px;padding:28px;background:#141413;border:1px solid var(--line);border-radius:12px}
+.card time{font-family:var(--mono);font-size:12px;color:var(--faint)}
+.card time b{font-weight:400;color:var(--accent)}
+.card h3{font-size:22px;font-weight:500;letter-spacing:-.5px;line-height:1.25}
+.card p{font-size:16px;line-height:1.55;color:var(--muted)}
+
+/* pricing */
+.pricing{padding:120px 0 60px;text-align:center}
+.pricing h2{font-size:clamp(38px,4.5vw,64px);font-weight:500;letter-spacing:-.04em}
+.pricing > .inner > p{margin-top:20px;font-size:19px;color:var(--muted)}
+.bill{display:inline-flex;gap:0;margin-top:28px;padding:3px;border:1px solid var(--line);border-radius:8px;background:#141413}
+.bill button{padding:7px 14px;border-radius:5px;font-family:var(--mono);font-size:13px;font-weight:500;color:var(--muted)}
+.bill button[aria-pressed=true]{background:var(--ink);color:#0e0e0d}
+.bill .save{color:#ff4f1f;margin-left:4px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:28px;text-align:left}
+.plan{display:flex;flex-direction:column;gap:18px;padding:32px;background:#141413;border:1px solid var(--line);border-radius:14px}
+.plan .top{display:flex;align-items:center;justify-content:space-between}
+.plan h3{font-family:var(--mono);font-size:16px;font-weight:500}
+.plan .tl{font-size:15px;letter-spacing:-.5px;color:var(--muted)}
+.plan .price{font-size:56px;font-weight:500;letter-spacing:-2px;line-height:1.1}
+.plan .per{font-size:14px;color:var(--muted);margin-top:-12px}
+.plan .btn{width:100%;padding:12px 20px;border-radius:6px}
+.plan ul{list-style:none;font-size:15px;line-height:1.9;letter-spacing:-.5px}
+.plan li:first-child{color:var(--muted)}
+.plan.pop{background:#f4f3ef;border-color:#f4f3ef;color:#141413}
+.plan.pop .tl,.plan.pop .per,.plan.pop li:first-child{color:#6f6e69}
+.plan.pop .btn-white{background:#141413;color:#fff}
+.plan.pop .btn-white:hover{background:#2c2b29}
+.tag{padding:3px 8px;border-radius:4px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:11px;font-weight:600}
+
+/* faq */
+.faq{padding:100px 0 40px}
+.faq .inner{display:grid;grid-template-columns:360px 1fr;gap:64px}
+.faq h2{font-size:clamp(32px,3.2vw,44px);font-weight:500;letter-spacing:-.036em;line-height:1.1}
+.faq .side p{margin-top:16px;color:var(--muted);font-size:17px}
+.faq .side a{text-decoration:underline;text-underline-offset:2px;color:var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:18px;font-weight:500;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"[+]";flex:none;font-family:var(--mono);font-size:14px;font-weight:400;color:var(--faint)}
+.faq details[open] summary::after{content:"[−]";color:var(--muted)}
+.faq details p{padding:0 0 24px;max-width:680px;font-size:16px;line-height:1.6;color:var(--muted)}
+.faq details p a{text-decoration:underline;text-underline-offset:2px;color:var(--ink)}
+
+/* footer */
+footer{padding:100px 0 48px}
+footer .rule{height:1px;background:var(--line);margin-bottom:64px}
+.foot{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap}
+.foot .about{margin-top:16px;font-size:14px;line-height:1.6;color:var(--muted);max-width:320px}
+.foot-cols{display:flex;gap:96px}
+.foot-cols div{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:13px;line-height:2.1;color:var(--muted)}
+.foot-cols b{font-weight:600;color:var(--ink);margin-bottom:8px;line-height:1.4}
+.foot-cols a:hover{color:var(--ink)}
+.legal{display:flex;justify-content:space-between;gap:20px;margin-top:64px;font-family:var(--mono);font-size:12px;color:var(--faint)}
+.legal-r{display:flex;gap:20px;flex-wrap:wrap}
+.legal .discord{display:inline-flex;align-items:center;gap:6px}
+.legal .discord svg{flex:none;transition:transform .2s}
+.legal .discord:hover svg{transform:rotate(-8deg) scale(1.1)}
+.socials{display:flex;gap:10px;margin-top:24px}
+.socials a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#2a2927;color:var(--ink);transition:background .2s,color .2s,transform .15s}
+.socials a:hover{background:var(--ink);color:#0e0e0d}
+.socials a:active{transform:scale(.94)}
+.socials a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.fine{font-size:13px;color:var(--muted)}
+.fine a{text-decoration:underline;text-underline-offset:2px}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .nav-links{display:none}
+  .nav .wrap{grid-template-columns:1fr auto}
+  .foot-cols{gap:48px}
+}
+@media (max-width:820px){
+  .wrap{padding:0 20px}
+  .nav .wrap{height:60px}
+  .hero{padding-top:64px}
+  .hero h1{letter-spacing:-.04em}
+  .hero .lede{font-size:17px}
+  .cta-row{flex-direction:column;align-items:stretch;width:100%}
+  .cta-row .btn-line{width:100%}
+    .agents{padding:64px 0}
+  .agent-row{gap:18px 28px}
+  .agent-row span{font-size:13px;gap:8px}
+  .agent-row img{width:28px;height:28px}
+  .sec{padding:80px 0 20px}
+  .sec-head p{font-size:17px}
+  .sec-head h2 br{display:none}
+  .news-pill{font-size:12px;text-align:left}
+  .cols{grid-template-columns:1fr;gap:28px;padding-top:24px}
+  .cols p{font-size:16px}
+  .win{border-radius:10px}
+  .bar{height:28px;font-size:11px}
+  .bar::before{width:40px;background-size:14px 8px;height:8px;background-image:radial-gradient(circle,#3a3936 3.6px,transparent 4px)}
+  .bar::after{width:0}
+  .status span:last-child{display:none}
+  .stage .bar{height:34px}
+  .why{padding:80px 0 20px}
+  .why-card{min-height:0;padding:56px 24px;border-radius:14px}
+  .cards,.plans{grid-template-columns:1fr}
+  .news-head{flex-direction:column;align-items:flex-start}
+  .faq .inner{grid-template-columns:1fr;gap:32px}
+  .foot{flex-direction:column}
+  .foot-cols{gap:40px;flex-wrap:wrap}
+  .legal{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+}
+
+/* compare page */
+.cmp-hero{padding:96px 0 24px;text-align:center}
+.cmp-hero .inner{display:flex;flex-direction:column;align-items:center;gap:26px}
+.cmp-hero h1{font-size:clamp(52px,7vw,104px);font-weight:500;line-height:1;letter-spacing:-.045em}
+.cmp-hero h1 i{font-style:normal;color:var(--faint)}
+.cmp-hero .sub{font-size:clamp(20px,2.1vw,28px);letter-spacing:-.027em;color:var(--muted);line-height:1.25}
+.cmp-hero .lede{max-width:640px;font-size:18px;line-height:1.55;color:var(--muted)}
+.short{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.short .card h3{font-size:20px}
+.short .card dl{display:flex;flex-direction:column;gap:14px}
+.short .card dt{font-family:var(--mono);font-size:12px;color:var(--faint);margin-bottom:4px}
+.short .card dt.us{color:var(--accent)}
+.short .card dd{font-size:15px;line-height:1.55;color:var(--muted)}
+.short .card dd b{font-weight:500;color:var(--ink)}
+.tbl-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#121211}
+.tbl{width:100%;border-collapse:collapse;text-align:left}
+.tbl th,.tbl td{padding:18px 22px;vertical-align:top;border-top:1px solid var(--bar)}
+.tbl thead th{border-top:0;background:#161615;font-family:var(--mono);font-size:13px;font-weight:500;color:var(--muted)}
+.tbl thead th.us{color:var(--ink)}
+.tbl tbody th{width:20%;font-family:var(--mono);font-size:13px;font-weight:500;color:#8a8882}
+.tbl td{width:40%;font-size:15px;line-height:1.55;color:var(--muted)}
+.tbl td.us{color:var(--ink)}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.picks .card ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.picks .card li{position:relative;padding-left:22px;font-size:16px;line-height:1.55;color:var(--muted)}
+.picks .card li::before{position:absolute;left:0;top:0;font-family:var(--mono);color:var(--faint);content:"–"}
+.picks .card.us li::before{content:"✓";color:#3ddc84}
+.picks .card h3 small{display:block;margin-top:6px;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:0;color:var(--faint)}
+.term{margin-top:28px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:#121211;font-family:var(--mono);font-size:14px;line-height:1.9;color:var(--muted)}
+.term b{font-weight:500;color:var(--ink)}
+.term .c{color:var(--faint)}
+.fineprint{margin-top:48px;font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--faint);text-align:center}
+.fineprint a{text-decoration:underline;text-underline-offset:2px}
+@media (max-width:820px){
+  .cmp-hero{padding-top:64px}
+  .short,.picks{grid-template-columns:1fr}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:100%}
+  .tbl tr{border-top:1px solid var(--bar);padding:16px 18px}
+  .tbl tr:first-child{border-top:0}
+  .tbl th,.tbl td{border:0;padding:0}
+  .tbl tbody th{width:100%;margin-bottom:10px}
+  .term{font-size:13px;line-height:1.7;padding:18px}
+  .tbl td{font-size:15px}
+  .tbl td + td{margin-top:10px}
+  .tbl td::before{display:block;font-family:var(--mono);font-size:12px;color:var(--faint);margin-bottom:2px}
+  .tbl td.us::before{content:"gitfri";color:var(--accent)}
+  .tbl td.them::before{content:"figma"}
+}
+@media (max-width:820px){.tbl td.us::before{content:"what you can change"}.tbl td.them::before{content:"what gets rewritten"}}
+
+/* features + demos pages */
+.jump{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.jump a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #2a2a2e;background:#121214;font-size:14px;font-weight:500;color:var(--ink-2);transition:border-color .2s,color .2s,transform .15s}
+.jump a:hover{border-color:#55555a;color:var(--ink)}
+.jump a:active{transform:scale(.97)}
+.jump a img{width:16px;height:auto;image-rendering:pixelated}
+.sec[id]{scroll-margin-top:72px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.tile{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px;background:#141416;border:1px solid #26262a;border-radius:var(--r);transition:border-color .25s,transform .35s cubic-bezier(.22,.61,.36,1)}
+.tile:hover{border-color:#3a3a3e;transform:translateY(-3px)}
+.tile .px{width:28px;height:28px;object-fit:contain;object-position:left center;image-rendering:pixelated;margin-bottom:6px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tile:hover .px{transform:rotate(-8deg) scale(1.12)}
+.tile h3{font-size:20px;font-weight:600;line-height:1.25}
+.tile p{font-size:16px;line-height:1.55;color:var(--muted)}
+.tile kbd{display:inline-block;padding:1px 6px;border:1px solid #33333a;background:#1b1b1e;font-size:12px;color:var(--ink-2)}
+.tile .plan-tag{position:absolute;top:22px;right:22px}
+.plan-tag{padding:3px 8px;border-radius:4px;background:#1f2a3d;color:#9cc4ff;font-size:12px;font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:64px;align-items:center;margin-top:16px}
+.split.rev{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.split.rev .split-t{order:2}
+.tiles+.split,.split+.split{margin-top:96px}
+.split+.tiles{margin-top:56px}
+.split-t h3 .plan-tag{position:static;display:inline-block;vertical-align:middle;margin:-4px 0 0 10px;letter-spacing:0}
+.split-t h3{font-size:32px;font-weight:600;line-height:1.08;letter-spacing:-.035em}
+.split-t>p{margin-top:16px;font-size:18px;line-height:1.55;color:var(--muted)}
+.ticks{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.ticks li{position:relative;padding-left:30px;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.ticks li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;background:url(/img/px/check.svg) center/contain no-repeat;image-rendering:pixelated}
+.ticks li b{font-weight:600;color:var(--ink)}
+.panel-shot{padding:48px;border-radius:var(--r);background:#101012 url(/img/next/bg-blue.webp) center/cover no-repeat;display:flex;justify-content:center;align-items:center}
+.panel-shot.lime{background-image:url(/img/next/bg-lime.webp)}
+.panel-shot img{width:100%;height:auto;border-radius:var(--r);box-shadow:0 40px 80px -30px rgba(0,0,0,.65)}
+.panel-shot.small img{max-width:440px}
+.sec .agent-row{justify-content:flex-start;margin-top:0;padding:28px 0 0;gap:20px 44px}
+.sec .agent-row span{font-family:Inter,system-ui,sans-serif;color:var(--ink-2)}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-size:16px;font-weight:600;color:var(--ink);border-bottom:1px solid #3a3a3e;padding-bottom:3px;transition:border-color .2s,gap .3s cubic-bezier(.22,.61,.36,1)}
+.more:hover{border-color:var(--ink);gap:12px}
+.more::after{content:"→"}
+.sec-more{margin-top:40px}
+/* films */
+.films{display:flex;flex-direction:column;gap:120px;margin-top:16px}
+.film-row{scroll-margin-top:96px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:64px;align-items:center}
+.film-row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.film-row:nth-child(even) .film-t{order:-1}
+.film-v{position:relative;padding:40px;border-radius:var(--r);background:#101012 url(/img/next/bg-lime.webp) center/cover no-repeat}
+.film-row:nth-child(even) .film-v{background-image:url(/img/next/bg-blue.webp)}
+.film-row:nth-child(3n) .film-v{background-image:url(/img/next/mesh-blue.webp)}
+.film-v video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);background:#1a1a1c;box-shadow:0 40px 80px -30px rgba(0,0,0,.65);cursor:pointer}
+.film-v .vbtn{position:absolute;right:56px;bottom:56px;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:var(--r);background:rgba(18,18,20,.78);backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:600;transition:background .2s,transform .15s}
+.film-v .vbtn:hover{background:rgba(30,30,34,.92)}
+.film-v .vbtn:active{transform:scale(.96)}
+.film-v .vbtn svg{width:14px;height:14px}
+.film-v .vbar{position:absolute;left:40px;right:40px;bottom:40px;height:3px;border-radius:0 0 var(--r) var(--r);overflow:hidden;pointer-events:none}
+.film-v .vbar i{display:block;height:100%;width:calc(var(--p,0)*100%);background:#3b8bff}
+.film-n{font-size:14px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums}
+.film-n b{color:#3b8bff;font-weight:600}
+.film-t h3{margin-top:12px;font-size:36px;font-weight:600;line-height:1.04;letter-spacing:-.04em}
+.film-t>p{margin-top:16px;font-size:18px;line-height:1.55;color:var(--muted)}
+.film-links{display:flex;flex-wrap:wrap;gap:24px}
+.film-links .more{margin-top:24px}
+.steps{list-style:none;counter-reset:s;margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;position:relative;padding-left:34px;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#1c1c1f;border:1px solid #2e2e33;font-size:12px;font-weight:600;color:var(--ink)}
+.film-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin-top:12px}
+.film-index a{display:flex;align-items:center;gap:14px;padding:8px;border:1px solid #26262a;border-radius:var(--r);background:#141416;transition:border-color .2s,transform .3s cubic-bezier(.22,.61,.36,1)}
+.film-index a:hover{border-color:#44444a;transform:translateY(-2px)}
+.film-index img{flex:none;width:112px;height:63px;object-fit:cover;border-radius:5px;opacity:.85;transition:opacity .2s}
+.film-index a:hover img{opacity:1}
+.film-index span{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:15px;font-weight:500;line-height:1.3;color:var(--ink)}
+.film-index small{font-size:13px;font-weight:400;color:var(--faint);font-variant-numeric:tabular-nums}
+.film-index span span{display:block}
+.film-index b{font-weight:600;color:#3b8bff;margin-right:6px}
+@media (max-width:1100px){.film-index{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.split.rev,.film-row,.film-row:nth-child(even){grid-template-columns:1fr;gap:32px}.split.rev .split-t{order:0}.film-row:nth-child(even) .film-t{order:0}}
+@media (max-width:820px){.tiles{grid-template-columns:1fr;gap:10px}.tile{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;row-gap:6px;padding:20px}.tile .px{margin:0;grid-row:1}.tile h3{align-self:center;font-size:18px}.tile p{grid-column:2;font-size:15px}.tile .plan-tag{top:20px;right:18px}.panel-shot{padding:16px}.film-v{padding:12px}.film-v .vbtn{right:20px;bottom:20px}.film-v .vbar{left:12px;right:12px;bottom:12px}.films{gap:80px}.film-t h3,.split-t h3{font-size:28px}.jump a{padding:8px 12px;font-size:13px}.film-index{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.tile,.tile .px,.jump a,.more,.film-index a{transition:none}.tile:hover,.film-index a:hover{transform:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "gitfri", "item": "https://www.gitfri.com/"}, {"@type": "ListItem", "position": 2, "name": "demos", "item": "https://www.gitfri.com/demos"}]}</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="/kit.css">
+</head>
+<body>
+<script>(function(){var r=document.documentElement;function f(){var w=r.clientWidth;r.style.setProperty("--gz",w<900?1:Math.min(w/1440,1.25).toFixed(4))}f();addEventListener("resize",f)})()</script><header class="gnav"><div class="gnav-in"><a class="gnav-logo" href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-nav.svg" alt="gitfri" width="67" height="28"></a><nav class="gnav-links" aria-label="main"><a href="/features">features</a><a href="/demos" aria-current="page">demos</a><a href="/pricing">pricing</a><div class="gres"><button type="button" class="gres-b" aria-expanded="false" aria-controls="gres-p">resources<img src="/img/px/caret-down.svg" alt="" width="9" height="6"></button><div class="gres-p" id="gres-p"><div class="gres-in"><div class="gres-col"><p class="gres-h">learn</p><a href="/help"><span class="gres-ic"><img src="/img/px/res-book-open-text.svg" alt="" width="22" height="18"></span><span class="gres-t"><b>help center</b><small>guides for every feature</small></span></a><a href="/blog"><span class="gres-ic"><img src="/img/px/res-newspaper.svg" alt="" width="21" height="16"></span><span class="gres-t"><b>blog</b><small>notes and how-tos from the team</small></span></a><a href="/mcp"><span class="gres-ic"><img src="/img/px/res-plugs-connected.svg" alt="" width="20" height="20"></span><span class="gres-t"><b>mcp docs</b><small>connect claude, codex, cursor and more</small></span></a><a href="/claude"><span class="gres-ic"><img src="/img/px/res-sparkle.svg" alt="" width="22" height="22"></span><span class="gres-t"><b>gitfri + claude</b><small>design with the claude you already have</small></span></a></div><div class="gres-col"><p class="gres-h">compare and guides</p><a href="/compare/figma"><span class="gres-ic"><img src="/img/px/res-scales.svg" alt="" width="22" height="19"></span><span class="gres-t"><b>gitfri vs figma</b><small>what changes when design is code</small></span></a><a href="/figma-to-code"><span class="gres-ic"><img src="/img/px/res-code.svg" alt="" width="20" height="18"></span><span class="gres-t"><b>figma to code</b><small>design on the code, skip the handoff</small></span></a><a href="/visual-editor"><span class="gres-ic"><img src="/img/px/res-cursor-click.svg" alt="" width="20" height="20"></span><span class="gres-t"><b>visual editor</b><small>click your real site, change the right line</small></span></a></div><div class="gres-foot"><a href="/security">security</a><a href="/support">support</a><a href="https://discord.gg/KmukUEWfgh" target="_blank" rel="noopener">discord community</a><a href="/#news">what’s new</a></div></div></div></div></nav><div class="gnav-r"><span class="gnav-soc"><a href="https://x.com/gitfri" target="_blank" rel="noopener" aria-label="gitfri on x"><img src="/img/nav/x.svg" alt="" width="24" height="24"></a><a href="https://www.instagram.com/gitfri_/" target="_blank" rel="noopener" aria-label="gitfri on instagram"><img src="/img/nav/instagram.svg" alt="" width="24" height="24"></a><a href="https://discord.gg/KmukUEWfgh" target="_blank" rel="noopener" aria-label="gitfri on discord"><img src="/img/nav/discord.svg" alt="" width="24" height="24"></a></span><span class="gnav-btns"><a class="gbtn gbtn-line" href="https://app.gitfri.com/login">login</a><a class="gbtn gbtn-white" href="https://app.gitfri.com/login">get started free</a></span></div><button class="gm-btn" type="button" aria-label="menu" aria-expanded="false" aria-controls="gm"><span></span><span></span><span></span></button><div class="gm" id="gm" hidden><nav class="gm-links" aria-label="menu"><a href="/features">features</a><a href="/demos">demos</a><a href="/pricing">pricing</a></nav><p class="gm-h">resources</p><nav class="gm-res" aria-label="resources"><a href="/help">help center</a><a href="/blog">blog</a><a href="/mcp">mcp docs</a><a href="/claude">gitfri + claude</a><a href="/compare/figma">gitfri vs figma</a><a href="/figma-to-code">figma to code</a><a href="/visual-editor">visual editor</a><a href="/#news">what’s new</a></nav><div class="gm-soc"><a href="https://x.com/gitfri" target="_blank" rel="noopener">x</a><a href="https://www.instagram.com/gitfri_/" target="_blank" rel="noopener">instagram</a><a href="https://discord.gg/KmukUEWfgh" target="_blank" rel="noopener">discord</a></div><div class="gm-btns"><a class="gm-line" href="https://app.gitfri.com/login">login</a><a class="gm-white" href="https://app.gitfri.com/login">get started free</a></div></div><style>
+.gres{position:relative;display:flex;align-items:center}
+.gres-b{display:inline-flex;align-items:center;gap:7px;padding:0;margin:0;border:0;background:none;font:400 15px/1.2 Inter,system-ui,sans-serif;color:#a1a1a6;cursor:pointer;transition:color .2s ease}
+.gres-b img{display:block;width:9px;height:auto;image-rendering:pixelated;opacity:.75;transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+.gres:hover .gres-b,.gres.open .gres-b,.gres-b:focus-visible,.gres:has([aria-current]) .gres-b{color:#fff}
+.gres.open .gres-b img{transform:rotate(180deg)}
+.gres-p{position:absolute;left:-28px;top:100%;z-index:70;padding-top:26px;visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
+.gres.open .gres-p{visibility:visible;opacity:1;transform:none;transition:opacity .18s ease,transform .18s ease}
+.gres-in{display:grid;grid-template-columns:340px 340px;gap:4px 12px;padding:16px;border:1px solid #292929;border-radius:8px;background:#0f0f10;box-shadow:0 24px 60px rgba(0,0,0,.55);font-family:Inter,system-ui,sans-serif;text-align:left}
+.gres-col{display:flex;flex-direction:column;gap:2px}
+.gres-h{margin:4px 12px 6px;font-size:13px;color:#6e6e73}
+.gres-col a{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:8px;text-decoration:none;white-space:normal;transition:background .15s ease}
+.gres-col a:hover,.gres-col a:focus-visible,.gres-col a[aria-current]{background:#1a1a1c}
+.gres-ic{flex:none;display:grid;place-items:center;width:32px;height:32px}
+.gres-ic img{display:block;width:28px;height:auto;image-rendering:pixelated}
+.gres-t b{display:block;font-size:15px;font-weight:500;line-height:1.3;color:#f5f5f3}
+.gres-t small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:#8e8e93}
+.gres-foot{grid-column:1/-1;display:flex;gap:24px;margin-top:8px;padding:14px 12px 4px;border-top:1px solid #1f1f22}
+.gres .gres-foot a{font-size:13px!important;color:#a1a1a6!important;text-decoration:none;white-space:nowrap;transition:color .15s ease}
+.gres .gres-foot a:hover,.gres .gres-foot a:focus-visible{color:#fff!important}
+@media (prefers-reduced-motion:reduce){.gres-p,.gres-b img{transition:none!important}}
+@media (max-width:899px){.gres{display:none}}
+
+.gm-btn,.gm{display:none}
+@media (max-width:899px){
+.gm-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;flex-shrink:0;width:38px;height:38px;margin-left:auto;padding:0;border:0;border-radius:8px;background:#09090a;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gm-btn span{display:block;width:18px;height:2px;border-radius:1px;background:#f5f5f3;transition:transform .2s,opacity .2s}
+.gm-btn[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.gm-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.gm-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.gm:not([hidden]){display:flex;flex-direction:column;position:fixed;left:0;right:0;top:68px;bottom:0;z-index:60;overflow-y:auto;padding:24px 16px 32px;background:#09090a;font-family:Inter,system-ui,sans-serif;animation:gm-in .18s ease-out}
+.gm-links{display:flex;flex-direction:column}
+.gm-links a{padding:14px 0;border-bottom:1px solid #1f1f22;font-size:24px;font-weight:500;letter-spacing:-.02em;color:#f5f5f3;text-decoration:none}
+.gm-h{margin:28px 0 2px;font-size:13px;color:#6e6e73}
+.gm-res{display:flex;flex-direction:column}
+.gm-res a{padding:10px 0;font-size:18px;color:#d9d9d9;text-decoration:none}
+.gm-soc{display:flex;gap:20px;padding:22px 0}
+.gm-soc a{font-size:15px;color:#a1a1a6;text-decoration:none}
+.gm-btns{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:24px}
+.gm-btns a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none}
+.gm-line{border:1px solid #f5f5f3;color:#f5f5f3}
+.gm-white{background:#f9f9f9;color:#09090a}
+html.gm-open,html.gm-open body{overflow:hidden}
+@keyframes gm-in{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.gm:not([hidden]){animation:none}.gm-btn span{transition:none}}
+}
+</style><script>(function(){var b=document.currentScript.parentNode.querySelector('.gm-btn'),m=document.getElementById('gm'),r=document.documentElement;function set(o){b.setAttribute('aria-expanded',o);m.hidden=!o;r.classList.toggle('gm-open',o)}b.addEventListener('click',function(){set(m.hidden)});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});addEventListener('resize',function(){if(r.clientWidth>=900&&!m.hidden)set(false)})})()</script><script>(function(){var g=document.currentScript.parentNode.querySelector('.gres');if(!g)return;var b=g.querySelector('.gres-b'),t;function set(o){clearTimeout(t);g.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}g.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)set(true)});g.addEventListener('mouseleave',function(){clearTimeout(t);t=setTimeout(function(){set(false)},160)});b.addEventListener('click',function(){set(!g.classList.contains('open'))});g.addEventListener('focusout',function(e){if(!g.contains(e.relatedTarget))set(false)});g.addEventListener('keydown',function(e){if(e.key==='Escape'&&g.classList.contains('open')){set(false);b.focus()}});document.addEventListener('click',function(e){if(!g.contains(e.target))set(false)})})()</script><script>(function(){var E='cubic-bezier(.22,.61,.36,1)';document.addEventListener('click',function(e){var s=e.target.closest('summary'),d=s&&s.parentNode;if(!d||d.tagName!=='DETAILS'||s!==d.firstElementChild)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!d.animate)return;e.preventDefault();var closing=d.open&&!d.classList.contains('fx-shut'),start=d.offsetHeight,end;if(d._fx)d._fx.cancel();if(closing){d.classList.add('fx-shut');d.open=false;end=d.offsetHeight;d.open=true}else{d.classList.remove('fx-shut');d.open=true;end=d.offsetHeight}d.style.overflow='hidden';var kids=[].slice.call(d.children,1);kids.forEach(function(k){k.animate(closing?{opacity:[1,0],transform:['none','translateY(-4px)']}:{opacity:[0,1],transform:['translateY(-6px)','none']},{duration:closing?260:420,easing:E,delay:closing?0:60,fill:'both'}).onfinish=function(){this.cancel()}});var a=d._fx=d.animate({height:[start+'px',end+'px']},{duration:closing?360:440,easing:E});a.onfinish=function(){d._fx=null;d.style.overflow='';if(closing){d.open=false;d.classList.remove('fx-shut')}}})})()</script></div></header>
+
+<main>
+<section class="cmp-hero">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow">demos</span>
+    <h1>see it move.</h1>
+    <p class="sub">nine short films, recorded in the real product. no voiceover, no mockups.</p>
+    <p class="lede">every film was made in gitfri itself, on a small bakery site we keep for the purpose. press play on any of them, or let them run as you scroll. each one comes with the steps, so you can try it yourself right after.</p>
+    <div class="film-index rv"><a href="#site"><img src="/video/hero.jpg" alt="" width="1920" height="1080" decoding="async"><span><span><b>01</b>your real site, on the canvas</span><small>0:33</small></span></a><a href="#agents"><img src="/video/agents.jpg" alt="" width="1920" height="1080" decoding="async"><span><span><b>02</b>agents at work</span><small>0:26</small></span></a><a href="#terminal"><img src="/video/terminal.jpg" alt="" width="1920" height="1080" decoding="async"><span><span><b>03</b>claude code, in the terminal</span><small>0:21</small></span></a><a href="#design-system"><img src="/video/design-system.jpg" alt="" width="1920" height="1080" decoding="async"><span><span><b>04</b>your design system, for every agent</span><small>0:37</small></span></a><a href="#design"><img src="/video/design.jpg" alt="" width="1920" height="1080" decoding="async"><span><span><b>05</b>from a sketch to code</span><small>0:34</small></span></a><a href="#effects"><img src="/video/effects.jpg" alt="" width="1920" height="1080" decoding="async"><span><span><b>06</b>effects that move</span><small>0:30</small></span></a><a href="#preview"><img src="/video/prototype.jpg" alt="" width="1920" height="1080" decoding="async"><span><span><b>07</b>preview it anywhere</span><small>0:29</small></span></a><a href="#frames"><img src="/video/learn-frames.jpg" alt="" width="1920" height="1080" decoding="async"><span><span><b>08</b>frames, sizes and templates</span><small>0:32</small></span></a><a href="#shapes"><img src="/video/learn-shapes.jpg" alt="" width="1920" height="1080" decoding="async"><span><span><b>09</b>shapes and booleans</span><small>1:08</small></span></a></div>
+  </div></div>
+</section>
+
+<section class="sec">
+  <div class="wrap"><div class="inner">
+    <div class="films">
+<article class="film-row rv" id="site">
+  <div class="film-v"><video data-film muted playsinline preload="none" poster="/video/hero.jpg" src="/video/hero.mp4" width="1920" height="1080" aria-label="your real site, on the canvas: a film recorded in gitfri"></video><div class="vbar" aria-hidden="true"><i></i></div><button class="vbtn" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><span>play</span></button></div>
+  <div class="film-t"><p class="film-n"><b>01</b> · 0:33</p><h3>your real site, on the canvas</h3><p>a real bakery website, straight from its github repo. every page sits on the canvas, running. pick a heading, look at its code, start from a template, ask claude to rework the plans, then go live.</p><ol class="steps"><li>connect a repo and every page shows up, side by side</li><li>select an element: the panel shows its real type and colour, the code view jumps to its line</li><li>start a new screen from a template</li><li>claude works on the plans section while you watch</li><li>press go live when it looks right</li></ol><div class="film-links"><a class="more" href="/help/start">read the getting started guide</a></div></div>
+</article>
+<article class="film-row rv" id="agents">
+  <div class="film-v"><video data-film muted playsinline preload="none" poster="/video/agents.jpg" src="/video/agents.mp4" width="1920" height="1080" aria-label="agents at work: a film recorded in gitfri"></video><div class="vbar" aria-hidden="true"><i></i></div><button class="vbtn" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><span>play</span></button></div>
+  <div class="film-t"><p class="film-n"><b>02</b> · 0:26</p><h3>agents at work</h3><p>select the plans, ask claude for a fourth one for cafés, copy the link and paste it into claude. the new plan lands on the canvas, in the same style, while you watch.</p><ol class="steps"><li>select the plans and press ⌘k</li><li>say what you want: “add a fourth plan for cafés, same style”</li><li>copy the link into claude</li><li>claude builds the new card live, and every change lands in the agent log</li></ol><div class="film-links"><a class="more" href="/help/ask-claude">read the ask claude guide</a></div></div>
+</article>
+<article class="film-row rv" id="terminal">
+  <div class="film-v"><video data-film muted playsinline preload="none" poster="/video/terminal.jpg" src="/video/terminal.mp4" width="1920" height="1080" aria-label="claude code, in the terminal: a film recorded in gitfri"></video><div class="vbar" aria-hidden="true"><i></i></div><button class="vbtn" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><span>play</span></button></div>
+  <div class="film-t"><p class="film-n"><b>03</b> · 0:21</p><h3>claude code, in the terminal</h3><p>in the gitfri mac app, open a terminal over the project and start claude code on the selected screen. ask for a winter look and the phone screen changes as it types.</p><ol class="steps"><li>select a phone screen</li><li>open the terminal and press claude code</li><li>type “give the weekly plan a winter look”</li><li>the screen updates live, no files, no browser preview</li></ol><div class="film-links"><a class="more" href="/help/mac-app">read the mac app guide</a></div></div>
+</article>
+<article class="film-row rv" id="design-system">
+  <div class="film-v"><video data-film muted playsinline preload="none" poster="/video/design-system.jpg" src="/video/design-system.mp4" width="1920" height="1080" aria-label="your design system, for every agent: a film recorded in gitfri"></video><div class="vbar" aria-hidden="true"><i></i></div><button class="vbtn" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><span>play</span></button></div>
+  <div class="film-t"><p class="film-n"><b>04</b> · 0:37</p><h3>your design system, for every agent</h3><p>bring in a design system from a DESIGN.md and token files. gitfri reads the colours, type and rules, writes them to your repo, and claude follows them on the next change.</p><ol class="steps"><li>upload DESIGN.md and tokens.json in the theme tab</li><li>check what it brings, then bring it in</li><li>ask claude for a change: it uses your styles, not one-off colours</li><li>design-system/DESIGN.md lands in your repo for every agent</li></ol><div class="film-links"><a class="more" href="/help/theme">read the theme guide</a></div></div>
+</article>
+<article class="film-row rv" id="design">
+  <div class="film-v"><video data-film muted playsinline preload="none" poster="/video/design.jpg" src="/video/design.mp4" width="1920" height="1080" aria-label="from a sketch to code: a film recorded in gitfri"></video><div class="vbar" aria-hidden="true"><i></i></div><button class="vbtn" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><span>play</span></button></div>
+  <div class="film-t"><p class="film-n"><b>05</b> · 0:34</p><h3>from a sketch to code</h3><p>draw a frame, add a headline in a google font, drop in a shape, and hand the screen to claude to turn into clean, hand-written code for your repo.</p><ol class="steps"><li>draw a frame with f, pick a size</li><li>type a headline and pick a font</li><li>add a shape and give it a colour</li><li>press turn into code with claude, paste, done</li></ol><div class="film-links"><a class="more" href="/help/design-and-code">read the design and code guide</a></div></div>
+</article>
+<article class="film-row rv" id="effects">
+  <div class="film-v"><video data-film muted playsinline preload="none" poster="/video/effects.jpg" src="/video/effects.mp4" width="1920" height="1080" aria-label="effects that move: a film recorded in gitfri"></video><div class="vbar" aria-hidden="true"><i></i></div><button class="vbtn" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><span>play</span></button></div>
+  <div class="film-t"><p class="film-n"><b>06</b> · 0:30</p><h3>effects that move</h3><p>a photo of a loaf, three ways. add a halftone filter, swap in a live shader fill, tweak the colours, and watch it move right on the canvas.</p><ol class="steps"><li>select a picture and press + in effects</li><li>pick a look: halftone, duotone, grain, fluted glass…</li><li>add a shader fill and choose its four colours</li><li>it plays live, and bakes into a still for your pages</li></ol><div class="film-links"><a class="more" href="/help/effects">read the effects guide</a></div></div>
+</article>
+<article class="film-row rv" id="preview">
+  <div class="film-v"><video data-film muted playsinline preload="none" poster="/video/prototype.jpg" src="/video/prototype.mp4" width="1920" height="1080" aria-label="preview it anywhere: a film recorded in gitfri"></video><div class="vbar" aria-hidden="true"><i></i></div><button class="vbtn" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><span>play</span></button></div>
+  <div class="film-t"><p class="film-n"><b>07</b> · 0:29</p><h3>preview it anywhere</h3><p>link the screens, press preview and click through the bread club on a phone, then in a safari window. send the view-only link and testers can tap around too.</p><ol class="steps"><li>link a button to a screen</li><li>press preview</li><li>switch the frame: phone, tablet, laptop, safari</li><li>share a view-only link for testers</li></ol><div class="film-links"><a class="more" href="/help/prototype">read the preview guide</a></div></div>
+</article>
+<article class="film-row rv" id="frames">
+  <div class="film-v"><video data-film muted playsinline preload="none" poster="/video/learn-frames.jpg" src="/video/learn-frames.mp4" width="1920" height="1080" aria-label="frames, sizes and templates: a film recorded in gitfri"></video><div class="vbar" aria-hidden="true"><i></i></div><button class="vbtn" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><span>play</span></button></div>
+  <div class="film-t"><p class="film-n"><b>08</b> · 0:32</p><h3>frames, sizes and templates</h3><p>the frame tool and everything around it: phone, tablet and desktop sizes, swapping a frame’s orientation, and starting a whole pricing page from a template.</p><ol class="steps"><li>press f and pick a preset</li><li>swap portrait and landscape</li><li>add a template from the frame panel</li><li>it’s built from your own styles</li></ol><div class="film-links"><a class="more" href="/help/frames">read the frames guide</a></div></div>
+</article>
+<article class="film-row rv" id="shapes">
+  <div class="film-v"><video data-film muted playsinline preload="none" poster="/video/learn-shapes.jpg" src="/video/learn-shapes.mp4" width="1920" height="1080" aria-label="shapes and booleans: a film recorded in gitfri"></video><div class="vbar" aria-hidden="true"><i></i></div><button class="vbtn" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><span>play</span></button></div>
+  <div class="film-t"><p class="film-n"><b>09</b> · 1:08</p><h3>shapes and booleans</h3><p>arcs, half circles and rings, then union, subtract, intersect and exclude to build new shapes, and flatten to make them one.</p><ol class="steps"><li>draw an ellipse and pick a ring or a half</li><li>combine shapes: union, subtract, intersect, exclude</li><li>flatten when you’re done</li><li>every shape exports as clean svg</li></ol><div class="film-links"><a class="more" href="/help/shapes">read the shapes guide</a></div></div>
+</article>
+    </div>
+    <p class="fineprint rv" style="margin-top:80px">want the words instead of the pictures? <a href="/features">every feature is on one page</a>, and <a href="/help">the help center</a> has a guide for each.</p>
+  </div></div>
+</section>
+
+<section class="why">
+  <div class="wrap"><div class="inner">
+    <div class="why-card rv">
+      <span class="label">your turn</span>
+      <h2>now try it on your own site</h2>
+      <p>connect a repo or start with a sketch. free to start, no card.</p>
+      <a class="btn btn-white" href="https://app.gitfri.com/login">get started free</a>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="gfoot"><div class="gfoot-in"><div class="gfoot-l"><a href="/" aria-label="gitfri home"><img src="/brand/gitfri-logo-light.svg" alt="gitfri" width="68" height="27" loading="lazy"></a><p>gitfri works only on repos you connect, on its own branch. it never pushes to main.</p><div class="gfsoc"><a aria-label="gitfri on x" class="soc" href="https://x.com/gitfri" rel="noopener" style="display:block;flex-shrink:0" target="_blank"><img alt="" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23ffffff80%22%20viewBox%3D%220%200%20256%20256%22%20preserveAspectRatio%3D%22none%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20d%3D%22M215%2C219.85a8%2C8%2C0%2C0%2C1-7%2C4.15H160a8%2C8%2C0%2C0%2C1-6.75-3.71l-40.49-63.63L53.92%2C221.38a8%2C8%2C0%2C0%2C1-11.84-10.76l61.77-68L41.25%2C44.3A8%2C8%2C0%2C0%2C1%2C48%2C32H96a8%2C8%2C0%2C0%2C1%2C6.75%2C3.71l40.49%2C63.63%2C58.84-64.72a8%2C8%2C0%2C0%2C1%2C11.84%2C10.76l-61.77%2C67.95%2C62.6%2C98.38A8%2C8%2C0%2C0%2C1%2C215%2C219.85Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:32px;height:32px;flex-shrink:0;display:block;object-fit:fill;"/></a><a aria-label="gitfri on instagram" class="soc" href="https://www.instagram.com/gitfri_/" rel="noopener" style="display:block;flex-shrink:0" target="_blank"><img alt="" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23ffffff80%22%20viewBox%3D%220%200%20256%20256%22%20preserveAspectRatio%3D%22none%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20d%3D%22M176%2C24H80A56.06%2C56.06%2C0%2C0%2C0%2C24%2C80v96a56.06%2C56.06%2C0%2C0%2C0%2C56%2C56h96a56.06%2C56.06%2C0%2C0%2C0%2C56-56V80A56.06%2C56.06%2C0%2C0%2C0%2C176%2C24ZM128%2C176a48%2C48%2C0%2C1%2C1%2C48-48A48.05%2C48.05%2C0%2C0%2C1%2C128%2C176Zm60-96a12%2C12%2C0%2C1%2C1%2C12-12A12%2C12%2C0%2C0%2C1%2C188%2C80Zm-28%2C48a32%2C32%2C0%2C1%2C1-32-32A32%2C32%2C0%2C0%2C1%2C160%2C128Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:32px;height:32px;flex-shrink:0;display:block;object-fit:fill;"/></a><a aria-label="gitfri on discord" class="soc" href="https://discord.gg/KmukUEWfgh" rel="noopener" style="display:block;flex-shrink:0" target="_blank"><img alt="" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23ffffff80%22%20viewBox%3D%220%200%20256%20256%22%20preserveAspectRatio%3D%22none%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20d%3D%22M247.51%2C174.39%2C218%2C58a16.08%2C16.08%2C0%2C0%2C0-13-11.88l-36.06-5.92a16.22%2C16.22%2C0%2C0%2C0-18.26%2C11.88l-.21.85a4%2C4%2C0%2C0%2C0%2C3.27%2C4.93%2C155.62%2C155.62%2C0%2C0%2C1%2C24.41%2C5.62%2C8.2%2C8.2%2C0%2C0%2C1%2C5.62%2C9.7%2C8%2C8%2C0%2C0%2C1-10.19%2C5.64%2C155.4%2C155.4%2C0%2C0%2C0-90.8-.1%2C8.22%2C8.22%2C0%2C0%2C1-10.28-4.81%2C8%2C8%2C0%2C0%2C1%2C5.08-10.33%2C156.85%2C156.85%2C0%2C0%2C1%2C24.72-5.72%2C4%2C4%2C0%2C0%2C0%2C3.27-4.93l-.21-.85A16.21%2C16.21%2C0%2C0%2C0%2C87.08%2C40.21L51%2C46.13A16.08%2C16.08%2C0%2C0%2C0%2C38%2C58L8.49%2C174.39a15.94%2C15.94%2C0%2C0%2C0%2C9.06%2C18.51l67%2C29.71a16.17%2C16.17%2C0%2C0%2C0%2C21.71-9.1l3.49-9.45a4%2C4%2C0%2C0%2C0-3.27-5.35%2C158.13%2C158.13%2C0%2C0%2C1-28.63-6.2%2C8.2%2C8.2%2C0%2C0%2C1-5.61-9.67%2C8%2C8%2C0%2C0%2C1%2C10.2-5.66%2C155.59%2C155.59%2C0%2C0%2C0%2C91.12%2C0%2C8%2C8%2C0%2C0%2C1%2C10.19%2C5.65%2C8.19%2C8.19%2C0%2C0%2C1-5.61%2C9.68%2C157.84%2C157.84%2C0%2C0%2C1-28.62%2C6.2%2C4%2C4%2C0%2C0%2C0-3.27%2C5.35l3.49%2C9.45a16.18%2C16.18%2C0%2C0%2C0%2C21.71%2C9.1l67-29.71A15.94%2C15.94%2C0%2C0%2C0%2C247.51%2C174.39ZM92%2C152a12%2C12%2C0%2C1%2C1%2C12-12A12%2C12%2C0%2C0%2C1%2C92%2C152Zm72%2C0a12%2C12%2C0%2C1%2C1%2C12-12A12%2C12%2C0%2C0%2C1%2C164%2C152Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" style="position:relative;width:32px;height:32px;flex-shrink:0;display:block;object-fit:fill;"/></a></div><p class="gcopy">© gitfri 2026 All Rights Reserved.</p></div><nav class="gfoot-r" aria-label="footer"><div><b>product</b><a href="/features">./features</a><a href="/demos">./demos</a><a href="/#news">./whats-new</a><a href="/pricing">./pricing</a><a href="/visual-editor">./visual-editor</a><a href="/figma-to-code">./figma-to-code</a><a href="/compare/figma">./vs-figma</a></div><div><b>resources</b><a href="/help">./help</a><a href="/#faq">./faq</a><a href="/mcp">./mcp</a><a href="/claude">./connect-claude</a><a href="/support">./support</a><a href="https://discord.gg/KmukUEWfgh" rel="noopener">./discord</a></div><div><b>legal</b><a href="/privacy">./privacy</a><a href="/security">./security</a><a href="/terms">./terms</a></div></nav></div><aside class="gcta" id="gcta" aria-label="start building with gitfri" hidden><button class="gcta-x" type="button" aria-label="hide this">×</button><img class="gcta-mark" src="/img/gitfri-glow.webp" alt="" width="88" height="91" loading="lazy"><p class="gcta-h">start building<br>with gitfri</p><p class="gcta-p">design your real website or app with your team and your own agents.</p><a class="gcta-go" href="https://app.gitfri.com/login">start for free</a><a class="gcta-plans" href="/pricing">see our plans</a><a class="gcta-more" href="/">learn more about gitfri<svg class="gcta-arr" aria-hidden="true" viewBox="0 0 256 256" width="14" height="14"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></aside><style>.gcta{position:fixed;left:40px;bottom:32px;z-index:40;width:296px;box-sizing:border-box;padding:36px 24px 20px;border:1px solid #232326;border-radius:8px;background:#0f0f10;box-shadow:0 24px 60px -20px rgba(0,0,0,.8);text-align:center;font-family:Inter,system-ui,sans-serif;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .5s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1)}.gcta.on{opacity:1;transform:none;pointer-events:auto}.gcta[hidden]{display:block!important;visibility:hidden}.gcta.on[hidden]{visibility:visible}.gcta-mark{display:block;width:88px;height:auto;margin:0 auto 24px}.gcta-h{margin:0;font-size:24px;font-weight:700;line-height:1.15;letter-spacing:-.02em;color:#fff}.gcta-p{margin:10px 0 22px;font-size:15px;line-height:1.45;color:#a1a1a6}.gcta-go,.gcta-plans{display:flex;align-items:center;justify-content:center;height:44px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none}.gcta-go{background:linear-gradient(180deg,#3b8bff 0%,#146ef4 60%,#0b5ad6 100%);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 24px -8px rgba(20,110,244,.8)}.gcta-plans{margin-top:10px;border:1px solid #3a3a3e;color:#f5f5f3;transition:background .2s,border-color .2s}.gcta-plans:hover{background:#1a1a1c;border-color:#55555a}.gcta-go::after,.gcta-plans::after{content:"";display:inline-block;flex:none;width:0;height:16px;opacity:0;transform:translateX(-6px);background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z'/%3E%3C/svg%3E") center/16px 16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z'/%3E%3C/svg%3E") center/16px 16px no-repeat;transition:width .45s cubic-bezier(.22,.61,.36,1),margin .45s cubic-bezier(.22,.61,.36,1),opacity .35s ease,transform .45s cubic-bezier(.22,.61,.36,1)}.gcta-go:hover::after,.gcta-go:focus-visible::after,.gcta-plans:hover::after,.gcta-plans:focus-visible::after{width:16px;margin-left:8px;opacity:1;transform:none}@media (prefers-reduced-motion:reduce){.gcta-go::after,.gcta-plans::after{transition:none}}.gcta-arr{margin-left:6px;vertical-align:-2px;transition:transform .45s cubic-bezier(.22,.61,.36,1)}.gcta-more:hover .gcta-arr,.gcta-more:focus-visible .gcta-arr{transform:translateX(3px)}@media (prefers-reduced-motion:reduce){.gcta-arr{transition:none}}.gcta-more{display:inline-block;margin-top:16px;font-size:14px;color:#8a8a8f;text-decoration:none;transition:color .35s cubic-bezier(.22,.61,.36,1)}.gcta-more:hover{color:#fff}.gcta-more span{display:inline-block;transition:transform .35s cubic-bezier(.22,.61,.36,1)}.gcta-more:hover span{transform:translateX(3px)}.gcta-x{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:6px;background:none;color:#6e6e73;font:400 20px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:color .2s,background .2s}.gcta-x:hover{color:#fff;background:#1a1a1c}@media (prefers-reduced-motion:reduce){.gcta{transition:none}}</style><script>(function(){var c=document.getElementById("gcta");if(!c)return;if(/^\/(privacy|terms|security|demos)/.test(location.pathname))return;try{if(sessionStorage.getItem("gf-cta"))return}catch(e){}var f=document.querySelector(".gfoot-in"),foot=false,shut=false;function room(){var m=document.querySelector("main,article")||document.body,w=innerWidth;if(w<1240)return false;var col=null;document.querySelectorAll("h2,h3,p,pre,ul,ol").forEach(function(e){if(col!==null)return;var r=e.getBoundingClientRect();if(r.left>360&&r.width>300)col=r.left});return col===null||col-40>=336}function tick(){var on=!shut&&!foot&&scrollY>700&&room();c.hidden=false;c.classList.toggle("on",on)}if(f&&"IntersectionObserver"in window)new IntersectionObserver(function(es){foot=es[0].isIntersecting;tick()},{rootMargin:"0px 0px 120px 0px"}).observe(f);c.querySelector(".gcta-x").addEventListener("click",function(){shut=true;tick();try{sessionStorage.setItem("gf-cta","1")}catch(e){}});addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);tick()})();</script></footer>
+
+<script>
+{
+const $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.rv').forEach(el => io.observe(el));
+} else $$('.rv').forEach(el => el.classList.add('in'));
+$$('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.faq details').forEach(o => o !== d && (o.open = false)); }));
+}
+</script>
+<script>
+(function(){
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var films = [].slice.call(document.querySelectorAll('[data-film]'));
+  var user = new WeakMap(); // true = paused by the person
+  function ui(v){
+    var b = v.parentNode.querySelector('.vbtn span');
+    if (b) b.textContent = v.paused ? (v.ended ? 'play again' : 'play') : 'pause';
+    v.parentNode.querySelector('.vbtn').setAttribute('aria-label', (v.paused ? 'play ' : 'pause ') + v.getAttribute('aria-label').split(':')[0]);
+  }
+  function play(v){ films.forEach(function(o){ if (o !== v && !o.paused) o.pause(); }); v.play().catch(function(){}); }
+  films.forEach(function(v){
+    var wrap = v.parentNode, bar = wrap.querySelector('.vbar');
+    function toggle(){ if (v.paused) { user.set(v, false); play(v); } else { user.set(v, true); v.pause(); } }
+    wrap.querySelector('.vbtn').addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
+    ['play','pause','ended'].forEach(function(e){ v.addEventListener(e, function(){ ui(v); }); });
+    v.addEventListener('timeupdate', function(){ if (v.duration) bar.style.setProperty('--p', v.currentTime / v.duration); });
+    ui(v);
+  });
+  if (!rm && 'IntersectionObserver' in window) {
+    var seen = new Map();
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ seen.set(e.target, e.intersectionRatio); });
+      var best = null, top = 0.6;
+      films.forEach(function(v){ var r = seen.get(v) || 0; if (r >= top && !user.get(v) && !v.ended && (best === null || r > top)) { best = v; top = r; } });
+      films.forEach(function(v){ if (v !== best && !v.paused && (seen.get(v) || 0) < 0.6) v.pause(); });
+      if (best && best.paused) play(best);
+    }, { threshold: [0, 0.3, 0.6, 0.8, 1] });
+    films.forEach(function(v){ io.observe(v); });
+  }
+})();
+</script>
+</body>
+</html>
