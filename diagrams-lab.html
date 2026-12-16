@@ -563,14 +563,18 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 .dg-bp .dg-hub.ping{animation:dgpingbp .6s cubic-bezier(.22,.61,.36,1)}
 @keyframes dgpingbp{40%{transform:scale(1.03);box-shadow:0 0 0 2px #ffe45c,0 24px 50px -20px rgba(0,10,40,.8)}}
 .dg-bp .dgc-code{box-shadow:0 24px 50px -24px rgba(0,10,40,.7)}
-.dg-bp{--bp-card:#fff1c9;--bp-ink:#3a2a05;--bp-board:#fffaeb}
-.dg-bp .dgc-canvas,.dg-bp .dgc-canvas > p,.dg-bp .dgc-plan b,.dg-bp .dgc-plan em,.dg-bp .dgt-out{color:var(--bp-ink);transition:background-color .5s,color .5s}
+.dg-bp{--bp-card:#1e1e1e;--bp-ink:#dcdcdc;--bp-board:#f6f5f2;--bp-plan:#1d1c1a}
+.dg-bp .dgc-canvas,.dg-bp .dgc-canvas > p,.dg-bp .dgt-out{color:var(--bp-ink);transition:background-color .5s,color .5s}
+.dg-bp .dgc-plan b,.dg-bp .dgc-plan em{color:var(--bp-plan,var(--bp-ink));transition:color .5s}
+.dg-bp.dark .dgc-canvas::after{mix-blend-mode:screen;opacity:.12}
+.dg-bp.dark .dgc-canvas > p{opacity:.78}
 .dg-bp .dgc-canvas{background:var(--bp-card)}
 .dg-bp .dgc-board{background:var(--bp-board);transition:background-color .5s}
-.dg-bp .dgc-plan i{background:var(--bp-ink);transition:background-color .5s}
+.dg-bp .dgc-plan i{background:var(--bp-plan,var(--bp-ink));transition:background-color .5s}
 .dg-bp .dgt-row > span:first-child{color:var(--bp-ink);opacity:.8}
 .dgb-themes{position:absolute;right:48px;top:38px;z-index:2;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.75)}
 .dgb-themes button{width:18px;height:18px;border-radius:50%;background:var(--t);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.dgb-themes [data-t=dark]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .dgb-themes button:hover{transform:scale(1.12)}
 .dgb-themes button[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 0 0 2px #0b3b78,0 0 0 3.5px #ffe45c}
 .dgb-hint{top:66px;right:48px}
@@ -692,16 +696,16 @@ html.gm-open,html.gm-open body{overflow:hidden}
 <section class="sec">
   <div class="wrap"><div class="inner">
     <div class="sec-head rv"><span class="eyebrow">1 · blueprint style</span><h2>change the card. <br>watch the code.</h2><p>it plays by itself until you grab a control, then it’s yours.</p></div>
-    <figure class="dg dg-code dg-try dg-bp rv" data-try="code" data-auto data-wires="canvas>hub hub>code">
-      <figcaption class="dg-cap">change the card, watch the code</figcaption><span class="dgb-hint">your turn now</span><div class="dgb-themes" role="group" aria-label="canvas card colour"><span>card</span><button type="button" style="--t:#fff1c9" data-t="butter" aria-label="butter" aria-pressed="true"></button><button type="button" style="--t:#d4f1e4" data-t="mint" aria-label="mint" aria-pressed="false"></button><button type="button" style="--t:#e4dcff" data-t="lilac" aria-label="lilac" aria-pressed="false"></button><button type="button" style="--t:#ffdccc" data-t="peach" aria-label="peach" aria-pressed="false"></button><button type="button" style="--t:#d6e6ff" data-t="sky" aria-label="sky" aria-pressed="false"></button></div>
+    <figure class="dg dg-code dg-try dg-bp dark rv" data-try="code" data-auto data-wires="canvas>hub hub>code">
+      <figcaption class="dg-cap">change the card, watch the code</figcaption><span class="dgb-hint">your turn now</span><div class="dgb-themes" role="group" aria-label="canvas card colour"><span>card</span><button type="button" style="--t:#1e1e1e" data-t="dark" aria-label="dark" aria-pressed="true"></button><button type="button" style="--t:#fff1c9" data-t="butter" aria-label="butter" aria-pressed="false"></button><button type="button" style="--t:#d4f1e4" data-t="mint" aria-label="mint" aria-pressed="false"></button><button type="button" style="--t:#e4dcff" data-t="lilac" aria-label="lilac" aria-pressed="false"></button><button type="button" style="--t:#ffdccc" data-t="peach" aria-label="peach" aria-pressed="false"></button><button type="button" style="--t:#d6e6ff" data-t="sky" aria-label="sky" aria-pressed="false"></button></div>
       <div class="dg-stage">
         <div class="dg-card dgc-canvas" data-n="canvas"><span class="dgb-cur" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2.5 19.5 14l-7.1 1.2 4.1 7.3-2.9 1.6-4.1-7.4L4 21.5Z" fill="#fff" stroke="#050557" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
           <h4>the canvas</h4><p>this card is yours. go on.</p>
           <div class="dgc-board">
-            <div class="dgc-plan"  style="--fill:#cfeedd;--rad:24px;--pad:16px"><span class="dgc-sel"></span><small>bread club</small><b class="dgt-name" contenteditable="plaintext-only" spellcheck="false" aria-label="card title, click to type">the regular plus</b><em>£12 <span>/ month</span></em><i>join the club</i></div>
+            <div class="dgc-plan"  style="--fill:#dbe8d4;--rad:24px;--pad:16px"><span class="dgc-sel"></span><small>bread club</small><b class="dgt-name" contenteditable="plaintext-only" spellcheck="false" aria-label="card title, click to type">the regular plus</b><em>£12 <span>/ month</span></em><i>join the club</i></div>
           </div>
           <div class="dgt-ctrls">
-            <div class="dgt-row"><span>fill</span><span class="dgt-sws"><button type="button" class="dgc-sw pick" style="--s:#cfeedd" aria-label="colour 1"></button><button type="button" class="dgc-sw" style="--s:#ffd9c2" aria-label="colour 2"></button><button type="button" class="dgc-sw" style="--s:#d7e6ff" aria-label="colour 3"></button><button type="button" class="dgc-sw" style="--s:#e6dcff" aria-label="colour 4"></button><label class="dgc-sw dgt-any" aria-label="any colour"><input type="color" value="#cfeedd"></label></span></div>
+            <div class="dgt-row"><span>fill</span><span class="dgt-sws"><button type="button" class="dgc-sw pick" style="--s:#dbe8d4" aria-label="colour 1"></button><button type="button" class="dgc-sw" style="--s:#fbdcc8" aria-label="colour 2"></button><button type="button" class="dgc-sw" style="--s:#d8e6f6" aria-label="colour 3"></button><button type="button" class="dgc-sw" style="--s:#fffaf2" aria-label="colour 4"></button><label class="dgc-sw dgt-any" aria-label="any colour"><input type="color" value="#dbe8d4"></label></span></div>
             <label class="dgt-row"><span>corners</span><input class="dgt-range" type="range" min="0" max="28" value="24" data-k="rad"><b class="dgt-out">24</b></label>
             <label class="dgt-row"><span>padding</span><input class="dgt-range" type="range" min="10" max="30" value="16" data-k="pad"><b class="dgt-out">16</b></label>
           </div>
@@ -709,7 +713,7 @@ html.gm-open,html.gm-open body{overflow:hidden}
         <div class="dg-hub" data-n="hub"><h4>gitfri</h4><p>finds the exact line each change came from and rewrites it</p></div>
         <div class="dg-card dgc-code" data-n="code">
           <div class="dgc-file"><span><b>styles/pricing.css</b></span></div>
-          <div class="dgc-lines"><div data-n="12"><span class="k">.plan-card</span> {</div><div data-n="13" data-l="pad">  <span class="p">padding</span>: <span class="v" data-v="pad">16px</span>;</div><div data-n="14" data-l="fill">  <span class="p">background</span>: <span class="dgc-sq" data-sq></span><span class="v" data-v="fill">#cfeedd</span>;</div><div data-n="15" data-l="rad">  <span class="p">border-radius</span>: <span class="v" data-v="rad">24px</span>;</div><div data-n="16">}</div></div>
+          <div class="dgc-lines"><div data-n="12"><span class="k">.plan-card</span> {</div><div data-n="13" data-l="pad">  <span class="p">padding</span>: <span class="v" data-v="pad">16px</span>;</div><div data-n="14" data-l="fill">  <span class="p">background</span>: <span class="dgc-sq" data-sq></span><span class="v" data-v="fill">#dbe8d4</span>;</div><div data-n="15" data-l="rad">  <span class="p">border-radius</span>: <span class="v" data-v="rad">24px</span>;</div><div data-n="16">}</div></div>
           <div class="dgc-file dgt-file2"><span><b>pricing.html</b></span></div>
           <div class="dgc-lines"><div data-n="31" data-l="name">  &lt;<span class="k">h3</span>&gt;<span class="v" data-v="name">the regular plus</span>&lt;/<span class="k">h3</span>&gt;</div></div>
           <div class="dgc-foot"><span class="dg-chip"><span class="dg-dot" style="--c:#c9795a"></span><span class="dgt-status">no changes yet</span></span></div>
@@ -1069,6 +1073,7 @@ if (fig && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const fire = (el, t) => el.dispatchEvent(new Event(t, { bubbles: true }));
 
   const THEMES = {
+    dark: ['#1e1e1e', '#dcdcdc', '#f6f5f2', ['#dbe8d4', '#fbdcc8', '#d8e6f6', '#fffaf2'], '#1d1c1a'],
     butter: ['#fff1c9', '#3a2a05', '#fffaeb', ['#cfeedd', '#ffd9c2', '#d7e6ff', '#e6dcff']],
     mint: ['#d4f1e4', '#0f3b2c', '#f2fbf6', ['#fff0b8', '#ffd6cc', '#dbe4ff', '#ecdcff']],
     lilac: ['#e4dcff', '#2a1660', '#f7f4ff', ['#fff0b8', '#ffd6cc', '#cdeedd', '#d6e8ff']],
@@ -1076,7 +1081,8 @@ if (fig && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     sky: ['#d6e6ff', '#0b1f52', '#f4f8ff', ['#fff0b8', '#ffd6cc', '#cdeedd', '#e6dcff']]
   };
   fig.querySelectorAll('.dgb-themes button').forEach(b => b.addEventListener('click', () => {
-    const [card, ink, board, sw] = THEMES[b.dataset.t];
+    const [card, ink, board, sw, plan] = THEMES[b.dataset.t];
+    fig.classList.toggle('dark', b.dataset.t === 'dark'); fig.style.setProperty('--bp-plan', plan || ink);
     fig.querySelectorAll('.dgb-themes button').forEach(x => x.setAttribute('aria-pressed', x === b));
     fig.style.setProperty('--bp-card', card); fig.style.setProperty('--bp-ink', ink); fig.style.setProperty('--bp-board', board);
     sws.forEach((x, j) => x.style.setProperty('--s', sw[j]));
