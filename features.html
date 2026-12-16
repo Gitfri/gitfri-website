@@ -424,7 +424,7 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 .dgc-plan em{display:block;margin-top:8px;font-style:normal;font-size:22px;font-weight:600;letter-spacing:-.03em}
 .dgc-plan em span{font-size:12px;font-weight:400;color:#8a7d70}
 .dgc-plan i{display:block;margin-top:12px;padding:8px 0;border-radius:7px;background:#1d1c1a;color:#fff;font-style:normal;font-size:12px;font-weight:500;text-align:center}
-.dgc-sel{position:absolute;inset:-5px;border:1.5px solid #2f6fe4;border-radius:15px;opacity:0;transition:opacity .25s}
+.dgc-sel{position:absolute;inset:-5px;pointer-events:none;border:1.5px solid #2f6fe4;border-radius:15px;opacity:0;transition:opacity .25s}
 .dgc-sel::after{content:"pricing card";position:absolute;left:-1px;top:-20px;padding:1px 6px;border-radius:4px;background:#2f6fe4;color:#fff;font-family:var(--mono);font-size:10px}
 .on .dgc-sel{opacity:1}
 .dgc-fill{display:flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--dmut)}
@@ -817,6 +817,7 @@ function setup(fig) {
   } };
 }
 
+window.dgSetup = setup;
 const scenes = {
   code(fig, k) {
     const plan = fig.querySelector('.dgc-plan'), board = fig.querySelector('.dgc-board'), cur = fig.querySelector('.dgc-cursor');
