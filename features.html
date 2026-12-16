@@ -391,6 +391,149 @@ footer .rule{height:1px;background:var(--line);margin-bottom:64px}
 @media (max-width:1100px){.film-index{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.split.rev,.film-row,.film-row:nth-child(even){grid-template-columns:1fr;gap:32px}.split.rev .split-t{order:0}.film-row:nth-child(even) .film-t{order:0}}
 @media (max-width:820px){.tiles{grid-template-columns:1fr;gap:10px}.tile{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;row-gap:6px;padding:20px}.tile .px{margin:0;grid-row:1}.tile h3{align-self:center;font-size:18px}.tile p{grid-column:2;font-size:15px}.tile .plan-tag{top:20px;right:18px}.panel-shot{padding:16px}.film-v{padding:12px}.film-v .vbtn{right:20px;bottom:20px}.film-v .vbar{left:12px;right:12px;bottom:12px}.films{gap:80px}.film-t h3,.split-t h3{font-size:28px}.jump a{padding:8px 12px;font-size:13px}.film-index{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.tile,.tile .px,.jump a,.more,.film-index a{transition:none}.tile:hover,.film-index a:hover{transform:none}}
+/* explanatory diagrams: warm paper boards with white cards and claude-orange wires */
+.dg{--paper:#f0eee9;--card:#fff;--dink:#1d1c1a;--dmut:#6f6c66;--wire:#c9795a;--wire-soft:rgba(201,121,90,.28);position:relative;margin:56px 0 8px;padding:44px 48px 48px;border-radius:12px;background:radial-gradient(circle,rgba(0,0,0,.07) 0 .6px,transparent 1px) 0 0/22px 22px,var(--paper);color:var(--dink);overflow:hidden;isolation:isolate;text-align:left}
+.dg-cap{display:block;margin:0 0 28px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--wire)}
+.dg-stage{position:relative;z-index:1;display:grid;align-items:center}
+.dg-wires{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dg-wires path{fill:none;stroke:var(--wire);stroke-width:1.6;stroke-linecap:round}
+.dg-wires path.dash{stroke-dasharray:4 5}
+.dg-wires path.lit{stroke-width:2.4}
+.dg-wires circle{fill:var(--wire);opacity:0;filter:drop-shadow(0 0 5px rgba(201,121,90,.7))}
+.dg-card{position:relative;background:var(--card);border-radius:10px;box-shadow:0 1px 2px rgba(30,25,20,.06),0 10px 30px -14px rgba(30,25,20,.22);padding:20px 22px}
+.dg-card h4{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.dg-card > p{margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--dmut)}
+.dg-hub{position:relative;padding:26px 28px;border-radius:12px;background:var(--wire);color:#fff;box-shadow:0 18px 40px -18px rgba(150,70,40,.55)}
+.dg-hub h4{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.dg-hub p{margin-top:8px;font-size:15px;line-height:1.45;color:rgba(255,255,255,.86)}
+.dg-hub.ping{animation:dgping .6s cubic-bezier(.22,.61,.36,1)}
+@keyframes dgping{40%{transform:scale(1.025);box-shadow:0 22px 50px -16px rgba(150,70,40,.75)}}
+.dg-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--c,#2f6fe4)}
+.dg-mono{font-family:var(--mono)}
+.dg-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:6px;background:#f3f1ec;font-family:var(--mono);font-size:11.5px;color:var(--dmut);white-space:nowrap}
+.dg-chip.ok{background:#e7f3ea;color:#2c7a45}
+.dg-chip .dg-dot{width:6px;height:6px}
+
+/* 1 · design to code */
+.dg-code .dg-stage{grid-template-columns:minmax(0,1fr) minmax(0,.82fr) minmax(0,1.05fr);column-gap:72px}
+.dgc-canvas{padding:18px}
+.dgc-board{position:relative;margin-top:14px;padding:22px;border-radius:8px;background:#f6f5f2;background-image:radial-gradient(circle,rgba(0,0,0,.08) 0 .6px,transparent 1px);background-size:14px 14px}
+.dgc-plan{position:relative;padding:16px 16px 14px;border-radius:12px;background:var(--fill,#fffaf2);box-shadow:0 1px 2px rgba(0,0,0,.06);transition:background-color .7s cubic-bezier(.22,.61,.36,1)}
+.dgc-plan small{display:block;font-family:var(--mono);font-size:10.5px;color:#8a7d70}
+.dgc-plan b{display:block;margin-top:2px;font-size:16px;letter-spacing:-.02em}
+.dgc-plan em{display:block;margin-top:8px;font-style:normal;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.dgc-plan em span{font-size:12px;font-weight:400;color:#8a7d70}
+.dgc-plan i{display:block;margin-top:12px;padding:8px 0;border-radius:7px;background:#1d1c1a;color:#fff;font-style:normal;font-size:12px;font-weight:500;text-align:center}
+.dgc-sel{position:absolute;inset:-5px;pointer-events:none;border:1.5px solid #2f6fe4;border-radius:15px;opacity:0;transition:opacity .25s}
+.dgc-sel::after{content:"pricing card";position:absolute;left:-1px;top:-20px;padding:1px 6px;border-radius:4px;background:#2f6fe4;color:#fff;font-family:var(--mono);font-size:10px}
+.on .dgc-sel{opacity:1}
+.dgc-fill{display:flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--dmut)}
+.dgc-fill span:first-child{margin-right:auto}
+.dgc-sw{width:20px;height:20px;border-radius:6px;background:var(--s);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);transition:box-shadow .2s,transform .2s}
+.dgc-sw.pick{box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),0 0 0 2px #fff,0 0 0 3.5px #2f6fe4;transform:scale(1.08)}
+.dgc-cursor{position:absolute;left:0;top:0;width:18px;height:18px;z-index:3;transition:transform .7s cubic-bezier(.22,.61,.36,1);pointer-events:none}
+.dgc-cursor.tap{animation:dgtap .3s}
+@keyframes dgtap{50%{scale:.82}}
+.dgc-code{padding:0;overflow:hidden}
+.dgc-file{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid #efece6;font-family:var(--mono);font-size:12px;color:var(--dmut)}
+.dgc-file b{font-weight:500;color:var(--dink)}
+.dgc-lines{padding:12px 0;font-family:var(--mono);font-size:13px;line-height:1.9;white-space:pre}
+.dgc-lines div{position:relative;padding:0 16px 0 52px;transition:background .3s}
+.dgc-lines div::before{content:attr(data-n);position:absolute;left:16px;width:22px;text-align:right;color:#b8b3aa}
+.dgc-lines .k{color:#9a4f2f}.dgc-lines .p{color:#2f6fe4}.dgc-lines .v{color:#1d1c1a}
+.dgc-lines div.hl{background:#fbefe8}
+.dgc-lines div.hl::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--wire)}
+.dgc-sq{display:inline-block;width:11px;height:11px;margin:0 6px -1px 0;border-radius:3px;background:var(--fill,#fffaf2);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);transition:background .4s}
+.dgc-caret{display:inline-block;width:0;height:15px;vertical-align:-3px;background:var(--wire);opacity:0}
+.typing .dgc-caret{width:1.5px;opacity:1;animation:dgblink .8s steps(2) infinite}
+@keyframes dgblink{50%{opacity:0}}
+.dgc-foot{padding:12px 16px 14px;border-top:1px solid #efece6}
+
+/* 2 · go live journey */
+.dg-live .dg-stage{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:44px;row-gap:64px;align-items:stretch}
+.dgl-step{display:flex;flex-direction:column;gap:12px;transition:box-shadow .4s,transform .4s}
+.dgl-step p{margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--dmut)}
+.dgl-step .n{font-family:var(--mono);font-size:11px;color:#a29d94}
+.dgl-step.opt{background:rgba(255,255,255,.72);outline:1.5px dashed #d9d4cb;outline-offset:-1.5px;box-shadow:none}
+.dgl-step.on{box-shadow:0 0 0 2px var(--wire),0 14px 34px -14px rgba(150,70,40,.45);transform:translateY(-2px)}
+.dgl-step .x{margin-top:auto;min-height:30px;display:flex;align-items:center}
+.dgl-faces{display:flex}
+.dgl-faces span{width:24px;height:24px;margin-right:-6px;border:2px solid #fff;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-size:10px;font-weight:600}
+.dgl-saved .dg-chip,.dgl-ok{opacity:.35;transition:opacity .4s,background .4s,color .4s}
+.on .dgl-saved .dg-chip,.done .dgl-saved .dg-chip,.on .dgl-ok,.done .dgl-ok{opacity:1}
+.dgl-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:7px;background:#ecebe8;color:#1d1c1a;font-size:13px;font-weight:500;transition:transform .15s,background .3s}
+.dgl-btn.press{transform:scale(.94);background:#dedcd7}
+.dgl-site{grid-column:2 / span 2;padding:0;overflow:hidden;transition:box-shadow .6s}
+.dgl-site.on{box-shadow:0 0 0 2px #39a35b,0 20px 50px -18px rgba(57,163,91,.55)}
+.dgl-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid #efece6}
+.dgl-bar i{width:8px;height:8px;border-radius:50%;background:#e3dfd8}
+.dgl-bar span{flex:1;margin-left:10px;padding:3px 10px;border-radius:5px;background:#f4f2ee;font-family:var(--mono);font-size:11px;color:var(--dmut);text-align:center}
+.dgl-page{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center;padding:22px 22px 24px;transition:filter .6s,opacity .6s}
+.dgl-page h5{font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.dgl-page h5 span{transition:color .6s}
+.dgl-page p{margin-top:6px;font-size:12px;color:var(--dmut)}
+.dgl-art{height:84px;border-radius:8px;background:linear-gradient(135deg,#e9e4dc,#d8d1c6);transition:background .8s}
+.dgl-site.new .dgl-art{background:linear-gradient(135deg,#f6c9a8,#c9795a)}
+.dgl-site.new h5 span{color:#c9795a}
+.dgl-state{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid #efece6;font-family:var(--mono);font-size:11.5px;color:var(--dmut)}
+.dgl-state b{font-weight:500}
+.dgl-site .live{display:none}.dgl-site.new .live{display:inline-flex}.dgl-site.new .old{display:none}
+
+/* 3 · one design system, two products */
+.dg-sys .dg-stage{grid-template-columns:minmax(0,.95fr) minmax(0,.8fr) minmax(0,1.25fr);column-gap:72px}
+.dgs-right{display:flex;flex-direction:column;gap:22px}
+.dgs-tokens{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.dgs-tok{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;font-family:var(--mono);font-size:12.5px;transition:background .3s}
+.dgs-tok.hl{background:#fbefe8}
+.dgs-tok .s{width:18px;height:18px;border-radius:5px;background:var(--s);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);transition:background .6s}
+.dgs-tok b{font-weight:500}
+.dgs-tok span:last-child{margin-left:auto;color:var(--dmut)}
+.dgs-prod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 18px}
+.dgs-prod .t h4{font-size:15px}
+.dgs-prod .t p{margin-top:2px;font-size:12.5px;color:var(--dmut)}
+.dgs-prod .t code{display:inline-block;overflow-wrap:anywhere;margin-top:10px;padding:3px 7px;border-radius:5px;background:#f3f1ec;font-family:var(--mono);font-size:11px;color:#6b5a4c}
+.dgs-prod .t code b{white-space:nowrap;font-weight:500;color:var(--brand)}
+.dgs-web{width:200px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #ebe7e0}
+.dgs-web .dgs-wbar{display:flex;gap:4px;padding:6px 8px;background:#f5f3ef}
+.dgs-web .dgs-wbar i{width:5px;height:5px;border-radius:50%;background:#ddd8d0}
+.dgs-web .pg{padding:12px 12px 14px;background:#fffaf4}
+.dgs-logo{display:flex;white-space:nowrap;align-items:center;gap:5px;font-size:9.5px;font-weight:700;letter-spacing:-.01em}
+.dgs-logo::before{content:"";width:9px;height:9px;border-radius:50% 50% 50% 0;background:var(--brand);transition:background .6s}
+.dgs-web h6{margin-top:10px;font-size:15px;font-weight:600;line-height:1.05;letter-spacing:-.03em}
+.dgs-web h6 span{color:var(--brand);transition:color .6s}
+.dgs-b{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:9.5px;font-weight:600;transition:background .6s}
+.dgs-phone{width:96px;height:176px;padding:5px;border-radius:20px;background:#1d1c1a}
+.dgs-phone .sc{overflow:hidden;display:flex;flex-direction:column;gap:6px;height:100%;padding:16px 8px 8px;border-radius:15px;background:#fffaf4}
+.dgs-phone .dgs-pc{padding:7px;border-radius:8px;background:#f4ece2;font-size:7.5px;line-height:1.3;color:#6b5a4c}
+.dgs-phone .dgs-pc b{display:block;font-size:9px;color:#1d1c1a}
+.dgs-phone .dgs-b{margin-top:auto;padding:6px 0;text-align:center;font-size:8px}
+.dgs-phone .dgs-pt{display:flex;justify-content:space-around;padding-top:4px}
+.dgs-phone .dgs-pt i{width:6px;height:6px;border-radius:2px;background:#d8d0c6}
+.dgs-phone .dgs-pt i:first-child{background:var(--brand);transition:background .6s}
+.dgs-prod.flash{animation:dgflash .9s cubic-bezier(.22,.61,.36,1)}
+@keyframes dgflash{30%{box-shadow:0 0 0 2px var(--wire),0 14px 34px -14px rgba(150,70,40,.45)}}
+
+@media (max-width:1100px){
+  .dg{padding:36px 28px 40px}
+  .dg-code .dg-stage,.dg-sys .dg-stage{column-gap:44px}
+  .dg-hub h4{font-size:24px}
+  .dg-sys .dg-stage{grid-template-columns:minmax(0,.9fr) minmax(0,.7fr) minmax(0,1.4fr)}
+  .dgs-web{width:156px}
+}
+@media (max-width:899px){
+  .dg{margin-top:40px;padding:28px 18px 32px}
+  .dg-code .dg-stage,.dg-sys .dg-stage,.dg-live .dg-stage{grid-template-columns:1fr;row-gap:44px}
+  .dgl-site{grid-column:auto}
+  .dg-hub{padding:20px 22px}
+  .dgs-web{width:150px}
+  .dgs-phone{width:84px;height:156px}
+  .dgs-phone .dgs-pc + .dgs-pc{display:none}
+  .dgs-logo{font-size:8.5px}
+  .dgs-prod{gap:12px;padding:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .dg *,.dg *::before,.dg *::after{transition:none!important;animation:none!important}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "gitfri", "item": "https://www.gitfri.com/"}, {"@type": "ListItem", "position": 2, "name": "features", "item": "https://www.gitfri.com/features"}]}</script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -472,6 +615,25 @@ html.gm-open,html.gm-open body{overflow:hidden}
   <div class="wrap"><div class="inner">
     <div class="sec-head rv"><span class="eyebrow">the canvas</span><h2>your real site, <br>not a picture of it</h2><p>connect a github repo and every page or app screen shows up live, side by side. click anything, change it, and gitfri rewrites the exact line it came from.</p></div>
     <div class="win rv"><div class="bar"><span>split view · the canvas and the code, side by side</span></div><img src="/img/app-twoviews.webp?v=1206g" alt="the gitfri editor in split view: a bakery page on the canvas, its code next to it with the selected line highlighted" width="2880" height="1800" loading="lazy" decoding="async"></div>
+    <figure class="dg dg-code rv" data-dg="code" data-wires="canvas>hub hub>code" aria-label="diagram: you pick a new colour for a pricing card on the gitfri canvas, gitfri finds the css line it came from, and that line in your repo changes to the new colour">
+      <figcaption class="dg-cap">change it on the canvas, the code follows</figcaption>
+      <div class="dg-stage">
+        <div class="dg-card dgc-canvas" data-n="canvas">
+          <h4>the canvas</h4><p>click the card, pick a new fill</p>
+          <div class="dgc-board">
+            <div class="dgc-plan"><span class="dgc-sel"></span><small>bread club</small><b>the regular</b><em>£12 <span>/ month</span></em><i>join the club</i></div>
+            <div class="dgc-fill"><span>fill</span><span class="dgc-sw pick" style="--s:#fffaf2"></span><span class="dgc-sw" style="--s:#fbdcc8"></span><span class="dgc-sw" style="--s:#dbe8d4"></span><span class="dgc-sw" style="--s:#d8e6f6"></span></div>
+            <svg class="dgc-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 19.5 11l-7 1.6-3.6 6.4z" fill="#1d1c1a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="dg-hub" data-n="hub"><h4>gitfri</h4><p>finds the exact line the card came from and rewrites it</p></div>
+        <div class="dg-card dgc-code" data-n="code">
+          <div class="dgc-file"><span><b>styles/pricing.css</b></span><span>line 14</span></div>
+          <div class="dgc-lines"><div data-n="12"><span class="k">.plan-card</span> {</div><div data-n="13">  <span class="p">padding</span>: <span class="v">24px</span>;</div><div data-n="14" class="dgc-l">  <span class="p">background</span>: <span class="dgc-sq"></span><span class="v dgc-val">#fffaf2</span><span class="dgc-caret"></span>;</div><div data-n="15">  <span class="p">border-radius</span>: <span class="v">12px</span>;</div><div data-n="16">}</div></div>
+          <div class="dgc-foot"><span class="dg-chip"><span class="dg-dot" style="--c:#c9795a"></span><span class="dgc-status">saved, not live yet</span></span></div>
+        </div>
+      </div>
+    </figure>
     <div class="tiles rv"><article class="tile"><img class="px" src="/img/px/code.svg" alt="" width="28" height="28" loading="lazy"><h3>html and css</h3><p>every page in the repo on one canvas. edit text, styles, links and attributes, add or move elements, at any screen width.</p></article><article class="tile"><img class="px" src="/img/px/cursor-click.svg" alt="" width="28" height="28" loading="lazy"><h3>next.js and react</h3><p>every route drawn inside its layouts. styles go in as tailwind classes when the site uses tailwind, or in the element’s own style when it doesn’t.</p></article><article class="tile"><img class="px" src="/img/px/star.svg" alt="" width="28" height="28" loading="lazy"><h3>react native (expo)</h3><p>every screen drawn as an iphone, with real icons, safe areas and tab bars. edit any component from the panel.</p></article><article class="tile"><img class="px" src="/img/px/eye.svg" alt="" width="28" height="28" loading="lazy"><h3>big sites welcome</h3><p>up to 400 pages on one canvas. pages wake up as you get close, and a searchable list takes you anywhere in a click.</p></article><article class="tile"><img class="px" src="/img/px/pencil.svg" alt="" width="28" height="28" loading="lazy"><h3>design | code switch</h3><p>flip any screen into free design layers, move things around like in any design tool, then put the changes back in the code.</p></article><article class="tile"><img class="px" src="/img/px/tag.svg" alt="" width="28" height="28" loading="lazy"><h3>type straight into it</h3><p>double-click any text on the running page and type. ⌘z works the way you’d hope, for you and only you.</p></article></div>
     <p class="fineprint rv">vite + react is next on the list.</p>
   </div></div>
@@ -482,6 +644,31 @@ html.gm-open,html.gm-open body{overflow:hidden}
     <div class="sec-head rv"><span class="eyebrow">design tools</span><h2>a real design tool <br>that happens to be code</h2><p>everything you reach for in a design tool, with the shortcuts your fingers already know. and every screen you draw can become real code.</p></div>
     <div class="split rv"><div class="split-t"><h3>frames, auto layout and grids</h3><p>build the way you think, then let the layout keep up when the content changes.</p><ul class="ticks"><li><b>frames and presets</b> for phones, tablets, desktops, social posts and slides</li><li><b>auto layout</b> rows, columns and grids, with gaps, padding and spacing that respect each other</li><li><b>layout guides</b> to snap to, and one click to turn them into a real grid</li><li><b>smart guides</b>, equal spacing, alt to measure, and ⌘d that remembers your step</li></ul></div><div class="panel-shot lime small"><img src="/img/next/panel-autolayout.webp" alt="gitfri’s auto layout panel: direction, alignment grid, gap of 24 and spacing options" width="558" height="508" loading="lazy" decoding="async"></div></div>
     <div class="tiles rv"><article class="tile"><img class="px" src="/img/px/star.svg" alt="" width="28" height="28" loading="lazy"><h3>components and variants</h3><p>make anything a component, add variants and properties, swap instances. purple means it’s a component, like you’d expect.</p></article><article class="tile"><img class="px" src="/img/px/heart.svg" alt="" width="28" height="28" loading="lazy"><h3>styles that mean something</h3><p>colours, text styles, spacing, corners and shadows, with light and dark values. link them from the panel in two clicks.</p></article><article class="tile"><img class="px" src="/img/px/pen-nib.svg" alt="" width="28" height="28" loading="lazy"><h3>pen, shapes and booleans</h3><p>pen paths with real handles, arcs and rings, union, subtract, intersect and exclude. outline text when you need to.</p></article><article class="tile"><img class="px" src="/img/px/tag.svg" alt="" width="28" height="28" loading="lazy"><h3>text, properly</h3><p>style a single word, add bullet or numbered lists, pick from every google font or the ones on your computer.</p></article><article class="tile"><img class="px" src="/img/px/eye.svg" alt="" width="28" height="28" loading="lazy"><h3>pictures that behave</h3><p>crop, fit, remove the background in your browser, or vectorize a picture into real shapes. nothing leaves your machine.</p></article><article class="tile"><img class="px" src="/img/px/sparkle.svg" alt="" width="28" height="28" loading="lazy"><h3>effects that move</h3><p>shadows, blurs, halftone, duotone, grain, fluted glass and live shader fills that actually animate on the canvas.</p></article><article class="tile"><img class="px" src="/img/px/cursor.svg" alt="" width="28" height="28" loading="lazy"><h3>masks and layers</h3><p>use any shape as a mask, lock, hide, group, and drag layers around a list that doesn’t fight you.</p></article><article class="tile"><img class="px" src="/img/px/gift.svg" alt="" width="28" height="28" loading="lazy"><h3>device mockups</h3><p>show a screen inside an iphone, pixel, ipad, macbook or watch, drawn by gitfri, in the finish you like.</p></article><article class="tile"><img class="px" src="/img/px/rocket-launch.svg" alt="" width="28" height="28" loading="lazy"><h3>export anything</h3><p>png, jpg, pdf and svg that illustrator can actually open. or copy any layer straight to the clipboard.</p></article></div>
+    <figure class="dg dg-sys rv" data-dg="sys" data-wires="tokens>hub hub>web hub>app" aria-label="diagram: the little ember coffee design system changes its brand colour once, and both the website and the phone app update together, in the design and in each product’s theme file" style="--brand:#c2410c">
+      <figcaption class="dg-cap">change a style once, every product follows</figcaption>
+      <div class="dg-stage">
+        <div class="dg-card" data-n="tokens">
+          <h4>your design system</h4><p>little ember coffee</p>
+          <div class="dgs-tokens">
+            <div class="dgs-tok dgs-brand"><span class="s" style="--s:#c2410c"></span><b>colors.ember</b><span class="dgs-hex">#c2410c</span></div>
+            <div class="dgs-tok"><span class="s" style="--s:#fffaf4"></span><b>colors.cream</b><span>#fffaf4</span></div>
+            <div class="dgs-tok"><span class="s" style="--s:#1d1c1a"></span><b>colors.roast</b><span>#1d1c1a</span></div>
+            <div class="dgs-tok"><span class="s" style="--s:#f4ece2;border-radius:9px"></span><b>radius.pill</b><span>999px</span></div>
+          </div>
+        </div>
+        <div class="dg-hub" data-n="hub"><h4>gitfri</h4><p>links the style everywhere it’s used, on the canvas and in each theme file</p></div>
+        <div class="dgs-right">
+          <div class="dg-card dgs-prod" data-n="web">
+            <div class="t"><h4>the website</h4><p>next.js</p><code>app/gitfri.css · <b>bg-ember</b></code></div>
+            <div class="dgs-web" aria-hidden="true"><div class="dgs-wbar"><i></i><i></i><i></i></div><div class="pg"><span class="dgs-logo">little ember</span><h6>coffee, roasted <span>slowly</span></h6><span class="dgs-b">order beans</span></div></div>
+          </div>
+          <div class="dg-card dgs-prod" data-n="app">
+            <div class="t"><h4>the phone app</h4><p>react native</p><code>theme/gitfri.ts · <b>colors.ember</b></code></div>
+            <div class="dgs-phone" aria-hidden="true"><div class="sc"><span class="dgs-logo">little ember</span><div class="dgs-pc"><b>your usual</b>flat white, oat</div><div class="dgs-pc"><b>points</b>7 of 10 cups</div><span class="dgs-b">order again</span><div class="dgs-pt"><i></i><i></i><i></i></div></div></div>
+          </div>
+        </div>
+      </div>
+    </figure>
     <div class="split rev rv" style="margin-top:80px"><div class="split-t"><h3>preview it anywhere</h3><p>link screens together and click through them in a phone, a tablet, a laptop or a safari window, light or dark.</p><ul class="ticks"><li><b>one preview button</b>, and v takes you back to design</li><li><b>a view-only link</b> for testers, who can tap around and leave comments on any screen</li><li><b>taps and comments</b> come back to you, with a heatmap of where people tapped</li></ul><a class="more" href="/demos#preview">watch the preview film</a></div><div class="panel-shot "><img src="/img/next/win-devices.webp" alt="the bread club page as a phone screen in gitfri, with the device picker open in the panel" width="1400" height="901" loading="lazy" decoding="async"></div></div>
   </div></div>
 </section>
@@ -509,6 +696,20 @@ html.gm-open,html.gm-open body{overflow:hidden}
   <div class="wrap"><div class="inner">
     <div class="sec-head rv"><span class="eyebrow">going live</span><h2>nothing goes live <br>until you say so</h2><p>gitfri saves to its own working copy of your repo, never to your live site. when it looks right, one button. that’s the whole ceremony.</p></div>
     <div class="split rv"><div class="split-t"><h3>save, review, go live</h3><p>your developers see normal commits with plain messages. everyone else sees “saving” and “go live”.</p><ul class="ticks"><li><b>saves as you go</b> to gitfri’s own branch, never to main</li><li><b>go live</b> puts everything waiting into one tidy commit</li><li><b>ask a teammate to review first</b> and compare before and after, side by side</li><li><b>follows github</b>: what developers push lands on the canvas within seconds</li><li><b>an activity log</b> of who went live, who joined and what changed</li></ul><a class="more" href="/help/go-live">how going live works</a></div><div class="panel-shot lime small"><img src="/img/next/panel-golive.webp" alt="the go live menu: 3 changes waiting to go live, a go live button and ask a teammate to review first" width="832" height="622" loading="lazy" decoding="async"></div></div>
+    <figure class="dg dg-live rv" data-dg="live" data-wires="edit>save save>review review>golive golive>site" aria-label="diagram: you edit, gitfri saves to its own working copy, a teammate can review first, and only when someone presses go live does the live site change">
+      <figcaption class="dg-cap">how a change reaches your live site</figcaption>
+      <div class="dg-stage">
+        <div class="dg-card dgl-step" data-n="edit"><span class="n">01</span><div><h4>you edit</h4><p>on the canvas, with your team and your agents</p></div><div class="x"><div class="dgl-faces"><span style="--c:#2f6fe4">t</span><span style="--c:#8b5cf6">m</span><span style="--c:#c9795a">✳</span></div></div></div>
+        <div class="dg-card dgl-step" data-n="save"><span class="n">02</span><div><h4>saving</h4><p>to gitfri’s own working copy, never your live site</p></div><div class="x dgl-saved"><span class="dg-chip ok">✓ 3 changes saved</span></div></div>
+        <div class="dg-card dgl-step opt" data-n="review"><span class="n">03 · optional</span><div><h4>ask a teammate first</h4><p>before and after, side by side</p></div><div class="x"><span class="dg-chip ok dgl-ok">@maya: looks good ✓</span></div></div>
+        <div class="dg-card dgl-step" data-n="golive"><span class="n">04</span><div><h4>go live</h4><p>one button, one tidy commit</p></div><div class="x"><span class="dgl-btn"><svg width="14" height="14" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M152 224a8 8 0 0 1-8 8H112a8 8 0 0 1 0-16h32a8 8 0 0 1 8 8Zm71.62-68.17-12.36 55.63a16 16 0 0 1-25.51 9.11L158.51 200h-61l-27.26 20.57a16 16 0 0 1-25.51-9.11l-12.36-55.63a16.09 16.09 0 0 1 3.32-13.71l28.56-34.26a123.07 123.07 0 0 1 8.57-36.67c12.9-32.34 36-52.63 45.37-59.85a16 16 0 0 1 19.6 0c9.34 7.22 32.47 27.51 45.37 59.85a123.07 123.07 0 0 1 8.57 36.67l28.56 34.26a16.09 16.09 0 0 1 3.32 13.71ZM140 100a12 12 0 1 0-12 12 12 12 0 0 0 12-12Z"/></svg>Go live</span></div></div>
+        <div class="dg-card dgl-site" data-n="site">
+          <div class="dgl-bar"><i></i><i></i><i></i><span>loafandco.com</span></div>
+          <div class="dgl-page"><div><h5>bread, baked <span>slowly</span></h5><p>sourdough, every morning at 7</p></div><div class="dgl-art"></div></div>
+          <div class="dgl-state"><b>your live site</b><span class="dg-chip old">untouched until you say so</span><span class="dg-chip ok live"><span class="dg-dot" style="--c:#39a35b"></span>live, updated just now</span></div>
+        </div>
+      </div>
+    </figure>
   </div></div>
 </section>
 
@@ -543,6 +744,142 @@ if (!reduce && 'IntersectionObserver' in window) {
   $$('.rv').forEach(el => io.observe(el));
 } else $$('.rv').forEach(el => el.classList.add('in'));
 $$('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.faq details').forEach(o => o !== d && (o.open = false)); }));
+}
+</script>
+<script>
+{
+/* explanatory diagrams: wires drawn between cards, scenes play while on screen */
+const NS = 'http://www.w3.org/2000/svg';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function setup(fig) {
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'dg-wires'); svg.setAttribute('aria-hidden', 'true');
+  fig.appendChild(svg);
+  const node = n => fig.querySelector(`[data-n="${n}"]`);
+  const wires = {};
+  fig.dataset.wires.split(' ').forEach(w => {
+    const [a, b] = w.split('>');
+    const p = document.createElementNS(NS, 'path');
+    if (node(a).classList.contains('opt') || node(b).classList.contains('opt')) p.classList.add('dash');
+    const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '4.5');
+    svg.append(p, c);
+    wires[w] = { a: node(a), b: node(b), p, c };
+  });
+  const draw = () => {
+    const f = fig.getBoundingClientRect();
+    Object.values(wires).forEach(({ a, b, p }) => {
+      const r1 = a.getBoundingClientRect(), r2 = b.getBoundingClientRect();
+      let d;
+      if (r2.left >= r1.right - 8) {
+        const x1 = r1.right - f.left, y1 = r1.top + r1.height / 2 - f.top, x2 = r2.left - f.left, y2 = r2.top + r2.height / 2 - f.top, k = (x2 - x1) / 2;
+        d = `M${x1} ${y1}C${x1 + k} ${y1} ${x2 - k} ${y2} ${x2} ${y2}`;
+      } else {
+        const x1 = r1.left + r1.width / 2 - f.left, y1 = r1.bottom - f.top, x2 = Math.min(Math.max(x1, r2.left - f.left + 48), r2.right - f.left - 48), y2 = r2.top - f.top, k = (y2 - y1) / 2;
+        d = `M${x1} ${y1}C${x1} ${y1 + k} ${x2} ${y2 - k} ${x2} ${y2}`;
+      }
+      p.setAttribute('d', d);
+    });
+  };
+  draw();
+  new ResizeObserver(draw).observe(fig);
+  addEventListener('load', draw);
+  fig.addEventListener('transitionend', e => { if (e.target === fig) draw(); });
+  let shown = false, waiting = [];
+  const gate = () => shown ? Promise.resolve() : new Promise(r => waiting.push(r));
+  const wait = async ms => { await sleep(ms); await gate(); };
+  const travel = (w, ms = 750) => new Promise(done => {
+    draw();
+    const { p, c } = wires[w], len = p.getTotalLength(), t0 = performance.now();
+    p.classList.add('lit');
+    const step = t => {
+      const k = Math.min((t - t0) / ms, 1), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, pt = p.getPointAtLength(e * len);
+      c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.style.opacity = k < .08 ? k / .08 : k > .92 ? (1 - k) / .08 : 1;
+      if (k < 1) requestAnimationFrame(step); else { c.style.opacity = 0; p.classList.remove('lit'); done(); }
+    };
+    requestAnimationFrame(step);
+  });
+  const ping = el => { el.classList.remove('ping'); void el.offsetWidth; el.classList.add('ping'); };
+  const retype = async (el, text, caretHost) => {
+    caretHost && caretHost.classList.add('typing');
+    while (el.textContent.length > 1) { el.textContent = el.textContent.slice(0, -1); await sleep(38); }
+    for (let i = 1; i < text.length; i++) { el.textContent = text.slice(0, i + 1); await sleep(70); }
+    el.textContent = text;
+    await sleep(300);
+    caretHost && caretHost.classList.remove('typing');
+  };
+  const kit = { node, wait, travel, ping, retype, draw };
+  return { kit, start(loop) {
+    new IntersectionObserver(es => es.forEach(e => {
+      shown = e.isIntersecting;
+      if (shown) { waiting.forEach(r => r()); waiting = []; if (!fig._go) { fig._go = 1; (async () => { for (;;) await loop(); })(); } }
+    }), { threshold: .35 }).observe(fig);
+  } };
+}
+
+window.dgSetup = setup;
+const scenes = {
+  code(fig, k) {
+    const plan = fig.querySelector('.dgc-plan'), board = fig.querySelector('.dgc-board'), cur = fig.querySelector('.dgc-cursor');
+    const sws = [...fig.querySelectorAll('.dgc-sw')], line = fig.querySelector('.dgc-l'), val = fig.querySelector('.dgc-val'), sq = fig.querySelector('.dgc-sq'), status = fig.querySelector('.dgc-status'), canvas = k.node('canvas'), hub = k.node('hub');
+    const to = el => { const b = board.getBoundingClientRect(), r = el.getBoundingClientRect(); cur.style.transform = `translate(${r.left - b.left + r.width * .55}px,${r.top - b.top + r.height * .55}px)`; };
+    const order = [1, 2, 3, 0];
+    if (still) { canvas.classList.add('on'); cur.style.display = 'none'; return; }
+    let i = 0;
+    to(plan.querySelector('em'));
+    return async () => {
+      const n = order[i++ % order.length], hex = getComputedStyle(sws[n]).getPropertyValue('--s').trim();
+      to(plan.querySelector('em')); await k.wait(700);
+      canvas.classList.add('on'); cur.classList.add('tap'); await k.wait(500); cur.classList.remove('tap');
+      to(sws[n]); await k.wait(800);
+      cur.classList.add('tap'); sws.forEach(s => s.classList.toggle('pick', s === sws[n])); plan.style.setProperty('--fill', hex);
+      await k.wait(350); cur.classList.remove('tap');
+      status.textContent = 'editing…';
+      await k.travel('canvas>hub'); k.ping(hub); await k.travel('hub>code');
+      line.classList.add('hl'); await k.retype(val, hex, line); sq.style.setProperty('--fill', hex);
+      status.textContent = 'saved, not live yet';
+      await k.wait(2400); line.classList.remove('hl'); canvas.classList.remove('on');
+      await k.wait(600);
+    };
+  },
+  live(fig, k) {
+    const steps = ['edit', 'save', 'review', 'golive'].map(k.node), site = k.node('site'), btn = fig.querySelector('.dgl-btn');
+    if (still) { steps.forEach(s => s.classList.add('done')); site.classList.add('on', 'new'); return; }
+    return async () => {
+      steps.forEach(s => s.classList.remove('on', 'done')); site.classList.remove('on', 'new');
+      await k.wait(700);
+      const wires = ['edit>save', 'save>review', 'review>golive'];
+      for (let i = 0; i < steps.length; i++) {
+        steps[i].classList.add('on'); await k.wait(i === 3 ? 700 : 1300);
+        if (i === 3) { btn.classList.add('press'); await k.wait(220); btn.classList.remove('press'); }
+        steps[i].classList.remove('on'); steps[i].classList.add('done');
+        await k.travel(i < 3 ? wires[i] : 'golive>site', i === 3 ? 950 : 700);
+      }
+      site.classList.add('on', 'new');
+      await k.wait(3800);
+      site.classList.remove('on'); await k.wait(900);
+    };
+  },
+  sys(fig, k) {
+    const row = fig.querySelector('.dgs-brand'), sw = row.querySelector('.s'), hex = row.querySelector('.dgs-hex'), hub = k.node('hub'), web = k.node('web'), app = k.node('app');
+    const cols = ['#7c3a5c', '#2f6b4f', '#c2410c'];
+    if (still) return;
+    let i = 0;
+    return async () => {
+      const c = cols[i++ % cols.length];
+      await k.wait(1200);
+      row.classList.add('hl'); sw.style.setProperty('--s', c); await k.retype(hex, c);
+      await k.travel('tokens>hub'); k.ping(hub);
+      await Promise.all([k.travel('hub>web', 800), k.travel('hub>app', 800)]);
+      [web, app].forEach(el => { el.style.setProperty('--brand', c); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
+      await k.wait(2600); row.classList.remove('hl');
+    };
+  }
+};
+document.querySelectorAll('.dg[data-dg]').forEach(fig => {
+  const s = setup(fig), loop = scenes[fig.dataset.dg](fig, s.kit);
+  if (loop) s.start(loop);
+});
 }
 </script>
 </body>
