@@ -233,9 +233,11 @@ const llms = `# gitfri
 ## product
 - [home](https://www.gitfri.com/): what gitfri is, features, planned pricing and faq
 - [figma to code, without the handoff](https://www.gitfri.com/figma-to-code): design on the real code, or have an agent rebuild figma frames in your repo
+- [features](https://www.gitfri.com/features): every gitfri feature on one page: the canvas, design tools, your agents, your team, going live and design to code
+- [demos](https://www.gitfri.com/demos): nine short films recorded in the real product, each with the steps to try it
 - [visual editor for your code](https://www.gitfri.com/visual-editor): edit html, react, next.js and react native visually; gitfri rewrites the exact line
 - [gitfri vs figma](https://www.gitfri.com/compare/figma): an honest side-by-side comparison
-- [pricing](https://www.gitfri.com/pricing): free, pro ($12), team ($24) and enterprise ($75) per editor a month billed yearly; viewers, commenters and agents are free
+- [pricing](https://www.gitfri.com/pricing): free, pro ($12), team ($24) and enterprise ($75) per editor a month billed yearly; viewers, commenters and agents are free; team chat comes with pro and up, comments and @mentions on every plan
 
 ## agents and mcp
 - [the gitfri mcp](https://www.gitfri.com/mcp): mcp server address https://app.gitfri.com/api/mcp, setup for claude, claude code, codex, gemini cli, cursor, vs code and windsurf, and every tool an agent can use
