@@ -220,18 +220,18 @@
     },
     {
       "slug": "agents",
-      "title": "Codex, Gemini, Nano Banana and drawing an area",
+      "title": "Codex, Gemini and drawing an area",
       "blurb": "Pick your main AI helper, or draw a box and say what should change there.",
       "category": "Claude",
       "minutes": 3,
       "steps": [
         {
           "title": "Every agent in the dock",
-          "body": "Claude, Codex, Gemini and Nano Banana sit side by side at the end of the tool dock. Select something and click the one you want to ask. Right-click has them too, under Ask another AI."
+          "body": "Claude, Codex and Gemini sit side by side at the end of the tool dock. Select something and click the one you want to ask. Right-click has them too, under Ask another AI."
         },
         {
           "title": "Pick your main AI agent",
-          "body": "Right-click Claude, Codex, Gemini or Nano Banana in the tool dock at the bottom to make it your main one. ⌘K and the frame labels follow your choice.",
+          "body": "Right-click Claude, Codex or Gemini in the tool dock at the bottom to make it your main one. ⌘K and the frame labels follow your choice.",
           "keys": [
             "⌘",
             "K"
@@ -246,14 +246,6 @@
           "body": "Press M and drag a box over the part you want to change. Say what should change and send it.",
           "keys": [
             "M"
-          ]
-        },
-        {
-          "title": "Nano Banana for pictures",
-          "body": "With Nano Banana, gitfri copies a picture of the area and opens Gemini. Paste the picture it makes back into gitfri (⌘V) and it lands exactly over the area.",
-          "keys": [
-            "⌘",
-            "V"
           ]
         },
         {
