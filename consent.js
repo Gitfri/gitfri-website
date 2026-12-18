@@ -2,15 +2,14 @@
  * gitfri.com cookie banner + PostHog (EU cloud). Loaded on every page with <script defer src="/consent.js">.
  *
  * Nothing loads and nothing is sent until someone says yes. "no thanks", or a browser that sends Global Privacy
- * Control, keeps PostHog off. The answer is the `gf_consent` cookie (yes | no, 180 days) on .gitfri.com, the same one
- * the app (app.gitfri.com, components/Analytics.tsx in canvas-code) reads and writes, so one answer covers both.
+ * Control, keeps PostHog off. The answer is the `gf_consent` cookie (yes | no, 180 days). Only the website uses it:
+ * the app (app.gitfri.com) has no analytics.
  * "./cookies" in the footer, and any element with data-cookie-settings, opens the banner again.
  *
  * PostHog goes through /ingest on this site (vercel.json rewrites to eu.i.posthog.com), so the browser only talks
  * to gitfri.com and the CSP stays 'self'.
  *
  * POSTHOG_KEY: PostHog → Project settings → Project API key (phc_…, made to be public). Empty = no banner at all.
- * Use the same project as the app, so a visit here and a sign-up there are one journey.
  */
 (function () {
   var POSTHOG_KEY = "";
@@ -22,11 +21,8 @@
     return m ? m[1] : null;
   }
   function write(v) {
-    var host = location.hostname;
-    var shared = host === "gitfri.com" || /\.gitfri\.com$/.test(host);
     document.cookie =
-      NAME + "=" + v + "; Path=/; Max-Age=" + DAYS * 86400 + "; SameSite=Lax" +
-      (shared ? "; Domain=.gitfri.com" : "") + (location.protocol === "https:" ? "; Secure" : "");
+      NAME + "=" + v + "; Path=/; Max-Age=" + DAYS * 86400 + "; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
   }
   function forget() {
     document.cookie.split(";").forEach(function (p) {
@@ -74,7 +70,7 @@
         person_profiles: "identified_only",
         capture_pageview: true,
         capture_pageleave: true,
-        cross_subdomain_cookie: true,
+        cross_subdomain_cookie: false,
         session_recording: { maskAllInputs: true },
         capture_exceptions: false,
         disable_surveys: true,
@@ -125,7 +121,7 @@
     box.setAttribute("data-cookie-banner", settings ? "settings" : "ask");
     box.innerHTML =
       '<p class="gck-h">' + (settings ? "cookie settings" : "cookies? only the useful kind") + "</p>" +
-      "<p>with your ok we count which pages you visit and what you click, and record visits to see where people get stuck. no ads, no selling, ever. your answer covers the app too. <a href=\"/privacy#cookies\">privacy</a></p>" +
+      "<p>with your ok we count which pages you visit and what you click, and record visits to see where people get stuck. no ads, no selling, ever. <a href=\"/privacy#cookies\">privacy</a></p>" +
       (settings ? '<p class="gck-now">right now: ' + (now === "yes" ? "allowed" : "not allowed") + ".</p>" : "") +
       // both answers look the same on purpose: no is as easy as yes.
       '<div class="gck-b"><button type="button" data-cookie-no>no thanks</button><button type="button" data-cookie-yes>sure</button></div>';
