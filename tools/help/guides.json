@@ -644,8 +644,8 @@
     },
     {
       "slug": "prototype",
-      "title": "Preview your design",
-      "blurb": "See your screens in a phone, tablet, laptop or browser window, and click through them.",
+      "title": "Preview your screens",
+      "blurb": "Play your screens in a phone, tablet, laptop or browser window. Screens with code play their real code.",
       "category": "Designing",
       "minutes": 2,
       "steps": [
@@ -660,15 +660,15 @@
         },
         {
           "title": "Pick a frame",
-          "body": "Pick another frame from the menu at the top: iPhone, Pixel, iPad, MacBook, a Safari or Chrome window, or no frame, and switch it between light and dark."
+          "body": "Pick another frame from the menu at the top: iPhone, Pixel, iPad, MacBook, a Safari or Chrome window, or no frame, and switch it between light and dark. The screen menu jumps to any screen."
         },
         {
-          "title": "Link a button to a screen",
-          "body": "Close the player and you're still in Preview, ready to link. Select a button and pick the screen a click goes to (or Back, or a web address), and how it moves: slide, push or dissolve. Blue arrows show your links. To click from screen to screen you need at least two screens; the panel can add a second one. When the design turns into code, these links become real navigation. Press V to go back to Design."
+          "title": "Clicks happen in the code",
+          "body": "gitfri doesn't link buttons or add interactions in the design. A screen that's been turned into code plays that code, so its links, menus and forms work for real, and a link to another screen takes you there. A screen that's still a design shows as a picture, with a note to turn it into code."
         },
         {
-          "title": "Let Claude wire it",
-          "body": "With nothing selected, Link buttons to screens connects every button whose label names a screen, and the flow check lists screens nobody can reach and buttons that do nothing. Claude can do the same through the connector."
+          "title": "Ask your agent for behaviour",
+          "body": "Want a button to open a sheet or a tab bar to switch screens? Ask Claude or Codex to build it in the screen's code, then press Preview to try it. Changes show while you play."
         },
         {
           "title": "Share it with testers",
@@ -720,7 +720,7 @@
       "steps": [
         {
           "title": "Tools",
-          "body": "V select (and back to Design from Preview), F frame, R rectangle, O ellipse, T text, P pen, S sticky note, C comment.",
+          "body": "V select, F frame, R rectangle, O ellipse, T text, P pen, S sticky note, C comment.",
           "keys": [
             "V",
             "F",

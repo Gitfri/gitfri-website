@@ -126,8 +126,8 @@
       ]
     },
     "prototype": {
-      "video": { "src": "/video/prototype.mp4?v=1206g", "poster": "/video/prototype.jpg?v=1206g", "label": "linking four phone screens, then previewing them: in a phone, then a safari window, light and dark" },
       "more": [
+        "want a button to open a sheet or a tab bar to switch screens? ask your agent to build it in the screen’s code, then press preview to try it.",
         "turn the view-only link off and old links stop working at once.",
         "people with the view-only link can click through, but they can’t change a thing."
       ]
