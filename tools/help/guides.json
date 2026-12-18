@@ -903,7 +903,7 @@
         },
         {
           "title": "Turn into code",
-          "body": "A screen you designed can become real code: press Turn into code with Claude in its panel."
+          "body": "A screen you designed can become real code: press Turn into code in its panel."
         }
       ]
     },
@@ -1017,7 +1017,7 @@
         },
         {
           "title": "Design new screens",
-          "body": "Pick an iPhone frame (F), design freely, then press Turn into code with Claude to make it real app code."
+          "body": "Pick an iPhone frame (F), design freely, then press Turn into code to make it real app code."
         }
       ]
     }
