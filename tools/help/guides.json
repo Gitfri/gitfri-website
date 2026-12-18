@@ -645,7 +645,7 @@
     {
       "slug": "prototype",
       "title": "Preview your screens",
-      "blurb": "Play your screens in a phone, tablet, laptop or browser window. Screens with code play their real code.",
+      "blurb": "Play your screens in a phone, tablet, laptop or browser window. Screens that are still designs get prototyped in code by your agent.",
       "category": "Designing",
       "minutes": 2,
       "steps": [
@@ -663,11 +663,11 @@
           "body": "Pick another frame from the menu at the top: iPhone, Pixel, iPad, MacBook, a Safari or Chrome window, or no frame, and switch it between light and dark. The screen menu jumps to any screen."
         },
         {
-          "title": "Clicks happen in the code",
-          "body": "gitfri doesn't link buttons or add interactions in the design. A screen that's been turned into code plays that code, so its links, menus and forms work for real, and a link to another screen takes you there. A screen that's still a design shows as a picture, with a note to turn it into code."
+          "title": "Preview prototypes it for you",
+          "body": "gitfri doesn't link buttons or add interactions in the design: prototypes live in the code. Press Preview on a screen that's still a design and gitfri hands it to your agent straight away, asking for a working prototype: links to your other screens, menus, tabs and forms that work. In the Mac app it starts in the terminal; in the browser, copy the link and paste it into Claude. Preview says how it's going and plays the code as it lands."
         },
         {
-          "title": "Ask your agent for behaviour",
+          "title": "Ask your agent for more",
           "body": "Want a button to open a sheet or a tab bar to switch screens? Ask Claude or Codex to build it in the screen's code, then press Preview to try it. Changes show while you play."
         },
         {

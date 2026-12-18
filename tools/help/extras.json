@@ -127,7 +127,7 @@
     },
     "prototype": {
       "more": [
-        "want a button to open a sheet or a tab bar to switch screens? ask your agent to build it in the screen’s code, then press preview to try it.",
+        "no wiring screens together by hand: preview asks your agent for the real thing, in code, so what you click through is what ships.",
         "turn the view-only link off and old links stop working at once.",
         "people with the view-only link can click through, but they can’t change a thing."
       ]
