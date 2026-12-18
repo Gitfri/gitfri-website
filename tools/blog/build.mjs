@@ -158,6 +158,7 @@ ${extra}<link rel="alternate" type="application/rss+xml" title="the gitfri blog"
 <!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/consent.js"></script>
 </head>
 <body>
 ${SITE_HEAD}
