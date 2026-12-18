@@ -26,6 +26,7 @@
 <!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/consent.js"></script>
 <link rel="stylesheet" href="/kit.css">
 </head>
 <body>
@@ -78,8 +79,8 @@ html.gm-open,html.gm-open body{overflow:hidden}
 </style><script>(function(){var b=document.currentScript.parentNode.querySelector('.gm-btn'),m=document.getElementById('gm'),r=document.documentElement;function set(o){b.setAttribute('aria-expanded',o);m.hidden=!o;r.classList.toggle('gm-open',o)}b.addEventListener('click',function(){set(m.hidden)});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});addEventListener('resize',function(){if(r.clientWidth>=900&&!m.hidden)set(false)})})()</script><script>(function(){var g=document.currentScript.parentNode.querySelector('.gres');if(!g)return;var b=g.querySelector('.gres-b'),t;function set(o){clearTimeout(t);g.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}g.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)set(true)});g.addEventListener('mouseleave',function(){clearTimeout(t);t=setTimeout(function(){set(false)},160)});b.addEventListener('click',function(){set(!g.classList.contains('open'))});g.addEventListener('focusout',function(e){if(!g.contains(e.relatedTarget))set(false)});g.addEventListener('keydown',function(e){if(e.key==='Escape'&&g.classList.contains('open')){set(false);b.focus()}});document.addEventListener('click',function(e){if(!g.contains(e.target))set(false)})})()</script><script>(function(){var E='cubic-bezier(.22,.61,.36,1)';document.addEventListener('click',function(e){var s=e.target.closest('summary'),d=s&&s.parentNode;if(!d||d.tagName!=='DETAILS'||s!==d.firstElementChild)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!d.animate)return;e.preventDefault();var closing=d.open&&!d.classList.contains('fx-shut'),start=d.offsetHeight,end;if(d._fx)d._fx.cancel();if(closing){d.classList.add('fx-shut');d.open=false;end=d.offsetHeight;d.open=true}else{d.classList.remove('fx-shut');d.open=true;end=d.offsetHeight}d.style.overflow='hidden';var kids=[].slice.call(d.children,1);kids.forEach(function(k){k.animate(closing?{opacity:[1,0],transform:['none','translateY(-4px)']}:{opacity:[0,1],transform:['translateY(-6px)','none']},{duration:closing?260:420,easing:E,delay:closing?0:60,fill:'both'}).onfinish=function(){this.cancel()}});var a=d._fx=d.animate({height:[start+'px',end+'px']},{duration:closing?360:440,easing:E});a.onfinish=function(){d._fx=null;d.style.overflow='';if(closing){d.open=false;d.classList.remove('fx-shut')}}})})()</script></div></header>
 <main>
 <h1>privacy policy</h1>
-<p class="lead">short version: we keep what we need to run your account and your projects, and we count website visits anonymously. no ad trackers, and we never sell anything.</p>
-<p class="updated">last updated: 5 December 2026</p>
+<p class="lead">short version: we keep what we need to run your account and your projects, and we count website visits anonymously. with your ok (and only then) we also see how people move through the website, so we can fix what trips them up. no ad trackers, and we never sell anything.</p>
+<p class="updated">last updated: 18 December 2026</p>
 
 <h2>who we are</h2>
 <p>gitfri.com is run by Tural, an individual and the founder of gitfri, who is responsible (the “controller”) for the personal data described here. you can reach us any time at <a href="mailto:hello@gitfri.com">hello@gitfri.com</a>.</p>
@@ -90,9 +91,10 @@ html.gm-open,html.gm-open body{overflow:hidden}
 <tr><th>what</th><th>why</th><th>legal basis (GDPR)</th></tr>
 <tr><td>if you’re on our waitlist: your email address, the date you joined, and where you joined (gitfri.com, or the app on a day it was full)</td><td>to email you a link when it’s your turn to get in</td><td>your consent, Art. 6(1)(a)</td></tr>
 <tr><td>anonymous visit statistics: which pages are viewed, the referring site, and your rough country, device type, browser and operating system</td><td>to understand which pages people find useful and improve the site</td><td>our legitimate interest in improving the website, Art. 6(1)(f)</td></tr>
+<tr><td>only if you say yes to cookies: which pages you open, what you click, how far you scroll, how long you stay, and recordings of visits with anything you type hidden</td><td>to see where people get stuck or skip past things, and make gitfri easier to use</td><td>your consent, Art. 6(1)(a). see <a href="#cookies">cookies</a></td></tr>
 <tr><td>technical request data such as your IP address, browser and the page you asked for, kept briefly in our host’s logs</td><td>to deliver the site, keep it secure and stop abuse</td><td>our legitimate interest in running a safe website, Art. 6(1)(f)</td></tr>
 </table>
-<p>that’s it for the website. gitfri.com sets no cookies and uses no advertising or cross-site trackers. visit statistics come from Vercel Web Analytics, which works without cookies and doesn’t build a profile of you or follow you to other sites: we only ever see totals, never who you are. fonts load from our own server, so visiting doesn’t tell google or anyone else about you.</p>
+<p>that’s it for the website. gitfri.com uses no advertising or cross-site trackers. the basic visit totals come from Vercel Web Analytics, which works without cookies and doesn’t build a profile of you or follow you to other sites. the more detailed picture (clicks, scrolling, visit recordings) only starts if you press “sure” on our cookie banner, and stops the moment you change your mind. fonts load from our own server, so visiting doesn’t tell google or anyone else about you.</p>
 
 <h2 id="app">the gitfri app</h2>
 <p>when you sign in to app.gitfri.com we keep what we need to run your projects:</p>
@@ -118,6 +120,16 @@ html.gm-open,html.gm-open body{overflow:hidden}
 <li><b>what we don’t do.</b> we don’t use your projects or Claude’s requests to train any AI model, and we don’t sell or share them.</li>
 </ul>
 
+<h2 id="cookies">cookies and analytics</h2>
+<p>this is about gitfri.com only: the app has no analytics. we ask once, with two buttons that look the same. until you say yes, no analytics code even loads. if your browser sends a Global Privacy Control signal, we take that as a no.</p>
+<table>
+<tr><th>cookie</th><th>what it’s for</th><th>how long</th></tr>
+<tr><td><code>gf_consent</code></td><td>remembers your answer to the cookie banner (necessary)</td><td>6 months, then we ask again</td></tr>
+<tr><td><code>ph_…_posthog</code> and similar <code>ph_</code> entries in your browser’s storage</td><td>only with your yes: a random id so PostHog can tell one visit from the next</td><td>up to 1 year, or until you say no</td></tr>
+</table>
+<p>what PostHog gets, if you say yes: the pages you open (with anything after the “?” removed from addresses, apart from campaign tags), the buttons you press, scrolling, time on page, your rough location from your IP address, browser and device, and screen recordings of your visit with anything you type hidden. we don’t know who you are from it, and we don’t use it for ads.</p>
+<p>change your mind any time: <a href="#cookies" data-cookie-settings data-cookie-settings-only>cookie settings</a> (also “./cookies” at the bottom of every page). saying no stops it straight away and clears PostHog’s cookies from your browser.</p>
+
 <h2>how long we keep app data</h2>
 <p>your account and projects stay until you delete them. “Delete account” in the app removes your account, the projects you own (with their pictures and files) and your Claude connections at once; your GitHub repos are yours and stay untouched. projects other people own keep what you added to them. older automatic versions and draft snapshots are cleared as newer ones arrive.</p>
 
@@ -127,6 +139,7 @@ html.gm-open,html.gm-open body{overflow:hidden}
 <li><b>GitHub</b> holds the repos you connect, and the gitfri GitHub app reads and writes them for you.</li>
 <li><b>Resend</b> sends our emails: sign-in codes, access links, invites and mentions.</li>
 <li><b>Anthropic</b> (or OpenAI, if we change provider) answers one optional question in the app (“what are you making?”, to suggest a starting setup) when you type a description there.</li>
+<li><b>PostHog</b> provides the optional analytics and visit recordings described in <a href="#cookies">cookies</a>, only if you say yes. we use PostHog’s EU cloud, so the data is stored in Frankfurt, Germany. PostHog is a US company, covered by standard contractual clauses. visit recordings are deleted after about a month, and other analytics once PostHog’s retention period for our plan ends. email us to have yours deleted sooner.</li>
 <li><b>Vercel</b> hosts the website and the app, handles the request logs and provides the anonymous visit statistics. Vercel is a US company and may process request data outside the EU, covered by the EU–US Data Privacy Framework and/or the European Commission’s standard contractual clauses.</li>
 </ul>
 <p>they act only on our instructions under data processing agreements, and some are US companies covered by the EU–US Data Privacy Framework and/or standard contractual clauses. we don’t share your email with anyone else, and we will never sell it.</p>
