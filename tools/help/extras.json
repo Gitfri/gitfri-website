@@ -126,8 +126,8 @@
       ]
     },
     "prototype": {
-      "video": { "src": "/video/prototype.mp4?v=1206g", "poster": "/video/prototype.jpg?v=1206g", "label": "linking four phone screens, then previewing them: in a phone, then a safari window, light and dark" },
       "more": [
+        "no wiring screens together by hand: preview asks your agent for the real thing, in code, so what you click through is what ships.",
         "turn the view-only link off and old links stop working at once.",
         "people with the view-only link can click through, but they can’t change a thing."
       ]

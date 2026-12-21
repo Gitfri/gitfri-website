@@ -636,8 +636,8 @@
     },
     {
       "slug": "prototype",
-      "title": "Preview your design",
-      "blurb": "See your screens in a phone, tablet, laptop or browser window, and click through them.",
+      "title": "Preview your screens",
+      "blurb": "Play your screens in a phone, tablet, laptop or browser window. Screens that are still designs get prototyped in code by your agent.",
       "category": "Designing",
       "minutes": 2,
       "steps": [
@@ -652,15 +652,15 @@
         },
         {
           "title": "Pick a frame",
-          "body": "Pick another frame from the menu at the top: iPhone, Pixel, iPad, MacBook, a Safari or Chrome window, or no frame, and switch it between light and dark."
+          "body": "Pick another frame from the menu at the top: iPhone, Pixel, iPad, MacBook, a Safari or Chrome window, or no frame, and switch it between light and dark. The screen menu jumps to any screen."
         },
         {
-          "title": "Link a button to a screen",
-          "body": "Close the player and you're still in Preview, ready to link. Select a button and pick the screen a click goes to (or Back, or a web address), and how it moves: slide, push or dissolve. Blue arrows show your links. To click from screen to screen you need at least two screens; the panel can add a second one. When the design turns into code, these links become real navigation. Press V to go back to Design."
+          "title": "Preview prototypes it for you",
+          "body": "gitfri doesn't link buttons or add interactions in the design: prototypes live in the code. Press Preview on a screen that's still a design and gitfri hands it to your agent straight away, asking for a working prototype: links to your other screens, menus, tabs and forms that work. In the Mac app it starts in the terminal; in the browser, copy the link and paste it into Claude. Preview says how it's going and plays the code as it lands."
         },
         {
-          "title": "Let Claude wire it",
-          "body": "With nothing selected, Link buttons to screens connects every button whose label names a screen, and the flow check lists screens nobody can reach and buttons that do nothing. Claude can do the same through the connector."
+          "title": "Ask your agent for more",
+          "body": "Want a button to open a sheet or a tab bar to switch screens? Ask Claude or Codex to build it in the screen's code, then press Preview to try it. Changes show while you play."
         },
         {
           "title": "Share it with testers",
@@ -712,7 +712,7 @@
       "steps": [
         {
           "title": "Tools",
-          "body": "V select (and back to Design from Preview), F frame, R rectangle, O ellipse, T text, P pen, S sticky note, C comment.",
+          "body": "V select, F frame, R rectangle, O ellipse, T text, P pen, S sticky note, C comment.",
           "keys": [
             "V",
             "F",
@@ -895,7 +895,7 @@
         },
         {
           "title": "Turn into code",
-          "body": "A screen you designed can become real code: press Turn into code with Claude in its panel."
+          "body": "A screen you designed can become real code: press Turn into code in its panel."
         }
       ]
     },
@@ -1009,7 +1009,7 @@
         },
         {
           "title": "Design new screens",
-          "body": "Pick an iPhone frame (F), design freely, then press Turn into code with Claude to make it real app code."
+          "body": "Pick an iPhone frame (F), design freely, then press Turn into code to make it real app code."
         }
       ]
     }

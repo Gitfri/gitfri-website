@@ -41,7 +41,7 @@
 - [cut and combine shapes](https://www.gitfri.com/help/shapes): half circles, rings, cut-outs and custom shapes in a few clicks.
 - [components and variants](https://www.gitfri.com/help/components): make a button once and use it everywhere. change it once, it changes everywhere.
 - [colours, text styles and the theme tab](https://www.gitfri.com/help/theme): one place for the colours, type and sizes your whole design uses.
-- [preview your design](https://www.gitfri.com/help/prototype): see your screens in a phone, tablet, laptop or browser window, and click through them.
+- [preview your screens](https://www.gitfri.com/help/prototype): play your screens in a phone, tablet, laptop or browser window. screens that are still designs get prototyped in code by your agent.
 - [device mockups and exports](https://www.gitfri.com/help/devices-export): show screens inside a real-looking phone or laptop, then save them as pictures.
 - [shortcuts worth knowing](https://www.gitfri.com/help/shortcuts): the handful of keys that make gitfri feel fast.
 - [pictures: crop, cut out and adjust](https://www.gitfri.com/help/pictures): everything you can do to a photo without leaving gitfri.
