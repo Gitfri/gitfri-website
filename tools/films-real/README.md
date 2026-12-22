@@ -9,8 +9,9 @@ Mac app's real terminal panel (`desktop/terminal.html`) with `term-fake.js` stan
 
 To record again:
 
-1. Set up the editor as in `tools/shots/README.md`, but apply `hook.patch` here instead of the
-   screenshot hook (same hook, it also returns the created ids). Don't commit either.
+1. Set up the editor as in `tools/shots/README.md` (it applies `hook.patch` from this folder: `__ccOps`
+   lays out layers and returns their ids, `__ccLog` fills the agent log, `__ccOpened` says an agent opened
+   the copied link, `__ccMeta` sets shared settings). Never commit it to the app.
 2. Serve the demo site (`python3 tools/shots/serve.py tools/shots/demo-site`).
 3. Unpack `monaco-editor@0.55.1` to `/tmp/monaco` and `@xterm/xterm@6.0.0`, `@xterm/addon-fit@0.11.0`,
    `@xterm/addon-web-links@0.12.0` into `/tmp/term/node_modules/@xterm/…`, and copy
@@ -22,6 +23,12 @@ To record again:
 The help center's tutorial films for the Frames and Shapes guides are `learn-frames.js` and `learn-shapes.js` (`THEME=dark`, like the other films): a title card, then the guide's steps as captions (`learn.js`) over the real editor. They write `/tmp/out/learn-*.mp4`; copy them into `video/`. Make `/tmp/out` first.
 
 `THEME=dark` records in the dark theme (the site uses dark). `node stills.js split changes` and `node rich.js claude device` (the fuller bread club page in `../shots/club-rich.js`, with the layers panel, agent log and device panel open) take the product stills (`/tmp/darkshots`, 2880×1800), converted to `img/app-*.webp`.
+
+`node moonbake.js hero agents` (`THEME=dark`) takes the home page's bread club stills to `/tmp/rich`: a project with no
+repo yet, laid out from `../shots/club-canvas.js`. They become `img/next/hero-*.webp` (1389×868) and `img/next/app-agents.webp`
+(2200×1375). It prints where the hero, plans and text sit: those numbers are the `box` values in the `STORIES` of `index.html` and `next.html`.
+
+`prototype.js` plays the bread club's real pages (`../shots/demo-site/club/`), because the app's Preview plays code, not drawings.
 
 Recording is the Chrome DevTools screencast at 1440×810 (×4/3 = 1920×1080), in real time; the
 pointer is drawn into the page, since a headless browser has none.
