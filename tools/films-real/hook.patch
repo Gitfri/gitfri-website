@@ -1,5 +1,5 @@
 diff --git a/app/p/[slug]/editor/Editor.tsx b/app/p/[slug]/editor/Editor.tsx
-index e68db49..9ccdb16 100644
+index ce9708a..60f7670 100644
 --- a/app/p/[slug]/editor/Editor.tsx
 +++ b/app/p/[slug]/editor/Editor.tsx
 @@ -1,5 +1,7 @@
@@ -7,10 +7,10 @@ index e68db49..9ccdb16 100644
  
 +import { applyOperations } from "@/lib/design/operations";
 +
+ import { showUpgrade } from "@/components/Upgrade";
+ import { upgradeError, type Upgrade } from "@/lib/billing/plans";
  import { maskedBy } from "@/lib/design/mask";
- import { addArea, AGENTS, agentPrompt, coverOf, layersIn, terminalName, updateArea, type AgentId, type Rect } from "@/lib/design/areas";
- import { AreaAsk, type AreaSent } from "./AreaAsk";
-@@ -1616,6 +1618,15 @@ export function Editor(props: Props) {
+@@ -1846,6 +1848,20 @@ export function Editor(props: Props) {
      }
    }, [flash]);
  
@@ -22,6 +22,11 @@ index e68db49..9ccdb16 100644
 +      designTx((o) => { ensurePageNode(o, pageRef.current); if (o.tokens.size === 0) o.setTokens(STARTER_TOKENS); out = applyOperations(o, operations as never, pageRef.current); });
 +      return out;
 +    };
++    // The connector's "opened" for the link just copied, and shared settings such as page widths.
++    Object.assign(window, {
++      __ccOpened: (via: string) => (setLinkWait((w) => (w ? { ...w, got: via } : w)), setCodeJobs((j) => jobOpened(j, Object.values(j)[0]?.key ?? "", via))),
++      __ccLog: (l: LogEntry[]) => setAgentLog(l), __ccMeta: (key: string, value: unknown) => designTx((o) => o.meta.set(key, value)),
++    });
 +  });
    /** Before layers go on the canvas: the Designs page, the page showing (the Code page is made on first use), styles. */
    const ensureDesignPage = (ops: DocOps) => {

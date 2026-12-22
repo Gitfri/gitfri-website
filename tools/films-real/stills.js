@@ -20,7 +20,7 @@ const which = process.argv.slice(2);
     await pg.mouse.click(ib.x + ib.width * rel[0], ib.y + ib.height * rel[1]); await pg.waitForTimeout(800);
     await pg.locator('[data-view-tab=split]').first().click(); await pg.waitForTimeout(4000);
     await pg.evaluate(L.ZSEL); await pg.waitForTimeout(1500);
-    await pg.mouse.move(350, 700); await pg.mouse.down({ button: 'middle' }); await pg.mouse.move(370, 790, { steps: 10 }); await pg.mouse.up({ button: 'middle' }); await pg.waitForTimeout(800);
+    await pg.mouse.move(58, 640); await pg.mouse.wheel(0, -80); await pg.waitForTimeout(800);
     await away(pg); await pg.screenshot({ path: `${OUT}/split.png` }); await c.close();
   }
   if (which.includes('claude')) {

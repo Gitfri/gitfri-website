@@ -8,13 +8,16 @@ const SHOT = process.env.SHOT;
   await pg.evaluate(L.FIT); await pg.waitForTimeout(1500);
   await pg.locator('[data-view-tab=split]').click(); await pg.waitForTimeout(5000); await pg.locator('[data-view-tab=design]').click(); await pg.waitForTimeout(1500);
   await pg.evaluate(L.FIT); await pg.waitForTimeout(1200);
+  // Move the pages down a little, clear of the Preview button.
+  await pg.mouse.move(595, 400); await pg.mouse.wheel(0, -50); await pg.waitForTimeout(800);
   const rec = SHOT ? null : await L.recorder(pg, 'hero', '/tmp/out');
   await L.glide(pg, 1100, 700, 2); await pg.waitForTimeout(700);
   // 1. click the headline inside index.html
   const ib = await pg.locator('iframe').first().boundingBox();
   const fr = pg.frameLocator('iframe').first();
-  const rel = await fr.locator('h1').first().evaluate(e => { const r = e.getBoundingClientRect(); return [(r.left + r.width * 0.3) / innerWidth, (r.top + r.height * 0.5) / innerHeight]; });
-  const hx = ib.x + ib.width * rel[0], hy = ib.y + ib.height * rel[1];
+  const rel = await fr.locator('h1').first().evaluate(e => { const r = e.getBoundingClientRect(); return [r.left + r.width * 0.3, r.top + r.height * 0.5]; });
+  const k = ib.width / await pg.locator('iframe').first().evaluate(e => e.clientWidth);
+  const hx = ib.x + rel[0] * k, hy = ib.y + rel[1] * k;
   await L.click(pg, hx, hy, 45); await pg.waitForTimeout(1300); await snap(1);
   // 2. colour from the panel
   const hex = pg.locator('input[value="FBF6EE"], input[value="fbf6ee"]').first();

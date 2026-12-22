@@ -58,6 +58,7 @@
 - [privacy](https://www.gitfri.com/privacy)
 - [security](https://www.gitfri.com/security)
 - [terms](https://www.gitfri.com/terms)
+- [refund policy](https://www.gitfri.com/refunds)
 
 ## elsewhere
 - [x](https://x.com/gitfri)
