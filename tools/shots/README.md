@@ -9,7 +9,7 @@ layers (`club.js`) are laid out through a small test hook, the way Claude's edit
 To take them again after the editor changes:
 
 1. In a canvas-code checkout: `npm ci`, copy `mock-page.tsx` to `app/zmock/page.tsx`, apply
-   `git apply screenshot-hook.patch` (adds `window.__ccOps` in local mode; don't commit either), and run `npx next dev -p 3005` with no `.env.local`.
+   `git apply ../gitfri-website/tools/films-real/hook.patch` (adds `window.__ccOps` in local mode; don't commit either), and run `npx next dev -p 3005` with no `.env.local`.
 2. Serve the demo site: `python3 tools/shots/serve.py tools/shots/demo-site` (port 8123).
 3. Monaco loads from jsDelivr; if that's blocked, unpack `monaco-editor@0.55.1` and set `MONACO`
    to its `min/vs` folder.

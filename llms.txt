@@ -31,7 +31,7 @@
 - [version history](https://www.gitfri.com/help/versions): go back to any earlier version of a design, or just look at one.
 - [connect your claude](https://www.gitfri.com/help/connect-claude): use the claude you already have to design and build in your projects.
 - [ask claude about anything on the canvas](https://www.gitfri.com/help/ask-claude): point at a screen, a button or a page and say what should change.
-- [codex, gemini, nano banana and drawing an area](https://www.gitfri.com/help/agents): pick your main ai helper, or draw a box and say what should change there.
+- [codex, gemini and drawing an area](https://www.gitfri.com/help/agents): pick your main ai helper, or draw a box and say what should change there.
 - [the board](https://www.gitfri.com/help/changes-board): tasks and changes in one place, from asked to live.
 - [frames, sizes and templates](https://www.gitfri.com/help/frames): phones, tablets, desktops, social posts and slides, ready to go.
 - [quiet suggestions](https://www.gitfri.com/help/suggestions): small helpful ideas under what you select. nothing changes until you press one.

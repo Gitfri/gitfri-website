@@ -1,14 +1,13 @@
-// The preview film: four bread club phone screens (club.js __protoOps) linked with clicks,
-// Preview mode with a button's link open, then Preview in the phone, then the frame menu: a Safari window, back to the phone.
+// The preview film: the bread club's four phone pages (tools/shots/demo-site/club, plain HTML) on the Code page, then
+// Preview playing that code in the phone, then the frame menu: a Safari window, back to the phone.
 const L = require('./lib'), C = require('./common');
 (async () => {
-  const { b, pg, snap, ops, start } = await C.setup('prototype');
-  await L.newPage(pg, 'Preview'); await pg.keyboard.press('Escape');
-  const r = await ops(await pg.evaluate(() => window.__protoOps));
-  await pg.evaluate(c => window.__ccOps(window.__protoWire(c)), r.created);
+  const { b, pg, snap, start } = await C.setup('prototype', { query: '&app=club' });
+  await pg.evaluate(() => window.__ccMeta('pageSizes', Object.fromEntries(['plans', 'family', 'pickup', 'welcome'].map(p => [p + '.html', [402]]))));
+  await pg.waitForTimeout(3000);
   await pg.evaluate(L.HIDE_LAYERS); await pg.waitForTimeout(400);
   await pg.mouse.click(1200, 760); await pg.evaluate(L.FIT); await pg.waitForTimeout(1500);
-  await L.glide(pg, 760, 520, 2);
+  await L.glide(pg, 1060, 700, 2);
   // Where a text in the playing screen is, in page pixels (the player scales its frames).
   const inPlayer = async text => {
     for (const f of [...pg.frames()].reverse()) {
@@ -35,7 +34,7 @@ const L = require('./lib'), C = require('./common');
     if (at) { await L.click(pg, at[0], at[1], 30); await pg.waitForTimeout(wait); } else console.log('missing', label);
     await snap();
   };
-  for (const [label, wait] of [['Family table', 1900], ['Join the club', 1900], ['Pay $19 a week', 2100], ['Back to plans', 1900]]) await tap(label, wait);
+  for (const [label, wait] of [['Family table', 1900], ['Join the club', 1900], ['Pay $28 a week', 2100], ['Back to plans', 1900]]) await tap(label, wait);
   const pick = async v => {
     const sel = pg.locator('[data-player-frame-select]').first();
     await L.clickLoc(pg, sel, 25); await pg.waitForTimeout(500);

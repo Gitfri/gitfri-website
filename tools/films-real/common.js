@@ -1,8 +1,8 @@
 const L = require('./lib'), Y = require('./layers');
-exports.setup = async (name, { theme = process.env.THEME || 'light', extra = '' } = {}) => {
+exports.setup = async (name, { theme = process.env.THEME || 'light', extra = '', query = '' } = {}) => {
   const b = await L.launch(); const c = await L.ctx(b, { theme, extra });
   await c.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'http://localhost:3005' });
-  const pg = await L.page(c, { wait: 9000 });
+  const pg = await L.page(c, { wait: 9000, query });
   const SHOT = process.env.SHOT; let n = 0;
   const snap = async () => SHOT && pg.screenshot({ path: `/tmp/${name}-${n++}.png` });
   const ops = a => pg.evaluate(o => window.__ccOps(o), a);
