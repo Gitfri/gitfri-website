@@ -18,18 +18,18 @@
       "steps": [
         {
           "title": "Make a project",
-          "body": "Sign in with GitHub, Google or email; your account is free. Press New on Home. Say what you're making: a website, a web app or a phone app. With GitHub connected, gitfri makes a private repo for it, so your work is safe from the first minute; otherwise it starts as a sketch you can push to GitHub later."
+          "body": "Sign in with GitHub, Google or email; your account is free. Press New on Home and pick New design, or start from a template that's ready to change. It opens straight away as a sketch, saved in gitfri; push it to GitHub whenever you're ready. Already have a site or app? Connect its GitHub repo instead."
         },
         {
           "title": "Start from a template or a frame",
-          "body": "Pick a template, or press F and choose a size like iPhone 16 or Desktop. Everything on the canvas is real layers you can click and change.",
+          "body": "Picked a template on Home? It's already on the canvas. Otherwise press F and choose a size like iPhone 16 or Desktop. Everything on the canvas is real layers you can click and change.",
           "keys": [
             "F"
           ]
         },
         {
           "title": "Make it yours",
-          "body": "Click any text to change it. Use the panel on the right for colours, fonts, spacing and corners. Drag things around; they snap into place."
+          "body": "Double-click any text to change it. Use the panel on the right for colours, fonts, spacing and corners. Drag things around; they snap into place."
         },
         {
           "title": "Ask Claude",
@@ -220,18 +220,18 @@
     },
     {
       "slug": "agents",
-      "title": "Codex, Gemini, Nano Banana and drawing an area",
+      "title": "Codex, Gemini and drawing an area",
       "blurb": "Pick your main AI helper, or draw a box and say what should change there.",
       "category": "Claude",
       "minutes": 3,
       "steps": [
         {
-          "title": "Every agent in the dock",
-          "body": "Claude, Codex, Gemini and Nano Banana sit side by side at the end of the tool dock. Select something and click the one you want to ask. Right-click has them too, under Ask another AI."
+          "title": "Your agent in the dock",
+          "body": "Your main agent sits at the end of the tool dock, and the small arrow beside it holds the others. Select something, then click the one you want to ask. Right-click has them too, under Ask another AI."
         },
         {
           "title": "Pick your main AI agent",
-          "body": "Right-click Claude, Codex, Gemini or Nano Banana in the tool dock at the bottom to make it your main one. ⌘K and the frame labels follow your choice.",
+          "body": "Choose Claude, Codex or Gemini from the arrow beside the agent in the tool dock, and it becomes your main one. ⌘K and the frame labels follow your choice.",
           "keys": [
             "⌘",
             "K"
@@ -246,14 +246,6 @@
           "body": "Press M and drag a box over the part you want to change. Say what should change and send it.",
           "keys": [
             "M"
-          ]
-        },
-        {
-          "title": "Nano Banana for pictures",
-          "body": "With Nano Banana, gitfri copies a picture of the area and opens Gemini. Paste the picture it makes back into gitfri (⌘V) and it lands exactly over the area.",
-          "keys": [
-            "⌘",
-            "V"
           ]
         },
         {
@@ -664,7 +656,7 @@
         },
         {
           "title": "Preview prototypes it for you",
-          "body": "gitfri doesn't link buttons or add interactions in the design: prototypes live in the code. Press Preview on a screen that's still a design and gitfri hands it to your agent straight away, asking for a working prototype: links to your other screens, menus, tabs and forms that work. In the Mac app it starts in the terminal; in the browser, copy the link and paste it into Claude. Preview says how it's going and plays the code as it lands."
+          "body": "gitfri doesn't link buttons or add interactions in the design: prototypes live in the code. Press Preview on a screen that's still a design and you see it as drawn. Turn it into code, beside it, asks your agent for a working prototype: links to your other screens, menus, tabs and forms that work. With an agent connected, or in the Mac app, Preview asks for you straight away; otherwise copy the link and paste it into Claude. Preview says how it's going and plays the code as it lands."
         },
         {
           "title": "Ask your agent for more",
@@ -1009,7 +1001,7 @@
       "steps": [
         {
           "title": "Start an app",
-          "body": "Choose a phone app when you make a project. You get a small working React Native (Expo) app in your repo."
+          "body": "Press New on Home, then Connect a GitHub repo, and pick your React Native (Expo) app."
         },
         {
           "title": "See every screen",

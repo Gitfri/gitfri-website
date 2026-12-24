@@ -491,7 +491,7 @@ body{width:1280px;height:720px;position:relative;font-family:Inter,system-ui,san
             <div class="ag-area"><i class="sx-tag">Area</i></div>
             <div class="ag-ask">
               <header>Change this area <i>✕</i></header>
-              <div class="ag-who"><b class="on">Claude</b><b>Codex</b><b>Nano Banana</b></div>
+              <div class="ag-who"><b class="on">Claude</b><b>Codex</b><b>Gemini</b></div>
               <div class="ag-in"></div>
               <span class="ag-run">Run in Claude Code ↵</span>
               <small>Uses your own Claude Code. Its changes show up here live.</small>
@@ -826,7 +826,7 @@ async function agents(c) {
   await c.tween(900, p => { area.style.width = w*p + 'px'; area.style.height = h*p + 'px'; c.place(you, x0 + w*p, y0 + h*p); });
   c.$('.ag-tool').classList.remove('on');
   await c.sleep(250); ask.classList.add('on');
-  c.cap('pick claude, codex or nano banana, and say what should go there.');
+  c.cap('pick claude, codex or gemini, and say what should go there.');
   await c.move(you, c.$('.ag-in'), 500);
   await c.type(c.$('.ag-in'), 'three plan cards: loaf, baguette, croissant. make the middle one pop', 34);
   const run = c.$('.ag-run');
@@ -859,7 +859,7 @@ async function agents(c) {
   cards.forEach(x => x.classList.add('on')); done.classList.remove('undone'); un.textContent = 'Undo'; un.classList.remove('hot');
   c.cap('changed your mind again? redo. it’s polite like that.');
   await c.sleep(2400);
-  if (c.fast) setCap('draw an area, pick claude, codex or nano banana, and watch it build. every change is in the agent log, one undo away.');
+  if (c.fast) setCap('draw an area, pick claude, codex or gemini, and watch it build. every change is in the agent log, one undo away.');
 }
 
 /* ---------- 4 · design ---------- */

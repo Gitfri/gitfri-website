@@ -16,17 +16,17 @@ const CURSOR = `if (window.top === window) document.addEventListener('DOMContent
 const pos = new WeakMap();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const MIME = { '.js': 'application/javascript', '.css': 'text/css', '.ttf': 'font/ttf', '.json': 'application/json' };
-async function launch() { return chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'] }); }
+async function launch() { return chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', /* sandboxed page frames in the page's own process, or they draw at the wrong scale */ '--disable-features=IsolateSandboxedIframes', '--disable-site-isolation-trials', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'] }); }
 async function ctx(b, { w = 1440, h = 810, theme = process.env.THEME || 'light', dsf = 4 / 3, extra = '' } = {}) {
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' });
-  await c.addInitScript(`try{localStorage.setItem('cc.theme','${theme}');localStorage.setItem('cc.tips.v1','1');localStorage.setItem('cc.tips.v2','1')}catch(e){}` + extra);
+  await c.addInitScript(`try{localStorage.setItem('cc.theme','${theme}');localStorage.setItem('cc.tips.v1','1');localStorage.setItem('cc.tips.v2','1');localStorage.setItem('cc.helper','off')}catch(e){}` + extra);
   await c.addInitScript("Object.defineProperty(Navigator.prototype,'platform',{get:()=>'MacIntel'})");
   await c.addInitScript({ content: fs.readFileSync(path.join(TOOLS, 'fakes.js'), 'utf8') });
   await c.addInitScript({ content: fs.readFileSync(path.join(TOOLS, 'club.js'), 'utf8') });
   await c.addInitScript(`window.__ccSaveChanges = async () => ({ ok: true, data: { sha: 'def' + Date.now() } });`);
   await c.addInitScript({ content: CURSOR });
   await c.route('**/api/p/*/file*', async r => {
-    const q = new URL(r.request().url()).searchParams.get('path'); const p = path.join(DEMO, q);
+    const q = new URL(r.request().url()).searchParams.get('path'); const p = [path.join(DEMO, 'club', q), path.join(DEMO, q)].find(f => fs.existsSync(f)) || path.join(DEMO, q);
     if (fs.existsSync(p)) await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ content: fs.readFileSync(p, 'utf8') }) });
     else await r.fulfill({ status: 404, body: '{}' });
   });
@@ -37,11 +37,11 @@ async function ctx(b, { w = 1440, h = 810, theme = process.env.THEME || 'light',
   });
   return c;
 }
-async function page(c, { me = 'tural', wait = 7000 } = {}) {
+async function page(c, { me = 'tural', wait = 7000, query = '' } = {}) {
   const pg = await c.newPage();
   pg.on('console', m => m.type() === 'error' && !m.text().includes('500') && console.log('console:', m.text().slice(0, 160)));
   pg.on('pageerror', e => console.log('pageerror:', String(e).slice(0, 200)));
-  await pg.goto(`http://localhost:3005/zmock?me=${me}`, { timeout: 180000 });
+  await pg.goto(`http://localhost:3005/zmock?me=${me}${query}`, { timeout: 180000 });
   await pg.waitForTimeout(wait);
   return pg;
 }

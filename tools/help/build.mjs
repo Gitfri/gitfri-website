@@ -186,7 +186,7 @@ console.log(`built help/index.html and ${guides.length} guides`);
 // sitemap.xml for search engines: the site's own pages plus every help page, each with the date its file last changed.
 // Add a new top-level page to SITE_PAGES when you make one.
 const ROOT = new URL("../../", import.meta.url);
-const SITE_PAGES = ["/", "/figma-to-code", "/visual-editor", "/mcp", "/claude", "/compare/figma", "/pricing", "/support", "/privacy", "/security", "/terms"];
+const SITE_PAGES = ["/", "/figma-to-code", "/visual-editor", "/mcp", "/claude", "/compare/figma", "/pricing", "/support", "/privacy", "/security", "/terms", "/refunds"];
 const fileOf = (u) => (u === "/" ? "index.html" : u === "/help" ? "help/index.html" : `${u.slice(1)}.html`);
 for (const u of SITE_PAGES) if (!existsSync(new URL(fileOf(u), ROOT))) throw new Error(`SITE_PAGES: no file for ${u}`);
 const today = new Date().toISOString().slice(0, 10);
@@ -256,6 +256,7 @@ ${guides.map((g) => `- [${lc(g.title)}](https://www.gitfri.com/help/${g.slug}): 
 - [privacy](https://www.gitfri.com/privacy)
 - [security](https://www.gitfri.com/security)
 - [terms](https://www.gitfri.com/terms)
+- [refund policy](https://www.gitfri.com/refunds)
 
 ## elsewhere
 - [x](https://x.com/gitfri)

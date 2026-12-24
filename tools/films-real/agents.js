@@ -17,6 +17,7 @@ const L = require('./lib'), Y = require('./layers'), C = require('./common');
   await snap(); await pg.keyboard.press('Escape'); await pg.waitForTimeout(500);
   await pg.mouse.click(1330, 780); await L.glide(pg, 1250, 740, 20);
   // Claude works through the connector
+  await pg.evaluate(() => window.__ccOpened('Claude'));
   await agent([made.grid], 'Reading the bread club', 'looking'); await pg.waitForTimeout(1800);
   await ops([{ op: 'update', id: made.grid, props: { columns: 4 } }]);
   const r = await ops([{ op: 'create', parent: made.grid, node: { ...Y.plan('Café shelf', '$60', 'per week', ['Twelve loaves by 7am', 'Invoice monthly']), ref: 'cafe' } }]);
