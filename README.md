@@ -15,6 +15,7 @@ The gitfri.com landing page: one static page, responsive for desktop, tablet and
 - `help/` (+ `help.css`): the help center at /help, one page per guide, generated from the app's Learn guides. How to update it is in `tools/help/README.md`.
 - `brand/`: the gitfri logos (Dec 12 logo: `gitfri-logo-*` = the "/>" mark + gitfri lockup, `gitfri-mark-*` = the "/>" alone, `gitfri-wordmark-*` = the letters alone; `-dark` = dark ink for light backgrounds, `-light` = white for dark ones; `gitfri-logomark.svg` = the blue app-icon squircle with the white mark), a 512px PNG and the social share image. `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png` sit at the root.
 - `fonts/`: Inter, self-hosted so no visitor data goes to Google.
+- `consent.js`: the cookie banner and PostHog analytics, on every page (`<script defer src="/consent.js">` after the Vercel analytics script; the help and blog builders add it too). Nothing loads until someone says yes; the answer is the `gf_consent` cookie. The app has no analytics. Set `POSTHOG_KEY` at its top (PostHog project API key, phc_…, public) to switch it on; empty = no banner. Events go through `/ingest` (rewrites in `vercel.json` to PostHog's EU cloud). It also adds "./cookies" to the footer.
 - `vercel.json`: clean URLs and security headers (CSP, HSTS, no framing, etc.). If you add a script, image or API from another domain, add it to the Content-Security-Policy there or the browser will block it.
 
 ## Sign-up
