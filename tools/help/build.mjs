@@ -261,6 +261,7 @@ ${guides.map((g) => `- [${lc(g.title)}](https://www.gitfri.com/help/${g.slug}): 
 ## elsewhere
 - [x](https://x.com/gitfri)
 - [instagram](https://www.instagram.com/gitfri_/)
+- [youtube](https://www.youtube.com/@gitfri)
 - [discord](https://discord.gg/KmukUEWfgh)
 `;
 writeFileSync(new URL("llms.txt", ROOT), llms);
