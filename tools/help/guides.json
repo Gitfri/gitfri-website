@@ -637,7 +637,7 @@
     {
       "slug": "prototype",
       "title": "Preview your screens",
-      "blurb": "Play your screens in a phone, tablet, laptop or browser window. Screens that are still designs get prototyped in code by your agent.",
+      "blurb": "Play your screens in a phone, tablet, laptop or browser window. Your agent can make a design work in code when you ask.",
       "category": "Designing",
       "minutes": 2,
       "steps": [
@@ -655,8 +655,8 @@
           "body": "Pick another frame from the menu at the top: iPhone, Pixel, iPad, MacBook, a Safari or Chrome window, or no frame, and switch it between light and dark. The screen menu jumps to any screen."
         },
         {
-          "title": "Preview prototypes it for you",
-          "body": "gitfri doesn't link buttons or add interactions in the design: prototypes live in the code. Press Preview on a screen that's still a design and you see it as drawn. Turn it into code, beside it, asks your agent for a working prototype: links to your other screens, menus, tabs and forms that work. With an agent connected, or in the Mac app, Preview asks for you straight away; otherwise copy the link and paste it into Claude. Preview says how it's going and plays the code as it lands."
+          "title": "Make it work with your agent",
+          "body": "gitfri doesn't link buttons or add interactions in the design: prototypes live in the code. Press Preview on a screen that's still a design and you see it as drawn. The button beside it, Make it work with Claude (or your own agent), asks for a working prototype in code: links to your other screens, menus, tabs and forms that work. Nothing starts until you press it. In the Mac app your agent starts in the terminal; in the browser, copy the link and paste it into your agent. Preview says how it's going and plays the code as it lands."
         },
         {
           "title": "Ask your agent for more",
