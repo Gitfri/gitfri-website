@@ -249,6 +249,18 @@
           ]
         },
         {
+          "title": "Or draw what you mean",
+          "body": "Press ⇧M and circle something, or draw an arrow to where it should go. Then type it, or press Say it in browsers that can listen.",
+          "keys": [
+            "⇧",
+            "M"
+          ]
+        },
+        {
+          "title": "Teach it your taste",
+          "body": "Fix something your agent made and gitfri may ask to remember it, like “Square corners, not rounded”. Press Remember and every agent follows it from then on."
+        },
+        {
           "title": "Know when it's done",
           "body": "When an agent finishes, gitfri says so with a short summary, Show me and a sound (pick it in Settings, under Agents). If it needs you, it says that instead."
         },
@@ -263,6 +275,68 @@
             "⌘",
             "Z"
           ]
+        }
+      ]
+    },
+    {
+      "slug": "takes",
+      "title": "Get a few takes and keep the best",
+      "blurb": "Ask once, see two to four versions side by side, keep one.",
+      "category": "Claude",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Pick a screen",
+          "body": "Right-click a screen on the canvas and choose Make a few takes…"
+        },
+        {
+          "title": "Say what you're after",
+          "body": "Write one request, choose how many, and pick who makes each one. Claude can make two and Codex a third."
+        },
+        {
+          "title": "Watch them side by side",
+          "body": "The takes are copies beside your screen. The original stays as it is."
+        },
+        {
+          "title": "Keep one",
+          "body": "Press Keep this one under the take you like. It goes in the original's place and the others are put away. ⌘Z brings them all back.",
+          "keys": [
+            "⌘",
+            "Z"
+          ]
+        },
+        {
+          "title": "Or mix two",
+          "body": "In the ⋯ menu under a take, choose Mix with another… to get the layout of one with the header or colours of another."
+        }
+      ]
+    },
+    {
+      "slug": "line-up",
+      "title": "Line up requests and the night shift",
+      "blurb": "Leave your agent a list, and look through the results later.",
+      "category": "Claude",
+      "minutes": 3,
+      "steps": [
+        {
+          "title": "Leave a request",
+          "body": "Right-click anything and choose Line up a request… Say what should change there. Leave as many as you like around the canvas."
+        },
+        {
+          "title": "Hand them over once",
+          "body": "They wait above the tool dock. In the Mac app press Start; in a browser, copy the words and paste them into your agent. It does them one by one, in order."
+        },
+        {
+          "title": "Change your mind",
+          "body": "Open the list to move a request up or down, or take one out. It stays on the Board."
+        },
+        {
+          "title": "Night shift",
+          "body": "On the Board, press Night shift to hand over several tasks before you leave. On a Mac, leave it awake with gitfri open."
+        },
+        {
+          "title": "In the morning",
+          "body": "Press Night shift: look at… above the dock. Each task shows its screens before and after. Keep it, or put it back. Nothing goes live until you press Go live."
         }
       ]
     },
@@ -738,7 +812,7 @@
         },
         {
           "title": "Ask and change",
-          "body": "⌘K asks your AI agent about the selection, M draws an area to change, K scales a layer with everything inside it, I picks a colour from the screen.",
+          "body": "⌘K asks your AI agent about the selection, M draws an area to change, ⇧M lets you draw what you mean, K scales a layer with everything inside it, I picks a colour from the screen.",
           "keys": [
             "⌘",
             "K"
