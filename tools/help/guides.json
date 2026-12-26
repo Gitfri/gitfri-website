@@ -294,8 +294,12 @@
           "body": "Write one request, choose how many, and pick who makes each one. Claude can make two and Codex a third."
         },
         {
-          "title": "Watch them side by side",
-          "body": "The takes are copies beside your screen. The original stays as it is."
+          "title": "Start your agent",
+          "body": "At first the takes are plain copies beside your screen. In the Mac app your agent starts on them by itself. In a browser, paste the copied message into your agent and send it."
+        },
+        {
+          "title": "Watch them change",
+          "body": "Each copy turns into its own version while your agent works. The original stays as it is."
         },
         {
           "title": "Keep one",
