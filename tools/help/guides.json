@@ -77,8 +77,8 @@
           "body": "A green Live badge with faces means teammates are inside that project at this moment. Jump in and you'll see their cursors."
         },
         {
-          "title": "Your account menu",
-          "body": "Click your name at the top of the sidebar. Hover Appearance, Main AI agent or Finish sound to pick light or dark, the look (Quiet greys or Warm), the agent ⌘K asks, and the sound when an agent finishes."
+          "title": "Your settings",
+          "body": "Click your name at the top of the sidebar, then Settings, or press ⌘, anywhere. Pick light or dark and the look (Quiet greys or Warm) in Appearance, and the agent ⌘K asks and the sound when an agent finishes in Agents."
         },
         {
           "title": "More than one account",
@@ -165,7 +165,7 @@
       "steps": [
         {
           "title": "Using the Claude desktop app?",
-          "body": "Open Claude… from your account menu on Home and press Download for Claude desktop. Open the file, click Install in Claude, then Allow on the gitfri page that opens. That's it: skip to Try it."
+          "body": "Open Settings (⌘,), choose Agents, then Claude, and press Download for Claude desktop. Open the file, click Install in Claude, then Allow on the gitfri page that opens. That's it: skip to Try it."
         },
         {
           "title": "Or copy gitfri's address",
@@ -250,7 +250,7 @@
         },
         {
           "title": "Know when it's done",
-          "body": "When an agent finishes, gitfri says so with a short summary, Show me and a sound (pick it in your account menu on Home). If it needs you, it says that instead."
+          "body": "When an agent finishes, gitfri says so with a short summary, Show me and a sound (pick it in Settings, under Agents). If it needs you, it says that instead."
         },
         {
           "title": "See who did what",
@@ -386,7 +386,7 @@
         },
         {
           "title": "Turn them off",
-          "body": "Click the mark and choose Turn suggestions off. Bring them back from the account menu on Home (Suggestions), or the command palette (⌘/)."
+          "body": "Click the mark and choose Turn suggestions off. Bring them back from Settings (Suggestions), or the command palette (⌘/)."
         }
       ]
     },
