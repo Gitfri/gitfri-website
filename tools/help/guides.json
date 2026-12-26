@@ -643,7 +643,7 @@
       "steps": [
         {
           "title": "Press Preview",
-          "body": "Press Preview at the top left, or ⌥⌘↵. Your screens play in the frame that fits them: a phone, a tablet, or a browser window with an address bar for websites. In a browser window its ‹ › arrows go back and forward; in a phone, swipe from the screen's left edge. ← also goes back, R starts again, Esc closes.",
+          "body": "Press ▶ Preview in the top bar, just left of Share, or ⌥⌘↵. Your screens play in the frame that fits them: a phone, a tablet, or a browser window with an address bar for websites. In a browser window its ‹ › arrows go back and forward; in a phone, swipe from the screen's left edge. ← also goes back, R starts again, Esc closes.",
           "keys": [
             "⌥",
             "⌘",
