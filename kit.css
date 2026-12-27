@@ -306,7 +306,7 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 .film-index img{border-radius:var(--r)!important}
 /* pricing */
 .pr-hero{background:none!important;border-bottom:0!important}
-.pr-eyebrow{margin-bottom:0;font-weight:400;color:var(--muted)}
+.pr-eyebrow{margin-bottom:0;font-weight:400;color:var(--muted)!important}
 .pr-bill{background:rgba(255,255,255,.06)!important;border-color:var(--glass-line)!important;border-radius:var(--r)!important}
 .pr-bill .save,.pr-bill button[aria-pressed=true] .save{color:var(--claude)!important}.pr-bill button[aria-pressed=true] .save{color:#a8461f!important}
 .pr-found b{background:#d9d9d9!important;color:#181818!important;border-radius:var(--r)!important}
