@@ -2,9 +2,9 @@
 
 The gitfri.com landing page: one static page, responsive for desktop, tablet and phone, with motion and microinteractions. No build step.
 
-- `index.html`: the home page, laid out like any other page (no design export any more). Edit it here, or in gitfri with your own agent; gitfri picks up changes within seconds.
-- `kit.css`: the look of every page: charcoal, frosted glass, the lit stages behind pictures. Loaded last.
-- `look.js`: the globe with agents travelling over it (`data-globe="dome|hero|side"` on any box, `data-planet` on a plain page's `<main>`), and the light that follows the pointer on cards. It stops off screen and holds still for people who prefer reduced motion.
+- `index.html`: the home page, a design from the gitfri canvas. Edit it in gitfri (on the canvas, or with your own agent, such as Claude, Claude Code or Codex, through the gitfri connector) or here in code. gitfri picks up changes made here within seconds.
+- `kit.css`: the look of every page except home (which carries its own): charcoal, grain, frosted glass cards. Loaded last.
+- `globe.js`: the globe behind the title on `/pricing`, and only there. It stops off screen and holds still for people who prefer reduced motion.
 - `img/`: the images it uses. `img/look/` holds the product pictures, taken in the real editor (`tools/shots-charcoal/README.md`).
 - `video/`: the nine films (MP4 + poster JPG), recorded in the real gitfri editor working on the demo bakery site (`tools/shots/demo-site/`). How to record them again is in `tools/films-real/README.md`. The older hand-built reenactments are still in `tools/films/`. The videos play muted, only while on screen, with a pause button; people who prefer reduced motion get the poster and a play button.
 - `tools/mockups/`: re-draws the product shots in `img/` when the gitfri UI changes.

@@ -163,7 +163,6 @@ ${extra}<link rel="alternate" type="application/rss+xml" title="the gitfri blog"
 ${SITE_HEAD}
 `;
 const foot = `${SITE_FOOT}
-<script src="/look.js" defer></script>
 </body>
 </html>
 `;
@@ -223,7 +222,7 @@ function indexPage(posts) {
   const ld = { "@context": "https://schema.org", "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "the gitfri blog", url: `${SITE}/blog`, inLanguage: "en",
     publisher: { "@id": `${SITE}/#org` },
     blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE}/blog/${p.slug}`, datePublished: p.date })) };
-  return `${head({ title: "the gitfri blog: design, code and ai agents, on your real site", description: "how to design and edit real websites and apps (html, react, next.js, expo) with your team and your own ai agents. for vibe coders, founders, marketers, designers and developers.", path: "/blog", type: "website", ld })}<main class="blog-index" data-planet>
+  return `${head({ title: "the gitfri blog: design, code and ai agents, on your real site", description: "how to design and edit real websites and apps (html, react, next.js, expo) with your team and your own ai agents. for vibe coders, founders, marketers, designers and developers.", path: "/blog", type: "website", ld })}<main class="blog-index">
 <span class="chip">blog</span>
 <h1>design on the real thing</h1>
 <p class="lead">notes on designing and editing real websites and apps, with your team and your own ai agents. no mockups were harmed in the making of this blog.</p>

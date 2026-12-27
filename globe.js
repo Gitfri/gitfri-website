@@ -1,7 +1,4 @@
-/* look.js: the moving parts of the gitfri.com look.
-   1. the globe: a wire globe with agents travelling along its lines. Any [data-globe] element gets one; the page heads,
-      the pricing head and the closing cards get one by themselves. data-globe="dome" (default) or "planet".
-   2. the light that follows the pointer over glass cards (--mx / --my in kit.css).
+/* globe.js: the globe behind the title on /pricing, with agents travelling along its lines.
    It draws one still frame for people who prefer less motion, and stops while off screen. */
 (function () {
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,26 +12,19 @@
     { n: '', c: '236,236,232', lat: 48, dir: 1, sp: 5, at: 8 }
   ];
   // where the globe sits in its box: centre, half width, half height (the dome is a little flat, like a horizon)
-  var PLACES = {
-    dome: function (w, h) { var r = Math.max(w * .54, 520); return [w / 2, r * .62 + h * .09, r, r * .62]; },
-    hero: function (w, h) { var r = Math.max(w * .58, 640); return [w / 2, r * .7 + h * .07, r, r * .7]; },
-    side: function (w, h) { var r = w > 820 ? Math.min(w * .36, h * .74) : 300; return [w > 820 ? w * .81 : w * .92, h * .6, r, r]; },
-    planet: function (w, h) { var r = Math.min(w, h) * .44; return [w / 2, h / 2, r, r]; }
-  };
+  var place = function (w, h) { var r = Math.max(w * .54, 520); return [w / 2, r * .62 + h * .09, r, r * .62]; };
 
   function globe(box) {
-    var kind = box.dataset.globe || 'dome', cv = document.createElement('canvas'), g = cv.getContext('2d');
+    var cv = document.createElement('canvas'), g = cv.getContext('2d');
     if (!g) return;
     cv.className = 'globe'; cv.setAttribute('aria-hidden', 'true');
     box.classList.add('has-globe'); box.insertBefore(cv, box.firstChild);
     var W = 0, H = 0, X = 0, Y = 0, R = 0, V = 0, k = 1, t0 = 0, on = false, raf = 0, last = 0;
-    var tilt = (kind === 'planet' || kind === 'side' ? 20 : 7) * D, st = Math.sin(tilt), ct = Math.cos(tilt);
-    // on phones and tablets a long title block (demos has its film list inside) keeps the globe near the top
-    function tall() { return box.dataset.globe === 'side' && innerWidth < 900 ? Math.min(box.clientHeight, 640) : box.clientHeight; }
+    var tilt = 7 * D, st = Math.sin(tilt), ct = Math.cos(tilt);
     function size() {
-      W = box.clientWidth; H = tall(); k = Math.min(devicePixelRatio || 1, 2);
+      W = box.clientWidth; H = box.clientHeight; k = Math.min(devicePixelRatio || 1, 2);
       cv.width = W * k; cv.height = H * k;
-      var p = (PLACES[kind] || PLACES.dome)(W, H); X = p[0]; Y = p[1]; R = p[2]; V = p[3];
+      var p = place(W, H); X = p[0]; Y = p[1]; R = p[2]; V = p[3];
     }
     // a place on the globe: screen x, screen y, and how much it faces us (1 the middle, 0 the edge, below 0 behind)
     function put(lat, lon) {
@@ -94,25 +84,11 @@
     }
     function go(v) { on = v; if (v && !raf && !still) raf = requestAnimationFrame(tick); }
     size(); draw(0);
-    if ('ResizeObserver' in window) new ResizeObserver(function () { if (W !== box.clientWidth || H !== tall()) { size(); draw(still ? 0 : (performance.now() - t0) / 1000); } }).observe(box);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { if (W !== box.clientWidth || H !== box.clientHeight) { size(); draw(still ? 0 : (performance.now() - t0) / 1000); } }).observe(box);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { go(es[es.length - 1].isIntersecting); }).observe(box); else go(true);
     document.addEventListener('visibilitychange', function () { if (document.hidden) on = false; else if (cv.getBoundingClientRect().bottom > 0) go(true); });
   }
 
-  function start() {
-    // plain pages (help, mcp, support): a globe of their own behind the title
-    [].forEach.call(document.querySelectorAll('main[data-planet]'), function (m) {
-      var d = document.createElement('div'); d.className = 'page-globe'; d.dataset.globe = 'side'; d.setAttribute('aria-hidden', 'true'); m.prepend(d);
-    });
-    [].forEach.call(document.querySelectorAll('[data-globe],.cmp-hero,.pr-hero,.pr-end,.why-card'), function (el) {
-      if (!el.dataset.globe) el.dataset.globe = el.classList.contains('cmp-hero') ? 'side' : 'dome';
-      globe(el);
-    });
-    if (matchMedia('(hover:hover)').matches) document.addEventListener('pointermove', function (e) {
-      var c = e.target.closest && e.target.closest('.tile,.card,.hcard,.pr-plan,.pr-seat,.glass'); if (!c) return;
-      var r = c.getBoundingClientRect(), z = r.width / c.offsetWidth || 1;
-      c.style.setProperty('--mx', (e.clientX - r.left) / z + 'px'); c.style.setProperty('--my', (e.clientY - r.top) / z + 'px');
-    }, { passive: true });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  var hero = document.querySelector('.pr-hero');
+  if (hero) globe(hero);
 })();

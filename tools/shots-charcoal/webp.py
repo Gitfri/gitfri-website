@@ -7,13 +7,13 @@ from PIL import Image
 SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/stills")
 OUT = pathlib.Path(__file__).resolve().parents[2] / "img/look"
 # whole windows: name -> width
-FULL = {"split": 2200, "real-page": 2200, "agents-at-work": 2200, "agent-log": 2200, "board": 2200, "night-shift": 2000, "takes": 2200,
-        "draw-and-ask": 2000, "comments": 2000, "device": 2000, "controls": 2000, "preview": 2000, "theme": 2000, "effects": 2000, "line": 2000}
+FULL = {"split": 2200, "agents-at-work": 2200, "agent-log": 2200, "board": 2200, "night-shift": 2000, "takes": 2200,
+        "draw-and-ask": 2000, "device": 2000, "preview": 2000, "theme": 2000}
 HERO = ["before"] + [f"{a}-{s}" for a in ("claude", "codex", "gemini") for s in ("working", "done")]
 # parts of a window: name -> (still, x, y, width, height)
 PARTS = {"panel-golive": ("go-live", 1068, 54, 358, 398), "panel-layout": ("auto-layout", 1163, 406, 277, 330), "panel-layers": ("agents-at-work", 6, 196, 236, 306),
-         "win-device": ("device", 640, 96, 800, 500), "win-comments": ("comments", 880, 48, 560, 400), "part-takes": ("takes", 300, 330, 800, 300),
-         "part-line": ("line", 505, 640, 390, 260), "part-shift": ("night-shift", 440, 168, 810, 520), "part-ink": ("draw-and-ask", 330, 60, 830, 800), "part-controls": ("controls", 1040, 62, 400, 250), "part-ask": ("ask", 390, 826, 620, 74)}
+         "win-device": ("device", 640, 96, 800, 500), "win-comments": ("comments", 880, 48, 560, 400),
+         "part-line": ("line", 505, 664, 354, 236)}
 OUT.mkdir(parents=True, exist_ok=True)
 
 

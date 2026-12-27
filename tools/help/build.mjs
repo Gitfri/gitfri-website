@@ -60,7 +60,6 @@ ${SITE_HEAD}
 `;
 
 const foot = `${SITE_FOOT}
-<script src="/look.js" defer></script>
 </body>
 </html>
 `;
@@ -120,7 +119,7 @@ ${foot}`;
 function indexPage() {
   const start = guides[0];
   const films = guides.filter((g) => extra(g.slug).video);
-  return `${head({ title: "help center · gitfri", description: "short guides for every corner of gitfri: projects, claude, designing, code, teams and apps.", path: "/help", type: "website" })}<main class="help-index" data-planet>
+  return `${head({ title: "help center · gitfri", description: "short guides for every corner of gitfri: projects, claude, designing, code, teams and apps.", path: "/help", type: "website" })}<main class="help-index">
 <span class="chip">help center</span>
 <h1>how do i…?</h1>
 <p class="lead">short guides for every corner of gitfri. most take two minutes, so you’ll be done before your coffee’s cold.</p>

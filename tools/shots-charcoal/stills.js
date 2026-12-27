@@ -4,13 +4,13 @@ const CH = '00000000-0000-0000-0000-000000000001';
 const say = (x, msgs) => x.pg.evaluate(({ ch, msgs }) => { const c = new BroadcastChannel(`cc:${ch}`); for (const msg of msgs) c.postMessage({ kind: 'm', msg }); }, { ch: CH, msgs });
 const seed = async (x, phone = true) => { const ids = await x.make([club.desktop(false), ...(phone ? [club.phone()] : [])]); await x.esc(); return ids; };
 const WARM = { fill: 'linear-gradient(180deg, #f6c992 0%, #f7f2ea 85%)' };
-const HERO = [290, 128, 860]; // where the bread club page sits in the home page's hero (x, y, width of 1440)
+const HERO = [262, 132, 620]; // where the bread club page sits in the home page's hero (x, y, width of 1440)
 const S = {};
-// ---- the home page's hero: the floating look, three agents taking turns ----
+// ---- the home page's hero: three agents taking turns ----
 S.hero = async b => {
   const sub = 'Choose your loaf the night before. We bake it at 4am in Alfama and keep it warm until you come by.';
   for (const a of ['claude', 'codex', 'gemini']) {
-    const x = await open(b, { floating: true }); await seed(x); const { pg } = x;
+    const x = await open(b, { agentLook: true }); await seed(x); const { pg } = x;
     const page = await x.id('Bread club');
     await x.place(page, HERO); await x.away();
     const text = await x.id('Hero text'), hero = await x.id('Hero'), plans = await x.id('Plans');
@@ -154,7 +154,7 @@ S.theme = async b => {
   await x.place(await x.id('Bread club'), [340, 130, 600]); await pg.getByRole('tab', { name: 'Theme' }).first().click(); await pg.waitForTimeout(900); await x.away(); await x.shot('theme'); await x.done();
 };
 S.controls = async b => {
-  const x = await open(b, { floating: true }); const { pg } = x; await seed(x, false); const page = await x.id('Bread club'); await x.place(page, [300, 110, 800]);
+  const x = await open(b, { agentLook: true }); const { pg } = x; await seed(x, false); const page = await x.id('Bread club'); await x.place(page, [300, 110, 800]);
   const hero = await x.id('Hero'), head = await x.id('Headline'); await x.patch(hero, { fill: '#e6b27c' });
   await pg.evaluate(([page, hero, head]) => { window.__ccDesign().meta.set('controls:sunset', { id: 'sunset', name: 'Morning light', on: page, by: 'tural', via: 'Claude', at: Date.now(), items: [ { id: 'a', label: 'Time of day', min: 5, max: 21, step: .25, value: 17, time: true, sets: [{ layer: hero, prop: 'fill', stops: [{ at: 5, value: '#c9d6e8' }, { at: 9, value: '#f7e3c0' }, { at: 17, value: '#e6b27c' }, { at: 21, value: '#6b4a58' }] }] }, { id: 'b', label: 'Headline', min: 60, max: 140, step: 1, value: 100, unit: '%', sets: [{ layer: head, prop: 'fontSize', stops: [{ at: 60, value: 38 }, { at: 140, value: 90 }] }] } ] }); }, [page, hero, head]);
   await pg.waitForTimeout(400); await pg.keyboard.press('Control+/'); await pg.getByPlaceholder('Search actions and shortcuts…').fill('Controls'); await pg.waitForTimeout(300); await x.shot('controls-try'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(900); await x.away(); await x.shot('controls'); await x.done();

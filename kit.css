@@ -1,20 +1,21 @@
 /* kit.css: the gitfri.com look (charcoal and frosted glass, inter only), loaded last on every page
-   so older page styles pick it up. header and footer markup live in tools/site/, the globe and the light
-   on the cards in look.js. */
+   so older page styles pick it up. header and footer markup live in tools/site/.
+   the layouts and sizes are the site's own; charcoal only changes surfaces, textures and colours. */
 :root{
   --bg:#181818;--surface:#212121;--win:#212121;--bar:#292929;--line:#333333;
   --ink:#f2f2f2;--ink-2:#c9c9c9;--muted:#a6a6a6;--faint:#8f8f8f;
   --blue:#7aa6ff;--accent:#7aa6ff;
   --mono:Inter,system-ui,-apple-system,sans-serif;
   --code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --r:10px;--r-m:16px;--r-l:24px;
+  --r:8px;
   --claude:#e08564;--codex:#ecece8;--gemini:#7aa6ff;--live:#4cd964;
   --glass-line:rgba(255,255,255,.1);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+  --grain-p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
   color-scheme:dark
 }
 html{background:var(--bg);overflow-y:scroll}
-body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg)!important;color:var(--ink);letter-spacing:-.011em}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--grain-p),var(--bg)!important;color:var(--ink);letter-spacing:-.011em}
 .dots{display:none!important}
 ::selection{background:rgba(59,139,255,.35)}
 
@@ -24,6 +25,7 @@ code,kbd,pre,.cmd,.addr,.term{font-family:var(--code)!important;letter-spacing:0
 /* no more code-comment decorations */
 .chip::before,h2::before,.updated::before,.eyebrow::before,.agents p::before,.why-card .label::before{content:none!important;display:none!important}
 .chip,.eyebrow,.why-card .label{font-size:14px;color:var(--muted)}
+.why-card .label{color:#d6d6d6}
 .chip{display:inline-block;height:auto;padding:0;border:0;border-radius:0;background:none;font-size:16px}
 
 /* type: inter 600, tight */
@@ -129,26 +131,22 @@ details[open].fx-shut summary::after{transform:none!important}
 .sec-head h2+p{grid-row:auto}
 .fineprint{margin-top:16px;font-size:14px;color:var(--faint)}
 
-/* product shots sit on the stage: charcoal, the globe's lines and a light in one of the agents' colours */
-.stage-g,.sec .win,.panel-shot,.film-v{
-  --glow:224,120,84;
-  position:relative;border:1px solid rgba(255,255,255,.08)!important;border-radius:var(--r-l)!important;overflow:hidden;
-  background:var(--grain),radial-gradient(70% 60% at 50% 108%,rgba(var(--glow),.42),rgba(var(--glow),.1) 55%,transparent 78%),url(/img/look/globe.svg) center top/cover no-repeat,#1c1c1c!important;
-  background-blend-mode:soft-light,normal,normal,normal!important
-}
-.sec:nth-of-type(even) .win,.film-row:nth-child(3n+2) .film-v,.split.rev .panel-shot{--glow:98,140,255}
-.film-row:nth-child(3n) .film-v,.panel-shot.lime,.stage-g.pale{--glow:214,208,196}
-.sec .win{padding:56px}
-.sec .win>.bar{display:none}
-.sec .win>img,.sec .win>video,.sec .win>.stage,.panel-shot img,.film-v video,.stage-g>.shot{border:1px solid rgba(255,255,255,.14);border-radius:var(--r-m)!important;box-shadow:0 50px 100px -30px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.5)}
-.sec .win>.status{margin-top:-1px;border:1px solid rgba(255,255,255,.14);border-radius:0 0 var(--r-m) var(--r-m)}
+/* product shots sit on charcoal textures: the dots and light of the old colour panels (tools/shots-charcoal/textures.py) */
+.stage-g,.sec .win,.panel-shot,.film-v{border:1px solid rgba(255,255,255,.07)!important;border-radius:var(--r)!important;background:#262626 url(/img/look/tex-dots-deep.webp) center/cover no-repeat!important}
+.sec:nth-of-type(even) .win,.film-row:nth-child(3n+2) .film-v,.panel-shot.lime{background-image:url(/img/look/tex-dots.webp)!important}
+.film-row:nth-child(3n) .film-v{background-image:url(/img/look/tex-light.webp)!important}
+.sec .win{padding:56px;overflow:visible}
+.sec .win>.bar{background:#212121;border:1px solid #3a3a3a;border-bottom-color:#2e2e2e;border-radius:var(--r) var(--r) 0 0}
+.sec .win>img,.sec .win>video,.sec .win>.stage{border:1px solid #3a3a3a;border-top:0;border-radius:0 0 var(--r) var(--r);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.sec .win>.status{border:1px solid #3a3a3a;border-top:0;border-radius:0 0 var(--r) var(--r)}
+.sec .win>.status~*,.sec .win>img:has(+.status){border-radius:0}
 .sec .term{border:0!important}
 
-/* cards: sheets of frosted glass, with a light that follows the pointer (look.js sets --mx / --my) */
+/* cards: sheets of frosted glass */
 .cards,.short{gap:16px!important}
 .glass,.tile,.cards .card,.short .card,.grid .card,.hgrid .hcard,.pr-plan,.pr-seat,.pr-card,.pr-qs,.film-index a,.gfeat{
-  position:relative;border:1px solid var(--glass-line)!important;border-radius:var(--r-m)!important;color:var(--ink);
-  background:var(--grain),radial-gradient(420px circle at var(--mx,-400px) var(--my,-400px),rgba(255,255,255,.1),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035))!important;
+  position:relative;border:1px solid var(--glass-line)!important;border-radius:var(--r)!important;color:var(--ink);
+  background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035))!important;
   background-blend-mode:soft-light,normal,normal!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 48px -32px rgba(0,0,0,.7)
 }
@@ -156,8 +154,6 @@ details[open].fx-shut summary::after{transform:none!important}
 .cards .card p,.short .card dd,.short .card dt,.grid .card p,.hgrid .hcard p,.hgrid .hcard span{color:var(--muted)}
 .cards .card a,.grid .card a{text-decoration:underline;text-underline-offset:3px}
 /* the pixel icons are one light colour, and light up on hover */
-.tile .px,.cards .card img.px,.jump a img,.pr-seat .ico,.gres-ic img,.hcard img{filter:grayscale(1) brightness(1.5) contrast(1.05);mix-blend-mode:lighten;transition:filter .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
-.tile:hover .px,.cards .card:hover img.px,.jump a:hover img,.pr-seat:hover .ico,.gres-col a:hover .gres-ic img,.hcard:hover img{filter:none}
 
 /* two-column text blocks: a line on top, like /next's lists */
 .cols{gap:40px 64px!important;padding-top:0!important}
@@ -170,8 +166,8 @@ details[open].fx-shut summary::after{transform:none!important}
 
 /* closing card on the photo */
 .why{padding-top:140px!important}
-.why-card{min-height:560px!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:var(--r-l)!important;background:var(--grain),#1c1c1c!important;background-blend-mode:soft-light,normal!important}
-.why-card canvas:not(.globe){display:none}
+.why-card{min-height:560px!important;border:0!important;background:#1c1c1c url(/img/next/cta.jpg) center/cover no-repeat!important}
+.why-card canvas{display:none}
 .why-card h2{font-size:clamp(40px,4.6vw,64px)!important;line-height:.98!important}
 
 /* docs pages (mcp, claude, support, privacy, terms, help articles): head on top, then title left, text right */
@@ -298,55 +294,32 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 .gnav{background:none!important;border-bottom:0!important}
 .gnav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(24,24,24,.74);border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:blur(26px) saturate(1.3)}
 .gnav .gbtn-white{border-radius:var(--r)!important}
-.gres-in{background:rgba(38,38,38,.97)!important;border:1px solid var(--glass-line)!important;border-radius:var(--r-m)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 70px rgba(0,0,0,.6)!important}
+.gres-in{background:rgba(38,38,38,.97)!important;border:1px solid var(--glass-line)!important;border-radius:var(--r)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 70px rgba(0,0,0,.6)!important}
 .gres-col a:hover,.gres-col a:focus-visible,.gres-col a[aria-current]{background:rgba(255,255,255,.07)!important}
-/* the globe (look.js) sits behind the words */
-.has-globe{position:relative;overflow:hidden;isolation:isolate}
+/* the globe (globe.js) sits behind the title on pricing */
+.pr-hero.has-globe{position:relative;overflow:hidden;isolation:isolate}
 .globe{position:absolute!important;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 96%);mask-image:linear-gradient(180deg,#000 45%,transparent 96%)}
-.why-card .globe,.pr-end .globe{-webkit-mask-image:none;mask-image:none}
-.cmp-hero.has-globe{padding-bottom:80px!important}
-.cmp-hero .globe{-webkit-mask-image:linear-gradient(90deg,transparent 34%,#000 74%),linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(90deg,transparent 34%,#000 74%),linear-gradient(180deg,#000 60%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 .cmp-hero h1 i{font-style:normal;color:var(--faint)}
-/* the second line of a heading steps back */
-.dim{color:#8c8c8c}
-/* the living edge: a light in the agents' colours running round a product shot, as in the app while an agent works */
-@property --turn{syntax:"<angle>";inherits:false;initial-value:0deg}
-.edge{position:relative}
-.edge::after{content:"";position:absolute;inset:-2px;z-index:2;padding:2px;border-radius:calc(var(--r-m) + 2px);pointer-events:none;background:conic-gradient(from var(--turn),transparent 0 8%,var(--claude) 15%,transparent 24% 44%,var(--codex) 50%,transparent 58% 76%,var(--gemini) 84%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:edge 9s linear infinite}
-@keyframes edge{to{--turn:360deg}}
-@media (prefers-reduced-motion:reduce){.edge::after{animation:none}}
-/* eyebrows carry a small live light */
-.sec-head .eyebrow,.cmp-hero .eyebrow,.why-card .label,.pr-eyebrow{display:inline-flex!important;align-items:center;gap:9px;font-weight:500;color:var(--muted)!important}
-.sec-head .eyebrow::before,.cmp-hero .eyebrow::before,.why-card .label::before,.pr-eyebrow::before{content:""!important;display:block!important;flex:none;width:7px;height:7px;margin:0;border-radius:50%;background:var(--claude);box-shadow:0 0 10px 1px rgba(224,133,100,.7);animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.45;box-shadow:0 0 4px 0 rgba(224,133,100,.3)}}
-@media (prefers-reduced-motion:reduce){.eyebrow::before,.label::before,.pr-eyebrow::before{animation:none!important}}
-.plan-tag{background:rgba(255,255,255,.1)!important;color:var(--ink)!important;border-radius:6px!important}
+.plan-tag{background:rgba(255,255,255,.1)!important;color:var(--ink)!important;border-radius:var(--r)!important}
 .jump a{background:rgba(255,255,255,.05)!important;border-color:var(--glass-line)!important;border-radius:var(--r)}
 .film-v .vbar i{background:var(--claude)!important}.film-n b,.film-index b{color:var(--claude)!important}
-.film-index img{border-radius:9px!important}
+.film-index img{border-radius:var(--r)!important}
 /* pricing */
 .pr-hero{background:none!important;border-bottom:0!important}
-.pr-eyebrow{margin-bottom:0}
-.pr-bill{background:rgba(255,255,255,.06)!important;border-color:var(--glass-line)!important;border-radius:12px!important}
+.pr-eyebrow{margin-bottom:0;font-weight:400;color:var(--muted)}
+.pr-bill{background:rgba(255,255,255,.06)!important;border-color:var(--glass-line)!important;border-radius:var(--r)!important}
 .pr-bill .save,.pr-bill button[aria-pressed=true] .save{color:var(--claude)!important}.pr-bill button[aria-pressed=true] .save{color:#a8461f!important}
-.pr-found b{background:rgba(224,133,100,.18)!important;color:#f3b79d!important;border-radius:7px!important}
+.pr-found b{background:#d9d9d9!important;color:#181818!important;border-radius:var(--r)!important}
 .pr-plan.pop{border-color:rgba(255,255,255,.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 80px -30px rgba(224,120,84,.45)}
-.pr-tag{border-radius:7px!important}
-.pr-inc i{background:rgba(255,255,255,.1)!important;color:var(--ink)!important;border-radius:6px!important}.pr-inc i.no{background:rgba(255,255,255,.04)!important;color:var(--faint)!important}
+.pr-tag{border-radius:var(--r)!important}
+.pr-inc i{background:rgba(255,255,255,.1)!important;color:var(--ink)!important;border-radius:var(--r)!important}.pr-inc i.no{background:rgba(255,255,255,.04)!important;color:var(--faint)!important}
 .pr-box,.pr-inc div,.pr-table th,.pr-table td,.pr-qs details{border-color:rgba(255,255,255,.08)!important}
 .pr-qs a{color:var(--ink)!important;text-decoration:underline;text-underline-offset:3px}
-.pr-end{border:1px solid rgba(255,255,255,.08);border-radius:var(--r-l)!important;background:var(--grain),#1c1c1c!important;background-blend-mode:soft-light,normal!important}
+.pr-end{border:0!important;border-radius:var(--r)!important;background:#1c1c1c url(/img/look/tex-glow.webp) center/cover no-repeat!important}
 .pr-card{backdrop-filter:none}
 
 /* the little "start building" card: the same frosted glass as the app's floating bars */
-.gcta{background:var(--grain),rgba(40,40,40,.72)!important;background-blend-mode:soft-light,normal!important;-webkit-backdrop-filter:blur(28px) saturate(1.3);backdrop-filter:blur(28px) saturate(1.3);border:1px solid rgba(255,255,255,.1)!important;border-radius:16px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 80px -20px rgba(0,0,0,.7)!important}
-.gcta-go{background:#f2f2f2!important;color:#181818!important;border:0!important;border-radius:10px!important;box-shadow:none!important;text-shadow:none!important}
+.gcta{background:var(--grain),rgba(40,40,40,.72)!important;background-blend-mode:soft-light,normal!important;-webkit-backdrop-filter:blur(28px) saturate(1.3);backdrop-filter:blur(28px) saturate(1.3);border:1px solid rgba(255,255,255,.1)!important;border-radius:var(--r)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 80px -20px rgba(0,0,0,.7)!important}
+.gcta-go{background:#f2f2f2!important;color:#181818!important;border:0!important;border-radius:var(--r)!important;box-shadow:none!important;text-shadow:none!important}
 .gcta-go:hover{background:#fff!important}
-.gcta-plans{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:10px!important}
-.why-card .globe{opacity:1;mix-blend-mode:normal}
-
-/* a globe behind the title of the plain pages (look.js adds the box) */
-main[data-planet]{position:relative}
-main[data-planet]>:not(.page-globe){position:relative;z-index:1}
-.page-globe{position:absolute!important;grid-area:auto!important;z-index:0;top:0;left:50%;width:100vw;height:560px;margin:0 0 0 -50vw!important;padding:0!important;border:0!important;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000 78%),linear-gradient(#000 55%,transparent);mask-image:linear-gradient(90deg,transparent 40%,#000 78%),linear-gradient(#000 55%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
-@media (max-width:899px){.cmp-hero .globe{height:min(100%,640px)!important}.page-globe{height:440px;opacity:.7}}
+.gcta-plans{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:var(--r)!important}

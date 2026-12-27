@@ -8,7 +8,8 @@ local test mode. Nothing touches Supabase or GitHub.
 2. `node tools/shots-charcoal/stills.js` takes every scene (or name some: `stills.js hero takes board`) into `/tmp/stills`.
 3. `python3 tools/shots-charcoal/webp.py` crops and converts them into `img/look/`.
 
-The home page's hero, `agents-at-work` and the takes and ask box scenes use the floating look and the agent look, which people
-turn on in Settings → Appearance. `hero` prints where the page's parts sit; those numbers are the boxes in the hero story in `index.html`.
+The scenes show the editor as everyone gets it, in charcoal. The floating bars some people turn on in Settings → Appearance
+stay out of the pictures. `hero` prints where the page's parts sit; those numbers are the boxes in the hero story in `index.html`.
 
-`img/look/globe.svg` is the still globe behind pictures. The moving one is drawn by `look.js`.
+`python3 tools/shots-charcoal/textures.py` makes the charcoal panels behind pictures (`img/look/tex-*.webp`) and the keycaps on
+the home page (`img/look/keys/`) from the older coloured ones in `img/next/`.
