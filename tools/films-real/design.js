@@ -9,7 +9,7 @@ const L = require('./lib'), C = require('./common');
   const field = async (loc, text) => { await L.clickLoc(pg, loc, 25); await pg.keyboard.press('Control+a'); await L.typeSlow(pg, text, 45); await pg.keyboard.press('Enter'); await pg.waitForTimeout(500); };
   // frame
   await pg.keyboard.press('f'); await pg.waitForTimeout(400);
-  await drag(130, 122, 1030, 750, 40); await pg.waitForTimeout(700);
+  await drag(130, 122, 1030, 690, 40); await pg.waitForTimeout(700);
   await snap();
   // headline
   await pg.keyboard.press('t'); await pg.waitForTimeout(300);
@@ -19,20 +19,20 @@ const L = require('./lib'), C = require('./common');
   await field(pg.locator('input[value="16"]').first(), '84'); await pg.waitForTimeout(400); await snap();
   // picture block
   await pg.keyboard.press('r'); await pg.waitForTimeout(300);
-  await drag(190, 290, 970, 680, 35); await pg.waitForTimeout(600);
+  await drag(190, 290, 970, 640, 35); await pg.waitForTimeout(600);
   await field(pg.locator('[data-fill-editor] input').first(), 'A9542A');
   const rad = pg.locator('input[value="0"]').nth(1);
   await snap();
   // select the frame and add a phone size
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
-  await L.click(pg, 600, 742, 30); await pg.waitForTimeout(800);
+  await L.click(pg, 600, 670, 30); await pg.waitForTimeout(800);
   const phone = pg.locator('[data-add-size="390"]').first();
-  if (await phone.count()) { await phone.scrollIntoViewIfNeeded(); await L.clickLoc(pg, phone, 35); await pg.waitForTimeout(1200); await pg.evaluate(L.FIT); await pg.waitForTimeout(1500); }
+  if (await phone.count()) { await phone.scrollIntoViewIfNeeded(); await L.clickLoc(pg, phone, 35); await pg.waitForTimeout(1200); const first = await pg.evaluate(() => document.querySelector('[data-design-id]').getAttribute('data-design-id')); await L.place(pg, first, 100, 140, 640); await pg.waitForTimeout(900); }
   await snap();
   const code = pg.locator('[data-site-code]').first();
   if (await code.count()) { await code.scrollIntoViewIfNeeded(); await L.clickLoc(pg, code, 35); await pg.waitForTimeout(2200); }
   await snap();
-  const cp = pg.locator('[data-share-copy]').first(); if (await cp.count()) { await L.clickLoc(pg, cp, 30); await pg.waitForTimeout(900); await pg.evaluate(L.FIT); await pg.waitForTimeout(2200); } await snap();
+  const cp = pg.locator('[data-share-copy]').first(); if (await cp.count()) { await L.clickLoc(pg, cp, 30); await pg.waitForTimeout(3000); } await snap();
   if (rec) await rec.stop();
   await b.close();
 })();

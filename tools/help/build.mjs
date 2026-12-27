@@ -33,18 +33,18 @@ const head = ({ title, description, path, type = "article", ld = null }) => `<!d
 <meta name="description" content="${description}">
 <link rel="canonical" href="https://www.gitfri.com${path}">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#09090a">
+<meta name="theme-color" content="#181818">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="gitfri">
 <meta property="og:url" content="https://www.gitfri.com${path}">
-<meta property="og:image" content="https://www.gitfri.com/brand/og-gitfri-1215.png">
+<meta property="og:image" content="https://www.gitfri.com/brand/og-gitfri-1227.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${description}">
-<meta name="twitter:image" content="https://www.gitfri.com/brand/og-gitfri-1215.png">
+<meta name="twitter:image" content="https://www.gitfri.com/brand/og-gitfri-1227.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -228,14 +228,14 @@ for (const u of SITE_PAGES) {
 // llms.txt: a plain map of the site for ai assistants and agents (https://llmstxt.org).
 const llms = `# gitfri
 
-> gitfri is a shared design canvas for websites and apps that lives on your github repo. your real pages and app screens (html + css, next.js + react, react native / expo) show up on the canvas, and every change edits the real code on gitfri's own branch. your team designs together with live cursors, comments and a board, and your own ai agents (claude, claude code, codex, gemini, cursor, vs code) work on the canvas through the gitfri mcp server. nothing goes live until someone presses go live or merges a pull request. free to start at https://app.gitfri.com.
+> gitfri is a shared design canvas for websites and apps that lives on your github repo. your real pages and app screens (html + css, next.js or vite + react, react native / expo, flutter) show up on the canvas, and every change edits the real code on gitfri's own branch. your team designs together with live cursors, comments and a board, and your own ai agents (claude, claude code, codex, gemini, cursor, vs code) work on the canvas through the gitfri mcp server. nothing goes live until someone presses go live or merges a pull request. free to start at https://app.gitfri.com.
 
 ## product
 - [home](https://www.gitfri.com/): what gitfri is, features, planned pricing and faq
 - [figma to code, without the handoff](https://www.gitfri.com/figma-to-code): design on the real code, or have an agent rebuild figma frames in your repo
 - [features](https://www.gitfri.com/features): every gitfri feature on one page: the canvas, design tools, your agents, your team, going live and design to code
 - [demos](https://www.gitfri.com/demos): nine short films recorded in the real product, each with the steps to try it
-- [visual editor for your code](https://www.gitfri.com/visual-editor): edit html, react, next.js and react native visually; gitfri rewrites the exact line
+- [visual editor for your code](https://www.gitfri.com/visual-editor): edit html, react, next.js, react native and flutter visually; gitfri rewrites the exact line
 - [gitfri vs figma](https://www.gitfri.com/compare/figma): an honest side-by-side comparison
 - [pricing](https://www.gitfri.com/pricing): free, pro ($12), team ($24) and enterprise ($75) per editor a month billed yearly; viewers, commenters and agents are free; comments and @mentions on every plan
 

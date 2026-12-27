@@ -38,7 +38,7 @@ def restyle(path: pathlib.Path, current: str | None = None) -> str:
     s, n2 = re.subn(r'<footer( class="gfoot")?>.*?</footer>', lambda m: FOOT, s, count=1, flags=re.S)
     assert n1 == 1 and n2 == 1, f"{path}: header {n1} footer {n2}"
     s = re.sub(r'<link rel="preload" href="/fonts/jetbrains-mono[^>]*>\n?', "", s)
-    s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#09090a">', s)
+    s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#181818">', s)
     if '/kit.css' not in s:
         s = s.replace("</head>", '<link rel="stylesheet" href="/kit.css">\n</head>', 1)
     s = tidy(s)

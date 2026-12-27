@@ -46,8 +46,9 @@ const DROP = files => {
   // the layers panel back, on the Theme tab
   await pg.evaluate(L.HIDE_LAYERS); await pg.waitForTimeout(700);
   await pg.addStyleTag({ content: '[data-from-code="new"]{display:none!important}' });
+  await pg.keyboard.press('Escape'); await pg.keyboard.press('Escape'); await L.showLayers(pg);
   await pg.locator('[data-left-tab="theme"]').first().click(); await pg.waitForTimeout(800);
-  await pg.evaluate(L.FIT); await pg.waitForTimeout(1200);
+  await L.place(pg, made.club, 345, 150, 780);
   await L.glide(pg, 900, 640, 2);
   const rec = await start(); await pg.waitForTimeout(900); await snap();
 

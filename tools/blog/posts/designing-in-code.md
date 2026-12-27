@@ -4,7 +4,7 @@ description: "production-ready" is turning into a design deliverable. you don't 
 date: 2026-12-15
 audience: designers, developers
 keyword: designing in code
-cover: /img/win-devices.webp
+cover: /img/look/device.webp
 ---
 
 the question used to be "should designers learn to code?". in 2026 it's quietly become a different one: the thing you design and the thing that ships are moving closer together, and agents are writing a lot of the code in between. so where does that leave a designer?
@@ -51,9 +51,9 @@ hover, focus, loading, empty, error, the very long name, the missing photo. code
 
 there are a few ways to work like this. some designers do learn enough html and css to tweak things themselves, others pair with agents in a terminal. we built gitfri for a third way: a design canvas that **is** the code.
 
-you connect a github repo and every page and screen shows up on the canvas, running for real. it feels like a design tool (layers, an inspector, auto layout, components, styles, comments, live cursors), but when you change the gap between two cards, gitfri changes the gap in the code. for bigger explorations, flip a screen into design mode and push things around freely, then put the changes back into the code when you're happy.
+you connect a github repo and every page and screen shows up on the canvas, running for real. it feels like a design tool (layers, an inspector, auto layout, components, styles, comments, live cursors), but when you change the gap between two cards, gitfri changes the gap in the code. for bigger explorations, choose move freely and push things around, then put the changes back into the code when you're happy.
 
-![the gitfri canvas showing the same page in device frames for phone, tablet and laptop](/img/win-devices.webp "one page, every screen size, all of it the real code")
+![the gitfri canvas showing the same page in device frames for phone, tablet and laptop](/img/look/device.webp "one page, every screen size, all of it the real code")
 
 your design system lives there too: styles with light and dark values, components with variants, written into the repo as a `DESIGN.md` and a tokens file that every agent reads before it designs.
 
@@ -89,4 +89,4 @@ when every change is a small, readable commit on its own branch, reviewed before
 
 ### what can gitfri open today?
 
-html and css sites, next.js and react, and react native apps built with expo.
+html and css sites, next.js, vite and react, react native apps built with expo, and flutter apps.

@@ -126,7 +126,7 @@ export function markdown(md, file = "post") {
 }
 
 // ---------- pages ----------
-const head = ({ title, description, path, type = "article", image = "/brand/og-gitfri-1212.png", ld, extra = "" }) => `<!doctype html>
+const head = ({ title, description, path, type = "article", image = "/brand/og-gitfri-1227.png", ld, extra = "" }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -135,7 +135,7 @@ const head = ({ title, description, path, type = "article", image = "/brand/og-g
 <meta name="description" content="${description}">
 <link rel="canonical" href="${SITE}${path}">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#09090a">
+<meta name="theme-color" content="#181818">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="${type}">
@@ -190,7 +190,7 @@ function postPage(p, posts) {
   const more = posts.filter((o) => o.slug !== p.slug)
     .map((o) => ({ o, score: o.audience.filter((a) => p.audience.includes(a)).length }))
     .sort((a, b) => b.score - a.score || b.o.date.localeCompare(a.o.date)).slice(0, 3).map((x) => x.o);
-  const image = p.cover || "/brand/og-gitfri-1212.png";
+  const image = p.cover || "/brand/og-gitfri-1227.png";
   const ld = { "@context": "https://schema.org", "@graph": [
     { "@type": "BlogPosting", headline: p.title, description: p.description, url, mainEntityOfPage: url, inLanguage: "en",
       datePublished: p.date, dateModified: p.date, wordCount: p.words, keywords: p.keyword, image: `${SITE}${image}`,

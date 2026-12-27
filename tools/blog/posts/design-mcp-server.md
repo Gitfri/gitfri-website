@@ -4,7 +4,7 @@ description: mcp lets claude, codex, gemini and cursor use real tools instead of
 date: 2026-12-15
 audience: developers, designers, vibe coders
 keyword: design mcp server
-cover: /img/next/app-agents.webp
+cover: /img/look/agents-at-work.webp
 ---
 
 if you use claude code, codex, gemini cli or cursor, you've probably seen "mcp" everywhere lately. this is a plain explainer of what it is, what a **design** mcp server adds, and how to get one running in about a minute.
@@ -45,7 +45,7 @@ gitfri opens your github repo as a shared canvas: html pages, next.js routes, re
 - `get_code`: turn a design screen into a first draft of next.js or react native code
 - `get_comments`, `add_comment`, `add_tasks`: work with the team, not around it
 
-![the gitfri canvas while claude, codex and gemini work on the same project, each shown with its own colour](/img/next/app-agents.webp "several agents on one canvas, each change visible to everyone")
+![the gitfri canvas while claude and codex work on the same page at the same time, each shown with its own colour](/img/look/agents-at-work.webp "several agents on one canvas, each change visible to everyone")
 
 every change an agent makes is a shared draft on gitfri's own branch. your team sees it happen live, each agent step can be undone with ⌘z, and the live site only changes when a person presses go live. agents never commit to `main` or publish anything themselves.
 
@@ -96,4 +96,4 @@ no. the mcp works from any agent. the mac app adds a built-in terminal where cla
 
 ### what frameworks does it work with?
 
-html and css, next.js and react, and react native with expo. more on our [visual editor page](/visual-editor).
+html and css, next.js, vite and react, react native with expo, and flutter. more on our [visual editor page](/visual-editor).
