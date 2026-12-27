@@ -6,7 +6,7 @@
     "Designing": "frames, layers, text, components and the keys that make it fast.",
     "Pictures and effects": "photos, shadows, frosted glass and things that move.",
     "Code and GitHub": "how saving, go live and real code fit together.",
-    "Teams": "inviting people, roles, comments and chat.",
+    "Teams": "inviting people, roles and comments.",
     "Apps": "iphone and android apps, drawn as screens you can edit."
   },
   "guides": {
@@ -35,7 +35,7 @@
     },
     "versions": {
       "more": [
-        "restoring changes the design for everyone in the project, so maybe say hi in the chat first.",
+        "restoring changes the design for everyone in the project, so maybe give them a heads-up first.",
         "looking at an old version with ▶ changes nothing. look all you like.",
         "named versions are easier to find later than “10 minutes ago”. future you says thanks."
       ]

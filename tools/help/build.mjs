@@ -237,7 +237,7 @@ const llms = `# gitfri
 - [demos](https://www.gitfri.com/demos): nine short films recorded in the real product, each with the steps to try it
 - [visual editor for your code](https://www.gitfri.com/visual-editor): edit html, react, next.js and react native visually; gitfri rewrites the exact line
 - [gitfri vs figma](https://www.gitfri.com/compare/figma): an honest side-by-side comparison
-- [pricing](https://www.gitfri.com/pricing): free, pro ($12), team ($24) and enterprise ($75) per editor a month billed yearly; viewers, commenters and agents are free; team chat comes with pro and up, comments and @mentions on every plan
+- [pricing](https://www.gitfri.com/pricing): free, pro ($12), team ($24) and enterprise ($75) per editor a month billed yearly; viewers, commenters and agents are free; comments and @mentions on every plan
 
 ## agents and mcp
 - [the gitfri mcp](https://www.gitfri.com/mcp): mcp server address https://app.gitfri.com/api/mcp, setup for claude, claude code, codex, gemini cli, cursor, vs code and windsurf, and every tool an agent can use
