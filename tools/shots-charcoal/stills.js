@@ -30,8 +30,8 @@ S.hero = async b => {
   }
 };
 // ---- agents ----
-S.agents = async b => { // three agents at once, each with its own request over its screen
-  const x = await open(b, { agentLook: true }); const { pg } = x;
+S.agents = async (b, as = {}) => { // two agents at once, each with its own request over its screen
+  const x = await (as.open || open)(b, { agentLook: true }); const { pg } = x;
   const d = club.desktop(false); await x.make([d, club.phone(), { ...club.desktop(false), name: 'Menu', x: 0, y: 1400 }].slice(0, 2)); await x.esc();
   await x.place(await x.id('Bread club'), [330, 170, 560]);
   const plans = await x.id('Plans'), phone = await x.id('Bread club — Phone');
@@ -45,7 +45,7 @@ S.agents = async b => { // three agents at once, each with its own request over 
   await ask('claude', [pb.x + 60, pb.y - 8], 'make the family table the one to pick');
   await x.esc();
   await say(x, [{ type: 'agent', by: 'tural', via: 'Codex', state: 'editing', changed: [phone], text: 'Stacking the plans in one column' }, { type: 'agent', by: 'tural', via: 'Claude', state: 'editing', changed: [await x.id('Bread club')], text: 'Lifting the family table card' }]);
-  await pg.waitForTimeout(1400); await x.away(); await x.shot('agents-at-work'); await x.done();
+  await pg.waitForTimeout(1400); await x.away(); await (as.shot ? as.shot(x, as.name) : x.shot('agents-at-work')); await x.done();
 };
 S.log = async b => {
   const ago = m => Date.now() - m * 60e3, e = (min, state, via, text, n) => ({ id: 'e' + min + state, at: ago(min), by: 'tural', via, state, text, ids: Array.from({ length: n }, (_, i) => 'x' + i), ...(state === 'note' ? { change: 'c' + min } : {}) });
@@ -69,8 +69,8 @@ const CARD = (o) => ({ type: 'frame', name: 'Bread club card', x: 0, y: 0, width
     { type: 'text', name: 'Headline', text: 'A loaf every Saturday, kept for you.', fontFamily: 'Fraunces', fontSize: 40, fontWeight: 500, lineHeight: 1.05, letterSpacing: -.8, color: '#1d1a16', width: 'fill' },
     { type: 'text', name: 'Intro', text: 'Baked at 4am, ready by 7.', fontFamily: 'Inter', fontSize: 16, color: '#7a7268', width: 'fill' },
     { type: 'frame', name: 'Join', layout: 'row', padding: [14, 24], radius: 999, width: 'hug', height: 'hug', fill: '#1d1a16', children: [{ type: 'text', name: 'Join', text: 'Join the club', fontFamily: 'Inter', fontSize: 15, fontWeight: 600, color: '#ffffff' }] }] }] });
-S.takes = async b => {
-  const x = await open(b); const { pg } = x; await pg.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {}, write: async () => {} } }));
+S.takes = async (b, as = {}) => { // `as`: more.js takes the same scene in the Mac app
+  const x = await (as.open || open)(b); const { pg } = x; await pg.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {}, write: async () => {} } }));
   const [id] = await x.make([CARD({})]); await x.esc(); await x.fit();
   const cb = await x.box(id); await x.click(id, { x: 6, y: cb.height - 6 }, { button: 'right' }); await pg.getByRole('menuitem', { name: 'Make a few takes…' }).click(); await pg.waitForTimeout(400);
   await pg.locator('[data-takes-ask]').fill('three moods: morning, midnight, straight from the oven'); await pg.waitForTimeout(300); await x.shot('takes-dialog');
@@ -80,7 +80,7 @@ S.takes = async b => {
     slots.forEach((id, i) => { const L = looks[i], n = o.get(id); if (!L || !n) return; const at = (p, name) => (o.get(p).children || []).find(c => o.get(c).name === name), img = at(id, 'Photo'), words = at(id, 'Words'), w = ['Eyebrow', 'Headline', 'Intro', 'Join'].map(n => at(words, n)); o.patch(id, { fill: L.bg }); o.patch(img, { src: `http://127.0.0.1:8123/img/${L.img}.jpg` }); o.patch(w[0], { color: L.eye }); o.patch(w[1], { color: L.ink, text: L.h }); o.patch(w[2], { color: L.mut }); o.patch(w[3], { fill: L.ink }); o.patch(o.get(w[3]).children[0], { color: i ? '#17130f' : '#ffffff' }); });
     window.__ccAgent({ by: 'tural', via: 'Claude', state: 'looking', ids: slots }); }, looks);
   await pg.waitForTimeout(800); await pg.evaluate(() => window.__ccAgent({ by: 'tural', via: 'Claude', state: 'done', ids: window.__slots, text: 'Three moods for the bread club card' }));
-  await x.fit(); await pg.mouse.click(700, 170); await pg.waitForTimeout(6000); await x.away(); await x.shot('takes'); await x.done();
+  await x.fit(); await pg.mouse.click(700, 170); await pg.waitForTimeout(6000); await x.away(); await (as.shot ? as.shot(x, as.name) : x.shot('takes')); await x.done();
 };
 S.line = async b => {
   const x = await open(b); const { pg } = x; await seed(x); await x.place(await x.id('Bread club'), [340, 130, 600]);

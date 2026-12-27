@@ -13,3 +13,8 @@ stay out of the pictures. `hero` prints where the page's parts sit; those number
 
 `python3 tools/shots-charcoal/textures.py` makes the charcoal panels behind pictures (`img/look/tex-*.webp`) and the keycaps on
 the home page (`img/look/keys/`) from the older coloured ones in `img/next/`.
+
+`node tools/shots-charcoal/more.js` (same set-up) takes the pictures used away from the site: `mac-*` for the App Store
+(2880×1800, with the Mac app's own tab bar from `desktop/tabs.html`), `settings` and `toolbar` for the news email, and
+`extension` for the Chrome extension's screenshots. `python3 tools/shots-charcoal/email.py <folder>` crops the email's pictures.
+The Product Hunt and LinkedIn pictures are made from these in `tools/og/`.
