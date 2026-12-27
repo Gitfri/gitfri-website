@@ -5,7 +5,7 @@ const N = 4;
   await T.blank(pg); await T.install(pg);
   await T.title(pg, 'Cut and combine shapes', 'Half circles, rings, cut-outs and joined shapes, without leaving the canvas.');
   await L.glide(pg, 720, 470, 2);
-  const hex = async (v) => { const f = pg.locator('[data-fill-editor] [data-color-row] input').first(); if (!await f.count()) return;
+  const hex = async (v) => { const f = pg.locator('[data-fill-editor] [data-color-row] input').first(); if (!await f.count()) return; await f.scrollIntoViewIfNeeded(); await pg.waitForTimeout(250);
     await L.clickLoc(pg, f, 25); await pg.keyboard.press('Control+a'); await L.typeSlow(pg, v, 55); await pg.keyboard.press('Enter'); await pg.waitForTimeout(600); };
   const btn = async (sel) => { const l = pg.locator(sel).first(); if (await l.count()) { await l.scrollIntoViewIfNeeded(); await L.clickLoc(pg, l, 28); await pg.waitForTimeout(1100); } };
   const rec = await start(); await pg.waitForTimeout(2600); await snap(); await T.untitle(pg); await pg.waitForTimeout(700);

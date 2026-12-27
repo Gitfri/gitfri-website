@@ -1,0 +1,42 @@
+<!doctype html><!-- Every still picture that sells gitfri outside the site: link preview, Product Hunt gallery, LinkedIn covers. `node tools/og/cards.js` renders them all. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(../../fonts/inter-latin.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{background:#000;font-family:Inter;color:#f2f2f2;-webkit-font-smoothing:antialiased}
+.card{position:relative;overflow:hidden;background:#181818}
+.card::after,.pan::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1{font-weight:600;letter-spacing:-.045em;line-height:1}
+p{color:#a6a6a6;letter-spacing:-.011em;line-height:1.45}
+.pan{position:absolute;overflow:hidden;border-radius:8px;background:url(../../img/look/tex-dots.webp) center/cover}
+.pan.b{background-image:url(../../img/look/tex-light.webp)}.pan.c{background-image:url(../../img/look/tex-dots-deep.webp)}
+.win{position:absolute;border-radius:10px;overflow:hidden;background:#181818;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 90px -20px rgba(0,0,0,.75)}
+.win img{display:block;width:100%}
+/* link preview */
+#og{width:1200px;height:630px}#og .logo{position:absolute;left:60px;top:54px;height:46px}
+#og h1{position:absolute;left:58px;top:206px;font-size:80px}#og p{position:absolute;left:60px;top:396px;width:400px;font-size:22px}
+#og .url{position:absolute;left:60px;bottom:54px;font-size:18px;font-weight:600;color:#f2f2f2}
+#og .pan{left:592px;top:0;right:0;bottom:0;border-radius:0}#og .win{left:48px;top:72px;width:1010px}
+/* product hunt */
+.ph{width:1270px;height:760px}.ph h1{position:absolute;left:56px;top:52px;font-size:58px;white-space:nowrap}
+.ph p{position:absolute;left:58px;top:124px;font-size:21px}.ph .pan{left:40px;right:40px;top:196px;bottom:40px}
+.ph .win{left:75px;top:44px;width:1040px}
+#ph1 h1{font-size:104px;left:54px;top:150px}#ph1 p{left:60px;top:394px;font-size:24px;width:470px}#ph1 .logo{position:absolute;left:58px;top:52px;height:46px}
+#ph1 .pan{left:620px;top:0;right:0;bottom:0;border-radius:0}#ph1 .win{left:56px;top:110px;width:1100px}
+/* linkedin: the logo covers x 45 to 286 on the company page, the photo covers the bottom left of a profile */
+.li h1{position:absolute}.li p{position:absolute;white-space:nowrap}
+#li-company{width:1512px;height:256px}#li-company h1{left:384px;top:44px;font-size:68px;line-height:.98}#li-company p{left:386px;top:194px;font-size:17.5px}
+#li-company .pan{left:876px;right:0;top:0;bottom:0;border-radius:0}#li-company .win{left:34px;top:34px;width:800px}
+#li-profile{width:1584px;height:396px}#li-profile .logo{position:absolute;left:380px;top:62px;height:36px}#li-profile h1{left:378px;top:132px;font-size:72px;line-height:.98}#li-profile p{left:381px;top:296px;font-size:20px}
+#li-profile .pan{left:900px;right:0;top:0;bottom:0;border-radius:0}#li-profile .win{left:44px;top:48px;width:960px}
+</style></head><body>
+<div class="card" id="og"><img class="logo" src="../../brand/gitfri-logo-light.svg"><h1>design in your<br>real code.</h1><p>your real website or app on one canvas, backed by your github repo.</p><div class="url">gitfri.com</div><div class="pan"><div class="win"><img src="../../img/look/hero-claude-done.webp"></div></div></div>
+<div class="card ph" id="ph1"><img class="logo" src="../../brand/gitfri-logo-light.svg"><h1>design<br>in your<br>real code.</h1><p style="top:490px">your real website or app on one canvas, backed by your github repo. you and your own agents, designing live.</p><div class="pan b"><div class="win"><img src="../../img/look/hero-claude-done.webp"></div></div></div>
+<div class="card ph" id="ph2"><h1>connect any agent in two clicks.</h1><p>claude, claude code, codex, cursor, vs code, gemini. pick one and it’s on your canvas.</p><div class="pan"><div class="win" style="left:275px;top:36px;width:640px"><img src="STILLS/connect.png"></div></div></div>
+<div class="card ph" id="ph3"><h1>your agents, on the same canvas.</h1><p>ask, and watch it build. every step lands in the agent log, one undo away.</p><div class="pan c"><div class="win"><img src="../../img/look/agents-at-work.webp"></div></div></div>
+<div class="card ph" id="ph4"><h1>can’t decide? get a few takes.</h1><p>two to four versions, side by side. keep one, or mix two.</p><div class="pan"><div class="win"><img src="../../img/look/takes.webp"></div></div></div>
+<div class="card ph" id="ph5"><h1>claude code, right over the canvas.</h1><p>in the mac app. select something, ask in the terminal, watch it change.</p><div class="pan b"><div class="win"><img src="../../video/terminal.jpg"></div></div></div>
+<div class="card ph" id="ph6"><h1>every change is real code.</h1><p>html, next.js, vite + react and react native. the right line, in your own repo.</p><div class="pan c"><div class="win"><img src="../../img/look/split.webp"></div></div></div>
+<div class="card ph" id="ph7"><h1>nothing goes live until you say so.</h1><p>every change waits as a draft. press go live, or ask a teammate to review first.</p><div class="pan"><div class="win" style="left:355px;top:36px;width:480px"><img src="../../img/look/panel-golive.webp"></div></div></div>
+<div class="card li" id="li-company"><h1>design in your<br>real code.</h1><p>one live canvas for your team and your own agents.</p><div class="pan b"><div class="win"><img src="../../img/look/hero-claude-done.webp"></div></div></div>
+<div class="card li" id="li-profile"><img class="logo" src="../../brand/gitfri-logo-light.svg"><h1>design in your<br>real code.</h1><p>one live canvas for your team and your own agents.</p><div class="pan b"><div class="win"><img src="../../img/look/hero-claude-done.webp"></div></div></div>
+</body></html>

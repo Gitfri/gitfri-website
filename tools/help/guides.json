@@ -77,8 +77,8 @@
           "body": "A green Live badge with faces means teammates are inside that project at this moment. Jump in and you'll see their cursors."
         },
         {
-          "title": "Your account menu",
-          "body": "Click your name at the top of the sidebar. Hover Appearance, Main AI agent or Finish sound to pick light or dark, the agent ⌘K asks, and the sound when an agent finishes."
+          "title": "Your settings",
+          "body": "Click your name at the top of the sidebar, then Settings, or press ⌘, anywhere. Pick light or dark and the look (Quiet greys or Warm) and how dark the dark theme is in Appearance, and the agent ⌘K asks and the sound when an agent finishes in Agents."
         },
         {
           "title": "More than one account",
@@ -95,7 +95,7 @@
       "steps": [
         {
           "title": "A tab per project",
-          "body": "Every project opens in its own tab, next to Home. ⌘N starts a new project, ⌘W closes a tab, ⌃Tab moves between them. Your tabs come back next time.",
+          "body": "Every project opens in its own tab, next to Home. ⌘N starts a new project, ⌘W closes a tab, ⌃Tab moves between them. Double-click a tab to rename the project. Your tabs come back next time.",
           "keys": [
             "⌘",
             "N"
@@ -165,7 +165,7 @@
       "steps": [
         {
           "title": "Using the Claude desktop app?",
-          "body": "Open Claude… from your account menu on Home and press Download for Claude desktop. Open the file, click Install in Claude, then Allow on the gitfri page that opens. That's it: skip to Try it."
+          "body": "Open Settings (⌘,), choose Agents, then Claude, and press Download for Claude desktop. Open the file, click Install in Claude, then Allow on the gitfri page that opens. That's it: skip to Try it."
         },
         {
           "title": "Or copy gitfri's address",
@@ -198,7 +198,7 @@
         },
         {
           "title": "Press ⌘K",
-          "body": "Or use the orange Claude button, or right-click → Ask Claude about this.",
+          "body": "The toolbar at the bottom turns into a bar you type in. The orange Claude button and right-click → Ask Claude about this open it too.",
           "keys": [
             "⌘",
             "K"
@@ -209,12 +209,19 @@
           "body": "Write it like you'd tell a teammate: “make this calmer”, “add a phone version”, “turn this into a real page”."
         },
         {
-          "title": "Copy the link into Claude",
-          "body": "The link carries your request and points at exactly what you selected. Paste it into a Claude chat and watch the canvas change."
+          "title": "Press ↵ to send it",
+          "body": "In the Mac app, Claude starts on it by itself. In a browser your request is copied with a link to exactly what you selected, so paste it into a Claude chat.",
+          "keys": [
+            "↵"
+          ]
+        },
+        {
+          "title": "Watch, then keep it or undo",
+          "body": "Your request floats over the screen it is about and says how it is going, with light around the screen Claude is on. You can send another meanwhile. When one is done, keep it, undo it or try again. To go back to the old toolbar, switch off Agent look in Settings, under Appearance."
         },
         {
           "title": "Or put it on the Board",
-          "body": "Not now? Add it to the Board so anyone on the team can pick it up later."
+          "body": "Not now? The ⋯ in the bar adds it to the Board, so anyone on the team can pick it up later."
         }
       ]
     },
@@ -249,8 +256,20 @@
           ]
         },
         {
+          "title": "Or draw what you mean",
+          "body": "Press ⇧M and circle something, or draw an arrow to where it should go. Then type it, or press Say it in browsers that can listen.",
+          "keys": [
+            "⇧",
+            "M"
+          ]
+        },
+        {
+          "title": "Teach it your taste",
+          "body": "Fix something your agent made and gitfri may ask to remember it, like “Square corners, not rounded”. Press Remember and every agent follows it from then on."
+        },
+        {
           "title": "Know when it's done",
-          "body": "When an agent finishes, gitfri says so with a short summary, Show me and a sound (pick it in your account menu on Home). If it needs you, it says that instead."
+          "body": "When an agent finishes, gitfri says so with a short summary, Show me and a sound (pick it in Settings, under Agents). If it needs you, it says that instead."
         },
         {
           "title": "See who did what",
@@ -263,6 +282,72 @@
             "⌘",
             "Z"
           ]
+        }
+      ]
+    },
+    {
+      "slug": "takes",
+      "title": "Get a few takes and keep the best",
+      "blurb": "Ask once, see two to four versions side by side, keep one.",
+      "category": "Claude",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Pick a screen",
+          "body": "Right-click a screen on the canvas and choose Make a few takes…"
+        },
+        {
+          "title": "Say what you're after",
+          "body": "Write one request, choose how many, and pick who makes each one. Claude can make two and Codex a third."
+        },
+        {
+          "title": "Start your agent",
+          "body": "At first the takes are plain copies beside your screen. In the Mac app your agent starts on them by itself. In a browser, paste the copied message into your agent and send it."
+        },
+        {
+          "title": "Watch them change",
+          "body": "Each copy turns into its own version while your agent works. The original stays as it is."
+        },
+        {
+          "title": "Keep one",
+          "body": "Press Keep this one under the take you like. It goes in the original's place and the others are put away. ⌘Z brings them all back.",
+          "keys": [
+            "⌘",
+            "Z"
+          ]
+        },
+        {
+          "title": "Or mix two",
+          "body": "In the ⋯ menu under a take, choose Mix with another… to get the layout of one with the header or colours of another."
+        }
+      ]
+    },
+    {
+      "slug": "line-up",
+      "title": "Line up requests and the night shift",
+      "blurb": "Leave your agent a list, and look through the results later.",
+      "category": "Claude",
+      "minutes": 3,
+      "steps": [
+        {
+          "title": "Leave a request",
+          "body": "Right-click anything and choose Line up a request… Say what should change there. Leave as many as you like around the canvas."
+        },
+        {
+          "title": "Hand them over once",
+          "body": "They wait above the tool dock. In the Mac app press Start; in a browser, copy the words and paste them into your agent. It does them one by one, in order."
+        },
+        {
+          "title": "Change your mind",
+          "body": "Open the list to move a request up or down, or take one out. It stays on the Board."
+        },
+        {
+          "title": "Night shift",
+          "body": "On the Board, press Night shift to hand over several tasks before you leave. On a Mac, leave it awake with gitfri open."
+        },
+        {
+          "title": "In the morning",
+          "body": "Press Night shift: look at… above the dock. Each task shows its screens before and after. Keep it, or put it back. Nothing goes live until you press Go live."
         }
       ]
     },
@@ -386,7 +471,7 @@
         },
         {
           "title": "Turn them off",
-          "body": "Click the mark and choose Turn suggestions off. Bring them back from the account menu on Home (Suggestions), or the command palette (⌘/)."
+          "body": "Click the mark and choose Turn suggestions off. Bring them back from Settings (Suggestions), or the command palette (⌘/)."
         }
       ]
     },
@@ -637,13 +722,13 @@
     {
       "slug": "prototype",
       "title": "Preview your screens",
-      "blurb": "Play your screens in a phone, tablet, laptop or browser window. Screens that are still designs get prototyped in code by your agent.",
+      "blurb": "Play your screens in a phone, tablet, laptop or browser window. Your agent can make a design work in code when you ask.",
       "category": "Designing",
       "minutes": 2,
       "steps": [
         {
           "title": "Press Preview",
-          "body": "Press Preview at the top left, or ⌥⌘↵. Your screens play in the frame that fits them: a phone, a tablet, or a browser window with an address bar for websites. In a browser window its ‹ › arrows go back and forward; in a phone, swipe from the screen's left edge. ← also goes back, R starts again, Esc closes.",
+          "body": "Press ▶ Preview in the top bar, just left of Share, or ⌥⌘↵. Your screens play in the frame that fits them: a phone, a tablet, or a browser window with an address bar for websites. In a browser window its ‹ › arrows go back and forward; in a phone, swipe from the screen's left edge. ← also goes back, R starts again, Esc closes.",
           "keys": [
             "⌥",
             "⌘",
@@ -655,8 +740,8 @@
           "body": "Pick another frame from the menu at the top: iPhone, Pixel, iPad, MacBook, a Safari or Chrome window, or no frame, and switch it between light and dark. The screen menu jumps to any screen."
         },
         {
-          "title": "Preview prototypes it for you",
-          "body": "gitfri doesn't link buttons or add interactions in the design: prototypes live in the code. Press Preview on a screen that's still a design and you see it as drawn. Turn it into code, beside it, asks your agent for a working prototype: links to your other screens, menus, tabs and forms that work. With an agent connected, or in the Mac app, Preview asks for you straight away; otherwise copy the link and paste it into Claude. Preview says how it's going and plays the code as it lands."
+          "title": "Make it work with your agent",
+          "body": "gitfri doesn't link buttons or add interactions in the design: prototypes live in the code. Press Preview on a screen that's still a design and you see it as drawn. The button beside it, Make it work with Claude (or your own agent), asks for a working prototype in code: links to your other screens, menus, tabs and forms that work. Nothing starts until you press it. In the Mac app your agent starts in the terminal; in the browser, copy the link and paste it into your agent. Preview says how it's going and plays the code as it lands."
         },
         {
           "title": "Ask your agent for more",
@@ -678,6 +763,10 @@
         {
           "title": "Put a screen in a device",
           "body": "Select a screen and press + next to Device. Pick an iPhone, Pixel, iPad, MacBook, iMac or Apple Watch and its colour."
+        },
+        {
+          "title": "The status bar",
+          "body": "Upright phones and tablets show the time, signal and battery at the top, in black or white to suit your screen. Under Device, Status bar lets you pick the colour or turn it off. Drew your own? gitfri leaves it alone."
         },
         {
           "title": "Export",
@@ -738,7 +827,7 @@
         },
         {
           "title": "Ask and change",
-          "body": "⌘K asks your AI agent about the selection, M draws an area to change, K scales a layer with everything inside it, I picks a colour from the screen.",
+          "body": "⌘K asks your AI agent about the selection, M draws an area to change, ⇧M lets you draw what you mean, K scales a layer with everything inside it, I picks a colour from the screen.",
           "keys": [
             "⌘",
             "K"
@@ -890,8 +979,12 @@
           "body": "Select any element and use the panel. gitfri edits the real code: the page's HTML and CSS, Tailwind classes, or a React Native style."
         },
         {
-          "title": "Switch a screen to Design",
-          "body": "Use the Design | Code switch on a screen to work on it freely, then put your changes back in the code."
+          "title": "Play it right there",
+          "body": "Press Play on a page to use it on the canvas: links, menus and forms work. Press Esc to go back to editing."
+        },
+        {
+          "title": "Move things freely",
+          "body": "Select something and press Move freely, or find it in the page's ⋯ menu. Drag anything, then press Put in the code."
         },
         {
           "title": "Turn into code",
@@ -920,7 +1013,7 @@
         },
         {
           "title": "Everyone's in",
-          "body": "Everyone in the team can open and edit its projects, chat, comment and follow each other around the canvas."
+          "body": "Everyone in the team can open and edit its projects, comment and follow each other around the canvas."
         }
       ]
     },
@@ -955,7 +1048,7 @@
     },
     {
       "slug": "comments-chat",
-      "title": "Comments, chat and sticky notes",
+      "title": "Comments and sticky notes",
       "blurb": "Talk about the work right where it is.",
       "category": "Teams",
       "minutes": 2,
@@ -974,10 +1067,6 @@
         {
           "title": "Mention someone",
           "body": "Type @ to mention a teammate. They see it at once if they're in, or get an email if they're not."
-        },
-        {
-          "title": "Team chat",
-          "body": "The chat button at the top opens the project's chat. Send pictures, files and emoji, rename it and pick a theme."
         },
         {
           "title": "Sticky notes",

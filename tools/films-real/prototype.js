@@ -27,8 +27,8 @@ const L = require('./lib'), C = require('./common');
     return null;
   };
   const rec = await start(); await pg.waitForTimeout(900); await snap();
-  // The Preview tab switches to Preview and plays at once (no separate Play button since Dec 5).
-  await L.clickLoc(pg, pg.locator('[data-mode="prototype"]').first(), 30); await pg.waitForTimeout(2400); await snap();
+  // Preview sits in the top bar, left of Share, and plays at once.
+  await L.clickLoc(pg, pg.locator('[data-preview-button]').first(), 30); await pg.waitForTimeout(2400); await snap();
   const tap = async (label, wait) => {
     const at = await inPlayer(label);
     if (at) { await L.click(pg, at[0], at[1], 30); await pg.waitForTimeout(wait); } else console.log('missing', label);

@@ -4,7 +4,7 @@ description: your site was built by a developer, an agency or an ai, and now it 
 date: 2026-12-15
 audience: founders, vibe coders
 keyword: non-technical founder edit website
-cover: /img/next/app-board.webp
+cover: /img/look/board.webp
 ---
 
 somewhere along the way your website stopped being a squarespace page you could edit at midnight. a developer rebuilt it, or an agency did, or you vibe coded it with claude over a weekend. it's faster and nicer now. it also lives in something called a "repo", and every time you want to change a sentence you either wait for someone or open a file and pray.
@@ -54,7 +54,7 @@ the best setup we've seen is a simple split:
 
 gitfri has that board built in. you add "new photo for the team page" or "make the pricing headline punchier", assign it to a person or an agent, and it moves across as it gets done. your developer sees your changes as small, readable commits, not a mystery diff.
 
-![the gitfri board with columns asked, in progress, ready to review and live, holding tasks for teammates, claude and claude code](/img/next/app-board.webp "one board for every change, from asked to live")
+![the gitfri board with columns asked, in progress, ready to review and live, holding tasks for teammates, claude and claude code](/img/look/board.webp "one board for every change, from asked to live")
 
 ## if your site was built with ai
 

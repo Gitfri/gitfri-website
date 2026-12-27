@@ -17,8 +17,10 @@ Never edit files in `help/`, `blog/`, `sitemap.xml`, `llms.txt` or `tools/help/g
 
 ## Gotchas
 
-- The look lives in `kit.css` (dark, Inter only, 8px corners), loaded last on every page. The older `<style>` blocks inside pages still hold earlier colours, monospace labels and pills that `kit.css` overrides: change `kit.css`, and don't copy values from those blocks.
+- The look lives in `kit.css` (charcoal #181818, a little grain, frosted glass cards, Inter only, 8px corners), loaded last on every page except the home page, which has its own styles inside: a colour or texture change goes in both. The older `<style>` blocks inside pages still hold earlier colours, monospace labels and pills that `kit.css` overrides: change `kit.css`, and don't copy values from those blocks.
 - `index.html` comes from a design on the gitfri canvas, so much of it is placed by position. Check desktop, tablet and phone widths after any change.
+- The panels behind pictures are textures in `img/look/tex-*.webp` (`tools/shots-charcoal/textures.py`). The globe (`globe.js`) is for the pricing page only.
+- Product pictures are real screenshots in `img/look/` (`tools/shots-charcoal/README.md`). Don't draw UI by hand.
 - `vercel.json` has a strict Content-Security-Policy. A script, picture, font, video or API from another domain is blocked until it is added there. Prefer hosting files here.
 - `classic.html` (the old home) and `next*.html` (previews) are not the live home page.
 - `api/waitlist.js` is unused and kept on purpose.

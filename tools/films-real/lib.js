@@ -19,7 +19,7 @@ const MIME = { '.js': 'application/javascript', '.css': 'text/css', '.ttf': 'fon
 async function launch() { return chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', /* sandboxed page frames in the page's own process, or they draw at the wrong scale */ '--disable-features=IsolateSandboxedIframes', '--disable-site-isolation-trials', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'] }); }
 async function ctx(b, { w = 1440, h = 810, theme = process.env.THEME || 'light', dsf = 4 / 3, extra = '' } = {}) {
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' });
-  await c.addInitScript(`try{localStorage.setItem('cc.theme','${theme}');localStorage.setItem('cc.tips.v1','1');localStorage.setItem('cc.tips.v2','1');localStorage.setItem('cc.helper','off')}catch(e){}` + extra);
+  await c.addInitScript(`try{localStorage.setItem('cc.theme','${theme}');localStorage.setItem('cc.tips.v1','1');localStorage.setItem('cc.tips.v2','1');localStorage.setItem('cc.helper','off');${process.env.GREY ? `localStorage.setItem('cc.look','quiet');localStorage.setItem('cc.grey','${process.env.GREY}');` : ''}${process.env.FLOATING === '0' ? '' : `localStorage.setItem('cc.floating','1');localStorage.setItem('cc.agentLook','1');`}}catch(e){}` + extra);
   await c.addInitScript("Object.defineProperty(Navigator.prototype,'platform',{get:()=>'MacIntel'})");
   await c.addInitScript({ content: fs.readFileSync(path.join(TOOLS, 'fakes.js'), 'utf8') });
   await c.addInitScript({ content: fs.readFileSync(path.join(TOOLS, 'club.js'), 'utf8') });
@@ -41,14 +41,17 @@ async function page(c, { me = 'tural', wait = 7000, query = '' } = {}) {
   const pg = await c.newPage();
   pg.on('console', m => m.type() === 'error' && !m.text().includes('500') && console.log('console:', m.text().slice(0, 160)));
   pg.on('pageerror', e => console.log('pageerror:', String(e).slice(0, 200)));
-  await pg.goto(`http://localhost:3005/zmock?me=${me}${query}`, { timeout: 180000 });
+  await pg.goto(`${process.env.EDITOR || 'http://localhost:3005/zmock'}?me=${me}${query}`, { timeout: 180000 });
   await pg.waitForTimeout(wait);
   return pg;
 }
 const FIT = 'window.dispatchEvent(new KeyboardEvent("keydown", { code: "Digit1", key: "!", shiftKey: true }))';
 const ZSEL = 'window.dispatchEvent(new KeyboardEvent("keydown", { code: "Digit2", key: "@", shiftKey: true }))';
-const HIDE_LAYERS = 'window.dispatchEvent(new KeyboardEvent("keydown", { code: "Digit1", key: "¡", altKey: true }))';
+// Layers off, if it's open (in the floating look it opens only when asked).
+const HIDE_LAYERS = 'document.querySelector("[data-layers-panel]") && window.dispatchEvent(new KeyboardEvent("keydown", { code: "Digit1", key: "¡", altKey: true }))';
+async function showLayers(pg) { const l = pg.locator('[data-show-layers]').first(); if (!await pg.locator('[data-layers-panel]').count() && await l.count()) { await clickLoc(pg, l, 25); await pg.waitForTimeout(500); } }
 async function newPage(pg, name = 'Ideas') {
+  await showLayers(pg);
   await clickLoc(pg, pg.locator('[data-add-page]').first(), 30); await pg.waitForTimeout(600);
   if (!await pg.locator('[data-page-name-input]').count()) { await pg.locator('[data-page-row]').last().dblclick(); await pg.waitForTimeout(300); }
   if (await pg.locator('[data-page-name-input]').count()) { await pg.keyboard.press('Control+a'); await typeSlow(pg, name, 60); await pg.keyboard.press('Enter'); }
@@ -97,4 +100,17 @@ async function press(pg, x, y) { await pg.evaluate(([a, b]) => window.__press &&
 async function click(pg, x, y, steps = 30, opts) { await glide(pg, x, y, steps); await pg.waitForTimeout(120); await press(pg, x, y); await pg.mouse.click(x, y, opts); }
 async function clickLoc(pg, loc, steps = 30) { const bb = await loc.boundingBox(); await click(pg, bb.x + bb.width / 2, bb.y + bb.height / 2, steps); }
 async function typeSlow(pg, text, delay = 45) { for (const ch of text) { await pg.keyboard.insertText(ch); await pg.waitForTimeout(delay); } }
-module.exports = { launch, ctx, page, sleep, FIT, ZSEL, HIDE_LAYERS, newPage, recorder, glide, typeSlow, press, click, clickLoc };
+// Put a layer at x, y with this width (the floating look has panels over the canvas's sides).
+async function place(pg, id, x, y, w) {
+  const box = () => pg.locator(`[data-design-id="${id}"]`).first().boundingBox(); await pg.mouse.move(600, 400);
+  for (let i = 0; i < 70; i++) { const r = w / (await box()).width; if (Math.abs(r - 1) < .004) break; await pg.keyboard.down('Control'); await pg.mouse.wheel(0, Math.max(-30, Math.min(30, -Math.log(r) * 100))); await pg.keyboard.up('Control'); await pg.waitForTimeout(40); }
+  for (let i = 0; i < 4; i++) { const q = await box(); await pg.mouse.wheel(q.x - x, q.y - y); await pg.waitForTimeout(150); }
+  await pg.mouse.move(720, 804); await pg.waitForTimeout(500);
+}
+// Everything in view, clear of the Design panel on the right.
+async function fitLeft(pg) {
+  await pg.evaluate(FIT); await pg.waitForTimeout(1000); await pg.mouse.move(76, 400); await pg.keyboard.down('Control');
+  for (let i = 0; i < 8; i++) { await pg.mouse.wheel(0, 3.4); await pg.waitForTimeout(30); }
+  await pg.keyboard.up('Control'); await pg.waitForTimeout(200);
+}
+module.exports = { place, fitLeft, launch, ctx, page, sleep, FIT, ZSEL, HIDE_LAYERS, showLayers, newPage, recorder, glide, typeSlow, press, click, clickLoc };

@@ -90,16 +90,17 @@
     setTimeout(forget, 500);
   }
 
+  // the glass and grain of kit.css, written out because the home page doesn't load kit.css.
   var css =
-    ".gck{position:fixed;right:24px;bottom:24px;z-index:60;width:340px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:20px;border:1px solid #232326;border-radius:8px;background:#0f0f10;box-shadow:0 24px 60px -20px rgba(0,0,0,.8);font:400 14px/1.5 Inter,system-ui,sans-serif;color:#a1a1a6;opacity:0;transform:translateY(12px);transition:opacity .45s cubic-bezier(.22,.61,.36,1),transform .45s cubic-bezier(.22,.61,.36,1)}" +
+    ".gck{position:fixed;right:24px;bottom:24px;z-index:60;width:340px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:20px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E\"),rgba(40,40,40,.82);background-blend-mode:soft-light,normal;-webkit-backdrop-filter:blur(28px) saturate(1.3);backdrop-filter:blur(28px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 80px -20px rgba(0,0,0,.7);font:400 14px/1.5 Inter,system-ui,sans-serif;color:#c9c9c9;opacity:0;transform:translateY(12px);transition:opacity .45s cubic-bezier(.22,.61,.36,1),transform .45s cubic-bezier(.22,.61,.36,1)}" +
     ".gck.on{opacity:1;transform:none}" +
-    ".gck-h{margin:0 0 6px;font-size:16px;font-weight:600;letter-spacing:-.01em;color:#fff}" +
-    ".gck p{margin:0}.gck a{color:#1f9aff;text-decoration:none}.gck a:hover{text-decoration:underline}" +
-    ".gck-now{margin-top:8px!important;font-size:13px;color:#8a8a8f}" +
+    ".gck .gck-h{margin:0 0 6px;font-size:16px;font-weight:600;letter-spacing:-.01em;color:#f2f2f2}" +
+    ".gck p{margin:0;font-size:14px;line-height:1.5}.gck a{color:#7aa6ff;text-decoration:none}.gck a:hover{text-decoration:underline}" +
+    ".gck .gck-now{margin-top:8px;font-size:13px;color:#a6a6a6}" +
     ".gck-b{display:flex;gap:8px;margin-top:16px}" +
-    ".gck-b button{flex:1;height:40px;border:1px solid #3a3a3e;border-radius:8px;background:none;color:#f5f5f3;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}" +
-    ".gck-b button:hover{background:#1a1a1c;border-color:#55555a}" +
-    ".gck-b button:focus-visible{outline:2px solid #1f9aff;outline-offset:2px}" +
+    ".gck-b button{flex:1;height:40px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.06);color:#f2f2f2;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}" +
+    ".gck-b button:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24)}" +
+    ".gck-b button:focus-visible{outline:2px solid #7aa6ff;outline-offset:2px}" +
     "@media (max-width:600px){.gck{right:16px;left:16px;bottom:16px;width:auto}}" +
     "@media (prefers-reduced-motion:reduce){.gck{transition:none}}";
 

@@ -4,7 +4,7 @@ description: your company site is built in next.js and every headline change is 
 date: 2026-12-15
 audience: marketers, founders
 keyword: edit next.js site without developer
-cover: /img/app-twoviews.webp
+cover: /img/look/split.webp
 ---
 
 your site is fast, it looks great, and it's built in next.js. which is lovely for your developers and less lovely for you: changing a headline, swapping a photo or adding a landing page for next week's campaign means a ticket, a wait and a "can you just…" on slack.
@@ -38,7 +38,7 @@ this is what gitfri does. connect the repo and every route of your next.js site 
 - **change a shared header once**, and it changes on every page, because it's one component in one file
 - **see every page side by side** at desktop, tablet and phone widths, and drag a page's edge to check what happens in between
 
-![gitfri's split view: a next.js page on the canvas with a heading selected, the matching line highlighted in the code next to it](/img/app-twoviews.webp "click on the page, and the code changes in the same place")
+![gitfri's split view: a next.js page on the canvas with a heading selected, the matching line highlighted in the code next to it](/img/look/split.webp "click on the page, and the code changes in the same place")
 
 **good for:** teams whose site is already in a repo, who want to change more than text.
 
@@ -53,7 +53,7 @@ this is the real reason marketers don't touch the code, and it's a fair one. so 
 3. **you can ask a developer to review first.** gitfri opens a pull request with a before and after of each page, and they approve it in gitfri or on github.
 4. **developers see normal commits.** a headline change is a one-line diff with a plain message, so nobody has to untangle anything.
 
-![the go live menu in gitfri listing three changes waiting to go live, with a go live button and an option to ask a teammate to review first](/img/next/panel-golive.webp "changes wait here until someone presses go live")
+![the go live menu in gitfri listing three changes waiting to go live, with a go live button and an option to ask a teammate to review first](/img/look/panel-golive.webp "changes wait here until someone presses go live")
 
 in practice teams settle on a simple rule: text and small style changes, go live yourself. new sections and layouts, ask for a review.
 
