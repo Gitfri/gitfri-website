@@ -13,8 +13,12 @@ def part(name, x, y, w, h):
 
 def save(im, name):
     im = im.resize((936, round(im.height * 936 / im.width)), Image.LANCZOS)
-    im.save(OUT / f"{name}.jpg", quality=88)
-    print(name, im.size)
+    # The app's tests keep every email picture under 120 KB.
+    for quality in range(88, 60, -2):
+        im.save(OUT / f"{name}.jpg", quality=quality, optimize=True, progressive=True)
+        if (OUT / f"{name}.jpg").stat().st_size < 118_000:
+            break
+    print(name, im.size, quality)
 
 
 ask, work = part("toolbar-ask", 360, 826, 680, 66), part("toolbar-working", 360, 138, 680, 752)
