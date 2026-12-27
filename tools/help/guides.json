@@ -972,8 +972,12 @@
           "body": "Select any element and use the panel. gitfri edits the real code: the page's HTML and CSS, Tailwind classes, or a React Native style."
         },
         {
-          "title": "Switch a screen to Design",
-          "body": "Use the Design | Code switch on a screen to work on it freely, then put your changes back in the code."
+          "title": "Play it right there",
+          "body": "Press Play on a page to use it on the canvas: links, menus and forms work. Press Esc to go back to editing."
+        },
+        {
+          "title": "Move things freely",
+          "body": "Select something and press Move freely, or find it in the page's ⋯ menu. Drag anything, then press Put in the code."
         },
         {
           "title": "Turn into code",
