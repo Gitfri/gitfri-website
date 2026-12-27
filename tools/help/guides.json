@@ -12,7 +12,7 @@
     {
       "slug": "start",
       "title": "gitfri in five minutes",
-      "blurb": "Make a project, design a screen, ask Claude for help and put it live.",
+      "blurb": "Make a project, design a screen, ask your agent for help and put it live.",
       "category": "Getting started",
       "minutes": 5,
       "steps": [
@@ -32,8 +32,8 @@
           "body": "Double-click any text to change it. Use the panel on the right for colours, fonts, spacing and corners. Drag things around; they snap into place."
         },
         {
-          "title": "Ask Claude",
-          "body": "Select something and press ⌘K. Say what you want, copy the link and paste it into Claude. Claude changes the design while you watch. In the Mac app, Claude Code starts right in gitfri's terminal instead.",
+          "title": "Ask your agent",
+          "body": "Select something and press ⌘K. Say what you want, press ↵ and paste what gitfri copied into Claude, or whichever agent you use. It changes the design while you watch. In the Mac app it starts by itself.",
           "keys": [
             "⌘",
             "K"
@@ -89,7 +89,7 @@
     {
       "slug": "mac-app",
       "title": "The gitfri Mac app",
-      "blurb": "Tabs for your projects, and a terminal where Claude Code works on the canvas.",
+      "blurb": "Tabs for your projects, and your own agents starting by themselves.",
       "category": "Getting started",
       "minutes": 3,
       "steps": [
@@ -110,8 +110,8 @@
           ]
         },
         {
-          "title": "Ask Claude, right there",
-          "body": "In the Mac app, ⌘K and every Ask Claude button start Claude Code (or Codex) in the terminal, already pointed at what you selected. Type what you want and watch the canvas change.",
+          "title": "Ask, and it starts",
+          "body": "Press ⌘K, say what you want and send it. Claude Code starts in the terminal, already pointed at what you selected. Codex, Antigravity and Grok Build work without the terminal: their requests float over the screen, with Stop on them, and several can run at once.",
           "keys": [
             "⌘",
             "K"
@@ -198,7 +198,7 @@
         },
         {
           "title": "Press ⌘K",
-          "body": "The toolbar at the bottom turns into a bar you type in. The orange Claude button and right-click → Ask Claude about this open it too.",
+          "body": "The toolbar at the bottom turns into a bar you type in. The agent buttons in the toolbar and right-click → Ask Claude about this open it too. The buttons carry the name of your main agent.",
           "keys": [
             "⌘",
             "K"
@@ -227,26 +227,30 @@
     },
     {
       "slug": "agents",
-      "title": "Codex, Gemini, Antigravity and drawing an area",
-      "blurb": "Pick your main AI helper, or draw a box and say what should change there.",
+      "title": "Use any agent, and switch between them",
+      "blurb": "Codex, ChatGPT, Antigravity, Grok Build and more: set one up, switch, or ask two.",
       "category": "Claude",
       "minutes": 3,
       "steps": [
         {
-          "title": "Your agent in the dock",
-          "body": "Your main agent sits at the end of the tool dock, and the small arrow beside it holds the others. Select something, then click the one you want to ask. Right-click has them too, under Ask another AI."
-        },
-        {
-          "title": "Pick your main AI agent",
-          "body": "Choose Claude, Codex, Gemini or Antigravity from the arrow beside the agent in the ask box, or in Settings under Agents, and it becomes your main one. ⌘K and the frame labels follow your choice.",
+          "title": "Switch with @",
+          "body": "Press ⌘K and type @ and a name, or open the list beside the field. Your words stay as they are. The one you pick is your main agent from then on, and the buttons take its name.",
           "keys": [
             "⌘",
             "K"
           ]
         },
         {
-          "title": "Codex, Gemini and Antigravity",
-          "body": "They work with the gitfri connector. The first time, gitfri shows the one line that adds it. For Gemini, then type /mcp auth gitfri to sign in. For Antigravity, type /mcp, pick gitfri and choose Authenticate. After that, paste what gitfri copies and watch the canvas change."
+          "title": "Set one up right there",
+          "body": "An agent that isn't connected yet says Set up. Pick it and gitfri shows its steps: one click for Grok Build (it was called Cursor) and VS Code, one line to run for Codex, Antigravity and Gemini, an address to paste for ChatGPT. Your words wait until it's connected."
+        },
+        {
+          "title": "Ask two at once",
+          "body": "In the list, press Also beside a second agent. Each makes its own version of the screen, side by side, and you keep the one you like."
+        },
+        {
+          "title": "Pass it on",
+          "body": "When a request is done, press Pass on and pick another agent. It hears what you asked and what was done, and goes on from there."
         },
         {
           "title": "Draw an area",
@@ -384,7 +388,7 @@
         },
         {
           "title": "Hand it to Claude",
-          "body": "Each task has Ask Claude and Claude Code buttons. When Claude says it's finished, the card moves to Ready to review by itself."
+          "body": "Each task has a button for your main agent, and one for Claude Code. When the agent says it's finished, the card moves to Ready to review by itself."
         },
         {
           "title": "Review before it goes live",
