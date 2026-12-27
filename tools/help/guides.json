@@ -198,7 +198,7 @@
         },
         {
           "title": "Press ⌘K",
-          "body": "Or use the orange Claude button, or right-click → Ask Claude about this.",
+          "body": "The toolbar at the bottom turns into a bar you type in. The orange Claude button and right-click → Ask Claude about this open it too.",
           "keys": [
             "⌘",
             "K"
@@ -209,12 +209,19 @@
           "body": "Write it like you'd tell a teammate: “make this calmer”, “add a phone version”, “turn this into a real page”."
         },
         {
-          "title": "Copy the link into Claude",
-          "body": "The link carries your request and points at exactly what you selected. Paste it into a Claude chat and watch the canvas change."
+          "title": "Press ↵ to send it",
+          "body": "In the Mac app, Claude starts on it by itself. In a browser your request is copied with a link to exactly what you selected, so paste it into a Claude chat.",
+          "keys": [
+            "↵"
+          ]
+        },
+        {
+          "title": "Watch, then keep it or undo",
+          "body": "Light runs around the screen Claude is on, and the bar says what it is doing. When it is done, keep it, undo it or try again. To go back to the old toolbar, switch off Agent look in Settings, under Appearance."
         },
         {
           "title": "Or put it on the Board",
-          "body": "Not now? Add it to the Board so anyone on the team can pick it up later."
+          "body": "Not now? The ⋯ in the bar adds it to the Board, so anyone on the team can pick it up later."
         }
       ]
     },
