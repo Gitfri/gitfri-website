@@ -95,7 +95,7 @@
       "steps": [
         {
           "title": "A tab per project",
-          "body": "Every project opens in its own tab, next to Home. ⌘N starts a new project, ⌘W closes a tab, ⌃Tab moves between them. Your tabs come back next time.",
+          "body": "Every project opens in its own tab, next to Home. ⌘N starts a new project, ⌘W closes a tab, ⌃Tab moves between them. Double-click a tab to rename the project. Your tabs come back next time.",
           "keys": [
             "⌘",
             "N"
