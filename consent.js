@@ -149,13 +149,18 @@
 
   // "./cookies" next to privacy in the footer, and any data-cookie-settings element on the page.
   function wire() {
-    var legal = document.querySelector('.gfoot-r a[href="/privacy"]');
-    if (POSTHOG_KEY && legal && !document.querySelector(".gfoot-r [data-cookie-settings]")) {
+    // the home page has its own footer, with a line break between links.
+    var all = document.querySelectorAll('.gfoot-r a[href="/privacy"]');
+    if (!all.length) all = document.querySelectorAll('a[href="/privacy"]');
+    var legal = all[all.length - 1];
+    if (POSTHOG_KEY && legal && !legal.parentNode.querySelector("[data-cookie-settings]")) {
       var a = document.createElement("a");
       a.href = "#cookies";
       a.textContent = "./cookies";
       a.setAttribute("data-cookie-settings", "");
-      legal.parentNode.insertBefore(a, legal.nextSibling);
+      var next = legal.nextSibling;
+      legal.parentNode.insertBefore(a, next);
+      if (next && next.nodeName === "BR") legal.parentNode.insertBefore(document.createElement("br"), a);
     }
     document.addEventListener("click", function (e) {
       var t = e.target && e.target.closest && e.target.closest("[data-cookie-settings]");
