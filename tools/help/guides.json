@@ -758,6 +758,10 @@
           "body": "Select a screen and press + next to Device. Pick an iPhone, Pixel, iPad, MacBook, iMac or Apple Watch and its colour."
         },
         {
+          "title": "The status bar",
+          "body": "Upright phones and tablets show the time, signal and battery at the top, in black or white to suit your screen. Under Device, Status bar lets you pick the colour or turn it off. Drew your own? gitfri leaves it alone."
+        },
+        {
           "title": "Export",
           "body": "Open More: export at the bottom of the panel. Choose PNG, JPG, SVG or PDF and the size. ⇧⌘E repeats your last export.",
           "keys": [
