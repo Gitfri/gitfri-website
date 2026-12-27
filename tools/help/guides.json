@@ -1006,7 +1006,7 @@
         },
         {
           "title": "Everyone's in",
-          "body": "Everyone in the team can open and edit its projects, chat, comment and follow each other around the canvas."
+          "body": "Everyone in the team can open and edit its projects, comment and follow each other around the canvas."
         }
       ]
     },
@@ -1041,7 +1041,7 @@
     },
     {
       "slug": "comments-chat",
-      "title": "Comments, chat and sticky notes",
+      "title": "Comments and sticky notes",
       "blurb": "Talk about the work right where it is.",
       "category": "Teams",
       "minutes": 2,
@@ -1060,10 +1060,6 @@
         {
           "title": "Mention someone",
           "body": "Type @ to mention a teammate. They see it at once if they're in, or get an email if they're not."
-        },
-        {
-          "title": "Team chat",
-          "body": "The chat button at the top opens the project's chat. Send pictures, files and emoji, rename it and pick a theme."
         },
         {
           "title": "Sticky notes",
