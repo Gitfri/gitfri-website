@@ -74,7 +74,7 @@ S.extension = async b => {
   }
   const x = await open(b, { w: 1400, h: 875, dsf: 1 });
   await x.pg.evaluate(html => { const d = new DataTransfer(); d.setData('text/html', html); d.setData('text/plain', 'page'); document.body.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); }, html);
-  await x.pg.waitForTimeout(6000); const top = await x.pg.evaluate(() => window.__ccDesign().get('designs').children[0]); await x.patch(top, { name: 'moonbake · menu' }); await x.esc(); await x.esc(); await x.place(top, [290, 100, 720]); await x.pg.locator('[data-layer-row]').first().click({ position: { x: 90, y: 10 } }); await x.pg.waitForTimeout(500); await x.away(); await x.shot('pasted-whole-page'); await x.done();
+  await x.pg.waitForTimeout(6000); const top = await x.pg.evaluate(() => window.__ccDesign().get('designs').children[0]); await x.patch(top, { name: 'moonbake · menu' }); await x.place(top, [290, 100, 720]); await x.pg.mouse.click(265, 600); await x.pg.waitForTimeout(400); await x.pg.locator('[data-layer-row]').first().click({ position: { x: 90, y: 10 } }); await x.pg.waitForTimeout(500); await x.away(); await x.shot('pasted-whole-page'); await x.done();
 };
 module.exports = { S };
 if (require.main === module) (async () => {
