@@ -21,11 +21,11 @@ def save(im, name):
     print(name, im.size, quality)
 
 
-ask, work = part("toolbar-ask", 360, 826, 680, 66), part("toolbar-working", 360, 138, 680, 752)
+ask, work = part("toolbar-ask", 448, 788, 584, 104), part("toolbar-working", 448, 62, 584, 640)
 both = Image.new("RGB", (ask.width, ask.height + 24 + work.height), (24, 24, 24))
 both.paste(ask, (0, 0))
 both.paste(work, (0, ask.height + 24))
 save(both, "agent-look")
-save(part("takes", 300, 336, 800, 306), "takes")
-save(part("line", 440, 560, 540, 332), "line")
+save(part("takes", 90, 226, 1306, 414), "takes")
+save(part("line", 440, 560, 560, 332), "line")
 save(part("settings", 292, 152, 856, 596), "settings")

@@ -11,9 +11,9 @@ FULL = {"split": 2200, "agents-at-work": 2200, "agent-log": 2200, "board": 2200,
         "draw-and-ask": 2000, "device": 2000, "preview": 2000, "theme": 2000}
 HERO = ["before"] + [f"{a}-{s}" for a in ("claude", "codex", "gemini") for s in ("working", "done")]
 # parts of a window: name -> (still, x, y, width, height)
-PARTS = {"panel-golive": ("go-live", 1068, 54, 358, 398), "panel-layout": ("auto-layout", 1163, 406, 277, 330), "panel-layers": ("agents-at-work", 6, 196, 236, 306),
-         "win-device": ("device", 640, 96, 800, 500), "win-comments": ("comments", 880, 48, 560, 400),
-         "part-line": ("line", 505, 664, 354, 236)}
+PARTS = {"panel-golive": ("go-live", 1060, 60, 360, 402), "panel-layout": ("auto-layout", 1150, 434, 276, 330), "panel-layers": ("layers", 66, 68, 246, 250),
+         "win-device": ("device", 640, 96, 800, 500), "win-comments": ("comments", 820, 60, 620, 440),
+         "part-line": ("line", 452, 612, 536, 280)}
 OUT.mkdir(parents=True, exist_ok=True)
 
 

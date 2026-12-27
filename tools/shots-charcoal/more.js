@@ -26,16 +26,17 @@ async function macShot(x, name) {
   await p.waitForTimeout(200); await p.screenshot({ path: `${OUT}/${name}.png` }); await p.close(); console.log('shot', name, JSON.stringify(grey));
 }
 S['mac-edit'] = async b => {
-  const x = await mac(b); await seed(x); await x.place(await x.id('Bread club'), [330, 130, 550]);
+  const x = await mac(b); await seed(x); await x.place(await x.id('Bread club'), [190, 130, 600]);
   await x.click(await x.id('Headline'), { x: 30, y: 20 }, { modifiers: ['Meta'] }); await x.away(); await macShot(x, 'mac-edit'); await x.done();
 };
 S['mac-agents'] = async b => SITE.agents(b, { open: mac, shot: macShot, name: 'mac-agents' });
 S['mac-phone'] = async b => {
-  const x = await mac(b); await seed(x); await x.place(await x.id('Bread club — Phone'), [620, 90, 320]);
-  await x.pg.locator('[data-layer-row]').filter({ hasText: 'Bread club — Phone' }).first().click({ position: { x: 90, y: 10 } }); await x.pg.waitForTimeout(700); await macShot(x, 'mac-phone'); await x.done();
+  const x = await mac(b); await x.make([club.phone()]); await x.esc(); await x.place(await x.id('Bread club — Phone'), [570, 96, 290]);
+  await x.layers(); await x.pg.locator('[data-layer-row]').filter({ hasText: 'Bread club — Phone' }).first().click({ position: { x: 90, y: 10 } }); await x.pg.waitForTimeout(700); await x.away(); await macShot(x, 'mac-phone'); await x.done();
 };
 S['mac-connect'] = async b => {
-  const x = await mac(b); await seed(x); await x.place(await x.id('Bread club'), [330, 130, 550]); await x.esc(); await x.pg.evaluate(CONNECTED);
+  const x = await mac(b); await seed(x); await x.place(await x.id('Bread club'), [245, 118, 640]); await x.esc(); await x.pg.evaluate(CONNECTED);
+  await x.pg.getByRole('button', { name: 'Show the design panel' }).click(); await x.pg.waitForTimeout(500);
   await x.pg.locator('[data-mcp-open]').first().click(); await x.pg.waitForTimeout(1500); await x.away(); await macShot(x, 'mac-connect');
   await x.pg.locator('[data-mcp-dialog] > div').first().screenshot({ path: `${OUT}/connect.png` }); await x.done();
 };
@@ -49,14 +50,14 @@ S.settings = async b => {
   await x.pg.getByText('Appearance', { exact: true }).first().click(); await x.pg.waitForTimeout(1200); await x.pg.mouse.move(850, 500); await x.pg.mouse.wheel(0, 330); await x.pg.waitForTimeout(700); await x.shot('settings'); console.log('settings', JSON.stringify(await x.pg.getByRole('dialog').first().boundingBox())); await x.done();
 };
 S.toolbar = async b => { // a request typed in the toolbar, then floating over the screen while Claude works on it
-  const x = await open(b, { agentLook: true }); const { pg } = x; await x.make([club.phone()]); await x.esc(); const id = await x.id('Bread club — Phone'); await x.place(id, [590, 215, 250]);
-  await pg.locator('[data-layer-row]').filter({ hasText: 'Bread club — Phone' }).first().click({ position: { x: 90, y: 10 } }); await pg.waitForTimeout(400);
+  const x = await open(b, { agentLook: true }); const { pg } = x; await x.make([club.phone()]); await x.esc(); const id = await x.id('Bread club — Phone'); await x.place(id, [595, 140, 250]);
+  await x.layers(); await pg.locator('[data-layer-row]').filter({ hasText: 'Bread club — Phone' }).first().click({ position: { x: 90, y: 10 } }); await x.noLayers(); await pg.waitForTimeout(400);
   await pg.keyboard.press('Meta+k'); await pg.waitForTimeout(500); if (!await pg.locator('[data-ask-text]').count()) { await pg.keyboard.press('Control+k'); await pg.waitForTimeout(500); }
-  await pg.locator('[data-ask-text]').fill('make the top warmer, and the title bigger'); await pg.waitForTimeout(600); await x.shot('toolbar-ask'); console.log('ask', JSON.stringify(await pg.locator('[data-ask-field]').first().boundingBox()));
+  await pg.locator('[data-ask-text]').fill('make the top warmer, and the title bigger'); await pg.waitForTimeout(600); await pg.mouse.move(1100, 760); await x.shot('toolbar-ask'); console.log('ask', JSON.stringify(await pg.locator('[data-ask-field]').first().boundingBox()));
   await pg.keyboard.press('Enter'); await pg.waitForTimeout(900);
   await x.patch(await x.id('Hero'), WARM); await x.patch(await x.id('Headline'), { color: '#96411a', fontSize: 42 });
   await pg.evaluate(([id]) => { const c = new BroadcastChannel('cc:00000000-0000-0000-0000-000000000001'); c.postMessage({ kind: 'm', msg: { type: 'agent', by: 'tural', via: 'Claude', state: 'editing', changed: [id], text: 'Warming up the top' } }); }, [id]);
-  await pg.mouse.click(400, 700); await pg.waitForTimeout(1400); await x.away(); await x.shot('toolbar-working'); await x.done();
+  await pg.mouse.click(300, 700); await pg.waitForTimeout(1400); await x.away(); await x.shot('toolbar-working'); await x.done();
 };
 // ---- the Chrome extension: copying a page, then the same page pasted into gitfri ----
 S.extension = async b => {
@@ -74,7 +75,7 @@ S.extension = async b => {
   }
   const x = await open(b, { w: 1400, h: 875, dsf: 1 });
   await x.pg.evaluate(html => { const d = new DataTransfer(); d.setData('text/html', html); d.setData('text/plain', 'page'); document.body.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); }, html);
-  await x.pg.waitForTimeout(6000); const top = await x.pg.evaluate(() => window.__ccDesign().get('designs').children[0]); await x.patch(top, { name: 'moonbake · menu' }); await x.place(top, [290, 100, 720]); await x.pg.mouse.click(265, 600); await x.pg.waitForTimeout(400); await x.pg.locator('[data-layer-row]').first().click({ position: { x: 90, y: 10 } }); await x.pg.waitForTimeout(500); await x.away(); await x.shot('pasted-whole-page'); await x.done();
+  await x.pg.waitForTimeout(6000); const top = await x.pg.evaluate(() => window.__ccDesign().get('designs').children[0]); await x.patch(top, { name: 'moonbake · menu' }); await x.place(top, [330, 100, 740]); await x.pg.mouse.click(265, 600); await x.pg.waitForTimeout(400); await x.layers(); await x.pg.locator('[data-layer-row]').first().click({ position: { x: 90, y: 10 } }); await x.pg.waitForTimeout(500); await x.away(); await x.shot('pasted-whole-page'); await x.done();
 };
 module.exports = { S };
 if (require.main === module) (async () => {

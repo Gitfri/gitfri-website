@@ -10,7 +10,7 @@ html.dark #__lt{background:rgba(26,26,26,.72);color:#f2f2f2}
 #__lt .k img{width:26px;height:26px}
 #__lt h1{margin:0;font-size:54px;font-weight:700;letter-spacing:-1.6px}
 #__lt p{margin:0;font-size:19px;opacity:.7;letter-spacing:-.2px}
-#__lc{pointer-events:none;position:fixed;left:18px;bottom:84px;z-index:2147483600;width:300px;padding:12px 14px 13px;border-radius:6px;background:rgba(28,27,25,.92);color:#f4f3ef;
+#__lc{pointer-events:none;position:fixed;left:76px;bottom:28px;z-index:2147483600;width:300px;padding:12px 14px 13px;border-radius:6px;background:rgba(28,27,25,.92);color:#f4f3ef;
   font-family:-apple-system,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .35s, transform .35s;opacity:0;transform:translateY(8px)}
 html.dark #__lc{background:rgba(44,44,44,.96);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.5)}
 #__lc .s{font-size:10.5px;color:#8ec5ff;letter-spacing:.2px;display:flex;align-items:center;gap:8px}

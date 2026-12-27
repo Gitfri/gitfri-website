@@ -11,6 +11,7 @@ const N = 4;
   await pg.waitForTimeout(900); await T.key(pg, 'F', 'f'); await pg.waitForTimeout(1200);
   const item = pg.locator('[data-frame-preset-item="iPhone 16 Pro"]').first();
   if (await item.count()) { await L.clickLoc(pg, item, 35); } await pg.waitForTimeout(2200); await snap();
+  await pg.mouse.move(700, 400); for (let i = 0; i < 12; i++) { await pg.mouse.wheel(22, 0); await pg.waitForTimeout(16); } // room for the next one
   // 2 Drag any size
   await T.step(pg, 2, N, 'Or drag any size', 'With F on, drag on the canvas to draw a frame exactly as big as you want.');
   await pg.waitForTimeout(800); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200); await pg.keyboard.press('f'); await pg.waitForTimeout(400);
@@ -25,12 +26,12 @@ const N = 4;
     const opt = pg.locator('[data-select-option]', { hasText: 'iPad mini' }).first(); if (await opt.count()) { await opt.scrollIntoViewIfNeeded(); await L.clickLoc(pg, opt, 25); } else await pg.keyboard.press('Escape'); }
   await pg.waitForTimeout(1300);
   const ori = pg.locator('[data-frame-orientation]').first(); if (await ori.count()) { await L.clickLoc(pg, ori, 30); await pg.waitForTimeout(1300); }
-  await pg.evaluate(L.FIT); await pg.waitForTimeout(1500); await snap();
+  await L.fitLeft(pg); await pg.waitForTimeout(1500); await snap();
   // 4 Templates
   await T.step(pg, 4, N, 'Templates', 'Sign in, dashboard, blog article, portfolio, waitlist, app welcome, app settings and more. Find them in the F panel or the command palette (⌘/).');
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(300); await pg.keyboard.press('f'); await pg.waitForTimeout(900);
   const tpl = pg.locator('[data-tool-template="pricing"]').first();
   if (await tpl.count()) { await tpl.scrollIntoViewIfNeeded(); await pg.waitForTimeout(600); await L.clickLoc(pg, tpl, 35); }
-  await pg.waitForTimeout(2600); await snap(); await pg.evaluate(L.FIT); await pg.waitForTimeout(2200); await snap();
+  await pg.waitForTimeout(2600); await snap(); await L.fitLeft(pg); await pg.waitForTimeout(2200); await snap();
   if (rec) await rec.stop(); await b.close();
 })();

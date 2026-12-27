@@ -4,7 +4,7 @@ const CH = '00000000-0000-0000-0000-000000000001';
 const say = (x, msgs) => x.pg.evaluate(({ ch, msgs }) => { const c = new BroadcastChannel(`cc:${ch}`); for (const msg of msgs) c.postMessage({ kind: 'm', msg }); }, { ch: CH, msgs });
 const seed = async (x, phone = true) => { const ids = await x.make([club.desktop(false), ...(phone ? [club.phone()] : [])]); await x.esc(); return ids; };
 const WARM = { fill: 'linear-gradient(180deg, #f6c992 0%, #f7f2ea 85%)' };
-const HERO = [262, 132, 620]; // where the bread club page sits in the home page's hero (x, y, width of 1440)
+const HERO = [245, 118, 680]; // where the bread club page sits in the home page's hero (x, y, width of 1440)
 const S = {};
 // ---- the home page's hero: three agents taking turns ----
 S.hero = async b => {
@@ -33,7 +33,7 @@ S.hero = async b => {
 S.agents = async (b, as = {}) => { // two agents at once, each with its own request over its screen
   const x = await (as.open || open)(b, { agentLook: true }); const { pg } = x;
   const d = club.desktop(false); await x.make([d, club.phone(), { ...club.desktop(false), name: 'Menu', x: 0, y: 1400 }].slice(0, 2)); await x.esc();
-  await x.place(await x.id('Bread club'), [330, 170, 560]);
+  await x.place(await x.id('Bread club'), [200, 170, 560]);
   const plans = await x.id('Plans'), phone = await x.id('Bread club — Phone');
   const ask = async (agent, at, text) => {
     const f = await pg.locator(`[data-agent-pick="${agent}"]`).first().boundingBox(); await pg.mouse.move(f.x + f.width / 2, f.y + f.height / 2); await pg.mouse.down(); await pg.mouse.move(at[0], at[1], { steps: 8 }); await pg.waitForTimeout(250); await pg.mouse.up();
@@ -53,11 +53,11 @@ S.log = async b => {
   const x = await open(b); const { pg } = x; await seed(x);
   await pg.evaluate(l => window.__ccLog(l), log); await pg.waitForTimeout(300); // hook.patch
   await pg.locator('[data-project-menu-button]').first().click(); await pg.waitForTimeout(400); await pg.locator('[data-project-menu-agent-log]').first().click(); await pg.waitForTimeout(900);
-  await x.place(await x.id('Bread club'), [340, 150, 520]);
-  await x.agent({ via: 'Claude', state: 'editing', changed: [await x.id('Headline', 1)], text: 'Fitting the phone version' }); await pg.waitForTimeout(1000); await x.shot('agent-log'); await x.done();
+  await x.place(await x.id('Bread club'), [180, 160, 560]);
+  await x.agent({ via: 'Claude', state: 'editing', changed: [await x.id('Headline', 1)], text: 'Fitting the phone version' }); await x.away(); await pg.waitForTimeout(1000); await x.shot('agent-log'); await x.done();
 };
 S.ask = async b => { // ⌘K, the ask line in the dock's place
-  const x = await open(b, { agentLook: true }); const { pg } = x; await seed(x); await x.place(await x.id('Bread club'), [330, 120, 620]);
+  const x = await open(b, { agentLook: true }); const { pg } = x; await seed(x); await x.place(await x.id('Bread club'), [190, 120, 620]);
   await x.click(await x.id('Plans'), { x: 6, y: 6 }); await pg.keyboard.press('Meta+k'); await pg.waitForTimeout(500); if (!await pg.locator('[data-ask-text]').count()) { await pg.keyboard.press('Control+k'); await pg.waitForTimeout(500); }
   await pg.locator('[data-ask-text]').fill('add a fourth plan for cafés, same style'); await pg.waitForTimeout(500);
   await x.shot('ask'); console.log('ask box', JSON.stringify(await pg.locator('[data-ask-field]').first().boundingBox())); await x.done();
@@ -88,7 +88,7 @@ S.line = async b => {
   await pg.waitForTimeout(700); await pg.locator('[data-line-toggle]').first().click(); await pg.waitForTimeout(600); await x.away(); await x.shot('line'); console.log('tray', JSON.stringify(await pg.locator('[data-line-tray]').first().boundingBox())); await x.done();
 };
 S.ink = async b => {
-  const x = await open(b); const { pg } = x; await seed(x, false); await x.place(await x.id('Bread club'), [320, 96, 800]);
+  const x = await open(b); const { pg } = x; await seed(x, false); await x.place(await x.id('Bread club'), [210, 112, 680]);
   await pg.keyboard.press('Shift+KeyM'); await pg.waitForTimeout(300);
   const c = async (id, px = 16) => { const q = await x.box(id); const cx = q.x + q.width / 2, cy = q.y + q.height / 2, rx = q.width / 2 + px, ry = q.height / 2 + px; await pg.mouse.move(cx + rx, cy); await pg.mouse.down(); for (let i = 1; i <= 40; i++) { const t = i / 40 * 2 * Math.PI * 1.04; await pg.mouse.move(cx + rx * Math.cos(t) * (1 + .03 * Math.sin(3 * t)), cy + ry * Math.sin(t) * (1 + .05 * Math.sin(2 * t))); } await pg.mouse.up(); await pg.waitForTimeout(400); return [cx, cy, rx, ry]; };
   const r = await c(await x.id('Menu button')); const ph = await x.box(await x.id('Hero photo'));
@@ -127,7 +127,7 @@ S.board = async b => {
   await pg.locator('[data-view-tab="changes"]').first().click(); await pg.waitForTimeout(1800); await x.away(); await x.shot('board'); await x.done();
 };
 S.comments = async b => {
-  const x = await open(b); const { pg } = x; await seed(x); await x.place(await x.id('Bread club'), [250, 130, 600]);
+  const x = await open(b); const { pg } = x; await seed(x); await x.place(await x.id('Bread club'), [130, 140, 620]);
   const ids = [await x.id('Hero photo'), await x.id('Plans'), await x.id('Headline')];
   await pg.evaluate(([photo, plans, head]) => { const m = window.__ccDesign().doc.getMap('comments'), now = Date.now(); let n = 0;
     const t = (id, layer, resolved, ...msgs) => { m.set('t:' + id, { id, layer, page: 'designs', by: msgs[0][0], avatar: null, at: now - msgs[0][2] * 6e4, ...(resolved ? { resolved } : {}) }); for (const [by, text, min, via] of msgs) { const k = 'c' + n++; m.set(`m:${id}:${k}`, { id: k, thread: id, by, avatar: null, text, at: now - min * 6e4, ...(via ? { via } : {}) }); } };
@@ -136,25 +136,25 @@ S.comments = async b => {
   await pg.waitForTimeout(500); await x.click(await x.id('Hero')); await x.esc(); await x.esc(); await pg.keyboard.press('c'); await pg.waitForTimeout(900); await pg.evaluate(() => document.activeElement?.blur()); await x.away(); await x.shot('comments'); await x.done();
 };
 S.device = async b => {
-  const x = await open(b); const { pg } = x; await seed(x); await x.place(await x.id('Bread club — Phone'), [640, 118, 300]);
-  await pg.locator('[data-layer-row]').filter({ hasText: 'Bread club — Phone' }).first().click({ position: { x: 90, y: 10 } }); await pg.waitForTimeout(700); await x.shot('device'); await x.done();
+  const x = await open(b); const { pg } = x; await x.make([club.phone()]); await x.esc(); await x.place(await x.id('Bread club — Phone'), [640, 100, 310]);
+  await x.layers(); await pg.locator('[data-layer-row]').filter({ hasText: 'Bread club — Phone' }).first().click({ position: { x: 90, y: 10 } }); await x.noLayers(); await pg.waitForTimeout(700); await x.away(); await x.shot('device'); await x.done();
 };
 S.layout = async b => {
-  const x = await open(b); const { pg } = x; await seed(x, false); await x.place(await x.id('Bread club'), [330, 96, 780]);
-  await x.click(await x.id('Plans'), { x: 5, y: 40 }); await pg.waitForTimeout(400);
-  await x.shot('auto-layout'); await x.done();
+  const x = await open(b); const { pg } = x; await seed(x, false); await x.place(await x.id('Bread club'), [380, 118, 680]);
+  await x.click(await x.id('Plans'), { x: 5, y: 40 }); await pg.waitForTimeout(400); await x.away();
+  await x.shot('auto-layout'); await x.click(await x.id('Headline'), { x: 30, y: 20 }, { modifiers: ['Meta'] }); await x.layers(); for (const n of ['Bread club', 'Hero', 'Hero text']) { const r = pg.locator('[data-layer-row]').filter({ hasText: n }); await r.first().click({ position: { x: n === 'Bread club' ? 9 : n === 'Hero' ? 21 : 33, y: 14 } }); await pg.waitForTimeout(300); } await x.away(); await x.shot('layers'); await x.done();
 };
 S.effects = async b => {
-  const x = await open(b); const { pg } = x; const ids = await x.make([club.desktop(true)]); await x.esc(); await x.place(ids[0], [330, 96, 780]);
+  const x = await open(b); const { pg } = x; const ids = await x.make([club.desktop(true)]); await x.esc(); await x.place(ids[0], [230, 118, 680]);
   await pg.waitForTimeout(1500); await x.click(await x.id('Loaf'), { x: 30, y: 30 }, { modifiers: ['Meta'] }); await pg.waitForTimeout(500); await x.away(); await x.shot('effects'); await x.done();
 };
 S.theme = async b => {
   const x = await open(b); const { pg } = x; await seed(x);
   await pg.evaluate(() => { const o = window.__ccDesign(); o.setTokens({ 'colors.crust': '#b5561f', 'colors.ink': '#1d1a16', 'colors.paper': '#f7f2ea', 'colors.honey': '#e8a25e', 'colors.muted': '#7a7268', 'colors.live': '#3fb950', 'spacing.sm': 8, 'spacing.md': 16, 'spacing.lg': 24, 'spacing.xl': 48, 'radii.card': 16, 'radii.pill': 999, 'fonts.display': 'Fraunces', 'fonts.sans': 'Inter', 'typography.headline': { fontFamily: '$fonts.display', fontSize: 64, fontWeight: 500, lineHeight: 1.02 }, 'typography.body': { fontFamily: '$fonts.sans', fontSize: 17, fontWeight: 400, lineHeight: 1.55 } }); });
-  await x.place(await x.id('Bread club'), [340, 130, 600]); await pg.getByRole('tab', { name: 'Theme' }).first().click(); await pg.waitForTimeout(900); await x.away(); await x.shot('theme'); await x.done();
+  await x.place(await x.id('Bread club'), [390, 130, 600]); await x.layers(); await pg.getByRole('tab', { name: 'Theme' }).first().click(); await pg.waitForTimeout(900); await x.away(); await x.shot('theme'); await x.done();
 };
 S.controls = async b => {
-  const x = await open(b, { agentLook: true }); const { pg } = x; await seed(x, false); const page = await x.id('Bread club'); await x.place(page, [300, 110, 800]);
+  const x = await open(b, { agentLook: true }); const { pg } = x; await seed(x, false); const page = await x.id('Bread club'); await x.place(page, [260, 118, 680]);
   const hero = await x.id('Hero'), head = await x.id('Headline'); await x.patch(hero, { fill: '#e6b27c' });
   await pg.evaluate(([page, hero, head]) => { window.__ccDesign().meta.set('controls:sunset', { id: 'sunset', name: 'Morning light', on: page, by: 'tural', via: 'Claude', at: Date.now(), items: [ { id: 'a', label: 'Time of day', min: 5, max: 21, step: .25, value: 17, time: true, sets: [{ layer: hero, prop: 'fill', stops: [{ at: 5, value: '#c9d6e8' }, { at: 9, value: '#f7e3c0' }, { at: 17, value: '#e6b27c' }, { at: 21, value: '#6b4a58' }] }] }, { id: 'b', label: 'Headline', min: 60, max: 140, step: 1, value: 100, unit: '%', sets: [{ layer: head, prop: 'fontSize', stops: [{ at: 60, value: 38 }, { at: 140, value: 90 }] }] } ] }); }, [page, hero, head]);
   await pg.waitForTimeout(400); await pg.keyboard.press('Control+/'); await pg.getByPlaceholder('Search actions and shortcuts…').fill('Controls'); await pg.waitForTimeout(300); await x.shot('controls-try'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(900); await x.away(); await x.shot('controls'); await x.done();
@@ -162,7 +162,6 @@ S.controls = async b => {
 S.preview = async b => {
   const x = await open(b, { query: '', wait: 6000 }); const { pg } = x; await pg.locator('[data-preview-button], [aria-label^="Preview"]').first().click(); await pg.waitForTimeout(5000); await x.away(); await pg.mouse.move(20, 600); await pg.waitForTimeout(800); await x.shot('preview'); await x.done();
 };
-// ---- on the go: the phone view ----
 S.settings = async b => { const x = await open(b); const { pg } = x; await seed(x); await x.fit(); await pg.keyboard.press('Control+,'); await pg.waitForTimeout(900); await x.shot('settings'); await x.done(); };
 module.exports = { S, seed, say };
 if (require.main === module) (async () => {

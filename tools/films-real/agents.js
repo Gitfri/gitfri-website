@@ -2,20 +2,18 @@ const L = require('./lib'), Y = require('./layers'), C = require('./common');
 (async () => {
   const { b, pg, snap, ops, agent, seedClub, start, byText } = await C.setup('agents');
   const made = await seedClub();
-  await L.glide(pg, 1200, 700, 2);
+  await pg.keyboard.press('Escape'); await pg.keyboard.press('Escape'); await L.place(pg, made.club, 100, 130, 1000);
+  await L.glide(pg, 1120, 720, 2);
   const rec = await start(); await pg.waitForTimeout(600); await snap();
   // select the plans grid
   const plans = pg.locator(`[data-design-id="${made.grid}"]`);
   const pb = await plans.boundingBox();
   await L.click(pg, pb.x + pb.width * 0.5, pb.y + 6, 45); await pg.waitForTimeout(700);
-  await pg.keyboard.press('Control+k'); await pg.waitForTimeout(1200); await snap();
-  const ta = pg.locator('[data-share-link] textarea').first();
-  if (await ta.count()) { await L.clickLoc(pg, ta, 25); await L.typeSlow(pg, 'add a café plan, and make family table the one to pick', 38); await pg.waitForTimeout(500); }
-  await pg.evaluate(() => document.querySelectorAll('[data-share-link] *').forEach(e => { for (const n of e.childNodes) if (n.nodeType === 3 && n.data.includes('localhost:3005')) n.data = n.data.replace('localhost:3005', 'app.gitfri.com'); }));
-  const cp = pg.locator('[data-share-copy]').first();
-  if (await cp.count()) { await L.clickLoc(pg, cp, 25); await pg.waitForTimeout(1600); }
-  await snap(); await pg.keyboard.press('Escape'); await pg.waitForTimeout(500);
-  await pg.mouse.click(1330, 780); await L.glide(pg, 1050, 745, 20);
+  await L.clickLoc(pg, pg.locator('[data-ask-box] button').first(), 35); await pg.waitForTimeout(700); await snap();
+  // the ask box is about what's selected
+  await L.typeSlow(pg, 'add a café plan, and make family table the one to pick', 38); await pg.waitForTimeout(500); await snap();
+  await L.clickLoc(pg, pg.locator('[data-ask-send]').first(), 30); await pg.waitForTimeout(1300);
+  await snap(); await pg.keyboard.press('Escape'); await L.glide(pg, 1080, 660, 25);
   // Claude works through the connector
   await pg.evaluate(() => window.__ccOpened('Claude'));
   await agent([made.grid], 'Reading the bread club', 'looking'); await pg.waitForTimeout(1800);
