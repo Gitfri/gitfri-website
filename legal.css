@@ -46,3 +46,4 @@ footer .socials a::before{content:none}
 footer .socials a:hover{background:var(--ink);color:#0e0e0d}
 footer .socials a:active{transform:scale(.94)}
 footer .socials a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+main [id]{scroll-margin-top:72px}
