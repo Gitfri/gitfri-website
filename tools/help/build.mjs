@@ -54,6 +54,7 @@ const head = ({ title, description, path, type = "article", ld = null }) => `<!d
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ""}<!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/consent.js"></script>
 </head>
 <body>
 ${SITE_HEAD}
