@@ -15,7 +15,7 @@ const L = require('./lib'), Y = require('./layers'), C = require('./common');
   const cp = pg.locator('[data-share-copy]').first();
   if (await cp.count()) { await L.clickLoc(pg, cp, 25); await pg.waitForTimeout(1600); }
   await snap(); await pg.keyboard.press('Escape'); await pg.waitForTimeout(500);
-  await pg.mouse.click(1330, 780); await L.glide(pg, 1250, 740, 20);
+  await pg.mouse.click(1330, 780); await L.glide(pg, 1050, 745, 20);
   // Claude works through the connector
   await pg.evaluate(() => window.__ccOpened('Claude'));
   await agent([made.grid], 'Reading the bread club', 'looking'); await pg.waitForTimeout(1800);

@@ -135,7 +135,7 @@ const head = ({ title, description, path, type = "article", image = "/brand/og-g
 <meta name="description" content="${description}">
 <link rel="canonical" href="${SITE}${path}">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#09090a">
+<meta name="theme-color" content="#181818">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="${type}">
@@ -163,6 +163,7 @@ ${extra}<link rel="alternate" type="application/rss+xml" title="the gitfri blog"
 ${SITE_HEAD}
 `;
 const foot = `${SITE_FOOT}
+<script src="/look.js" defer></script>
 </body>
 </html>
 `;
@@ -222,7 +223,7 @@ function indexPage(posts) {
   const ld = { "@context": "https://schema.org", "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "the gitfri blog", url: `${SITE}/blog`, inLanguage: "en",
     publisher: { "@id": `${SITE}/#org` },
     blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE}/blog/${p.slug}`, datePublished: p.date })) };
-  return `${head({ title: "the gitfri blog: design, code and ai agents, on your real site", description: "how to design and edit real websites and apps (html, react, next.js, expo) with your team and your own ai agents. for vibe coders, founders, marketers, designers and developers.", path: "/blog", type: "website", ld })}<main class="blog-index">
+  return `${head({ title: "the gitfri blog: design, code and ai agents, on your real site", description: "how to design and edit real websites and apps (html, react, next.js, expo) with your team and your own ai agents. for vibe coders, founders, marketers, designers and developers.", path: "/blog", type: "website", ld })}<main class="blog-index" data-planet>
 <span class="chip">blog</span>
 <h1>design on the real thing</h1>
 <p class="lead">notes on designing and editing real websites and apps, with your team and your own ai agents. no mockups were harmed in the making of this blog.</p>

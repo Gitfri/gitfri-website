@@ -7,7 +7,7 @@ import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HEAD = (ROOT / "tools/site/header.html").read_text().strip()
 FOOT = (ROOT / "tools/site/footer.html").read_text().strip()
-PAGES = ["claude.html", "mcp.html", "privacy.html", "security.html", "support.html", "terms.html", "refunds.html",
+PAGES = ["index.html", "claude.html", "mcp.html", "privacy.html", "security.html", "support.html", "terms.html", "refunds.html",
          "visual-editor.html", "figma-to-code.html", "compare/figma.html", "pricing.html", "features.html", "demos.html"]
 CURRENT = {"mcp.html": "/mcp", "visual-editor.html": "/visual-editor", "pricing.html": "/pricing", "features.html": "/features", "demos.html": "/demos"}
 
@@ -38,9 +38,11 @@ def restyle(path: pathlib.Path, current: str | None = None) -> str:
     s, n2 = re.subn(r'<footer( class="gfoot")?>.*?</footer>', lambda m: FOOT, s, count=1, flags=re.S)
     assert n1 == 1 and n2 == 1, f"{path}: header {n1} footer {n2}"
     s = re.sub(r'<link rel="preload" href="/fonts/jetbrains-mono[^>]*>\n?', "", s)
-    s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#09090a">', s)
+    s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#181818">', s)
     if '/kit.css' not in s:
         s = s.replace("</head>", '<link rel="stylesheet" href="/kit.css">\n</head>', 1)
+    if '/look.js' not in s:
+        s = s.replace("</body>", '<script src="/look.js" defer></script>\n</body>', 1)
     s = tidy(s)
     path.write_text(s)
     return str(path.relative_to(ROOT))

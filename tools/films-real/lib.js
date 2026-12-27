@@ -19,7 +19,7 @@ const MIME = { '.js': 'application/javascript', '.css': 'text/css', '.ttf': 'fon
 async function launch() { return chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', /* sandboxed page frames in the page's own process, or they draw at the wrong scale */ '--disable-features=IsolateSandboxedIframes', '--disable-site-isolation-trials', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'] }); }
 async function ctx(b, { w = 1440, h = 810, theme = process.env.THEME || 'light', dsf = 4 / 3, extra = '' } = {}) {
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' });
-  await c.addInitScript(`try{localStorage.setItem('cc.theme','${theme}');localStorage.setItem('cc.tips.v1','1');localStorage.setItem('cc.tips.v2','1');localStorage.setItem('cc.helper','off')}catch(e){}` + extra);
+  await c.addInitScript(`try{localStorage.setItem('cc.theme','${theme}');localStorage.setItem('cc.tips.v1','1');localStorage.setItem('cc.tips.v2','1');localStorage.setItem('cc.helper','off');${process.env.GREY ? `localStorage.setItem('cc.look','quiet');localStorage.setItem('cc.grey','${process.env.GREY}');` : ''}}catch(e){}` + extra);
   await c.addInitScript("Object.defineProperty(Navigator.prototype,'platform',{get:()=>'MacIntel'})");
   await c.addInitScript({ content: fs.readFileSync(path.join(TOOLS, 'fakes.js'), 'utf8') });
   await c.addInitScript({ content: fs.readFileSync(path.join(TOOLS, 'club.js'), 'utf8') });
@@ -41,7 +41,7 @@ async function page(c, { me = 'tural', wait = 7000, query = '' } = {}) {
   const pg = await c.newPage();
   pg.on('console', m => m.type() === 'error' && !m.text().includes('500') && console.log('console:', m.text().slice(0, 160)));
   pg.on('pageerror', e => console.log('pageerror:', String(e).slice(0, 200)));
-  await pg.goto(`http://localhost:3005/zmock?me=${me}${query}`, { timeout: 180000 });
+  await pg.goto(`${process.env.EDITOR || 'http://localhost:3005/zmock'}?me=${me}${query}`, { timeout: 180000 });
   await pg.waitForTimeout(wait);
   return pg;
 }

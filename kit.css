@@ -1,12 +1,16 @@
-/* kit.css: the new gitfri.com look (dark, inter only, 8px corners), loaded last on every page
-   so older page styles pick it up. header and footer markup live in tools/site/. */
+/* kit.css: the gitfri.com look (charcoal and frosted glass, inter only), loaded last on every page
+   so older page styles pick it up. header and footer markup live in tools/site/, the globe and the light
+   on the cards in look.js. */
 :root{
-  --bg:#09090a;--surface:#141416;--win:#121214;--bar:#1c1c1f;--line:#26262a;
-  --ink:#f5f5f3;--ink-2:#c7c7cc;--muted:#a1a1a6;--faint:#8b8b91;
-  --blue:#3b8bff;--accent:#3b8bff;
+  --bg:#181818;--surface:#212121;--win:#212121;--bar:#292929;--line:#333333;
+  --ink:#f2f2f2;--ink-2:#c9c9c9;--muted:#a6a6a6;--faint:#8f8f8f;
+  --blue:#7aa6ff;--accent:#7aa6ff;
   --mono:Inter,system-ui,-apple-system,sans-serif;
   --code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --r:8px;
+  --r:10px;--r-m:16px;--r-l:24px;
+  --claude:#e08564;--codex:#ecece8;--gemini:#7aa6ff;--live:#4cd964;
+  --glass-line:rgba(255,255,255,.1);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
   color-scheme:dark
 }
 html{background:var(--bg);overflow-y:scroll}
@@ -29,23 +33,22 @@ h3,.cols h3,.card h3{letter-spacing:-.02em}
 .cmp-hero h1{font-size:clamp(48px,7vw,96px)}
 .sec-head h2{font-size:clamp(36px,4.6vw,64px);line-height:.98}
 
-/* corners: 8px everywhere */
+/* corners: 10px for controls (cards 16, stages 24, below) */
 .card,.mail,.cmd,.cmd button,.addr,.btn,.btn-sm,.news-pill,.win,.vplay,.why-card,.why-card .btn,.bill,.bill button,.plan,.plan .btn,.tag,.tbl-wrap,.term,
 .hsearch,.search,.cats button,.hero-card,.hcard,.fcard,.film video,kbd,code,.pager a,.jump a,.nav .cta{border-radius:var(--r)!important}
 
 /* surfaces */
 .card,.hcard,.hero-card,.fcard,.plan,.tbl-wrap,.term,.cmd,.addr,.search,.win{background:var(--surface);border-color:var(--line)}
-.tbl thead th{background:#18181b}
+.tbl thead th{background:#262626}
 
 /* buttons */
 .btn,.mail,.nav .cta{font-family:Inter,system-ui,sans-serif!important;font-weight:600;letter-spacing:-.01em}
-.btn-ink,.mail{background:#f9f9f9;color:#09090a}
+.btn-ink,.mail{background:#f2f2f2;color:#181818}
 .btn-ink:hover,.mail:hover{background:#fff}
-.btn-line{background:transparent;border:1px solid #3a3a3e;color:var(--ink)}
-.btn-line:hover{background:#1a1a1c;border-color:#55555a}
-.btn-blue,.mail.blue{background:linear-gradient(180deg,#3b8bff 0%,#146ef4 60%,#0b5ad6 100%)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 24px -8px rgba(20,110,244,.8)}
-.why-card{background:radial-gradient(120% 90% at 70% 10%,#3a3a3e 0%,#151517 60%,#0d0d0f 100%);border-color:var(--line)}
-.why-card .btn{background:#fff;color:#09090a}
+.btn-line{background:transparent;border:1px solid #454545;color:var(--ink)}
+.btn-line:hover{background:#292929;border-color:#6a6a6a}
+.btn-blue,.mail.blue{background:#f2f2f2!important;color:#181818!important;box-shadow:none}
+.why-card .btn{background:#fff;color:#181818}
 
 /* faq toggles: plus and minus instead of [+] */
 .faq summary::after{content:""!important;flex:none;width:18px;height:11px;background:url(/img/px/caret-down.svg) center/contain no-repeat;image-rendering:pixelated;transition:transform .4s cubic-bezier(.22,.61,.36,1)}
@@ -55,22 +58,22 @@ details[open].fx-shut summary::after{transform:none!important}
 .faq summary{font-weight:600;letter-spacing:-.015em}
 
 /* ---------- header ---------- */
-.gnav{position:sticky;top:0;z-index:40;height:68px;border-bottom:1px solid #1f1f22;background:#09090a;-webkit-backdrop-filter:none;backdrop-filter:none}
+.gnav{position:sticky;top:0;z-index:40;height:68px;border-bottom:1px solid #2b2b2b;background:#181818;-webkit-backdrop-filter:none;backdrop-filter:none}
 .gnav-in{display:flex;align-items:center;gap:40px;height:100%;max-width:1440px;margin:0 auto;padding:0 40px}
 .gnav-logo img{display:block;width:auto;height:27px}
 .gnav-links{display:flex;gap:28px;flex:1}
-.gnav-links a{font-size:14px;font-weight:500;color:#a1a1a6;text-decoration:none;transition:color .15s}
+.gnav-links a{font-size:14px;font-weight:500;color:#a6a6a6;text-decoration:none;transition:color .15s}
 .gnav-links a:hover,.gnav-links a[aria-current]{color:#fff}
 .gnav-r{display:flex;align-items:center;gap:10px;margin-left:auto}
 .gsoc{display:flex;align-items:center;gap:4px}
 .gsoc a{display:grid;place-items:center;width:34px;height:34px;border-radius:var(--r);color:rgba(255,255,255,.5);transition:color .15s,background .15s}
-.gsoc a:hover{color:#fff;background:#1a1a1c}
+.gsoc a:hover{color:#fff;background:#292929}
 .gnav .gsoc{margin-right:8px}
 .gbtn{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:var(--r);font:600 14px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}
 .gbtn:active{transform:scale(.98)}
 .gbtn-line{border:1px solid #fff;color:#fff}
-.gbtn-line:hover{background:#1a1a1c}
-.gbtn-white{background:#f9f9f9;color:#09090a}
+.gbtn-line:hover{background:#292929}
+.gbtn-white{background:#f2f2f2;color:#181818}
 .gbtn-white:hover{background:#fff}
 
 /* ---------- footer ---------- */
@@ -78,13 +81,13 @@ details[open].fx-shut summary::after{transform:none!important}
 .gfoot-in{display:flex;justify-content:space-between;gap:48px;max-width:1440px;margin:0 auto;padding:0 40px}
 .gfoot-l{display:flex;flex-direction:column;align-items:flex-start;gap:16px;width:320px}
 .gfoot-l img{display:block;width:auto;height:27px}
-.gfoot-l p{font-size:16px;line-height:1.6;color:#a1a1a6;margin:0}
+.gfoot-l p{font-size:16px;line-height:1.6;color:#a6a6a6;margin:0}
 .gfoot-l .gsoc{margin-left:-8px}
 .gfoot .gcopy{font-size:14px;font-weight:300;color:var(--faint)}
 .gfoot-r{display:flex;gap:96px}
 .gfoot-r div{display:flex;flex-direction:column}
 .gfoot-r b{font-size:15px;font-weight:600;color:#fff;line-height:2.1}
-.gfoot-r a{font-size:15px;line-height:2.1;color:#a1a1a6;text-decoration:none}
+.gfoot-r a{font-size:15px;line-height:2.1;color:#a6a6a6;text-decoration:none}
 .gfoot-r a::before{content:none!important}
 .gfoot-r a:hover{color:#fff}
 
@@ -98,13 +101,13 @@ details[open].fx-shut summary::after{transform:none!important}
   .gfoot-r{flex-wrap:wrap;gap:40px 56px}
 }
 @media (max-width:380px){.gnav .gbtn{padding:0 14px}}
-.gfoot .gcopy a{color:inherit;text-decoration:none}.gfoot .gcopy a:hover{color:#a1a1a6}
-.hsearch{background:rgba(9,9,10,.88)!important}
+.gfoot .gcopy a{color:inherit;text-decoration:none}.gfoot .gcopy a:hover{color:#a6a6a6}
+.hsearch{background:rgba(24,24,24,.88)!important}
 .tools td:first-child{font-family:var(--code)!important;font-size:13px;overflow-wrap:anywhere;word-break:break-word}
 .gfoot a::before{content:none!important}
 .gfoot{gap:0!important;justify-content:normal!important;flex-wrap:nowrap!important;color:inherit}
 .gfoot .gsoc a{background:none!important;width:34px!important;height:34px!important;border-radius:var(--r)!important}
-.gfoot .gsoc a:hover{background:#1a1a1c!important;color:#fff!important}
+.gfoot .gsoc a:hover{background:#292929!important;color:#fff!important}
 
 /* ---------- layout from /next (Dec 15): 1360 content, left-aligned heads, 140px rhythm ---------- */
 :root{--pa:#ddff97;--pb:#ffd5f9;--pc:#ffd897;--pd:#d9ffda;--pe:#c9b6ff}
@@ -126,30 +129,39 @@ details[open].fx-shut summary::after{transform:none!important}
 .sec-head h2+p{grid-row:auto}
 .fineprint{margin-top:16px;font-size:14px;color:var(--faint)}
 
-/* product shots sit on the gradient panels, like /next */
-.sec .win{padding:56px;border:0!important;border-radius:var(--r)!important;background:#101012 url(/img/next/bg-lime.webp) center/cover no-repeat!important;overflow:visible}
-.sec:nth-of-type(even) .win{background-image:url(/img/next/bg-blue.webp)!important}
-.sec .win>.bar{background:#121214;border:1px solid #2a2a2e;border-bottom-color:#1f1f22;border-radius:var(--r) var(--r) 0 0}
-.sec .win>img,.sec .win>video,.sec .win>.stage{border:1px solid #2a2a2e;border-top:0;border-radius:0 0 var(--r) var(--r);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-.sec .win>.status{border:1px solid #2a2a2e;border-top:0;border-radius:0 0 var(--r) var(--r)}
-.sec .win>.status~*,.sec .win>img:has(+.status){border-radius:0}
+/* product shots sit on the stage: charcoal, the globe's lines and a light in one of the agents' colours */
+.stage-g,.sec .win,.panel-shot,.film-v{
+  --glow:224,120,84;
+  position:relative;border:1px solid rgba(255,255,255,.08)!important;border-radius:var(--r-l)!important;overflow:hidden;
+  background:var(--grain),radial-gradient(70% 60% at 50% 108%,rgba(var(--glow),.42),rgba(var(--glow),.1) 55%,transparent 78%),url(/img/look/globe.svg) center top/cover no-repeat,#1c1c1c!important;
+  background-blend-mode:soft-light,normal,normal,normal!important
+}
+.sec:nth-of-type(even) .win,.film-row:nth-child(3n+2) .film-v,.split.rev .panel-shot{--glow:98,140,255}
+.film-row:nth-child(3n) .film-v,.panel-shot.lime,.stage-g.pale{--glow:214,208,196}
+.sec .win{padding:56px}
+.sec .win>.bar{display:none}
+.sec .win>img,.sec .win>video,.sec .win>.stage,.panel-shot img,.film-v video,.stage-g>.shot{border:1px solid rgba(255,255,255,.14);border-radius:var(--r-m)!important;box-shadow:0 50px 100px -30px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.5)}
+.sec .win>.status{margin-top:-1px;border:1px solid rgba(255,255,255,.14);border-radius:0 0 var(--r-m) var(--r-m)}
 .sec .term{border:0!important}
 
-/* cards: the bento pastels, dark text */
+/* cards: sheets of frosted glass, with a light that follows the pointer (look.js sets --mx / --my) */
 .cards,.short{gap:16px!important}
-.cards .card,.short .card,.grid .card,.hgrid .hcard{border:0!important;background:var(--pa)!important;color:#09090a!important}
-.cards .card:nth-child(5n+2),.short .card:nth-child(5n+2),.grid .card:nth-child(5n+2),.hgrid .hcard:nth-child(5n+2){background:var(--pb)!important}
-.cards .card:nth-child(5n+3),.short .card:nth-child(5n+3),.grid .card:nth-child(5n+3),.hgrid .hcard:nth-child(5n+3){background:var(--pc)!important}
-.cards .card:nth-child(5n+4),.short .card:nth-child(5n+4),.grid .card:nth-child(5n+4),.hgrid .hcard:nth-child(5n+4){background:var(--pd)!important}
-.cards .card:nth-child(5n),.short .card:nth-child(5n),.grid .card:nth-child(5n),.hgrid .hcard:nth-child(5n){background:var(--pe)!important}
-.cards .card *,.short .card *,.grid .card *,.hgrid .hcard *{color:#09090a!important;border-color:rgba(9,9,10,.14)!important}
-.cards .card p,.short .card dd,.short .card dt,.grid .card p,.hgrid .hcard p,.hgrid .hcard span{color:rgba(9,9,10,.7)!important}
+.glass,.tile,.cards .card,.short .card,.grid .card,.hgrid .hcard,.pr-plan,.pr-seat,.pr-card,.pr-qs,.film-index a,.gfeat{
+  position:relative;border:1px solid var(--glass-line)!important;border-radius:var(--r-m)!important;color:var(--ink);
+  background:var(--grain),radial-gradient(420px circle at var(--mx,-400px) var(--my,-400px),rgba(255,255,255,.1),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035))!important;
+  background-blend-mode:soft-light,normal,normal!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 48px -32px rgba(0,0,0,.7)
+}
+.tile:hover,.cards .card:hover,.short .card:hover,.grid .card:hover,.hgrid .hcard:hover{border-color:rgba(255,255,255,.2)!important}
+.cards .card p,.short .card dd,.short .card dt,.grid .card p,.hgrid .hcard p,.hgrid .hcard span{color:var(--muted)}
 .cards .card a,.grid .card a{text-decoration:underline;text-underline-offset:3px}
-.hgrid .hcard:hover{filter:brightness(1.04)}
+/* the pixel icons are one light colour, and light up on hover */
+.tile .px,.cards .card img.px,.jump a img,.pr-seat .ico,.gres-ic img,.hcard img{filter:grayscale(1) brightness(1.5) contrast(1.05);mix-blend-mode:lighten;transition:filter .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tile:hover .px,.cards .card:hover img.px,.jump a:hover img,.pr-seat:hover .ico,.gres-col a:hover .gres-ic img,.hcard:hover img{filter:none}
 
 /* two-column text blocks: a line on top, like /next's lists */
 .cols{gap:40px 64px!important;padding-top:0!important}
-.cols>div{padding-top:24px;border-top:1px solid #26262a}
+.cols>div{padding-top:24px;border-top:1px solid #333333}
 
 /* faq: 440 + rest, like /next */
 .faq{padding-top:140px!important}
@@ -158,8 +170,8 @@ details[open].fx-shut summary::after{transform:none!important}
 
 /* closing card on the photo */
 .why{padding-top:140px!important}
-.why-card{min-height:560px!important;border:0!important;background:#111 url(/img/next/cta.jpg) center/cover no-repeat!important}
-.why-card canvas{display:none}
+.why-card{min-height:560px!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:var(--r-l)!important;background:var(--grain),#1c1c1c!important;background-blend-mode:soft-light,normal!important}
+.why-card canvas:not(.globe){display:none}
 .why-card h2{font-size:clamp(40px,4.6vw,64px)!important;line-height:.98!important}
 
 /* docs pages (mcp, claude, support, privacy, terms, help articles): head on top, then title left, text right */
@@ -170,8 +182,8 @@ body>main:not(#stage):not(:has(>section))>h1,main.help-article>h1{font-size:clam
 body>main:not(#stage):not(:has(>section))>.lead,main.help-article>.lead{max-width:720px;font-size:21px!important;line-height:1.5;color:var(--ink-2)}
 body>main:not(#stage):not(:has(>section))>.updated{margin-bottom:0!important}
 body>main:not(#stage):not(:has(>section))>.chip,main.help-article>.chip{justify-self:start}
-body>main:not(#stage):not(:has(>section))>h2,main.help-article>h2{grid-column:1;margin:0!important;padding-top:28px;margin-top:80px!important;border-top:1px solid #26262a;font-size:28px!important;line-height:1.1!important;letter-spacing:-.03em!important}
-body>main:not(#stage):not(:has(>section))>h2+*,main.help-article>h2+*{margin-top:80px!important;padding-top:28px;border-top:1px solid #26262a}
+body>main:not(#stage):not(:has(>section))>h2,main.help-article>h2{grid-column:1;margin:0!important;padding-top:28px;margin-top:80px!important;border-top:1px solid #333333;font-size:28px!important;line-height:1.1!important;letter-spacing:-.03em!important}
+body>main:not(#stage):not(:has(>section))>h2+*,main.help-article>h2+*{margin-top:80px!important;padding-top:28px;border-top:1px solid #333333}
 body>main:not(#stage):not(:has(>section))>h2+.grid,main.help-article>h2+.hgrid{padding-top:28px}
 body>main:not(#stage):not(:has(>section)) p,body>main:not(#stage):not(:has(>section)) li{font-size:17px}
 main.help-article>figure.film{grid-column:1/-1;margin-top:24px}
@@ -182,7 +194,7 @@ main.help-article>.pager,main.help-article>.stuck{grid-column:1/-1}
 /* help home: wider, sections as title + cards */
 main.help-index{max-width:1440px!important;padding:140px 40px 0!important}
 main.help-index>h1{font-size:clamp(48px,7vw,96px)!important;line-height:.96!important;letter-spacing:-.048em!important;text-align:left}
-main.help-index>section.cat,main.help-index>section.films{display:grid;grid-template-columns:440px minmax(0,1fr);column-gap:64px;margin-top:80px;padding-top:28px;border-top:1px solid #26262a}
+main.help-index>section.cat,main.help-index>section.films{display:grid;grid-template-columns:440px minmax(0,1fr);column-gap:64px;margin-top:80px;padding-top:28px;border-top:1px solid #333333}
 main.help-index>section>h2{font-size:28px!important;letter-spacing:-.03em!important;margin:0!important}
 main.help-index>section>.hgrid,main.help-index>section>.fgrid{margin-top:0}
 
@@ -197,6 +209,7 @@ main.help-index>section>.hgrid,main.help-index>section>.fgrid{margin-top:0}
   .sec-head p{grid-column:1;grid-row:auto}
   .sec-head h2,.faq .side h2{font-size:clamp(36px,9vw,56px)!important}
   .sec .win{padding:16px}
+  :root{--r-l:18px}
   .faq .inner{grid-template-columns:1fr!important;gap:28px!important}
   .faq{padding-top:96px!important}
   .why{padding-top:96px!important}
@@ -214,12 +227,12 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 @media (max-width:820px){main.help-index>section>h2,main.help-index>section>:not(h2){grid-column:1;grid-row:auto}}
 
 /* nav: exactly the home page's (same logo file, sizes, gaps and icons) */
-.gnav{height:68px!important;border-bottom:1px solid #292929!important;background:#09090a!important}
+.gnav{height:68px!important;border-bottom:1px solid #333333!important;background:#181818!important}
 .gnav-in{gap:40px!important;padding:0 40px!important}
 .gnav-logo{display:block;padding-top:4px}
 .gnav-logo img{width:67px!important;height:28px!important}
 .gnav-links{gap:28px!important;align-items:flex-start}
-.gnav-links a{font-size:15px!important;font-weight:400!important;color:#a1a1a6!important;letter-spacing:normal;transition:color .2s ease!important}
+.gnav-links a{font-size:15px!important;font-weight:400!important;color:#a6a6a6!important;letter-spacing:normal;transition:color .2s ease!important}
 .gnav-links a:hover,.gnav-links a:focus-visible,.gnav-links a[aria-current]{color:#fff!important}
 .gnav-r{gap:39px!important}
 .gnav-soc{display:flex;gap:12px}
@@ -241,7 +254,7 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 .gnav{zoom:var(--gz,1)}
 @media (min-width:900px){.gnav .gnav-links,.gnav .gnav-soc{display:flex!important}.gnav-in{padding:0 40px!important;gap:40px!important}.gnav .gbtn{padding:0 18px!important}}
 @media (max-width:899px){.gnav .gnav-links,.gnav .gnav-soc{display:none!important}.gnav-in{padding:0 16px!important;gap:12px!important}.gnav .gbtn{padding:0 14px!important}.gnav .gbtn-line{display:none!important}.gnav .gnav-r{margin-left:auto}.gnav .gm-btn{margin-left:0}}
-.hsearch{background:#09090a!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.hsearch{background:#181818!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
 /* action links (.mail) are buttons: sized to their words, text centred, an arrow saying where they go.
    inside the docs grid they would otherwise stretch across the whole column */
@@ -253,7 +266,7 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 .mail[download]:hover::after{transform:translateY(2px)}
 .mail+.mail{margin-left:0}
 /* login: a quiet text link beside the one real button (get started free) */
-.gnav .gbtn-line{border-color:transparent!important;background:none!important;color:#a1a1a6!important;padding:0 8px!important;transition:color .2s ease!important}
+.gnav .gbtn-line{border-color:transparent!important;background:none!important;color:#a6a6a6!important;padding:0 8px!important;transition:color .2s ease!important}
 .gnav .gbtn-line:hover,.gnav .gbtn-line:focus-visible{color:#fff!important;background:none!important}
 /* nav links: an eased fade to white, and back slower after a short pause */
 .gnav-links a{transition:color .6s cubic-bezier(.22,.61,.36,1) .15s!important}
@@ -279,3 +292,61 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 .gfoot-r a:hover,.gfoot-r a:focus-visible{color:#fff!important;transition:color .35s cubic-bezier(.22,.61,.36,1) 0s!important}
 @media (prefers-reduced-motion:reduce){.gfoot-r a{transition:none!important}}
 .gcopy{color:var(--faint)!important;font-size:14px!important;font-weight:300!important}
+
+/* ---------- charcoal and glass (Dec 27) ---------- */
+/* the header is a sheet of frosted glass. The blur sits on ::before, because a blur on .gnav itself would trap the phone menu inside it */
+.gnav{background:none!important;border-bottom:0!important}
+.gnav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(24,24,24,.74);border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:blur(26px) saturate(1.3)}
+.gnav .gbtn-white{border-radius:var(--r)!important}
+.gres-in{background:rgba(38,38,38,.97)!important;border:1px solid var(--glass-line)!important;border-radius:var(--r-m)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 70px rgba(0,0,0,.6)!important}
+.gres-col a:hover,.gres-col a:focus-visible,.gres-col a[aria-current]{background:rgba(255,255,255,.07)!important}
+/* the globe (look.js) sits behind the words */
+.has-globe{position:relative;overflow:hidden;isolation:isolate}
+.globe{position:absolute!important;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 96%);mask-image:linear-gradient(180deg,#000 45%,transparent 96%)}
+.why-card .globe,.pr-end .globe{-webkit-mask-image:none;mask-image:none}
+.cmp-hero.has-globe{padding-bottom:80px!important}
+.cmp-hero .globe{-webkit-mask-image:linear-gradient(90deg,transparent 34%,#000 74%),linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(90deg,transparent 34%,#000 74%),linear-gradient(180deg,#000 60%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.cmp-hero h1 i{font-style:normal;color:var(--faint)}
+/* the second line of a heading steps back */
+.dim{color:#8c8c8c}
+/* the living edge: a light in the agents' colours running round a product shot, as in the app while an agent works */
+@property --turn{syntax:"<angle>";inherits:false;initial-value:0deg}
+.edge{position:relative}
+.edge::after{content:"";position:absolute;inset:-2px;z-index:2;padding:2px;border-radius:calc(var(--r-m) + 2px);pointer-events:none;background:conic-gradient(from var(--turn),transparent 0 8%,var(--claude) 15%,transparent 24% 44%,var(--codex) 50%,transparent 58% 76%,var(--gemini) 84%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:edge 9s linear infinite}
+@keyframes edge{to{--turn:360deg}}
+@media (prefers-reduced-motion:reduce){.edge::after{animation:none}}
+/* eyebrows carry a small live light */
+.sec-head .eyebrow,.cmp-hero .eyebrow,.why-card .label,.pr-eyebrow{display:inline-flex!important;align-items:center;gap:9px;font-weight:500;color:var(--muted)!important}
+.sec-head .eyebrow::before,.cmp-hero .eyebrow::before,.why-card .label::before,.pr-eyebrow::before{content:""!important;display:block!important;flex:none;width:7px;height:7px;margin:0;border-radius:50%;background:var(--claude);box-shadow:0 0 10px 1px rgba(224,133,100,.7);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45;box-shadow:0 0 4px 0 rgba(224,133,100,.3)}}
+@media (prefers-reduced-motion:reduce){.eyebrow::before,.label::before,.pr-eyebrow::before{animation:none!important}}
+.plan-tag{background:rgba(255,255,255,.1)!important;color:var(--ink)!important;border-radius:6px!important}
+.jump a{background:rgba(255,255,255,.05)!important;border-color:var(--glass-line)!important;border-radius:var(--r)}
+.film-v .vbar i{background:var(--claude)!important}.film-n b,.film-index b{color:var(--claude)!important}
+.film-index img{border-radius:9px!important}
+/* pricing */
+.pr-hero{background:none!important;border-bottom:0!important}
+.pr-eyebrow{margin-bottom:0}
+.pr-bill{background:rgba(255,255,255,.06)!important;border-color:var(--glass-line)!important;border-radius:12px!important}
+.pr-bill .save,.pr-bill button[aria-pressed=true] .save{color:var(--claude)!important}.pr-bill button[aria-pressed=true] .save{color:#a8461f!important}
+.pr-found b{background:rgba(224,133,100,.18)!important;color:#f3b79d!important;border-radius:7px!important}
+.pr-plan.pop{border-color:rgba(255,255,255,.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 80px -30px rgba(224,120,84,.45)}
+.pr-tag{border-radius:7px!important}
+.pr-inc i{background:rgba(255,255,255,.1)!important;color:var(--ink)!important;border-radius:6px!important}.pr-inc i.no{background:rgba(255,255,255,.04)!important;color:var(--faint)!important}
+.pr-box,.pr-inc div,.pr-table th,.pr-table td,.pr-qs details{border-color:rgba(255,255,255,.08)!important}
+.pr-qs a{color:var(--ink)!important;text-decoration:underline;text-underline-offset:3px}
+.pr-end{border:1px solid rgba(255,255,255,.08);border-radius:var(--r-l)!important;background:var(--grain),#1c1c1c!important;background-blend-mode:soft-light,normal!important}
+.pr-card{backdrop-filter:none}
+
+/* the little "start building" card: the same frosted glass as the app's floating bars */
+.gcta{background:var(--grain),rgba(40,40,40,.72)!important;background-blend-mode:soft-light,normal!important;-webkit-backdrop-filter:blur(28px) saturate(1.3);backdrop-filter:blur(28px) saturate(1.3);border:1px solid rgba(255,255,255,.1)!important;border-radius:16px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 80px -20px rgba(0,0,0,.7)!important}
+.gcta-go{background:#f2f2f2!important;color:#181818!important;border:0!important;border-radius:10px!important;box-shadow:none!important;text-shadow:none!important}
+.gcta-go:hover{background:#fff!important}
+.gcta-plans{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:10px!important}
+.why-card .globe{opacity:1;mix-blend-mode:normal}
+
+/* a globe behind the title of the plain pages (look.js adds the box) */
+main[data-planet]{position:relative}
+main[data-planet]>:not(.page-globe){position:relative;z-index:1}
+.page-globe{position:absolute!important;grid-area:auto!important;z-index:0;top:0;left:50%;width:100vw;height:560px;margin:0 0 0 -50vw!important;padding:0!important;border:0!important;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000 78%),linear-gradient(#000 55%,transparent);mask-image:linear-gradient(90deg,transparent 40%,#000 78%),linear-gradient(#000 55%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media (max-width:899px){.cmp-hero .globe{height:min(100%,640px)!important}.page-globe{height:440px;opacity:.7}}
