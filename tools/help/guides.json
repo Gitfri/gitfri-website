@@ -227,7 +227,7 @@
     },
     {
       "slug": "agents",
-      "title": "Codex, Gemini and drawing an area",
+      "title": "Codex, Gemini, Antigravity and drawing an area",
       "blurb": "Pick your main AI helper, or draw a box and say what should change there.",
       "category": "Claude",
       "minutes": 3,
@@ -238,15 +238,15 @@
         },
         {
           "title": "Pick your main AI agent",
-          "body": "Choose Claude, Codex or Gemini from the arrow beside the agent in the tool dock, and it becomes your main one. ⌘K and the frame labels follow your choice.",
+          "body": "Choose Claude, Codex, Gemini or Antigravity from the arrow beside the agent in the ask box, or in Settings under Agents, and it becomes your main one. ⌘K and the frame labels follow your choice.",
           "keys": [
             "⌘",
             "K"
           ]
         },
         {
-          "title": "Codex and Gemini",
-          "body": "Both work in your terminal with the gitfri connector. The first time, gitfri shows the one line that adds it (for Gemini, then type /mcp auth gitfri to sign in). After that, paste what gitfri copies and watch the canvas change."
+          "title": "Codex, Gemini and Antigravity",
+          "body": "They work with the gitfri connector. The first time, gitfri shows the one line that adds it. For Gemini, then type /mcp auth gitfri to sign in. For Antigravity, type /mcp, pick gitfri and choose Authenticate. After that, paste what gitfri copies and watch the canvas change."
         },
         {
           "title": "Draw an area",
