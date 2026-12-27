@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>the gitfri mcp: a design mcp server for claude, cursor and codex · gitfri</title>
-<meta name="description" content="plug claude, claude code, codex, gemini, cursor or vs code into gitfri. one address, one line, and your agent designs and builds in your real code while your team watches.">
+<meta name="description" content="plug claude, claude code, codex, gemini, antigravity, cursor or vs code into gitfri. one address, one line, and your agent designs and builds in your real code while your team watches.">
 <link rel="canonical" href="https://www.gitfri.com/mcp">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#181818">
@@ -96,7 +96,7 @@ html.gm-open,html.gm-open body{overflow:hidden}
 <main>
 <span class="chip">bring your own agent</span>
 <h1>the gitfri mcp</h1>
-<p class="lead">gitfri runs no ai of its own. you bring yours. plug claude, codex, gemini, cursor or anything that speaks mcp into gitfri, and it reads your canvas, changes designs, pages and code, and looks at what it made, while your team watches it happen live.</p>
+<p class="lead">gitfri runs no ai of its own. you bring yours. plug claude, codex, gemini, antigravity, cursor or anything that speaks mcp into gitfri, and it reads your canvas, changes designs, pages and code, and looks at what it made, while your team watches it happen live.</p>
 <p class="updated">you’ll need a gitfri account. no account yet? <a href="https://app.gitfri.com/login">sign up free</a> with github, google or email.</p>
 
 <h2>the address</h2>
@@ -106,7 +106,7 @@ html.gm-open,html.gm-open body{overflow:hidden}
 
 <h2>pick your agent</h2>
 <div class="jump">
-<a href="#claude">claude</a><a href="#claude-code">claude code</a><a href="#codex">codex</a><a href="#gemini">gemini cli</a><a href="#cursor">cursor</a><a href="#vscode">vs code</a><a href="#windsurf">windsurf</a><a href="#other">anything else</a>
+<a href="#claude">claude</a><a href="#claude-code">claude code</a><a href="#codex">codex</a><a href="#gemini">gemini cli</a><a href="#antigravity">antigravity</a><a href="#cursor">cursor</a><a href="#vscode">vs code</a><a href="#windsurf">windsurf</a><a href="#other">anything else</a>
 </div>
 
 <h3 id="claude">claude <span class="tag">desktop · web · phone</span></h3>
@@ -130,6 +130,12 @@ html.gm-open,html.gm-open body{overflow:hidden}
 <h3 id="gemini">gemini cli</h3>
 <span class="cmd sh" data-copy>gemini mcp add --scope user --transport http gitfri https://app.gitfri.com/api/mcp</span>
 <p>then type <code>/mcp auth gitfri</code> in gemini and sign in.</p>
+
+<h3 id="antigravity">antigravity <span class="tag">google’s app · terminal</span></h3>
+<span class="cmd sh" data-copy>agy mcp add --type http gitfri https://app.gitfri.com/api/mcp</span>
+<p>then type <code>/mcp</code> in antigravity, pick gitfri and choose <b>authenticate</b>. click <b>allow</b> on the gitfri page, then paste the code you get back into antigravity.</p>
+<p>in the app instead: put this in <code>~/.gemini/config/mcp_config.json</code>, then sign in under <b>plugins → installed → mcp servers</b>:</p>
+<span class="cmd" data-copy>{ "mcpServers": { "gitfri": { "serverUrl": "https://app.gitfri.com/api/mcp" } } }</span>
 
 <h3 id="cursor">cursor</h3>
 <a class="mail blue" href="cursor://anysphere.cursor-deeplink/mcp/install?name=gitfri&amp;config=eyJ1cmwiOiJodHRwczovL2FwcC5naXRmcmkuY29tL2FwaS9tY3AifQ%3D%3D">add to cursor</a>
