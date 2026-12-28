@@ -198,8 +198,8 @@
   .log-step.last { background: #262422; border-color: #4a4744; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
   .log-step.last span { font-size: 11px; color: var(--paper); }
   .replay {
-    position: absolute; left: 24px; top: 60px; background: none; border: 1px solid var(--line-dark); border-radius: 4px;
-    padding: 4px 8px; font-family: var(--mono); font-size: 11px; color: var(--ink-soft);
+    position: absolute; left: 24px; top: 56px; background: none; border: 1px solid var(--line-dark); border-radius: 4px;
+    padding: 8px 10px; font-family: var(--mono); font-size: 11px; color: var(--ink-soft);
   }
   .replay:hover { color: var(--paper); border-color: #55504b; }
 
@@ -230,7 +230,7 @@
   .mini-canvas { position: relative; height: 119px; overflow: hidden; }
   .mini-canvas .r { position: absolute; background: #3a3734; border-radius: 1px; }
   .mini-canvas .sel { position: absolute; border: 1px solid; }
-  .mini-canvas .tag { position: absolute; font-size: 8px; font-weight: 500; padding: 1px 4px; border-radius: 2px; color: #fff; white-space: nowrap; }
+  .mini-canvas .tag { position: absolute; font-size: 9px; font-weight: 600; padding: 1px 4px; border-radius: 2px; color: #111; white-space: nowrap; }
   .panel-pad { padding: 9px 11px; display: flex; flex-direction: column; gap: 7px; }
   .panel-head { display: flex; justify-content: space-between; align-items: center; }
   .panel-head .mono-label { font-size: 9px; }
@@ -309,7 +309,7 @@
   .ask input { flex: 1; background: none; border: 0; color: var(--paper); font: inherit; outline: none; }
   .ask input::placeholder { color: #6f6c66; }
   pre { margin: 0; padding: 16px; font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--ink); white-space: pre-wrap; }
-  pre .c { color: #6f6c66; } pre .del { color: #ff8a7a; } pre .add { color: #8fd19e; }
+  pre .c { color: #8f8c86; } pre .del { color: #ff8a7a; } pre .add { color: #8fd19e; }
 
   /* Your plan */
   .plan { padding-block: 110px 80px; }
@@ -503,6 +503,10 @@
     .footer-links { gap: 32px; flex-wrap: wrap; }
   }
   @media (max-width: 560px) {
+    .btn { padding-block: 11px; }
+    .announce { padding-block: 9px; }
+    .menu-toggle { height: 40px; width: 40px; }
+    .key-field button { padding: 8px; margin: -8px; }
     .agent-list { gap: 12px 24px; justify-content: center; }
     .agents-inner .mono-label { text-align: center; }
     .canvas-card .mock-site { width: 80%; left: 10%; padding: 18px; }
@@ -999,6 +1003,16 @@ and put pricing on a grid.</pre>
 <script>
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  // Inline sprite icons so they render everywhere
+  $$('svg > use').forEach(u => {
+    const sym = document.querySelector(u.getAttribute('href'));
+    if (!sym) return;
+    const svg = u.parentNode;
+    svg.setAttribute('viewBox', sym.getAttribute('viewBox'));
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = sym.innerHTML;
+  });
 
   // Toast
   const toastEl = $('#toast');
