@@ -17,7 +17,7 @@ To record again:
    `@xterm/addon-web-links@0.12.0` into `/tmp/term/node_modules/@xterm/…`, and copy
    `desktop/terminal.html` + `terminal-ui.js` into `/tmp/term`.
 4. `cd tools/films-real && node hero.js` (and `agents.js`, `terminal.js`, `effects.js`,
-   `design.js`, `prototype.js`, `design-system.js`). Each writes `/tmp/out/<name>.mp4` + a poster `.jpg`; copy them into `video/`.
+   `design.js`, `prototype.js`, `design-system.js`, `studio.js`). Each writes `/tmp/out/<name>.mp4` + a poster `.jpg`; copy them into `video/`.
    `SHOT=1` takes stills instead of recording.
 
 The help center's tutorial films for the Frames and Shapes guides are `learn-frames.js` and `learn-shapes.js` (`THEME=dark`, like the other films): a title card, then the guide's steps as captions (`learn.js`) over the real editor. They write `/tmp/out/learn-*.mp4`; copy them into `video/`. Make `/tmp/out` first.
@@ -34,3 +34,5 @@ Recording is the Chrome DevTools screencast at 1440×810 (×4/3 = 1920×1080), i
 pointer is drawn into the page, since a headless browser has none.
 
 `design-system.js` is the design system film: the mockup files in `design-system/` (moonbake tokens, dark tokens and a DESIGN.md) are shown in a Finder-like window drawn over the editor, dragged onto the Theme tab's Design system card (a real drop with those files), brought in, then "Claude" links the plan cards to the styles and the Code tab opens the `design-system/DESIGN.md` gitfri wrote. The poster is the frame at 3.6 s, with the files showing (`ffmpeg -ss 3.6 -i design-system.mp4 -frames:v 1 -q:v 3 design-system.jpg`).
+
+`studio.js` is the Studio film: the page its layout comes from is made up (`studio/reference.html`), and so is moonbake's logo (`studio/moonbake.svg`, letters as outlines). What the agent says and makes is set on the build itself, the way the connector's `studio_build` does it. `SHOT=1` also takes the picture on /features. The poster is the frame with the finished page, before the next build is added.
