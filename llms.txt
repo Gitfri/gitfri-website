@@ -47,7 +47,7 @@
 - [device mockups and exports](https://www.gitfri.com/help/devices-export): show screens inside a real-looking phone or laptop, then save them as pictures.
 - [shortcuts worth knowing](https://www.gitfri.com/help/shortcuts): the handful of keys that make gitfri feel fast.
 - [pictures: crop, cut out and adjust](https://www.gitfri.com/help/pictures): everything you can do to a photo without leaving gitfri.
-- [fills, shadows, blurs, looks and shaders](https://www.gitfri.com/help/effects): depth, frosted glass, print textures and moving colour.
+- [fills, shadows, blurs, looks and shaders](https://www.gitfri.com/help/effects): depth, frosted glass, print textures, moving colour and 3d.
 - [how saving and go live work](https://www.gitfri.com/help/go-live): your work is saved for the team all the time. nothing goes live until you say so.
 - [design and code, side by side](https://www.gitfri.com/help/design-and-code): your real pages and app screens are on the canvas. edit them like a design.
 - [work as a team](https://www.gitfri.com/help/teams): make a team, invite people and share every project in it at once.

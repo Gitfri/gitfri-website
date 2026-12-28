@@ -895,7 +895,7 @@
     {
       "slug": "effects",
       "title": "Fills, shadows, blurs, looks and shaders",
-      "blurb": "Depth, frosted glass, print textures and moving colour.",
+      "blurb": "Depth, frosted glass, print textures, moving colour and 3D.",
       "category": "Pictures and effects",
       "minutes": 3,
       "steps": [
@@ -917,7 +917,19 @@
         },
         {
           "title": "Shader fills",
-          "body": "In Fill, pick Shader for moving mesh gradients, waves, swirls or rays. Change its colours, speed and grain, or pause it."
+          "body": "In Fill, pick Shader for moving colour: mesh gradients, liquid metal, aurora, smoke, water light and more. Change its colours and speed, and choose whether it moves with time, the pointer or scrolling. It plays on your website and in Next.js and Vite code too."
+        },
+        {
+          "title": "A shader of your own",
+          "body": "Ask your agent for the movement you have in mind, like \"slow chrome that ripples near the mouse\". It writes the shader and gives you sliders to tune it."
+        },
+        {
+          "title": "3D shapes and words",
+          "body": "Pick 3D shape in Shader for a ring, knot or gem in chrome, glass, clay or pearl. To make a logo or a word 3D, right-click it → Shape → Puff up in 3D."
+        },
+        {
+          "title": "Tilt in 3D",
+          "body": "Press + in 3D tilt to lean any layer back or to the side. It can follow the pointer or settle flat as the page scrolls, and layers inside it can stand out."
         },
         {
           "title": "Picture, video and pattern fills",
