@@ -978,8 +978,12 @@
           "body": "Every few months GitHub asks again. The Go live menu then says so: press Reconnect GitHub and you're straight back, nothing lost."
         },
         {
+          "title": "Look at it first",
+          "body": "On a website, Preview in the same window opens a copy of exactly what you ticked. Click through it like a visitor, at desktop, tablet and phone sizes. If it looks right, press Put this live; if not, go Back. Your live site stays as it is until then."
+        },
+        {
           "title": "Or ask for a review first",
-          "body": "Review first makes a copy of what you ticked, to look through side by side before it goes live. What you change afterwards stays out of it. It comes with Pro and Team."
+          "body": "Review first makes a copy of what you ticked, to look through side by side before it goes live. What you change afterwards stays out of it. Open reviews wait under Review, next to Go live. It comes with Pro and Team."
         }
       ]
     },
