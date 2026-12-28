@@ -666,7 +666,7 @@
         },
         {
           "title": "Place copies",
-          "body": "Click it in the Assets tab, or drag it onto the canvas. Copies follow the main one, and you can still change their texts."
+          "body": "Click it in the Assets tab, or drag it onto the canvas. Holding ⌥ while you drag one out, or copying and pasting it, works too. Copies follow the main one, and you can still change their texts. Dragging without ⌥ moves the main one itself."
         },
         {
           "title": "Add variants",
