@@ -979,7 +979,7 @@
         },
         {
           "title": "Look at it first",
-          "body": "On a website, Preview in the same window opens a copy of exactly what you ticked. Click through it like a visitor, at desktop, tablet and phone sizes. If it looks right, press Put this live; if not, go Back. Your live site stays as it is until then."
+          "body": "Preview in the same window opens a copy of exactly what would go live. Click through it like a visitor, at desktop, tablet and phone sizes. In a Next.js, Vite or Expo project, sign-in, databases and other server parts don't run there. Flutter apps don't have this preview yet. If it looks right, press Put this live; if not, go Back. Your live site stays as it is until then."
         },
         {
           "title": "Or ask for a review first",
