@@ -1021,13 +1021,7 @@ and put pricing on a grid.</pre>
     nav.classList.remove('open'); menuToggle.setAttribute('aria-expanded', false);
   }));
   const sections = ['features', 'demos', 'studio', 'pricing', 'resources'].map(id => document.getElementById(id));
-  new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) $$('#navLinks a').forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id));
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' }).observe ? sections.forEach(s => s && io.observe(s)) : 0;
-  var io; // set below
-  io = new IntersectionObserver(entries => {
+  const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) $$('#navLinks a').forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id));
     });
