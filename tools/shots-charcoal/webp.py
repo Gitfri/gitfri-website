@@ -8,7 +8,7 @@ SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/stills")
 OUT = pathlib.Path(__file__).resolve().parents[2] / "img/look"
 # whole windows: name -> width
 FULL = {"split": 2200, "agents-at-work": 2200, "agent-log": 2200, "board": 2200, "night-shift": 2000, "takes": 2200,
-        "draw-and-ask": 2000, "device": 2000, "preview": 2000, "theme": 2000}
+        "draw-and-ask": 2000, "device": 2000, "preview": 2000, "theme": 2000, "studio": 2200}
 HERO = ["before"] + [f"{a}-{s}" for a in ("claude", "codex", "gemini") for s in ("working", "done")]
 # parts of a window: name -> (still, x, y, width, height)
 PARTS = {"panel-golive": ("go-live", 1060, 60, 360, 402), "panel-layout": ("auto-layout", 1150, 434, 276, 330), "panel-layers": ("layers", 66, 68, 246, 250),
