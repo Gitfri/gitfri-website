@@ -908,6 +908,10 @@
           "body": "Add a background blur to a layer that sits over something busy, like a menu bar over a photo."
         },
         {
+          "title": "Progressive blur",
+          "body": "Click a layer blur or background blur and pick Progressive: the blur grows from Start to End. Drag the two dots on the canvas to choose where it runs and which way."
+        },
+        {
           "title": "Looks",
           "body": "Noise, paper, halftone, dither, duotone, fluted glass, glow and more work on any layer, text included."
         },
