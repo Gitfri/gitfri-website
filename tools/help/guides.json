@@ -545,7 +545,7 @@
         },
         {
           "title": "Reorder by dragging",
-          "body": "Drag a layer inside an auto layout: a blue line shows where it will land. Drag it out and it's free again."
+          "body": "Drag a layer inside an auto layout: a line shows where it will land. Drag it out and it's free again."
         },
         {
           "title": "Group inside it",
@@ -1082,7 +1082,7 @@
         },
         {
           "title": "Find the conversation",
-          "body": "A layer with comments shows a blue count in the Layers list and by its name on the canvas. Click the count, or select the layer, to read and reply. The panel lists the rest of the project's comments below."
+          "body": "A layer with comments shows a count in the Layers list and by its name on the canvas. Click the count, or select the layer, to read and reply. The panel lists the rest of the project's comments below."
         },
         {
           "title": "Mention someone",
