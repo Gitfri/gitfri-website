@@ -23,6 +23,7 @@ Never edit files in `help/`, `blog/`, `sitemap.xml`, `llms.txt` or `tools/help/g
 - Product pictures are real screenshots in `img/look/` (`tools/shots-charcoal/README.md`). Don't draw UI by hand.
 - `vercel.json` has a strict Content-Security-Policy. A script, picture, font, video or API from another domain is blocked until it is added there. Prefer hosting files here.
 - `classic.html` (the old home) and `next*.html` (previews) are not the live home page.
+- `designs/` holds pages designed in gitfri that aren't part of the site yet. `.vercelignore` keeps them off gitfri.com, also after a Go live. Don't delete them on `main`: that clashes with the working copies on `canvas/…`. To publish one, move it to its real address.
 - `api/waitlist.js` is unused and kept on purpose.
 - Keep a page's address and a guide's slug once published: the app links to `/help/<slug>`.
 
