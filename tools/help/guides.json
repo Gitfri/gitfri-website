@@ -41,7 +41,7 @@
         },
         {
           "title": "Go live",
-          "body": "When it looks right, press Go live. Your site updates in one step, and nothing goes live before that."
+          "body": "When it looks right, press Go live, check the list of pages and confirm. Nothing goes live before that."
         }
       ]
     },
@@ -967,7 +967,7 @@
         },
         {
           "title": "Go live",
-          "body": "When changes are waiting, Go live at the top right shows how many. Press it to put them on your live site in one step; it's the only button that changes what visitors see. Once everything is live it reads Live, with a tick."
+          "body": "When changes are waiting, Go live at the top right shows how many. Press it and gitfri shows each page that would change. Untick what isn't ready, then put the rest live. New designs next to a site you already have start unticked. Once everything is live it reads Live, with a tick."
         },
         {
           "title": "Not on GitHub yet?",
@@ -979,7 +979,7 @@
         },
         {
           "title": "Or ask for a review first",
-          "body": "Ask a teammate to review first opens a review you can look through, side by side, before it goes live. It comes with Pro and Team."
+          "body": "Review first makes a copy of what you ticked, to look through side by side before it goes live. What you change afterwards stays out of it. It comes with Pro and Team."
         }
       ]
     },
