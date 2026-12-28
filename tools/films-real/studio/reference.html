@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>fern &amp; pot, a made-up plant shop: the page Studio's layout comes from</title>
+<style>*{box-sizing:border-box;margin:0}body{width:1280px;height:960px;background:#eef1ea;color:#1f2a22;font:16px Inter,system-ui,sans-serif;padding:36px 56px;overflow:hidden}
+nav{display:flex;justify-content:space-between;font-size:15px}nav b{font-size:18px}nav span+span{margin-left:28px}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;height:430px}
+h1{font:500 84px/.96 Fraunces,Georgia,serif;letter-spacing:-.03em}.t{display:flex;flex-direction:column;justify-content:space-between}
+.t p{font-size:19px;line-height:1.5;color:#56645a;max-width:400px;margin-bottom:22px}.btn{display:inline-block;padding:15px 22px;background:#27513a;color:#fff;font-weight:600}
+.pic{background:linear-gradient(160deg,#a9c3a4,#4f7d5e);position:relative;overflow:hidden}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px}.row div{height:220px;position:relative;overflow:hidden}.row p{margin-top:12px;font-weight:600}.row small{color:#56645a;font-size:14px}
+svg{position:absolute;inset:0;width:100%;height:100%}</style>
+<nav><b>fern &amp; pot</b><div><span>plants</span><span>pots</span><span>care</span><span>basket</span></div></nav>
+<div class="top"><div class="t"><h1>a greener room by friday.</h1><div><p>pick a plant, we pot it and bring it round. it even comes with a name.</p><a class="btn">choose a plant</a></div></div><div class="pic" id="big"></div></div>
+<div class="row" id="row"></div>
+<script>
+const leaf=(x,y,r,s,c)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 0C-26-40-22-96 0-130 22-96 26-40 0 0Z" fill="${c}"/>`;
+const plant=(n,s,g,p,k=0)=>`<svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMax slice">${Array.from({length:n},(_,i)=>leaf(150,150,(i-(n-1)/2)*(150/n)+k,s*(1-.12*Math.abs(i-(n-1)/2)/n*2),g[i%g.length])).join('')}<path d="M112 146h76l-10 62h-56z" fill="${p}"/></svg>`;
+big.innerHTML=plant(9,1,['#1f4a33','#2f6646','#3b7a55'],'#d7a37c');
+row.innerHTML=[['monstera','€24','#d9e2d2',5,.9,'#c98d63'],['snake plant','€18','#e6dccb',3,1,'#6f8f7a'],['fern','€15','#cfdccf',11,.8,'#e9e4d8'],['olive tree','€42','#e9e3d4',7,.85,'#a9704c']].map(([n,p,b,c,s,o])=>`<article><div style="background:${b}">${plant(c,s,['#27513a','#4b7f5b','#6b9b72'],o)}</div><p>${n}</p><small>${p}</small></article>`).join('');
+</script>
