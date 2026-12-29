@@ -1,15 +1,16 @@
 # gitfri website
 
-The gitfri.com landing page: one static page, responsive for desktop, tablet and phone, with motion and microinteractions. No build step.
+The gitfri.com site: static pages, responsive for desktop, tablet and phone. No build step on deploy.
 
-- `index.html`: the home page, a design from the gitfri canvas. Edit it in gitfri (on the canvas, or with your own agent, such as Claude, Claude Code or Codex, through the gitfri connector) or here in code. gitfri picks up changes made here within seconds.
-- `kit.css`: the look of every page except home (which carries its own): charcoal, grain, frosted glass cards. Loaded last.
+- `index.html`, `how-it-works.html`, `tutorials.html`, `whats-new.html`: the home page and the three pages that share its look (`home.css`, `home.js`, `home-demos.js`). How they are made is in `tools/home/README.md`.
+- `moonbake/`: the made-up bakery's website, linked from the home page demo. Hidden from search.
+- `kit.css`: the look of every page except home and the pages that share `home.css`: charcoal, grain, frosted glass cards. Loaded last.
 - `globe.js`: the globe behind the title on `/pricing`, and only there. It stops off screen and holds still for people who prefer reduced motion.
 - `img/`: the images it uses. `img/look/` holds the product pictures, taken in the real editor (`tools/shots-charcoal/README.md`).
 - `video/`: the ten films (MP4 + poster JPG), recorded in the real gitfri editor working on the demo bakery site (`tools/shots/demo-site/`). How to record them again is in `tools/films-real/README.md`. The older hand-built reenactments are still in `tools/films/`. The videos play muted, only while on screen, with a pause button; people who prefer reduced motion get the poster and a play button.
 - `tools/mockups/`: re-draws the product shots in `img/` when the gitfri UI changes.
 
-- `features.html` and `demos.html`: served as /features and /demos, the nav's features and demos links. features is the long tour of every feature (canvas, design tools, agents, team, going live, design to code); demos plays all ten films from `video/`, each with its steps and a link to its help guide (they play muted while on screen, one at a time). the home page's sections link to them as teasers. keep them true when a feature changes.
+- `features.html` and `demos.html`: served as /features and /demos, the nav's features and demos links. features is the long tour of every feature (canvas, design tools, agents, team, going live, design to code); demos plays all ten films from `video/`, each with its steps and a link to its help guide (they play muted while on screen, one at a time). keep them true when a feature changes.
 - `compare/figma.html`: gitfri vs figma, served as /compare/figma, linked from the footer and the faq. the figma column was checked against figma's docs on dec 8, 2026; re-check it before big launches.
 
 - `privacy.html`, `terms.html`, `support.html` (+ `legal.css`): served as /privacy, /terms, /support.
