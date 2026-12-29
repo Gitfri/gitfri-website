@@ -46,6 +46,7 @@
 - [colours, text styles and the theme tab](https://www.gitfri.com/help/theme): one place for the colours, type and sizes your whole design uses.
 - [preview your screens](https://www.gitfri.com/help/prototype): play your screens in a phone, tablet, laptop or browser window. your agent can make a design work in code when you ask.
 - [device mockups and exports](https://www.gitfri.com/help/devices-export): show screens inside a real-looking phone or laptop, then save them as pictures.
+- [turn a design into a video](https://www.gitfri.com/help/motion): ask your agent to animate a design, watch it play, and download it as an mp4.
 - [shortcuts worth knowing](https://www.gitfri.com/help/shortcuts): the handful of keys that make gitfri feel fast.
 - [pictures: crop, cut out and adjust](https://www.gitfri.com/help/pictures): everything you can do to a photo without leaving gitfri.
 - [fills, shadows, blurs, looks and shaders](https://www.gitfri.com/help/effects): depth, frosted glass, print textures, moving colour and 3d.

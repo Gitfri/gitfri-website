@@ -834,6 +834,39 @@
       ]
     },
     {
+      "slug": "motion",
+      "title": "Turn a design into a video",
+      "blurb": "Ask your agent to animate a design, watch it play, and download it as an MP4.",
+      "category": "Designing",
+      "minutes": 2,
+      "steps": [
+        {
+          "title": "Ask for it",
+          "body": "Select a design, press ⌘K and ask: “animate this”, or say more: “bring the big number in first and let it count up, then fill the bars”. Your design stays exactly as it is. It's where everything comes to rest.",
+          "keys": [
+            "⌘",
+            "K"
+          ]
+        },
+        {
+          "title": "Watch it on the canvas",
+          "body": "It plays by itself when your agent is done. The bar under the design plays it again, and dragging along it shows any moment. Click anywhere else and you're back to the design."
+        },
+        {
+          "title": "Change it yourself",
+          "body": "Select a layer and look under Motion in the panel: how it arrives and leaves, when, how long it takes, and whether it keeps moving. Text can come in word by word, and a number can count up. Press + to make a layer move that doesn't yet."
+        },
+        {
+          "title": "Download the video",
+          "body": "Press Download video under the design. It's made on your computer as an MP4 without sound, ready to post. A phone screen in a device keeps its device, unless you untick Include the device under Export."
+        },
+        {
+          "title": "How long it is",
+          "body": "The video ends a moment after the last thing stops. For another length, select the design and fill in Video length, up to 60 seconds."
+        }
+      ]
+    },
+    {
       "slug": "shortcuts",
       "title": "Shortcuts worth knowing",
       "blurb": "The handful of keys that make gitfri feel fast.",
