@@ -13,10 +13,21 @@
     "start": {
       "video": { "src": "/video/hero.mp4?v=1227", "poster": "/video/hero.jpg?v=1227", "label": "a team connects its github repo, edits the real page and its code on the gitfri canvas, asks claude code for a change, and presses go live" },
       "more": [
+        "already have a site or app? <a href=\"/help/connect-github\">connect its github repo</a> and skip the blank canvas.",
         "no repo yet? that’s fine. start a sketch with no repo and connect one later.",
         "stuck on a name? new projects come with a fun one already filled in. press the dice for another.",
         "gitfri saves for you as you go. your live site only changes when someone presses <b>go live</b>."
       ]
+    },
+    "connect-github": {
+      "video": { "src": "/video/hero.mp4?v=1227", "poster": "/video/hero.jpg?v=1227", "label": "a real bakery website on the gitfri canvas: a team edits the page and its code, asks claude code for a change, and presses go live" },
+      "more": [
+        "gitfri only opens the repos you pick, and you can change the list on github whenever you like.",
+        "your work goes to gitfri’s own copy in the repo, never straight to your live site.",
+        "the free plan has room for one project on github. sketches don’t count.",
+        "no repo yet? start with a new design and press <b>push to github</b> when you’re ready. gitfri can make the repo for you."
+      ],
+      "links": [["how gitfri looks after your code", "/security"]]
     },
     "home": {
       "more": [

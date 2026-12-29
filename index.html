@@ -315,6 +315,27 @@ a[href^="https://app"]:active{transform:scale(.97)}
 a[href]:focus-visible{outline:2px solid #e08564;outline-offset:3px;border-radius:8px}
 html{overflow-y:scroll}
 
+/* bring your own repo: the three steps from a GitHub repo to pages on the canvas */
+.repo{position:absolute;left:0;top:2218px;width:100%;padding:140px 40px 0;color:#f2f2f2}
+.repo-top{display:flex;align-items:flex-end;gap:48px;margin-bottom:48px}
+.repo-top h2{width:700px;flex:none;font-size:64px;font-weight:600;line-height:.96;letter-spacing:-.048em}
+.repo-top p{flex:1;min-width:0;font-size:21px;line-height:1.45;color:#a6a6a6}
+.repo-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none}
+.repo-steps li{overflow:hidden;border:1px solid var(--edge);border-radius:8px;background:var(--glass)}
+.repo-pic{aspect-ratio:440/300;overflow:hidden;background:url(/img/look/tex-light.webp) center/cover}
+.repo-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.repo-steps div:not(.repo-pic){padding:28px 32px 32px}
+.repo-steps h3{font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
+.repo-steps p{margin-top:12px;font-size:16px;line-height:1.5;color:#a6a6a6}
+.repo-note{display:flex;justify-content:space-between;gap:48px;margin-top:28px;font-size:16px;line-height:1.5;color:#a6a6a6}
+.repo-note b{color:#f2f2f2;font-weight:600}
+.repo-note .tease{flex:none}
+html.m .repo-top{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:28px}
+html.m .repo-top h2{width:auto} html.m .repo-top p{font-size:17px}
+html.m .repo-steps{grid-template-columns:1fr} html.m .repo-steps div:not(.repo-pic){padding:24px}
+html.m .repo-note{flex-direction:column;gap:12px}
+html.m [data-sec=repo]{order:5;padding-top:88px!important}
+
 /* charcoal and frosted glass, as in the app (Dec 27): grain on the page, the cards and the floating box */
 :root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");--grain-p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");--edge:rgba(255,255,255,.1);--band:var(--grain-p),#1e1e1e;--glass:var(--grain),linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035))}
 #page>div{background:var(--grain-p),#181818!important}
@@ -333,11 +354,11 @@ html{overflow-y:scroll}
 <script>(function(){var r=document.documentElement,w=r.clientWidth,m=w<900;r.classList.toggle('m',m);r.style.setProperty('--z',m?1:Math.min(w/1440,1.25).toFixed(4))})()</script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script type="application/ld+json" id="faq-ld">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"what is gitfri?","acceptedAnswer":{"@type":"Answer","text":"a design canvas for your websites and apps that lives on your github repo. your real pages and app screens show up on it, and every change you make edits the code, live, with your whole team. gitfri saves to its own branch, the board shows what’s asked, in progress, ready and live, and nothing goes live until you press go live."}},{"@type":"Question","name":"do i need to know how to code?","acceptedAnswer":{"@type":"Answer","text":"no. you design with frames, text and auto layout like in any design tool, and gitfri writes the code: html and css, react, react native or flutter. developers see every change as a normal commit and can jump to the exact line."}},{"@type":"Question","name":"what can i build with it today?","acceptedAnswer":{"@type":"Answer","text":"websites: any html + css site in a github repo, or one you design in gitfri. web apps: next.js + react, every page on the canvas, edits written into your .tsx files. vite + react works too. phone apps: react native (expo), every screen on the canvas as an iphone, and flutter, which runs on your own mac through the mac app."}},{"@type":"Question","name":"which ai agents work with gitfri?","acceptedAnswer":{"@type":"Answer","text":"claude, claude code, codex and gemini. add gitfri as a connector once and they can open your projects, read designs and pages, and edit them live on the canvas. in the mac app they run right inside gitfri’s terminal. they work on drafts only, so nothing goes live without you."}},{"@type":"Question","name":"is my code private?","acceptedAnswer":{"@type":"Answer","text":"yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request. only people you invite get in."}},{"@type":"Question","name":"how is gitfri different from figma?","acceptedAnswer":{"@type":"Answer","text":"figma is a design tool whose files sit next to your code. in gitfri the canvas is your code: your real pages and app screens, edited in place and shipped with go live. figma still wins for brand work, whiteboards and advanced prototypes. the full comparison has the details."}},{"@type":"Question","name":"does gitfri have its own ai?","acceptedAnswer":{"@type":"Answer","text":"no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part, on the plan you already have. every change it makes is one undo away."}},{"@type":"Question","name":"what does it cost?","acceptedAnswer":{"@type":"Answer","text":"free for one project on github: you edit, and everyone else views and comments for free. pro (up to five editors) is $12 and team (as many as you like) is $24 per editor a month, billed yearly ($15 and $30 monthly). viewers, commenters and agents never count, so your clients and your claude are free. the first 50 teams to pay get 40% off their first year, until 28 february. bigger companies can get enterprise at $75 per editor a month, billed yearly by invoice. see pricing."}},{"@type":"Question","name":"can i use it today?","acceptedAnswer":{"@type":"Answer","text":"yes. sign up free with github, google or email and you’re in. it’s free to get started, no card needed. on a really busy day we let a set number of new people in, and anyone after that gets a link the next morning."}}]}</script>
+<script type="application/ld+json" id="faq-ld">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"what is gitfri?","acceptedAnswer":{"@type":"Answer","text":"a design canvas for your websites and apps that lives on your github repo. your real pages and app screens show up on it, and every change you make edits the code, live, with your whole team. gitfri saves to its own branch, the board shows what’s asked, in progress, ready and live, and nothing goes live until you press go live."}},{"@type":"Question","name":"i already have a website or app. do i start over?","acceptedAnswer":{"@type":"Answer","text":"no. press new, then connect a github repo, choose which repos gitfri may open and pick yours. your real pages show up on the canvas, and your live site doesn’t change until you press go live. here’s how to connect your repo, step by step. no repo yet? start on a blank canvas and push it to github later."}},{"@type":"Question","name":"do i need to know how to code?","acceptedAnswer":{"@type":"Answer","text":"no. you design with frames, text and auto layout like in any design tool, and gitfri writes the code: html and css, react, react native or flutter. developers see every change as a normal commit and can jump to the exact line."}},{"@type":"Question","name":"what can i build with it today?","acceptedAnswer":{"@type":"Answer","text":"websites: any html + css site in a github repo, or one you design in gitfri. web apps: next.js + react, every page on the canvas, edits written into your .tsx files. vite + react works too. phone apps: react native (expo), every screen on the canvas as an iphone, and flutter, which runs on your own mac through the mac app."}},{"@type":"Question","name":"which ai agents work with gitfri?","acceptedAnswer":{"@type":"Answer","text":"claude, claude code, codex and gemini. add gitfri as a connector once and they can open your projects, read designs and pages, and edit them live on the canvas. in the mac app they run right inside gitfri’s terminal. they work on drafts only, so nothing goes live without you."}},{"@type":"Question","name":"is my code private?","acceptedAnswer":{"@type":"Answer","text":"yes. gitfri only opens the repos you connect, through a github app you control. work is saved to gitfri’s own branch, and nothing reaches main until you go live or merge a pull request. only people you invite get in."}},{"@type":"Question","name":"how is gitfri different from figma?","acceptedAnswer":{"@type":"Answer","text":"figma is a design tool whose files sit next to your code. in gitfri the canvas is your code: your real pages and app screens, edited in place and shipped with go live. figma still wins for brand work, whiteboards and advanced prototypes. the full comparison has the details."}},{"@type":"Question","name":"does gitfri have its own ai?","acceptedAnswer":{"@type":"Answer","text":"no, on purpose. gitfri is where your team designs, talks and ships; your own agent does the ai part, on the plan you already have. every change it makes is one undo away."}},{"@type":"Question","name":"what does it cost?","acceptedAnswer":{"@type":"Answer","text":"free for one project on github: you edit, and everyone else views and comments for free. pro (up to five editors) is $12 and team (as many as you like) is $24 per editor a month, billed yearly ($15 and $30 monthly). viewers, commenters and agents never count, so your clients and your claude are free. the first 50 teams to pay get 40% off their first year, until 28 february. bigger companies can get enterprise at $75 per editor a month, billed yearly by invoice. see pricing."}},{"@type":"Question","name":"can i use it today?","acceptedAnswer":{"@type":"Answer","text":"yes. sign up free with github, google or email and you’re in. it’s free to get started, no card needed. on a really busy day we let a set number of new people in, and anyone after that gets a link the next morning."}}]}</script>
 </head>
 <body>
 <main id="stage"><div id="page">
-<div style="position:relative;width:1440px;height:10163px;background:#181818;overflow:hidden;">
+<div style="position:relative;width:1440px;height:10999px;background:#181818;overflow:hidden;">
 <header data-sec="head" style="position:absolute;left:0px;top:0px;width:100%;height:68px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:40px;padding:0px 40px;border-bottom:1px solid #2e2e2e;">
 <div style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:701px;">
 <div style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:40px;">
@@ -488,7 +509,16 @@ html.gm-open,html.gm-open body{overflow:hidden}
 </div>
 </div>
 </div>
-<div data-sec="agents" id="agents" style="position:absolute;left:0px;top:2218px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
+<section class="repo" data-sec="repo" id="your-repo">
+<div class="repo-top" data-rv=""><h2>already have a site? bring it.</h2><p>no starting over. connect the github repo your website or app already lives in, and your real pages open on the canvas, ready to change.</p></div>
+<ol class="repo-steps">
+<li data-rv="" style="--d:0ms"><div class="repo-pic"><img alt="the new menu on gitfri’s home, with connect a github repo at the bottom" decoding="async" height="900" loading="lazy" src="/img/look/repo-new.webp" width="1320"/></div><div><h3>1. connect a github repo</h3><p>press new, and it’s the last one in the menu. keep the name we made up or type your own, then press next.</p></div></li>
+<li data-rv="" style="--d:90ms"><div class="repo-pic"><img alt="the connect a github repo window, with a repo picked and an open this repo button" decoding="async" height="900" loading="lazy" src="/img/look/repo-pick.webp" width="1320"/></div><div><h3>2. pick your repo</h3><p>the first time, github asks which repos gitfri may open. one is plenty. then it sends you back here, and you press open this repo.</p></div></li>
+<li data-rv="" style="--d:180ms"><div class="repo-pic"><img alt="a bakery’s home page and menu, side by side on the gitfri canvas" decoding="async" height="900" loading="lazy" src="/img/look/repo-canvas.webp" width="1320"/></div><div><h3>3. there are your pages</h3><p>all of them, on one canvas. click anything and change it. html, next.js, vite + react, react native (expo) and flutter all work.</p></div></li>
+</ol>
+<div class="repo-note" data-rv=""><p><b>your live site stays exactly as it is</b> until someone presses go live. gitfri works on its own copy in your repo, and only opens the repos you choose.</p><a class="tease" href="/help/connect-github">the full guide</a></div>
+</section>
+<div data-sec="agents" id="agents" style="position:absolute;left:0px;top:3054px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;">
 <div data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px;padding:140px 40px 40px 40px;background:var(--band);">
 <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:48px;padding:0px 0px 28px 0px;">
 <h2 style="position:relative;width:700px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:64px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#f2f2f2;white-space:pre-wrap;overflow-wrap:break-word;">watch your agent work, right where your team is.</h2>
@@ -605,7 +635,7 @@ to be your code.</p>
 </div>
 </div>
 </div>
-<div data-sec="stats" style="position:absolute;left:0px;top:5527px;width:100%;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:0px;padding:160px 40px 0px 40px;">
+<div data-sec="stats" style="position:absolute;left:0px;top:6363px;width:100%;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:0px;padding:160px 40px 0px 40px;">
 <div data-rv="" style="position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;padding:40px 32px 0px 0px;border-top:1px solid #333333;">
 <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:160px;font-weight:600;line-height:0.9;letter-spacing:-0.06em;color:#f2f2f2;white-space:pre;">4</p>
 <p style="position:relative;width:300px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:18px;line-height:1.45;color:#a6a6a6;white-space:pre-wrap;overflow-wrap:break-word;">agents that work on your canvas today: claude, claude code, codex and gemini.</p>
@@ -619,7 +649,7 @@ to be your code.</p>
 <p style="position:relative;width:300px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:18px;line-height:1.45;color:#a6a6a6;white-space:pre-wrap;overflow-wrap:break-word;">repo, one canvas, one source of truth. no “final_v7_REAL” anywhere.</p>
 </div>
 </div>
-<div data-sec="board" style="position:absolute;left:0px;top:5992px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px;padding:140px 40px 0px 40px;">
+<div data-sec="board" style="position:absolute;left:0px;top:6828px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px;padding:140px 40px 0px 40px;">
 <div data-rv="" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:48px;padding:0px 0px 28px 0px;">
 <p style="position:relative;width:700px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:64px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#f2f2f2;white-space:pre-wrap;overflow-wrap:break-word;">every change, from 
 “can we…” to live.</p>
@@ -629,7 +659,7 @@ to be your code.</p>
 <img alt="Board" decoding="async" loading="lazy" src="/img/look/board.webp" style="position:relative;width:1100px;height:688px;flex-shrink:0;border-radius:8px;filter:drop-shadow(0 30px 60px rgba(0,0,0,0.5));display:block;object-fit:cover;"/>
 </div>
 </div>
-<div data-sec="demos" id="demos" style="position:absolute;left:0px;top:7159px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:28px;padding:140px 40px 0px 40px;">
+<div data-sec="demos" id="demos" style="position:absolute;left:0px;top:7995px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:28px;padding:140px 40px 0px 40px;">
 <h2 data-rv="" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:72px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#f2f2f2;text-align:center;white-space:pre;">see it move.</h2>
 <p data-rv="" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:21px;color:#a6a6a6;text-align:center;white-space:pre;">recorded in the real product. no voiceover, no mockups. <a class="tease" href="/demos">watch all ten</a></p>
 <div data-rv="" style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:8px;">
@@ -645,7 +675,7 @@ to be your code.</p>
 </div>
 <p data-rv="" style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:18px;color:#a6a6a6;text-align:center;white-space:pre;">ask claude about any part of the design and watch it build, live. every change lands in the agent log.</p>
 </div>
-<div data-sec="news" style="position:absolute;left:0px;top:8359px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:48px;padding:140px 40px 0px 40px;">
+<div data-sec="news" style="position:absolute;left:0px;top:9195px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:48px;padding:140px 40px 0px 40px;">
 <div data-rv="" id="news" style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:24px;;scroll-margin-top:150px">
 <h2 style="position:relative;width:700px;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:72px;font-weight:600;line-height:0.96;letter-spacing:-0.048em;color:#f2f2f2;text-align:center;white-space:pre-wrap;overflow-wrap:break-word;">fresh out of the oven.</h2>
 <p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:21px;color:#a6a6a6;text-align:center;white-space:pre-wrap;overflow-wrap:break-word;">we ship most days. here’s the latest.</p>
@@ -671,7 +701,7 @@ to be your code.</p>
 </div>
 </div>
 </div>
-<div id="tail" style="position:absolute;left:0;top:8962px;width:100%"><section class="pricing" data-sec="pricing" id="pricing">
+<div id="tail" style="position:absolute;left:0;top:9798px;width:100%"><section class="pricing" data-sec="pricing" id="pricing">
 <div class="wrap"><div class="inner">
 <h2 class="" data-rv="">pay for editors. that’s it.</h2>
 <p>viewers, commenters and your agents are always free. clients, testers and claude don’t need a seat.</p>
@@ -739,6 +769,7 @@ to be your code.</p>
 </div>
 <div class="list">
 <details open=""><summary>what is gitfri?</summary><p>a design canvas for your websites and apps that lives on your github repo. your real pages and app screens show up on it, and every change you make edits the code, live, with your whole team. gitfri saves to its own branch, the board shows what’s asked, in progress, ready and live, and nothing goes live until you press go live.</p></details>
+<details><summary>i already have a website or app. do i start over?</summary><p>no. press new, then connect a github repo, choose which repos gitfri may open and pick yours. your real pages show up on the canvas, and your live site doesn’t change until you press go live. here’s <a href="/help/connect-github">how to connect your repo</a>, step by step. no repo yet? start on a blank canvas and push it to github later.</p></details>
 <details><summary>do i need to know how to code?</summary><p>no. you design with frames, text and auto layout like in any design tool, and gitfri writes the code: html and css, react, react native or flutter. developers see every change as a normal commit and can jump to the exact line.</p></details>
 <details><summary>what can i build with it today?</summary><p>websites: any html + css site in a github repo, or one you design in gitfri. web apps: next.js + react, every page on the canvas, edits written into your .tsx files. vite + react works too. phone apps: react native (expo), every screen on the canvas as an iphone, and flutter, which runs on your own mac through the mac app.</p></details>
 <details><summary>which ai agents work with gitfri?</summary><p>claude, claude code, codex and gemini. add gitfri as a connector once and they can open your projects, read designs and pages, and edit them live on the canvas. in the mac app they run right inside gitfri’s terminal. they work on drafts only, so nothing goes live without you.</p></details>
