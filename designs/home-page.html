@@ -3,688 +3,1220 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="gitfri-page" content="1uxncx98">
-<meta name="generator" content="gitfri">
-<title>Home page</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:100,200,300,400,500,600,700,800,900&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Mono:100,200,300,400,500,600,700,800,900&amp;display=swap">
+<title>gitfri: design in your real code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --colors-background: #ffffff;
-  --colors-border: #e5e7eb;
-  --colors-btn-accent: #1656e0;
-  --colors-btn-accent-hover: #1146c2;
-  --colors-btn-dark: #141416;
-  --colors-btn-dark-hover: #232327;
-  --colors-btn-disabled: #2a2a2e;
-  --colors-btn-disabled-text: #919197;
-  --colors-btn-ink: #09090a;
-  --colors-btn-light: #f9f9f9;
-  --colors-btn-light-hover: #e4e4e7;
-  --colors-btn-line: #3f3f46;
-  --colors-btn-line-strong: #71717a;
-  --colors-btn-on-dark: #f4f4f5;
-  --colors-ink-soft: #a3a19b;
-  --colors-line-dark: #353331;
-  --colors-muted: #6b7280;
-  --colors-on-primary: #ffffff;
-  --colors-orange: #ff6a14;
-  --colors-page: #151413;
-  --colors-panel: #252321;
-  --colors-panel-2: #3a3734;
-  --colors-paper: #ecebe5;
-  --colors-primary: #4f46e5;
-  --colors-primary-hover: #4338ca;
-  --colors-surface: #f4f4f6;
-  --colors-text: #111827;
-  --fonts-sans: 'Inter', system-ui, sans-serif;
-  --radii-full: 999px;
-  --radii-lg: 16px;
-  --radii-md: 10px;
-  --radii-sm: 6px;
-  --shadows-md: 0 8px 24px rgba(17,24,39,0.08), 0 2px 6px rgba(17,24,39,0.06);
-  --shadows-sm: 0 1px 2px rgba(17,24,39,0.06), 0 1px 3px rgba(17,24,39,0.08);
-  --spacing-2xl: 48px;
-  --spacing-lg: 24px;
-  --spacing-md: 16px;
-  --spacing-sm: 8px;
-  --spacing-xl: 32px;
-  --spacing-xs: 4px;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, sans-serif; font-size: 16px; color: #000; }
-button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; text-align: inherit; }
-a { color: inherit; text-decoration: none; }
-.t-body { font-family:var(--fonts-sans); font-size:16px; font-weight:400; line-height:1.5; }
-.t-display { font-family:var(--fonts-sans); font-size:48px; font-weight:700; line-height:1.1; letter-spacing:-0.02em; }
-.t-h1 { font-family:var(--fonts-sans); font-size:32px; font-weight:700; line-height:1.2; letter-spacing:-0.01em; }
-.t-h2 { font-family:var(--fonts-sans); font-size:24px; font-weight:600; line-height:1.3; }
-.t-hero { font-family:var(--fonts-sans); font-size:76px; font-weight:400; line-height:1.04; letter-spacing:-0.03em; }
-.t-label { font-family:var(--fonts-sans); font-size:14px; font-weight:600; line-height:1.2; }
-.t-mono-label { font-family:'IBM Plex Mono', ui-monospace, monospace; font-size:12px; font-weight:400; line-height:1.4; letter-spacing:0.08em; }
-.t-section { font-family:var(--fonts-sans); font-size:34px; font-weight:400; line-height:1.18; letter-spacing:-0.015em; }
-.t-small { font-family:var(--fonts-sans); font-size:14px; font-weight:400; line-height:1.45; }
-html, body { overflow-x: hidden; }
-.gf-v { display: none; transform-origin: top left; }
-.gf-v > * { margin-left: auto; margin-right: auto; }
-.gf-v[data-w="1440"] { display: block; }
+  :root {
+    --page: #151413;
+    --panel: #252321;
+    --panel-2: #3a3734;
+    --paper: #ecebe5;
+    --ink-soft: #a3a19b;
+    --ink: #c8c6c0;
+    --ink-mid: #b5b3ad;
+    --line-dark: #353331;
+    --btn-gray: #2c2a28;
+    --btn-gray-ink: #d6d4ce;
+    --orange: #ff6a14;
+    --accent: #1656e0;
+    --accent-hover: #1146c2;
+    --dark: #111111;
+    --sans: "Inter", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --wrap: min(1100px, calc(100% - 32px));
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--paper);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  img, svg { display: block; }
+  h1, h2, h3, p { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+  .wrap { width: var(--wrap); margin-inline: auto; }
+  .mono-label {
+    font-family: var(--mono); font-size: 12px; line-height: 1.4;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  .section-title {
+    font-size: clamp(26px, 3.2vw, 34px); font-weight: 400;
+    line-height: 1.18; letter-spacing: -.015em;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border: 0; border-radius: 4px;
+    font-size: 13px; font-weight: 500; line-height: 1.3; white-space: nowrap;
+    transition: background-color .15s, transform .08s, box-shadow .15s;
+  }
+  .btn:active { transform: translateY(1px) scale(.98); }
+  .btn svg { width: 12px; height: 12px; transition: transform .15s; }
+  .btn:hover svg { transform: translateX(2px); }
+  .btn-primary { background: var(--paper); color: var(--dark); box-shadow: inset 0 -1px 0 rgba(0,0,0,.14); }
+  .btn-primary:hover { background: #ffffff; }
+  .btn-primary:active { background: #d9d7d0; }
+  .btn-gray { background: var(--btn-gray); color: var(--btn-gray-ink); }
+  .btn-gray:hover { background: #393633; }
+  .btn-gray:active { background: #24221f; }
+  .btn-dark { background: var(--dark); color: var(--paper); }
+  .btn-dark:hover { background: #2a2826; }
+  .btn-light { background: #d9d6ce; color: #333; }
+  .btn-light:hover { background: #cbc8bf; }
+  .btn-outline {
+    background: transparent; border: 1px solid currentColor; padding: 6px 10px; font-size: 12px;
+  }
+  .btn-outline svg { width: 11px; height: 11px; }
+  .btn-outline:hover { background: rgba(0,0,0,.08); }
+  .on-blue .btn-outline:hover { background: rgba(255,255,255,.14); }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(21,20,19,.86); backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent; transition: border-color .2s;
+  }
+  .nav.scrolled { border-bottom-color: var(--line-dark); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 22px; gap: 24px; }
+  .logo { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: var(--ink); transition: color .15s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--paper); }
+  .nav-actions { display: flex; gap: 8px; align-items: center; }
+  .menu-toggle {
+    display: none; background: var(--btn-gray); border: 0; border-radius: 4px;
+    width: 34px; height: 30px; align-items: center; justify-content: center;
+  }
+  .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
+    display: block; width: 14px; height: 1.5px; background: var(--paper); position: relative; transition: transform .2s, background .2s;
+  }
+  .menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; }
+  .menu-toggle span::before { top: -5px; }
+  .menu-toggle span::after { top: 5px; }
+  .nav.open .menu-toggle span { background: transparent; }
+  .nav.open .menu-toggle span::before { transform: translateY(5px) rotate(45deg); }
+  .nav.open .menu-toggle span::after { transform: translateY(-5px) rotate(-45deg); }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding-top: 88px; }
+  .hero-rings { position: absolute; inset: 0; pointer-events: none; }
+  .hero-rings span { position: absolute; border: 1.2px solid var(--btn-gray); border-radius: 50%; left: 50%; transform: translateX(-50%); }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; position: relative; }
+  .hero-left { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  .announce {
+    display: inline-flex; align-items: center; gap: 10px; padding: 5px 6px 5px 12px;
+    border-radius: 4px; background: #201f1d; border: 1px solid var(--line-dark);
+    font-size: 13px; color: var(--ink); transition: border-color .15s, background .15s;
+  }
+  .announce:hover { border-color: #55504b; background: #262422; }
+  .announce b { font-weight: 500; font-size: 12px; color: var(--paper); background: var(--panel-2); padding: 2px 7px; border-radius: 3px; }
+  .hero h1 { font-size: clamp(48px, 6.4vw, 76px); font-weight: 400; line-height: 1.04; letter-spacing: -.03em; }
+  .hero-right { width: 330px; display: flex; flex-direction: column; gap: 20px; padding-bottom: 12px; }
+  .hero-right p { font-size: 17px; line-height: 1.45; color: var(--ink); }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .hero-visual { position: relative; height: 500px; margin-top: 72px; }
+  .file-pin { position: absolute; display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: #9a9892; }
+  .file-pin::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); }
+  .canvas-card {
+    position: absolute; left: 10px; right: 10px; top: -44px; height: 542px; max-width: 1080px;
+    border-radius: 0 0 5px 5px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.45);
+    background: radial-gradient(#d4d0c6 1px, transparent 1.2px) 0 0 / 14px 14px, #f6f5f1;
+  }
+  .canvas-card .mock-site {
+    position: absolute; left: 8%; top: 12%; width: 52%; padding: 28px;
+    background: #ffffff; border-radius: 4px; box-shadow: 0 12px 30px rgba(0,0,0,.1); color: var(--dark);
+  }
+  .mock-site .bar { height: 10px; border-radius: 2px; background: #e6e3dc; margin-bottom: 10px; }
+  .mock-site h3 { font-size: 30px; font-weight: 500; letter-spacing: -.02em; line-height: 1.05; margin: 18px 0 12px; transition: color .6s; }
+  .mock-site.warm h3 { color: #c2410c; }
+  .mock-site .sel { outline: 1.5px solid var(--orange); outline-offset: 4px; }
+  .canvas-card .prompt {
+    position: absolute; right: 8%; bottom: 14%; width: min(320px, 70%);
+    background: #1c1b1a; color: var(--paper); border-radius: 6px; padding: 12px 14px;
+    font-family: var(--mono); font-size: 12px; box-shadow: 0 14px 30px rgba(0,0,0,.25);
+  }
+  .prompt .row { display: flex; justify-content: space-between; gap: 12px; }
+  .prompt .row span:last-child { color: var(--ink-soft); font-size: 11px; }
+  .prompt .status { margin-top: 10px; color: var(--orange); font-size: 11px; min-height: 16px; }
+  .caret::after { content: "▍"; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Agents strip */
+  .agents { border-top: 1px solid var(--line-dark); padding-block: 36px; }
+  .agents-inner { display: flex; align-items: center; justify-content: center; gap: 24px 60px; flex-wrap: wrap; }
+  .agent-list { display: flex; flex-wrap: wrap; gap: 12px 38px; }
+  .agent-list li { display: flex; align-items: center; gap: 8px; font-size: 17.75px; font-weight: 600; letter-spacing: -.55px; color: #d6d6da; }
+  .agent-list svg { width: 19.4px; height: 19.4px; }
+
+  /* Product */
+  .product { padding-block: 128px; }
+  .product-inner { display: flex; justify-content: space-between; gap: 60px; }
+  .features { width: 400px; flex-shrink: 0; }
+  .features .mono-label { margin-bottom: 96px; display: block; }
+  .feature { border-top: 1px solid var(--line-dark); }
+  .feature:last-child { border-bottom: 1px solid var(--line-dark); }
+  .feature-head {
+    width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 0;
+    background: none; border: 0; text-align: left; font-size: 19px; color: var(--ink-mid); transition: color .15s;
+  }
+  .feature-head:hover { color: var(--paper); }
+  .feature-head .mono-label { margin: 0; }
+  .feature.open .feature-head { color: var(--paper); padding-top: 20px; }
+  .feature-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .feature.open .feature-body { grid-template-rows: 1fr; }
+  .feature-body > div { overflow: hidden; }
+  .feature-body .inner { padding: 0 0 24px 36px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .feature-body p { font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+
+  .product-right { width: 640px; display: flex; flex-direction: column; gap: 64px; }
+  .log-visual { position: relative; height: 320px; }
+  .log-panel { position: absolute; left: 0; top: 40px; width: 440px; height: 260px; background: var(--panel); border: 1px solid var(--line-dark); border-radius: 4px; }
+  .log-paper { position: absolute; left: 440px; top: 20px; width: 200px; height: 300px; background: #d8c9b0; border-radius: 2px; overflow: hidden; }
+  .log-paper i { position: absolute; border: 1px solid #8f8168; border-radius: 50%; }
+  .log-hole { position: absolute; left: 427px; top: 157px; width: 26px; height: 26px; border-radius: 50%; background: var(--page); }
+  .log-step {
+    position: absolute; width: 240px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
+    background: #1d1c1a; border: 1px solid var(--line-dark); border-radius: 4px; font-family: var(--mono);
+    opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s;
+  }
+  .log-step.show { opacity: 1; transform: none; }
+  .log-step small { font-size: 11px; color: var(--orange); }
+  .log-step span { font-size: 12px; color: var(--ink); }
+  .log-step.last { background: #262422; border-color: #4a4744; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+  .log-step.last span { font-size: 11px; color: var(--paper); }
+  .replay {
+    position: absolute; left: 24px; top: 56px; background: none; border: 1px solid var(--line-dark); border-radius: 4px;
+    padding: 8px 10px; font-family: var(--mono); font-size: 11px; color: var(--ink-soft);
+  }
+  .replay:hover { color: var(--paper); border-color: #55504b; }
+
+  /* Numbers */
+  .numbers {
+    background: radial-gradient(#272522 1.5px, transparent 1.6px) 0 0 / 40px 40px, #1c1b19;
+    padding-block: 100px 0; overflow: hidden;
+  }
+  .numbers h2 { max-width: 560px; }
+  .cards { display: flex; align-items: flex-end; margin-top: 40px; }
+  .stat-card { position: relative; overflow: hidden; padding: 22px; display: flex; flex-direction: column; transition: transform .2s; }
+  .stat-card:hover { transform: translateY(-4px); }
+  .stat-card.c4 { width: 32.2%; height: 391px; background: #1f1e1c; border: 1px solid var(--line-dark); }
+  .stat-card.c2 { width: 32.2%; height: 466px; background: var(--panel-2); }
+  .stat-card.c1 { width: 35.6%; height: 531px; background: #1f1e1c; border: 1px solid var(--line-dark); }
+  .stat-icon { width: 37px; height: 37px; border-radius: 4px; background: #d9d7d0; display: grid; place-items: center; color: var(--dark); }
+  .stat-icon svg { width: 22px; height: 22px; }
+  .stat-card h3 { margin-top: 26px; font-size: 29.8px; font-weight: 400; letter-spacing: -.02em; }
+  .stat-card p { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); max-width: 300px; }
+  .stat-card.c2 p { color: var(--ink); }
+  .stat-visual { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 22px; }
+  .dots-bg { background: radial-gradient(#5c5853 1px, transparent 1.1px) 0 0 / 12px 12px; }
+  .grid-bg { background-image: linear-gradient(#4a4642 1px, transparent 1px), linear-gradient(90deg, #4a4642 1px, transparent 1px); background-size: 28px 28px; }
+  .mini-panel {
+    background: #1a1918; border: 1px solid #4a4744; border-radius: 4px; box-shadow: 0 12px 28px rgba(0,0,0,.4);
+    font-size: 11px; color: var(--ink);
+  }
+  .mini-canvas { position: relative; height: 119px; overflow: hidden; }
+  .mini-canvas .r { position: absolute; background: #3a3734; border-radius: 1px; }
+  .mini-canvas .sel { position: absolute; border: 1px solid; }
+  .mini-canvas .tag { position: absolute; font-size: 9px; font-weight: 600; padding: 1px 4px; border-radius: 2px; color: #111; white-space: nowrap; }
+  .panel-pad { padding: 9px 11px; display: flex; flex-direction: column; gap: 7px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; }
+  .panel-head .mono-label { font-size: 9px; }
+  .pill { font-size: 9px; padding: 1px 6px; border-radius: 3px; background: #1f3a26; color: #8fd19e; }
+  .or { display: flex; align-items: center; gap: 9px; margin: 8px 0; font-family: var(--mono); font-size: 9px; color: var(--ink-soft); }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: #55504b; }
+  .key-field { display: flex; justify-content: space-between; align-items: center; background: #151413; border: 1px solid var(--line-dark); border-radius: 3px; padding: 5px 7px; font-family: var(--mono); font-size: 10px; }
+  .key-field button { background: none; border: 0; padding: 0; color: var(--ink-soft); }
+  .key-field button:hover { color: var(--paper); }
+  .repo-row { display: flex; justify-content: space-between; padding: 7px 11px; font-family: var(--mono); font-size: 10px; }
+  .repo-row span:last-child { color: var(--ink-soft); }
+  .repo-row:hover { background: #22201e; }
+  .repo-head { display: flex; justify-content: space-between; align-items: center; padding: 9px 11px; border-bottom: 1px solid var(--line-dark); }
+  .repo-head b { font-weight: 500; font-size: 11px; color: var(--paper); }
+  .branch { font-family: var(--mono); font-size: 9px; border: 1px solid var(--line-dark); border-radius: 3px; padding: 1px 6px; color: var(--ink-soft); }
+  .commit { display: flex; gap: 7px; align-items: center; padding: 9px 11px; border-top: 1px solid var(--line-dark); font-size: 10px; color: var(--ink-soft); }
+  .commit::before { content: ""; width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--orange); }
+
+  /* News */
+  .news { position: relative; padding-top: 96px; overflow: hidden; }
+  .news::before {
+    content: ""; position: absolute; top: 0; right: 0; width: 37.5%; height: calc(100% - 140px);
+    background: radial-gradient(#24221f 2px, transparent 2.2px) 0 0 / 32px 32px;
+  }
+  .news .wrap { position: relative; }
+  .news h2 { margin-top: 10px; }
+  .release { display: flex; margin-top: 36px; }
+  .release + .release { margin-top: 20px; margin-left: 43.6%; }
+  .tag-card, .note-card { height: 230px; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+  .tag-card { width: 230px; flex-shrink: 0; }
+  .tag-card h3 { font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+  .tag-card .meta { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; }
+  .tag-card .by { font-size: 13px; font-weight: 500; margin-top: 6px; }
+  .note-card { width: 400px; margin-left: 12px; position: relative; align-items: flex-start; }
+  .note-card::before, .release.blue .note-card::after { content: ""; position: absolute; left: -14px; width: 16px; height: 12px; background: inherit; }
+  .note-card::before { bottom: 38px; }
+  .release.blue .note-card::before { top: 40px; bottom: auto; }
+  .release.blue .note-card::after { top: 180px; }
+  .note-card p { font-size: 19px; line-height: 1.35; max-width: 350px; }
+  .release.light .tag-card, .release.light .note-card { background: var(--paper); color: var(--dark); }
+  .release.light .meta { color: #55534f; }
+  .release.blue .tag-card, .release.blue .note-card { background: var(--accent); color: #fff; }
+  .release.blue .meta { color: #d3e0ff; }
+  .demos-band {
+    margin-top: 50px; width: min(1140px, 100%); background: var(--orange); color: var(--dark);
+    padding: 36px 0 36px max(16px, calc((100vw - 1100px) / 2));
+    display: flex; align-items: center; gap: 40px; padding-right: 40px; transition: background .2s;
+  }
+  .demos-band .left { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; flex-shrink: 0; width: 230px; }
+  .demos-band .mono-label { color: #2a1206; }
+  .demos-band p { font-size: 21px; line-height: 1.3; max-width: 430px; }
+  .demos-band .count { font-size: 30px; font-weight: 600; letter-spacing: -.02em; margin-left: auto; white-space: nowrap; transition: transform .15s; }
+  .demos-band .count:hover { transform: scale(1.04); }
+
+  /* Code */
+  .code { padding-block: 128px; }
+  .code-inner { display: flex; gap: 80px; align-items: stretch; }
+  .code-left { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+  .code-left .btns { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .code-frame {
+    flex: 1; max-width: 720px; min-height: 420px; padding: 34px; border-radius: 4px;
+    background: radial-gradient(#cfc9bd 1.6px, transparent 1.7px) 0 0 / 18px 18px, #ecebe5;
+  }
+  .window { background: #2b2927; border-radius: 10px; padding: 36px 12px 12px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+  .window::before { content: ""; position: absolute; top: 13px; left: 16px; width: 10px; height: 10px; border-radius: 50%; background: #4a4744; box-shadow: 16px 0 #4a4744, 32px 0 #4a4744; }
+  .editor { background: #1c1b1a; border-radius: 6px; overflow: hidden; min-height: 304px; }
+  .tabs { display: flex; gap: 22px; padding: 12px 16px 0; border-bottom: 1px solid #33312e; overflow-x: auto; }
+  .tab {
+    background: none; border: 0; padding: 0 0 8px; font-family: var(--mono); font-size: 12px; color: #8a8883;
+    border-bottom: 2px solid transparent; transition: color .15s;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { color: var(--paper); border-bottom-color: var(--paper); }
+  .ask { padding: 12px 16px; border-bottom: 1px solid #33312e; font-family: var(--mono); font-size: 13px; display: flex; gap: 8px; }
+  .ask span { color: var(--orange); }
+  .ask input { flex: 1; background: none; border: 0; color: var(--paper); font: inherit; outline: none; }
+  .ask input::placeholder { color: #6f6c66; }
+  pre { margin: 0; padding: 16px; font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--ink); white-space: pre-wrap; }
+  pre .c { color: #8f8c86; } pre .del { color: #ff8a7a; } pre .add { color: #8fd19e; }
+
+  /* Your plan */
+  .plan { padding-block: 110px 80px; }
+  .plan h2 { margin-top: 10px; max-width: 560px; }
+  .plan-grid { display: grid; grid-template-columns: 470px 290px 330px; gap: 10px; margin-top: 40px; align-items: start; }
+  .plan-card { background: var(--panel); border-radius: 4px; padding: 16px 18px; position: relative; overflow: hidden; }
+  .plan-card h3 { font-size: 22px; font-weight: 400; }
+  .plan-card p { font-size: 13px; line-height: 1.45; color: var(--ink-mid); }
+  .board-card { height: 160px; display: flex; }
+  .board-card .text { width: 210px; display: flex; flex-direction: column; justify-content: space-between; }
+  .board-view {
+    position: absolute; left: 240px; top: 14px; width: 260px; height: 170px; padding: 7px; display: flex; gap: 7px;
+    background: var(--page); border: 1px solid var(--line-dark); border-radius: 6px 0 0 0;
+  }
+  .col { width: 112px; background: var(--panel); border-radius: 4px; padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+  .col header { font-size: 8.5px; font-weight: 600; display: flex; gap: 4px; }
+  .col header span { font-weight: 400; color: var(--ink-soft); }
+  .task { background: var(--page); border: 1px solid var(--line-dark); border-radius: 3px; padding: 6px; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; font-size: 7.5px; line-height: 1.35; cursor: grab; }
+  .task:hover { border-color: #55504b; }
+  .chip { border: 1px solid var(--line-dark); border-radius: 2px; padding: 2px 4px; font-size: 6.5px; color: var(--ink-soft); }
+  .agent-chip { background: var(--panel-2); border-radius: 2px; padding: 2px 4px; font-size: 6.5px; }
+  .agent-chip::before { content: "✦ "; color: var(--orange); }
+  .task small { font-size: 6px; color: var(--ink-soft); }
+  .plan-left-text { margin-top: 40px; max-width: 380px; font-size: 16px; line-height: 1.45; color: var(--ink); }
+  .plan-left .btn-row { margin-top: 24px; }
+  .golive-card { height: 260px; }
+  .golive-card p { position: absolute; left: 18px; bottom: 16px; width: 250px; }
+  .toolbar {
+    position: absolute; left: 14px; right: 14px; top: 104px; height: 36px; display: flex; justify-content: space-between; align-items: center;
+    padding: 4px 4px 4px 9px; background: #1e1d1c; border: 1px solid var(--line-dark); border-radius: 10px; box-shadow: 0 10px 24px rgba(0,0,0,.35);
+    font-size: 9px; color: var(--ink-soft);
+  }
+  .toolbar .save { display: flex; align-items: center; gap: 4px; background: none; border: 0; padding: 0; color: var(--ink-soft); font-size: 9px; }
+  .toolbar .save:hover { color: var(--paper); }
+  .toolbar .count { width: 13px; height: 13px; border-radius: 50%; background: var(--panel-2); font-size: 7px; display: grid; place-items: center; }
+  .toolbar svg { width: 11px; height: 11px; }
+  .tb-btn { height: 26px; border: 0; border-radius: 6px; padding: 0 9px; background: var(--btn-gray); color: var(--paper); font-size: 9px; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; position: relative; }
+  .tb-btn:hover { background: #393633; }
+  .tb-btn:active { transform: scale(.96); }
+  .tb-btn.live::after { content: ""; position: absolute; top: -3px; right: -2px; width: 7px; height: 7px; border-radius: 50%; background: #a855f7; border: 1.5px solid #1e1d1c; }
+  .tb-btn.live.done { background: #1f3a26; color: #8fd19e; }
+  .tb-btn.live.done::after { display: none; }
+  .tb-icon { background: none; border: 0; padding: 4px; color: var(--ink-soft); }
+  .tb-icon:hover { color: var(--paper); }
+  .device-card { height: 330px; }
+  .device-card > p { position: absolute; left: 18px; bottom: 18px; width: 280px; }
+  .preview-bar {
+    margin-top: 22px; height: 22px; display: flex; justify-content: space-between; align-items: center; padding: 0 4px;
+    background: #1e1d1c; border: 1px solid var(--line-dark); border-radius: 5px; font-size: 7px;
+  }
+  .preview-bar .right { display: flex; gap: 7px; align-items: center; color: var(--ink-soft); }
+  .picker { height: 15px; padding: 0 5px; border: 1px solid var(--line-dark); border-radius: 3px; background: none; font-size: 7px; color: var(--paper); }
+  .picker:hover { border-color: #55504b; }
+  .preview-bar .lnk { background: none; border: 0; padding: 0; font-size: 7px; color: var(--ink-soft); }
+  .preview-bar .lnk:hover { color: var(--paper); }
+  .device { margin: 12px auto 0; width: 254px; transition: width .3s; }
+  .device-screen { height: 150px; border: 3px solid #3b4252; border-radius: 9px 9px 0 0; background: #111010; padding: 10px 17px; overflow: hidden; position: relative; transition: background .3s; }
+  .device-base { height: 6px; background: #3b4252; border-radius: 1px 1px 5px 5px; margin: 0 -14px; }
+  .device.phone { width: 96px; }
+  .device.phone .device-screen { height: 150px; border-radius: 12px; padding: 8px; }
+  .device.phone .device-base { display: none; }
+  .device.light .device-screen { background: #f4f3ef; color: var(--dark); }
+  .mini-nav { display: flex; justify-content: space-between; align-items: center; font-size: 6.5px; font-weight: 500; }
+  .mini-nav i { font-style: normal; font-family: var(--mono); font-size: 3.6px; color: var(--ink-soft); letter-spacing: .06em; }
+  .mini-hero { margin-top: 18px; font-size: 17px; line-height: 1.02; letter-spacing: -.03em; }
+  .device.phone .mini-nav i { display: none; }
+  .device.phone .mini-hero { font-size: 12px; }
+
+  /* CTA */
+  .cta { padding-top: 40px; }
+  .cta-card { background: var(--paper); color: var(--dark); border-radius: 4px; min-height: 360px; display: flex; align-items: center; gap: 60px; padding: 46px; position: relative; overflow: hidden; }
+  .prompt-window { width: 480px; flex-shrink: 0; background: #1c1b1a; color: var(--paper); border-radius: 4px; overflow: hidden; box-shadow: 0 14px 30px rgba(0,0,0,.2); position: relative; }
+  .prompt-window header { display: flex; justify-content: space-between; align-items: flex-end; padding: 10px 14px 0; border-bottom: 1px solid #33312e; }
+  .prompt-window header span { font-family: var(--mono); font-size: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--paper); }
+  .copy { background: none; border: 0; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); padding: 0 0 8px; }
+  .copy:hover { color: var(--paper); }
+  .prompt-window pre { font-size: 12px; line-height: 1.6; padding: 14px; color: var(--paper); }
+  .prompt-window pre b { font-weight: 400; color: var(--orange); }
+  .cta-dot { position: absolute; left: 448px; top: 96px; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+  .cta-copy h2 { font-size: clamp(28px, 3vw, 36px); font-weight: 400; line-height: 1.08; letter-spacing: -.02em; max-width: 440px; }
+  .cta-copy p { margin-top: 18px; font-size: 16px; line-height: 1.45; color: #55534f; max-width: 320px; }
+  .cta-copy .btn-row { margin-top: 24px; }
+
+  /* Footer */
+  .footer { padding-block: 88px 72px; }
+  .footer-row { display: flex; justify-content: space-between; gap: 48px; }
+  .brand { width: 340px; display: flex; flex-direction: column; gap: 18px; }
+  .brand .logo { font-size: 28px; letter-spacing: -.03em; }
+  .brand p { font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+  .socials { display: flex; gap: 14px; align-items: center; }
+  .socials a { color: var(--ink-soft); transition: color .15s; }
+  .socials a:hover { color: var(--paper); }
+  .socials svg { width: 20px; height: 20px; }
+  .brand small { font-size: 13px; color: var(--ink-soft); }
+  .footer-links { display: flex; gap: 96px; }
+  .footer-links div { min-width: 120px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+  .footer-links h3 { font-size: 14px; font-weight: 600; }
+  .footer-links a { color: var(--ink-soft); transition: color .15s; }
+  .footer-links a:hover { color: var(--paper); }
+
+  /* Dialog */
+  dialog {
+    border: 1px solid var(--line-dark); border-radius: 10px; padding: 0; width: min(420px, calc(100% - 32px));
+    background: var(--panel); color: var(--paper); box-shadow: 0 30px 60px rgba(0,0,0,.5);
+  }
+  dialog::backdrop { background: rgba(10,10,9,.7); backdrop-filter: blur(2px); }
+  dialog[open] { animation: pop .18s ease-out; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+  .dlg { padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+  .dlg header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .dlg h2 { font-size: 24px; font-weight: 400; letter-spacing: -.015em; }
+  .dlg p { font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+  .x { background: none; border: 0; color: var(--ink-soft); font-size: 20px; line-height: 1; padding: 2px 4px; border-radius: 4px; }
+  .x:hover { color: var(--paper); background: var(--btn-gray); }
+  .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink); }
+  .field input, .field select {
+    background: var(--page); border: 1px solid var(--line-dark); border-radius: 4px; padding: 9px 10px;
+    color: var(--paper); font: inherit; font-size: 14px;
+  }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--orange); }
+  .field .err { color: #ff8a7a; font-size: 12px; display: none; }
+  .field.invalid input { border-color: #ff8a7a; }
+  .field.invalid .err { display: block; }
+  .dlg .btn { justify-content: center; padding: 10px 12px; }
+  .github-btn { background: var(--paper); color: var(--dark); }
+  .switch { font-size: 13px; color: var(--ink-soft); text-align: center; }
+  .switch button { background: none; border: 0; padding: 0; color: var(--paper); text-decoration: underline; }
+  .success { text-align: center; padding: 10px 0; }
+  .success .check { width: 44px; height: 44px; border-radius: 50%; background: #1f3a26; color: #8fd19e; display: grid; place-items: center; margin: 0 auto 12px; font-size: 20px; }
+  .demo-list { display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow: auto; }
+  .demo-list button { display: flex; justify-content: space-between; align-items: center; width: 100%; background: var(--page); border: 1px solid var(--line-dark); border-radius: 4px; padding: 10px 12px; font-size: 14px; text-align: left; }
+  .demo-list button:hover { border-color: var(--orange); }
+  .demo-list span { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 100;
+    background: var(--paper); color: var(--dark); padding: 10px 14px; border-radius: 6px; font-size: 13px; font-weight: 500;
+    box-shadow: 0 12px 30px rgba(0,0,0,.4); transition: opacity .2s, transform .2s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Responsive */
+  @media (max-width: 1180px) {
+    .product-right { width: auto; flex: 1; min-width: 0; }
+    .log-visual { transform: scale(.85); transform-origin: left top; height: 280px; }
+    .plan-grid { grid-template-columns: 1fr 1fr; }
+    .plan-left { grid-column: 1 / -1; }
+    .board-card { max-width: 470px; }
+    .release + .release { margin-left: 20%; }
+  }
+  @media (max-width: 920px) {
+    .nav-links {
+      position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0;
+      background: var(--page); border-bottom: 1px solid var(--line-dark); padding: 8px 16px 16px; display: none;
+    }
+    .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--line-dark); }
+    .nav.open .nav-links { display: flex; }
+    .menu-toggle { display: inline-flex; }
+    .nav-actions .btn-gray { display: none; }
+    .hero { padding-top: 48px; }
+    .hero-top { flex-direction: column; align-items: flex-start; }
+    .hero-right { width: 100%; max-width: 420px; }
+    .hero-visual { height: 380px; margin-top: 64px; }
+    .canvas-card { height: 400px; top: -20px; }
+    .file-pin { display: none; }
+    .product { padding-block: 80px; }
+    .product-inner { flex-direction: column; }
+    .features { width: 100%; }
+    .features .mono-label { margin-bottom: 32px; }
+    .cards { flex-direction: column; align-items: stretch; gap: 12px; }
+    .stat-card.c4, .stat-card.c2, .stat-card.c1 { width: 100%; }
+    .news::before { display: none; }
+    .release, .release + .release { margin-left: 0; flex-direction: column; gap: 12px; }
+    .note-card { margin-left: 0; width: 100%; }
+    .note-card::before, .release.blue .note-card::after { display: none; }
+    .tag-card { width: 100%; height: 180px; }
+    .demos-band { flex-direction: column; align-items: flex-start; gap: 20px; padding: 32px 16px; width: 100%; }
+    .demos-band .count { margin-left: 0; }
+    .code { padding-block: 80px; }
+    .code-inner { flex-direction: column; gap: 32px; }
+    .code-left { width: 100%; }
+    .code-left .btns { flex-direction: row; flex-wrap: wrap; }
+    .code-frame { padding: 16px; min-height: 0; }
+    .plan-grid { grid-template-columns: 1fr; }
+    .plan-card { width: 100%; }
+    .cta-card { flex-direction: column-reverse; align-items: flex-start; padding: 28px; gap: 32px; }
+    .prompt-window { width: 100%; }
+    .cta-dot { display: none; }
+    .footer-row { flex-direction: column; }
+    .brand { width: 100%; }
+    .footer-links { gap: 32px; flex-wrap: wrap; }
+  }
+  @media (max-width: 560px) {
+    .btn { padding-block: 11px; }
+    .announce { padding-block: 9px; }
+    .menu-toggle { height: 40px; width: 40px; }
+    .key-field button { padding: 8px; margin: -8px; }
+    .agent-list { gap: 12px 24px; justify-content: center; }
+    .agents-inner .mono-label { text-align: center; }
+    .canvas-card .mock-site { width: 80%; left: 10%; padding: 18px; }
+    .canvas-card .prompt { left: 10%; right: 10%; width: auto; }
+    .board-card { height: auto; flex-direction: column; gap: 16px; padding-bottom: 0; }
+    .board-card .text { width: 100%; gap: 12px; }
+    .board-view { position: relative; left: 0; top: 0; width: calc(100% + 18px); }
+    .log-visual { transform: scale(.52); height: 180px; }
+    .nav-actions .btn-primary span.long { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    html { scroll-behavior: auto; }
+  }
 </style>
 </head>
 <body>
-<div class="gf-v" data-w="1440" data-frame="1uxncx98">
-<div style="position:relative;width:1440px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:var(--colors-page);overflow:hidden;">
-    <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:22px 170px;">
-      <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;color:var(--colors-paper);white-space:pre;">/&gt; gitfri</p>
-      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:28px;">
-        <p class="t-mono-label" style="position:relative;flex-shrink:0;color:#c8c6c0;white-space:pre;">FEATURES</p>
-        <p class="t-mono-label" style="position:relative;flex-shrink:0;color:#c8c6c0;white-space:pre;">DEMOS</p>
-        <p class="t-mono-label" style="position:relative;flex-shrink:0;color:#c8c6c0;white-space:pre;">STUDIO</p>
-        <p class="t-mono-label" style="position:relative;flex-shrink:0;color:#c8c6c0;white-space:pre;">PRICING</p>
-        <p class="t-mono-label" style="position:relative;flex-shrink:0;color:#c8c6c0;white-space:pre;">RESOURCES</p>
-      </div>
-      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;">
-        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:7px 12px;background:#2c2a28;border-radius:4px;">
-          <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:500;color:#d6d4ce;white-space:pre;">login</p>
-        </div>
-        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;padding:7px 12px;background:var(--colors-paper);border-radius:4px;box-shadow:inset 0 -1px 0 0 rgba(0,0,0,0.14);">
-          <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:500;color:#111111;white-space:pre;">get started free</p>
-          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M5%2012h14M13%206l6%206-6%206%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:12px;height:12px;flex-shrink:0;display:block;object-fit:fill;">
-        </div>
-      </div>
-    </div>
-    <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:72px;padding:88px 170px 0px 170px;overflow:hidden;">
-      <div style="position:absolute;left:-40px;top:620px;width:1520px;height:900px;border-radius:50%;border:1.2px solid #2c2a28;"></div>
-      <div style="position:absolute;left:170px;top:620px;width:1100px;height:900px;border-radius:50%;border:1.2px solid #2c2a28;"></div>
-      <div style="position:absolute;left:420px;top:620px;width:600px;height:900px;border-radius:50%;border:1.2px solid #2c2a28;"></div>
-      <div style="position:absolute;left:-40px;top:820px;width:1520px;height:500px;border-radius:50%;border:1.2px solid #2c2a28;"></div>
-      <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;">
-        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:28px;">
-          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:5px 6px 5px 12px;background:#201f1d;border:1px solid var(--colors-line-dark);border-radius:4px;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;color:#c8c6c0;white-space:pre;">takes, drawn asks and a night shift</p>
-            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:2px 7px;background:var(--colors-panel-2);border-radius:3px;">
-              <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:12px;font-weight:500;color:var(--colors-paper);white-space:pre;">new</p>
-            </div>
-          </div>
-          <p class="t-hero" style="position:relative;flex-shrink:0;color:var(--colors-paper);white-space:pre;">Design in
-your real
-code.</p>
-        </div>
-        <div style="position:relative;width:330px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px;padding:0px 0px 12px 0px;">
-          <p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:17px;line-height:1.45;color:#c8c6c0;white-space:pre-wrap;overflow-wrap:break-word;">the shared canvas for teams shipping with agents. your real site or app, backed by your github repo.</p>
-          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:8px;">
-            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;padding:7px 12px;background:var(--colors-paper);border-radius:4px;box-shadow:inset 0 -1px 0 0 rgba(0,0,0,0.14);">
-              <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:500;color:#111111;white-space:pre;">get started free</p>
-              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M5%2012h14M13%206l6%206-6%206%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:12px;height:12px;flex-shrink:0;display:block;object-fit:fill;">
-            </div>
-            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:7px 12px;background:#2c2a28;border-radius:4px;">
-              <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:500;color:#d6d4ce;white-space:pre;">see what's new</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div style="position:relative;align-self:stretch;height:500px;flex-shrink:0;">
-        <div style="position:absolute;left:6px;top:300px;width:9px;height:9px;background:var(--colors-orange);border-radius:50%;"></div>
-        <p style="position:absolute;left:22px;top:293px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;color:#9a9892;white-space:pre;">{hero.tsx, 12}</p>
-        <div style="position:absolute;left:24px;top:416px;width:9px;height:9px;background:var(--colors-orange);border-radius:50%;"></div>
-        <p style="position:absolute;left:40px;top:409px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;color:#9a9892;white-space:pre;">{index.html, 3}</p>
-        <div style="position:absolute;left:964px;top:262px;width:9px;height:9px;background:var(--colors-orange);border-radius:50%;"></div>
-        <p style="position:absolute;left:982px;top:256px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;color:#9a9892;white-space:pre;">{pricing.tsx, 42}</p>
-        <div style="position:absolute;left:990px;top:384px;width:9px;height:9px;background:var(--colors-orange);border-radius:50%;"></div>
-        <p style="position:absolute;left:1008px;top:378px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;color:#9a9892;white-space:pre;">{footer.tsx, 7}</p>
-        <div style="position:absolute;left:10px;top:-44px;width:1080px;height:542px;isolation:isolate;background:#000;border-radius:0px 0px 4.97px 4.97px;box-shadow:0 30px 60px rgba(0,0,0,0.45);overflow:hidden;">
-          <video src="asset:da970427-ac0b-42aa-ad9f-f3813f6db5cc/3b89f63e474ff5c067bd71e3f87975294ad4142def55fec03ea1e13e7375a890.mp4" autoplay muted loop playsinline aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;z-index:-1;pointer-events:none;display:block;"></video>
-        </div>
-      </div>
-    </div>
-    <div style="position:relative;align-self:stretch;height:1px;flex-shrink:0;background:var(--colors-line-dark);"></div>
-    <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;padding:36px 170px;">
-      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:60px;">
-        <p class="t-mono-label" style="position:relative;flex-shrink:0;color:var(--colors-ink-soft);white-space:pre;">WORKS WITH THE AGENTS 
-YOU ALREADY PAY FOR</p>
-        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:4.85px;">
-          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M4.709%2015.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0%2011.784l.055-.352.48-.321.686.06%201.52.103%202.278.158%201.652.097%202.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686%201.908%201.476%202.491%201.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97%202.97%200%2001-.104-.729L6.283.134%206.696%200l.996.134.42.364.62%201.414%201.002%202.229%201.555%203.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286%201.851-.559%202.903-.364%201.942h.212l.243-.242.985-1.306%201.652-2.064.73-.82.85-.904.547-.431h1.033l.76%201.129-.34%201.166-1.064%201.347-.881%201.142-1.264%201.7-.79%201.36.073.11.188-.02%202.856-.606%201.543-.28%201.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061%201.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093%201.068%202.006%201.81%202.509%202.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649%202.345%203.521.122%201.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674%207.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434%201.967-2.18%202.945-1.726%201.845-.414.164-.717-.37.067-.662.401-.589%202.388-3.036%201.44-1.882.93-1.086-.006-.158h-.055L4.132%2018.56l-1.13.146-.487-.456.061-.746.231-.243%201.908-1.312-.006.006z%22%20fill%3D%22%23D97757%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="icon" style="position:relative;width:19.4px;height:19.4px;flex-shrink:0;display:block;object-fit:fill;">
-          <p style="position:relative;width:61.4px;flex-shrink:0;font-size:17.75px;font-weight:600;letter-spacing:-0.55px;color:#d6d6da;white-space:pre-wrap;overflow-wrap:break-word;">claude</p>
-          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M4.709%2015.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0%2011.784l.055-.352.48-.321.686.06%201.52.103%202.278.158%201.652.097%202.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686%201.908%201.476%202.491%201.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97%202.97%200%2001-.104-.729L6.283.134%206.696%200l.996.134.42.364.62%201.414%201.002%202.229%201.555%203.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286%201.851-.559%202.903-.364%201.942h.212l.243-.242.985-1.306%201.652-2.064.73-.82.85-.904.547-.431h1.033l.76%201.129-.34%201.166-1.064%201.347-.881%201.142-1.264%201.7-.79%201.36.073.11.188-.02%202.856-.606%201.543-.28%201.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061%201.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093%201.068%202.006%201.81%202.509%202.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649%202.345%203.521.122%201.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674%207.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434%201.967-2.18%202.945-1.726%201.845-.414.164-.717-.37.067-.662.401-.589%202.388-3.036%201.44-1.882.93-1.086-.006-.158h-.055L4.132%2018.56l-1.13.146-.487-.456.061-.746.231-.243%201.908-1.312-.006.006z%22%20fill%3D%22%23D97757%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="icon" style="position:relative;width:19.4px;height:19.4px;flex-shrink:0;display:block;object-fit:fill;">
-          <p style="position:relative;width:105.8px;flex-shrink:0;font-size:17.75px;font-weight:600;letter-spacing:-0.55px;color:#d6d6da;white-space:pre-wrap;overflow-wrap:break-word;">claude code</p>
-          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%20256%20256%22%20fill%3D%22%23f5f5f3%22%20preserveAspectRatio%3D%22none%22%20width%3D%22256%22%20height%3D%22256%22%3E%3Cpath%20d%3D%22M228.88%2C113.61A60%2C60%2C0%2C0%2C0%2C166%2C33.42%2C60%2C60%2C0%2C0%2C0%2C65.1%2C47.83a60%2C60%2C0%2C0%2C0-38%2C94.56A60.08%2C60.08%2C0%2C0%2C0%2C83.6%2C223a57.83%2C57.83%2C0%2C0%2C0%2C6.45-.36A60%2C60%2C0%2C0%2C0%2C190.9%2C208.17a60%2C60%2C0%2C0%2C0%2C38-94.56ZM181.81%2C58.3a36%2C36%2C0%2C0%2C1%2C26.58%2C37.6L170%2C73.73a12%2C12%2C0%2C0%2C0-12%2C0L120%2C95.67V81.81L154.5%2C61.9A35.74%2C35.74%2C0%2C0%2C1%2C181.81%2C58.3ZM136%2C123.38v9.24l-8%2C4.62-8-4.62v-9.24l8-4.62ZM84%2C72a36%2C36%2C0%2C0%2C1%2C56.39-29.67L102%2C64.49a12%2C12%2C0%2C0%2C0-6%2C10.39v43.88l-12-6.93ZM44.33%2C88.93A35.81%2C35.81%2C0%2C0%2C1%2C60%2C74.43v44.33a12%2C12%2C0%2C0%2C0%2C6%2C10.4l38%2C21.93L92%2C158%2C57.5%2C138.1A36%2C36%2C0%2C0%2C1%2C44.33%2C88.93ZM74.19%2C197.7a36%2C36%2C0%2C0%2C1-26.58-37.6L86%2C182.27a12%2C12%2C0%2C0%2C0%2C12%2C0l38-21.94v13.86L101.5%2C194.1A35.74%2C35.74%2C0%2C0%2C1%2C74.19%2C197.7ZM172%2C184a36%2C36%2C0%2C0%2C1-56.39%2C29.67L154%2C191.51a12%2C12%2C0%2C0%2C0%2C6-10.39V137.24l12%2C6.93Zm39.67-16.93A35.81%2C35.81%2C0%2C0%2C1%2C196%2C181.57V137.24a12%2C12%2C0%2C0%2C0-6-10.4l-38-21.93L164%2C98l34.5%2C19.92A36%2C36%2C0%2C0%2C1%2C211.67%2C167.07Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="icon" style="position:relative;width:19.4px;height:19.4px;flex-shrink:0;display:block;object-fit:fill;">
-          <p style="position:relative;width:56.55px;flex-shrink:0;font-size:17.75px;font-weight:600;letter-spacing:-0.55px;color:#d6d6da;white-space:pre-wrap;overflow-wrap:break-word;">codex</p>
-          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%224%22%20y1%3D%2220%22%20x2%3D%2220%22%20y2%3D%224%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231a73e8%22%3E%3C%2Fstop%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%236d8cf7%22%3E%3C%2Fstop%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a58cf5%22%3E%3C%2Fstop%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M12%202c.6%205.3%204.7%209.4%2010%2010-5.3.6-9.4%204.7-10%2010-.6-5.3-4.7-9.4-10-10%205.3-.6%209.4-4.7%2010-10Z%22%20fill%3D%22url(%23g)%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="icon" style="position:relative;width:19.4px;height:19.4px;flex-shrink:0;display:block;object-fit:fill;">
-          <p style="position:relative;width:61.4px;flex-shrink:0;font-size:17.75px;font-weight:600;letter-spacing:-0.55px;color:#d6d6da;white-space:pre-wrap;overflow-wrap:break-word;">gemini</p>
-          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22%23f5f5f3%22%20preserveAspectRatio%3D%22none%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Cpath%20d%3D%22M8%200C3.58%200%200%203.58%200%208c0%203.54%202.29%206.53%205.47%207.59.4.07.55-.17.55-.38%200-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01%201.08.58%201.23.82.72%201.21%201.87.87%202.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95%200-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12%200%200%20.67-.21%202.2.82.64-.18%201.32-.27%202-.27.68%200%201.36.09%202%20.27%201.53-1.04%202.2-.82%202.2-.82.44%201.1.16%201.92.08%202.12.51.56.82%201.27.82%202.15%200%203.07-1.87%203.75-3.65%203.95.29.25.54.73.54%201.48%200%201.07-.01%201.93-.01%202.2%200%20.21.15.46.55.38A8.013%208.013%200%200016%208c0-4.42-3.58-8-8-8z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="icon" style="position:relative;width:19.4px;height:19.4px;flex-shrink:0;display:block;object-fit:fill;">
-          <p style="position:relative;width:58.15px;flex-shrink:0;font-size:17.75px;font-weight:600;letter-spacing:-0.55px;color:#d6d6da;white-space:pre-wrap;overflow-wrap:break-word;">github</p>
-        </div>
-      </div>
-    </div>
-    <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;padding:128px 170px;">
-      <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:60px;">
-        <div style="position:relative;width:400px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;">
-          <p class="t-mono-label" style="position:relative;flex-shrink:0;color:var(--colors-ink-soft);white-space:pre;">PRODUCT</p>
-          <div style="position:relative;width:10px;height:96px;flex-shrink:0;"></div>
-          <div style="position:relative;align-self:stretch;height:1px;flex-shrink:0;background:var(--colors-line-dark);"></div>
-          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;padding:20px 0px 24px 0px;">
-            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;">
-              <p class="t-mono-label" style="position:relative;flex-shrink:0;color:var(--colors-ink-soft);white-space:pre;">01</p>
-              <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:19px;color:var(--colors-paper);white-space:pre;">websites and native apps</p>
-            </div>
-            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:16px;padding:0px 0px 0px 36px;">
-              <p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;line-height:1.5;color:var(--colors-ink-soft);white-space:pre-wrap;overflow-wrap:break-word;">html, next.js, react, react native, flutter. pages show as pages and phone screens as phones, straight from the repo you already have.</p>
-              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;padding:7px 12px;background:var(--colors-paper);border-radius:4px;box-shadow:inset 0 -1px 0 0 rgba(0,0,0,0.14);">
-                <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:500;color:#111111;white-space:pre;">see every feature</p>
-                <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M5%2012h14M13%206l6%206-6%206%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:12px;height:12px;flex-shrink:0;display:block;object-fit:fill;">
-              </div>
-            </div>
-          </div>
-          <div style="position:relative;align-self:stretch;height:1px;flex-shrink:0;background:var(--colors-line-dark);"></div>
-          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:16px 0px;">
-            <p class="t-mono-label" style="position:relative;flex-shrink:0;color:var(--colors-ink-soft);white-space:pre;">02</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:19px;color:#b5b3ad;white-space:pre;">one live page</p>
-          </div>
-          <div style="position:relative;align-self:stretch;height:1px;flex-shrink:0;background:var(--colors-line-dark);"></div>
-          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:16px 0px;">
-            <p class="t-mono-label" style="position:relative;flex-shrink:0;color:var(--colors-ink-soft);white-space:pre;">03</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:19px;color:#b5b3ad;white-space:pre;">watch your agent work</p>
-          </div>
-          <div style="position:relative;align-self:stretch;height:1px;flex-shrink:0;background:var(--colors-line-dark);"></div>
-          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:16px 0px;">
-            <p class="t-mono-label" style="position:relative;flex-shrink:0;color:var(--colors-ink-soft);white-space:pre;">04</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:19px;color:#b5b3ad;white-space:pre;">studio: that layout, those buttons</p>
-          </div>
-          <div style="position:relative;align-self:stretch;height:1px;flex-shrink:0;background:var(--colors-line-dark);"></div>
-          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:16px 0px;">
-            <p class="t-mono-label" style="position:relative;flex-shrink:0;color:var(--colors-ink-soft);white-space:pre;">05</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:19px;color:#b5b3ad;white-space:pre;">every edit, a real line</p>
-          </div>
-          <div style="position:relative;align-self:stretch;height:1px;flex-shrink:0;background:var(--colors-line-dark);"></div>
-          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:16px 0px;">
-            <p class="t-mono-label" style="position:relative;flex-shrink:0;color:var(--colors-ink-soft);white-space:pre;">06</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:19px;color:#b5b3ad;white-space:pre;">everyone, live</p>
-          </div>
-          <div style="position:relative;align-self:stretch;height:1px;flex-shrink:0;background:var(--colors-line-dark);"></div>
-        </div>
-        <div style="position:relative;width:640px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:64px;">
-          <p class="t-section" style="position:relative;flex-shrink:0;color:var(--colors-paper);white-space:pre;">your real site, not a
-picture of it.</p>
-          <div style="position:relative;width:640px;height:320px;flex-shrink:0;">
-            <div style="position:absolute;left:0px;top:40px;width:440px;height:260px;background:var(--colors-panel);border:1px solid var(--colors-line-dark);border-radius:4px;"></div>
-            <div style="position:absolute;left:440px;top:20px;width:200px;height:300px;background:#d8c9b0;border-radius:2px;overflow:hidden;">
-              <div style="position:absolute;left:-60px;top:60px;width:320px;height:170px;border-radius:50%;border:1px solid #8f8168;transform:rotate(30deg);"></div>
-              <div style="position:absolute;left:-30px;top:20px;width:260px;height:260px;border-radius:50%;border:1px solid #8f8168;"></div>
-              <div style="position:absolute;left:10px;top:0px;width:180px;height:300px;border-radius:50%;border:1px solid #8f8168;transform:rotate(-20deg);"></div>
-              <div style="position:absolute;left:40px;top:110px;width:120px;height:80px;border-radius:50%;border:1px solid #8f8168;"></div>
-            </div>
-            <div style="position:absolute;left:427px;top:157px;width:26px;height:26px;background:var(--colors-page);border-radius:50%;"></div>
-            <div style="position:absolute;left:24px;top:228px;width:240px;height:54px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding:8px 10px;background:#1d1c1a;border:1px solid var(--colors-line-dark);border-radius:4px;">
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11px;color:var(--colors-orange);white-space:pre;">claude · 1/5</p>
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;color:#c8c6c0;white-space:pre;">reading index.html</p>
-            </div>
-            <div style="position:absolute;left:56px;top:194px;width:240px;height:54px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding:8px 10px;background:#1d1c1a;border:1px solid var(--colors-line-dark);border-radius:4px;">
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11px;color:var(--colors-orange);white-space:pre;">claude · 2/5</p>
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;color:#c8c6c0;white-space:pre;">found the hero section</p>
-            </div>
-            <div style="position:absolute;left:88px;top:160px;width:240px;height:54px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding:8px 10px;background:#1d1c1a;border:1px solid var(--colors-line-dark);border-radius:4px;">
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11px;color:var(--colors-orange);white-space:pre;">claude · 3/5</p>
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;color:#c8c6c0;white-space:pre;">warming the palette</p>
-            </div>
-            <div style="position:absolute;left:120px;top:126px;width:240px;height:54px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding:8px 10px;background:#1d1c1a;border:1px solid var(--colors-line-dark);border-radius:4px;">
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11px;color:var(--colors-orange);white-space:pre;">claude · 4/5</p>
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;color:#c8c6c0;white-space:pre;">hero.tsx · line 12 changed</p>
-            </div>
-            <div style="position:absolute;left:152px;top:92px;width:240px;height:54px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding:8px 10px;background:#262422;border:1px solid #4a4744;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,0.4);">
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11px;color:var(--colors-orange);white-space:pre;">claude · done ✓</p>
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11px;color:var(--colors-paper);white-space:pre;">waiting for you to go live</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div style="position:relative;align-self:stretch;height:680px;flex-shrink:0;background:#1c1b19;overflow:hidden;">
-      <div style="position:absolute;left:0px;top:0px;width:1440px;height:680px;background:url(&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20overflow='hidden'%3E%3Ccircle%20cx='20'%20cy='20'%20r='1.5'%20fill='%23272522'/%3E%3C/svg%3E&quot;) 0 0 / 40px 40px repeat;">
-        <div style="position:absolute;left:170px;top:210px;width:1100px;height:530.96px;">
-          <div style="position:absolute;left:0px;top:139.78px;width:354.1px;height:391.38px;background:#1f1e1c;border:0.93px solid var(--colors-line-dark);overflow:hidden;">
-            <div style="position:absolute;left:0px;top:195.69px;width:354.1px;height:195.69px;background:url(&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='12'%20height='12'%20viewBox='0%200%2012%2012'%20overflow='hidden'%3E%3Ccircle%20cx='6'%20cy='6'%20r='1'%20fill='%235c5853'/%3E%3C/svg%3E&quot;) 0 0 / 12px 12px repeat;">
-              <div style="position:absolute;left:22.36px;top:11.18px;width:309.37px;height:119.28px;background:#1a1918;border:0.93px solid #4a4744;border-radius:3.72px;box-shadow:0 12px 28px rgba(0,0,0,0.4);overflow:hidden;">
-                <div style="position:absolute;left:14.9px;top:20.5px;width:139.78px;height:11.18px;background:#3a3734;border-radius:1.86px;"></div>
-                <div style="position:absolute;left:14.9px;top:41.01px;width:182.65px;height:5.6px;background:#2c2a28;border-radius:1.86px;"></div>
-                <div style="position:absolute;left:14.9px;top:52.19px;width:156.55px;height:5.6px;background:#2c2a28;border-radius:1.86px;"></div>
-                <div style="position:absolute;left:14.9px;top:67.09px;width:52.19px;height:13.04px;background:var(--colors-paper);border-radius:1.86px;"></div>
-                <div style="position:absolute;left:214.31px;top:20.5px;width:80.13px;height:61.51px;background:#2c2a28;border-radius:1.86px;"></div>
-                <div style="position:absolute;left:14.9px;top:93.17px;width:83.87px;height:14.9px;background:#24221f;border-radius:1.86px;"></div>
-                <div style="position:absolute;left:104.36px;top:93.17px;width:83.87px;height:14.9px;background:#24221f;border-radius:1.86px;"></div>
-                <div style="position:absolute;left:193.83px;top:93.17px;width:100.64px;height:14.9px;background:#24221f;border-radius:1.86px;"></div>
-                <div style="position:absolute;left:11.18px;top:16.78px;width:147.22px;height:18.64px;border:1.12px solid var(--colors-orange);border-radius:1.86px;"></div>
-                <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20fill%3D%22%23ff6a14%22%20d%3D%22M3%202l18%209-8%202.5L9.5%2022z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="claude cursor" style="position:absolute;left:152.82px;top:29.82px;width:11.18px;height:11.18px;display:block;object-fit:fill;">
-                <div style="position:absolute;left:164.01px;top:37.27px;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:0.93px 5.6px;background:var(--colors-orange);border-radius:2.79px;">
-                  <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:9.32px;font-weight:600;color:#111111;white-space:pre;">claude</p>
-                </div>
-                <div style="position:absolute;left:210.59px;top:16.78px;width:87.59px;height:68.95px;border:1.12px solid #8fd19e;border-radius:1.86px;"></div>
-                <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20fill%3D%22%238fd19e%22%20d%3D%22M3%202l18%209-8%202.5L9.5%2022z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="codex cursor" style="position:absolute;left:270.24px;top:55.91px;width:11.18px;height:11.18px;display:block;object-fit:fill;">
-                <div style="position:absolute;left:229.24px;top:65.23px;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:0.93px 5.6px;background:#8fd19e;border-radius:2.79px;">
-                  <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:9.32px;font-weight:600;color:#111111;white-space:pre;">codex</p>
-                </div>
-                <div style="position:absolute;left:11.18px;top:63.37px;width:59.63px;height:20.5px;border:1.12px solid #7aa7ff;border-radius:1.86px;"></div>
-                <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20fill%3D%22%237aa7ff%22%20d%3D%22M3%202l18%209-8%202.5L9.5%2022z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="gemini cursor" style="position:absolute;left:65.23px;top:76.41px;width:11.18px;height:11.18px;display:block;object-fit:fill;">
-                <div style="position:absolute;left:76.41px;top:78.27px;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:0.93px 5.6px;background:#7aa7ff;border-radius:2.79px;">
-                  <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:9.32px;font-weight:600;color:#111111;white-space:pre;">gemini</p>
-                </div>
-                <div style="position:absolute;left:100.64px;top:89.45px;width:91.31px;height:22.36px;border:1.12px solid #f2b57a;border-radius:1.86px;"></div>
-                <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20fill%3D%22%23f2b57a%22%20d%3D%22M3%202l18%209-8%202.5L9.5%2022z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="claude code cursor" style="position:absolute;left:186.37px;top:96.92px;width:11.18px;height:11.18px;display:block;object-fit:fill;">
-                <div style="position:absolute;left:197.55px;top:100.64px;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:0.93px 5.6px;background:#f2b57a;border-radius:2.79px;">
-                  <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:9.32px;font-weight:600;color:#111111;white-space:pre;">claude code</p>
-                </div>
-              </div>
-            </div>
-            <div style="position:absolute;left:22.36px;top:22.36px;width:37.27px;height:37.27px;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#d9d7d0;border-radius:3.72px;">
-              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23111111%22%20viewBox%3D%220%200%20256%20256%22%20preserveAspectRatio%3D%22none%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20d%3D%22M200%2C48H136V16a8%2C8%2C0%2C0%2C0-16%2C0V48H56A32%2C32%2C0%2C0%2C0%2C24%2C80V192a32%2C32%2C0%2C0%2C0%2C32%2C32H200a32%2C32%2C0%2C0%2C0%2C32-32V80A32%2C32%2C0%2C0%2C0%2C200%2C48Zm16%2C144a16%2C16%2C0%2C0%2C1-16%2C16H56a16%2C16%2C0%2C0%2C1-16-16V80A16%2C16%2C0%2C0%2C1%2C56%2C64H200a16%2C16%2C0%2C0%2C1%2C16%2C16Zm-52-56H92a28%2C28%2C0%2C0%2C0%2C0%2C56h72a28%2C28%2C0%2C0%2C0%2C0-56Zm-24%2C16v24H116V152ZM80%2C164a12%2C12%2C0%2C0%2C1%2C12-12h8v24H92A12%2C12%2C0%2C0%2C1%2C80%2C164Zm84%2C12h-8V152h8a12%2C12%2C0%2C0%2C1%2C0%2C24ZM72%2C108a12%2C12%2C0%2C1%2C1%2C12%2C12A12%2C12%2C0%2C0%2C1%2C72%2C108Zm88%2C0a12%2C12%2C0%2C1%2C1%2C12%2C12A12%2C12%2C0%2C0%2C1%2C160%2C108Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:22.36px;height:22.36px;flex-shrink:0;display:block;object-fit:fill;">
-            </div>
-            <p style="position:absolute;left:22.36px;top:85.73px;font-family:'Inter', system-ui, sans-serif;font-size:29.82px;letter-spacing:-0.02em;color:var(--colors-paper);white-space:pre;">4 agents</p>
-            <p style="position:absolute;left:22.36px;top:132.32px;width:288.87px;font-family:'Inter', system-ui, sans-serif;font-size:13.97px;line-height:1.45;color:var(--colors-ink-soft);white-space:pre-wrap;overflow-wrap:break-word;">work on your canvas today: claude, claude code, codex and gemini.</p>
-          </div>
-          <div style="position:absolute;left:354.1px;top:65.23px;width:354.1px;height:465.91px;background:var(--colors-panel-2);overflow:hidden;">
-            <div style="position:absolute;left:0px;top:214.31px;width:354.1px;height:251.6px;background:url(&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='28'%20height='28'%20viewBox='0%200%2028%2028'%20overflow='hidden'%3E%3Cpath%20d='M0%200.5H28M0.5%200V28'%20fill='none'%20stroke='%234a4642'%20stroke-width='1'/%3E%3C/svg%3E&quot;) 0 0 / 28px 28px repeat;">
-              <div style="position:absolute;left:22.36px;top:13.04px;width:309.37px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7.46px;padding:9.32px 11.18px;background:#1f1e1c;border:0.93px solid #55504b;border-radius:3.72px;box-shadow:0 10px 24px rgba(0,0,0,0.35);">
-                <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;">
-                  <p style="position:relative;flex-shrink:0;font-size:10.25px;color:var(--colors-ink-soft);white-space:pre;">MCP · YOUR PLAN</p>
-                  <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:4.65px;padding:1.86px 6.53px;background:#22301f;border-radius:9.32px;">
-                    <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:10.25px;font-weight:500;color:#a6e3ae;white-space:pre;">connected</p>
-                  </div>
-                </div>
-                <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5.6px;">
-                  <p style="position:relative;flex-shrink:0;padding:0px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11.18px;color:var(--colors-paper);white-space:pre;">claude</p>
-                  <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11.18px;color:#8a8883;white-space:pre;">· codex · gemini</p>
-                </div>
-                <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:11.18px;color:#b5b3ad;white-space:pre;">signed in with the plan you already pay for</p>
-              </div>
-              <div style="position:absolute;left:22.36px;top:96.92px;width:309.37px;height:13.04px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9.32px;">
-                <div style="position:relative;flex:1 1 0;min-width:0;height:0.93px;background:#55504b;"></div>
-                <p style="position:relative;flex-shrink:0;font-size:10.25px;color:var(--colors-ink-soft);white-space:pre;">OR</p>
-                <div style="position:relative;flex:1 1 0;min-width:0;height:0.93px;background:#55504b;"></div>
-              </div>
-              <div style="position:absolute;left:22.36px;top:117.42px;width:309.37px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7.46px;padding:9.32px 11.18px;background:#1f1e1c;border:0.93px solid #55504b;border-radius:3.72px;">
-                <p style="position:relative;flex-shrink:0;font-size:10.25px;color:var(--colors-ink-soft);white-space:pre;">API KEY · YOUR OWN</p>
-                <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:6.53px 9.32px;background:var(--colors-page);border:0.93px solid var(--colors-line-dark);border-radius:3.72px;">
-                  <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11.18px;color:var(--colors-paper);white-space:pre;">sk-••••••••••••••••<span style="color:var(--colors-orange);-webkit-text-fill-color:var(--colors-orange);">4f2a</span></p>
-                  <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238a8883%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%2211%22%20height%3D%2211%22%20rx%3D%222%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M5%2015V6a2%202%200%200%201%202-2h9%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:13.04px;height:13.04px;flex-shrink:0;display:block;object-fit:fill;">
-                </div>
-              </div>
-            </div>
-            <div style="position:absolute;left:22.36px;top:22.36px;width:37.27px;height:37.27px;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#d9d7d0;border-radius:3.72px;">
-              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20fill%3D%22%23111111%22%20viewBox%3D%220%200%20256%20256%22%20preserveAspectRatio%3D%22none%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20d%3D%22M216.57%2C39.43A80%2C80%2C0%2C0%2C0%2C83.91%2C120.78L28.69%2C176A15.86%2C15.86%2C0%2C0%2C0%2C24%2C187.31V216a16%2C16%2C0%2C0%2C0%2C16%2C16H72a8%2C8%2C0%2C0%2C0%2C8-8V208H96a8%2C8%2C0%2C0%2C0%2C8-8V184h16a8%2C8%2C0%2C0%2C0%2C5.66-2.34l9.56-9.57A79.73%2C79.73%2C0%2C0%2C0%2C160%2C176h.1A80%2C80%2C0%2C0%2C0%2C216.57%2C39.43ZM224%2C98.1c-1.09%2C34.09-29.75%2C61.86-63.89%2C61.9H160a63.7%2C63.7%2C0%2C0%2C1-23.65-4.51%2C8%2C8%2C0%2C0%2C0-8.84%2C1.68L116.69%2C168H96a8%2C8%2C0%2C0%2C0-8%2C8v16H72a8%2C8%2C0%2C0%2C0-8%2C8v16H40V187.31l58.83-58.82a8%2C8%2C0%2C0%2C0%2C1.68-8.84A63.72%2C63.72%2C0%2C0%2C1%2C96%2C95.92c0-34.14%2C27.81-62.8%2C61.9-63.89A64%2C64%2C0%2C0%2C1%2C224%2C98.1ZM192%2C76a12%2C12%2C0%2C1%2C1-12-12A12%2C12%2C0%2C0%2C1%2C192%2C76Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:22.36px;height:22.36px;flex-shrink:0;display:block;object-fit:fill;">
-            </div>
-            <p style="position:absolute;left:22.36px;top:85.73px;font-family:'Inter', system-ui, sans-serif;font-size:29.82px;letter-spacing:-0.02em;color:var(--colors-paper);white-space:pre;">2 ways</p>
-            <p style="position:absolute;left:22.36px;top:132.32px;width:288.87px;font-family:'Inter', system-ui, sans-serif;font-size:13.97px;line-height:1.45;color:#c8c6c0;white-space:pre-wrap;overflow-wrap:break-word;">to power your agents: the plan you already pay for, or your own api keys.</p>
-          </div>
-          <div style="position:absolute;left:708.19px;top:0px;width:391.38px;height:531.14px;background:#1f1e1c;border:0.93px solid var(--colors-line-dark);overflow:hidden;">
-            <div style="position:absolute;left:0px;top:223.64px;width:391.38px;height:307.51px;background:url(&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='12'%20height='12'%20viewBox='0%200%2012%2012'%20overflow='hidden'%3E%3Ccircle%20cx='6'%20cy='6'%20r='1'%20fill='%235c5853'/%3E%3C/svg%3E&quot;) 0 0 / 12px 12px repeat;">
-              <div style="position:absolute;left:22.36px;top:16.78px;width:346.66px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#1a1918;border:0.93px solid #4a4744;border-radius:3.72px;box-shadow:0 12px 28px rgba(0,0,0,0.4);overflow:hidden;">
-                <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:9.32px 11.18px;">
-                  <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7.46px;">
-                    <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20fill%3D%22%23ecebe5%22%20d%3D%22M12%20.5a11.5%2011.5%200%200%200-3.6%2022.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7%201.2.1%201.8%201.2%201.8%201.2%201%201.8%202.7%201.3%203.4%201%20.1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7%200-1.3.5-2.3%201.2-3.1-.1-.3-.5-1.5.1-3.1%200%200%201-.3%203.2%201.2a11%2011%200%200%201%205.8%200c2.2-1.5%203.2-1.2%203.2-1.2.6%201.6.2%202.8.1%203.1.8.8%201.2%201.9%201.2%203.1%200%204.4-2.7%205.4-5.3%205.7.4.4.8%201.1.8%202.2v3.3c0%20.3.2.7.8.6A11.5%2011.5%200%200%200%2012%20.5z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:14.9px;height:14.9px;flex-shrink:0;display:block;object-fit:fill;">
-                    <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11.18px;color:var(--colors-paper);white-space:pre;">acme / website</p>
-                  </div>
-                  <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:4.65px;padding:1.86px 7.46px;background:#2c2a28;border-radius:9.32px;">
-                    <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23b5b3ad%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Ccircle%20cx%3D%226%22%20cy%3D%225%22%20r%3D%222%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2219%22%20r%3D%222%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%228%22%20r%3D%222%22%3E%3C%2Fcircle%3E%3Cpath%20d%3D%22M6%207v10M18%2010c0%204-6%203-12%207%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:10.25px;height:10.25px;flex-shrink:0;display:block;object-fit:fill;">
-                    <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:10.25px;color:#b5b3ad;white-space:pre;">main</p>
-                  </div>
-                </div>
-                <div style="position:relative;align-self:stretch;height:0.93px;flex-shrink:0;background:#33312e;"></div>
-                <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:7.46px 11.18px;background:#24221f;">
-                  <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11.18px;color:var(--colors-paper);white-space:pre;">app/page.tsx</p>
-                  <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:10.25px;color:var(--colors-orange);white-space:pre;">claude · now</p>
-                </div>
-                <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:7.46px 11.18px;">
-                  <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11.18px;color:#c8c6c0;white-space:pre;">components/Hero.tsx</p>
-                  <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:10.25px;color:#8a8883;white-space:pre;">maya · 2m</p>
-                </div>
-                <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:7.46px 11.18px;">
-                  <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11.18px;color:#c8c6c0;white-space:pre;">styles/globals.css</p>
-                  <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:10.25px;color:#8a8883;white-space:pre;">codex · 1h</p>
-                </div>
-                <div style="position:relative;align-self:stretch;height:0.93px;flex-shrink:0;background:#33312e;"></div>
-                <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7.46px;padding:8.39px 11.18px;">
-                  <div style="position:relative;width:6.53px;height:6.53px;flex-shrink:0;background:#7fd38a;border-radius:50%;"></div>
-                  <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:11.18px;color:#b5b3ad;white-space:pre;">warmer hero · saved to the working branch</p>
-                </div>
-              </div>
-            </div>
-            <div style="position:absolute;left:22.36px;top:22.36px;width:37.27px;height:37.27px;display:flex;flex-direction:row;align-items:center;justify-content:center;background:#d9d7d0;border-radius:3.72px;">
-              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Ccircle%20cx%3D%226%22%20cy%3D%225%22%20r%3D%222%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2219%22%20r%3D%222%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%228%22%20r%3D%222%22%3E%3C%2Fcircle%3E%3Cpath%20d%3D%22M6%207v10M18%2010c0%204-6%203-12%207%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:22.36px;height:22.36px;flex-shrink:0;display:block;object-fit:fill;">
-            </div>
-            <p style="position:absolute;left:22.36px;top:85.73px;font-family:'Inter', system-ui, sans-serif;font-size:29.82px;letter-spacing:-0.02em;color:var(--colors-paper);white-space:pre;">1 repo</p>
-            <p style="position:absolute;left:22.36px;top:132.32px;width:307.51px;font-family:'Inter', system-ui, sans-serif;font-size:13.97px;line-height:1.45;color:var(--colors-ink-soft);white-space:pre-wrap;overflow-wrap:break-word;">one canvas, one source of truth. no “final_v7_REAL” anywhere.</p>
-          </div>
-        </div>
-      </div>
-      <p class="t-section" style="position:absolute;left:170px;top:100px;width:560px;color:var(--colors-paper);white-space:pre-wrap;overflow-wrap:break-word;">one repo, one canvas,
-one source of truth.</p>
-    </div>
-    <div style="position:relative;align-self:stretch;height:880px;flex-shrink:0;overflow:hidden;">
-      <div style="position:absolute;left:900px;top:0px;width:540px;height:880px;background:url(&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%20overflow='hidden'%3E%3Ccircle%20cx='16'%20cy='16'%20r='2'%20fill='%2324221f'/%3E%3C/svg%3E&quot;) 0 0 / 32px 32px repeat;"></div>
-      <p class="t-mono-label" style="position:absolute;left:170px;top:96px;color:var(--colors-ink-soft);white-space:pre;">FRESH OUT OF THE OVEN</p>
-      <p class="t-section" style="position:absolute;left:170px;top:124px;color:var(--colors-paper);white-space:pre;">we ship most days.</p>
-      <div style="position:absolute;left:170px;top:210px;width:230px;height:230px;background:var(--colors-paper);border-radius:10px;">
-        <p style="position:absolute;left:22px;top:20px;font-family:'Inter', system-ui, sans-serif;font-size:40px;font-weight:700;letter-spacing:-0.03em;color:#111111;white-space:pre;">studio</p>
-        <p style="position:absolute;left:22px;top:172px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11px;letter-spacing:0.08em;color:#55534f;white-space:pre;">NEW · DEC 28</p>
-        <p style="position:absolute;left:22px;top:192px;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:500;color:#111111;white-space:pre;">gitfri team</p>
-      </div>
-      <div style="position:absolute;left:398px;top:390px;width:16px;height:12px;background:var(--colors-paper);"></div>
-      <div style="position:absolute;left:412px;top:210px;width:400px;height:230px;background:var(--colors-paper);border-radius:10px;">
-        <p style="position:absolute;left:22px;top:22px;width:350px;font-family:'Inter', system-ui, sans-serif;font-size:19px;line-height:1.35;color:#111111;white-space:pre-wrap;overflow-wrap:break-word;">take one page's layout and another page's buttons, wire them together, and your agent builds it on the canvas.</p>
-        <div style="position:absolute;left:22px;top:180px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;padding:6px 10px;border:1px solid #111111;border-radius:4px;">
-          <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:12px;font-weight:500;color:#111111;white-space:pre;">see how studio works</p>
-          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M5%2012h14M13%206l6%206-6%206%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:11px;height:11px;flex-shrink:0;display:block;object-fit:fill;">
-        </div>
-      </div>
-      <div style="position:absolute;left:650px;top:460px;width:230px;height:230px;background:var(--colors-btn-accent);border-radius:10px;">
-        <p style="position:absolute;left:22px;top:20px;font-family:'Inter', system-ui, sans-serif;font-size:40px;font-weight:700;letter-spacing:-0.03em;color:#ffffff;white-space:pre;">sliders</p>
-        <p style="position:absolute;left:22px;top:172px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11px;letter-spacing:0.08em;color:#d3e0ff;white-space:pre;">NEW · DEC 27</p>
-        <p style="position:absolute;left:22px;top:192px;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:500;color:#ffffff;white-space:pre;">gitfri team</p>
-      </div>
-      <div style="position:absolute;left:878px;top:500px;width:16px;height:12px;background:var(--colors-btn-accent);"></div>
-      <div style="position:absolute;left:878px;top:640px;width:16px;height:12px;background:var(--colors-btn-accent);"></div>
-      <div style="position:absolute;left:892px;top:460px;width:400px;height:230px;background:var(--colors-btn-accent);border-radius:10px;">
-        <p style="position:absolute;left:22px;top:22px;width:350px;font-family:'Inter', system-ui, sans-serif;font-size:19px;line-height:1.35;color:#ffffff;white-space:pre-wrap;overflow-wrap:break-word;">ask for a mood and your agent hands back sliders, so you can tune the colours, sizes and spacing yourself.</p>
-        <div style="position:absolute;left:22px;top:180px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;padding:6px 10px;border:1px solid #ffffff;border-radius:4px;">
-          <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:12px;font-weight:500;color:#ffffff;white-space:pre;">see what's new</p>
-          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M5%2012h14M13%206l6%206-6%206%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:11px;height:11px;flex-shrink:0;display:block;object-fit:fill;">
-        </div>
-      </div>
-      <div style="position:absolute;left:0px;top:740px;width:1140px;height:140px;background:var(--colors-orange);">
-        <p style="position:absolute;left:170px;top:38px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;letter-spacing:0.08em;color:#2a1206;white-space:pre;">FEATURED DEMOS</p>
-        <div style="position:absolute;left:170px;top:70px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;padding:6px 10px;border:1px solid #111111;border-radius:4px;">
-          <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:12px;font-weight:500;color:#111111;white-space:pre;">watch all ten</p>
-          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M5%2012h14M13%206l6%206-6%206%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:11px;height:11px;flex-shrink:0;display:block;object-fit:fill;">
-        </div>
-        <p style="position:absolute;left:440px;top:36px;width:430px;font-family:'Inter', system-ui, sans-serif;font-size:21px;line-height:1.3;color:#111111;white-space:pre-wrap;overflow-wrap:break-word;">see it move. recorded in the real product, with no voiceover and no mockups.</p>
-        <p style="position:absolute;left:920px;top:50px;font-family:'Inter', system-ui, sans-serif;font-size:30px;font-weight:600;letter-spacing:-0.02em;color:#111111;white-space:pre;">▶ 10 demos</p>
-      </div>
-    </div>
-    <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:80px;padding:128px 170px;">
-      <div style="position:relative;width:300px;height:420px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;">
-        <p class="t-section" style="position:relative;flex-shrink:0;color:var(--colors-paper);white-space:pre;">your first change
-is one prompt away.</p>
-        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;">
-          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;padding:7px 12px;background:var(--colors-paper);border-radius:4px;box-shadow:inset 0 -1px 0 0 rgba(0,0,0,0.14);">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:500;color:#111111;white-space:pre;">get started free</p>
-            <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M5%2012h14M13%206l6%206-6%206%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:12px;height:12px;flex-shrink:0;display:block;object-fit:fill;">
-          </div>
-          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:7px 12px;background:#2c2a28;border-radius:4px;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:500;color:#d6d4ce;white-space:pre;">see how studio works</p>
-          </div>
-        </div>
-      </div>
-      <div style="position:relative;width:720px;height:420px;flex-shrink:0;background:url(&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20overflow='hidden'%3E%3Ccircle%20cx='9'%20cy='9'%20r='1.5'%20fill='%23cfc9bd'/%3E%3C/svg%3E&quot;) 0 0 / 18px 18px repeat, #ecebe5;border-radius:4px;">
-        <div style="position:absolute;left:34px;top:34px;width:652px;height:352px;background:#2b2927;border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,0.25);">
-          <div style="position:absolute;left:16px;top:13px;width:10px;height:10px;background:#4a4744;border-radius:50%;"></div>
-          <div style="position:absolute;left:32px;top:13px;width:10px;height:10px;background:#4a4744;border-radius:50%;"></div>
-          <div style="position:absolute;left:48px;top:13px;width:10px;height:10px;background:#4a4744;border-radius:50%;"></div>
-          <div style="position:absolute;left:12px;top:36px;width:628px;height:304px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#1c1b1a;border-radius:6px;overflow:hidden;">
-            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:22px;padding:12px 16px 0px 16px;">
-              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;">
-                <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;color:var(--colors-paper);white-space:pre;">hero.tsx</p>
-                <div style="position:relative;align-self:stretch;height:2px;flex-shrink:0;background:var(--colors-paper);"></div>
-              </div>
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;color:#8a8883;white-space:pre;">page.tsx</p>
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;color:#8a8883;white-space:pre;">Pricing.tsx</p>
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;color:#8a8883;white-space:pre;">Footer.tsx</p>
-            </div>
-            <div style="position:relative;align-self:stretch;height:1px;flex-shrink:0;background:#33312e;"></div>
-            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:12px 16px;">
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:13px;color:var(--colors-paper);white-space:pre;"><span style="color:var(--colors-orange);-webkit-text-fill-color:var(--colors-orange);">&gt;</span> make the hero warmer</p>
-            </div>
-            <div style="position:relative;align-self:stretch;height:1px;flex-shrink:0;background:#33312e;"></div>
-            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:16px 16px;">
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:13px;line-height:1.7;color:#c8c6c0;white-space:pre;"><span style="color:#6f6c66;-webkit-text-fill-color:#6f6c66;">// hero.tsx · line 12</span>
-&lt;section className=&quot;hero&quot;&gt;
-  &lt;h1&gt;design in your real code.&lt;/h1&gt;
-<span style="color:#ff8a7a;-webkit-text-fill-color:#ff8a7a;">- &lt;p className=&quot;text-zinc-400&quot;&gt;</span>
-<span style="color:#8fd19e;-webkit-text-fill-color:#8fd19e;">+ &lt;p className=&quot;text-orange-200&quot;&gt;</span>
-&lt;/section&gt;</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div style="position:relative;align-self:stretch;height:700px;flex-shrink:0;overflow:hidden;">
-      <p class="t-mono-label" style="position:absolute;left:170px;top:110px;color:var(--colors-ink-soft);white-space:pre;">YOUR AGENTS, YOUR PLAN</p>
-      <p class="t-section" style="position:absolute;left:170px;top:140px;width:560px;color:var(--colors-paper);white-space:pre-wrap;overflow-wrap:break-word;">bring the agent you
-already pay for.</p>
-      <div style="position:absolute;left:170px;top:290px;width:470px;height:160px;background:var(--colors-panel);border-radius:4px;overflow:hidden;">
-        <p style="position:absolute;left:18px;top:16px;font-family:'Inter', system-ui, sans-serif;font-size:22px;color:var(--colors-paper);white-space:pre;">board</p>
-        <p style="position:absolute;left:18px;top:70px;width:210px;font-family:'Inter', system-ui, sans-serif;font-size:13px;line-height:1.45;color:#b5b3ad;white-space:pre-wrap;overflow-wrap:break-word;">every change, from “can we…” to live. the pull request comes back to the card.</p>
-        <div style="position:absolute;left:240px;top:14px;width:260px;height:170px;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:7px;padding:7px;background:var(--colors-page);border:1px solid var(--colors-line-dark);border-radius:6px 0px 0px 0px;overflow:hidden;">
-          <div style="position:relative;width:112px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding:6px;background:var(--colors-panel);border-radius:4px;">
-            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:4px;">
-              <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:8.5px;font-weight:600;color:var(--colors-paper);white-space:pre;">Asked</p>
-              <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:8px;color:var(--colors-ink-soft);white-space:pre;">4</p>
-            </div>
-            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;padding:6px;background:var(--colors-page);border:1px solid var(--colors-line-dark);border-radius:3px;">
-              <p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:7.5px;line-height:1.35;color:var(--colors-paper);white-space:pre-wrap;overflow-wrap:break-word;">Make the pricing button stand out</p>
-              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:2px 4px;border:1px solid var(--colors-line-dark);border-radius:2px;">
-                <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:6px;color:var(--colors-ink-soft);white-space:pre;">◎ pricing section</p>
-              </div>
-              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:3px;padding:2px 4px;background:var(--colors-panel-2);border-radius:2px;">
-                <div style="position:relative;width:6px;height:6px;flex-shrink:0;"><svg width="6" height="6" style="display:block;overflow:visible"><path d="M3 0L3.52 1.75L5.12 0.88L4.25 2.48L6 3L4.25 3.52L5.12 5.12L3.52 4.25L3 6L2.48 4.25L0.88 5.12L1.75 3.52L0 3L1.75 2.48L0.88 0.88L2.48 1.75Z" fill="var(--colors-orange)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:6px;color:var(--colors-paper);white-space:pre;">Claude Code</p>
-              </div>
-              <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:6px;color:var(--colors-ink-soft);white-space:pre;">@TuralJ · 4h ago</p>
-            </div>
-            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;padding:6px;background:var(--colors-page);border:1px solid var(--colors-line-dark);border-radius:3px;">
-              <p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:7.5px;line-height:1.35;color:var(--colors-paper);white-space:pre-wrap;overflow-wrap:break-word;">add new section</p>
-              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:2px 4px;border:1px solid var(--colors-line-dark);border-radius:2px;">
-                <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:6px;color:var(--colors-ink-soft);white-space:pre;">◎ “Chapter · real code”</p>
-              </div>
-            </div>
-          </div>
-          <div style="position:relative;width:112px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding:6px;background:var(--colors-panel);border-radius:4px;">
-            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:4px;">
-              <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:8.5px;font-weight:600;color:var(--colors-paper);white-space:pre;">In progress</p>
-              <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:8px;color:var(--colors-ink-soft);white-space:pre;">1</p>
-            </div>
-            <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;padding:6px;background:var(--colors-page);border:1px solid var(--colors-line-dark);border-radius:3px;">
-              <p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:7.5px;line-height:1.35;color:var(--colors-paper);white-space:pre-wrap;overflow-wrap:break-word;">Make takes 1 and 2 of “your live site”: a fresh idea for it</p>
-              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:2px 4px;border:1px solid var(--colors-line-dark);border-radius:2px;">
-                <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:6px;color:var(--colors-ink-soft);white-space:pre;">◎ Takes 1 and 2</p>
-              </div>
-              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:3px;padding:2px 4px;background:var(--colors-panel-2);border-radius:2px;">
-                <div style="position:relative;width:6px;height:6px;flex-shrink:0;"><svg width="6" height="6" style="display:block;overflow:visible"><path d="M3 0L3.52 1.75L5.12 0.88L4.25 2.48L6 3L4.25 3.52L5.12 5.12L3.52 4.25L3 6L2.48 4.25L0.88 5.12L1.75 3.52L0 3L1.75 2.48L0.88 0.88L2.48 1.75Z" fill="var(--colors-orange)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:6px;color:var(--colors-paper);white-space:pre;">Claude</p>
-              </div>
-              <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:6px;color:var(--colors-ink-soft);white-space:pre;">With Claude · now</p>
-              <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:2px 5px;background:var(--colors-panel-2);border-radius:2px;">
-                <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:6px;color:var(--colors-paper);white-space:pre;">✓ Done</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div style="position:absolute;left:650px;top:290px;width:290px;height:260px;background:var(--colors-panel);border-radius:4px;overflow:hidden;">
-        <p style="position:absolute;left:18px;top:16px;font-family:'Inter', system-ui, sans-serif;font-size:22px;color:var(--colors-paper);white-space:pre;">go live, when you say</p>
-        <p style="position:absolute;left:18px;top:208px;width:250px;font-family:'Inter', system-ui, sans-serif;font-size:13px;line-height:1.45;color:#b5b3ad;white-space:pre-wrap;overflow-wrap:break-word;">edits land in your repo. nothing goes live until you press ⌘S.</p>
-        <div style="position:absolute;left:14px;top:104px;width:262px;height:36px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:4px 4px 4px 9px;background:#1e1d1c;border:1px solid var(--colors-line-dark);border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,0.35);">
-          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:4px;">
-            <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a3a19b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M12%2013v8%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M4%2014.9A7%207%200%201%201%2015.7%208h1.8a4.5%204.5%200%200%201%202.5%208.2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m8%2017%204-4%204%204%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:11px;height:11px;flex-shrink:0;display:block;object-fit:fill;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:9px;color:var(--colors-ink-soft);white-space:pre;">Save to GitHub</p>
-            <div style="position:relative;width:13px;height:13px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;background:var(--colors-panel-2);border-radius:999px;">
-              <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:7px;color:var(--colors-ink-soft);white-space:pre;">2</p>
-            </div>
-          </div>
-          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a3a19b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22m7%2010%203%202-3%202%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M12%2015h4%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="Terminal" style="position:relative;width:11px;height:11px;flex-shrink:0;display:block;object-fit:fill;">
-          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a3a19b%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M6%204l14%208-14%208z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="Play" style="position:relative;width:11px;height:11px;flex-shrink:0;display:block;object-fit:fill;">
-          <div style="position:relative;height:26px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0px 9px;background:#2c2a28;border-radius:6px;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:9px;font-weight:500;color:var(--colors-paper);white-space:pre;">Share</p>
-          </div>
-          <div style="position:relative;height:26px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;padding:0px 10px;background:#2c2a28;border-radius:6px;">
-            <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ecebe5%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M4.5%2016.5c-1.5%201.26-2%205-2%205s3.74-.5%205-2c.71-.84.7-2.13-.09-2.91a2.18%202.18%200%200%200-2.91-.09z%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m12%2015-3-3a22%2022%200%200%201%202-3.95A12.88%2012.88%200%200%201%2022%202c0%202.72-.78%207.5-6%2011a22.35%2022.35%200%200%201-4%202z%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M9%2012H4s.55-3.03%202-4c1.62-1.08%205%200%205%200%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M12%2015v5s3.03-.55%204-2c1.08-1.62%200-5%200-5%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="Rocket" style="position:relative;width:11px;height:11px;flex-shrink:0;display:block;object-fit:fill;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:9.5px;font-weight:500;color:var(--colors-paper);white-space:pre;">Go live</p>
-            <div style="position:absolute;left:54px;top:-3px;width:7px;height:7px;background:#a855f7;border-radius:50%;border:1.5px solid #1e1d1c;"></div>
-          </div>
-        </div>
-      </div>
-      <div style="position:absolute;left:950px;top:290px;width:330px;height:330px;background:var(--colors-panel);border-radius:4px;overflow:hidden;">
-        <p style="position:absolute;left:18px;top:16px;font-family:'Inter', system-ui, sans-serif;font-size:22px;color:var(--colors-paper);white-space:pre;">show it on a real device</p>
-        <p style="position:absolute;left:18px;top:262px;width:280px;font-family:'Inter', system-ui, sans-serif;font-size:13px;line-height:1.45;color:#b5b3ad;white-space:pre-wrap;overflow-wrap:break-word;">iphone · pixel · ipad · mac. phone screens show as phones, pages as pages.</p>
-        <div style="position:absolute;left:18px;top:60px;width:294px;height:22px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 4px;background:#1e1d1c;border:1px solid var(--colors-line-dark);border-radius:5px;">
-          <div style="position:relative;height:15px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:3px;padding:0px 5px;border:1px solid var(--colors-line-dark);border-radius:3px;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:7px;color:var(--colors-paper);white-space:pre;">Home page</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:6px;color:var(--colors-ink-soft);white-space:pre;">▾</p>
-          </div>
-          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;">
-            <div style="position:relative;height:15px;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:3px;padding:0px 5px;border:1px solid var(--colors-line-dark);border-radius:3px;">
-              <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:7px;color:var(--colors-paper);white-space:pre;">MacBook Air 13″</p>
-              <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:6px;color:var(--colors-ink-soft);white-space:pre;">▾</p>
-            </div>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:7px;color:var(--colors-ink-soft);white-space:pre;">◐ Dark frame</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:7px;color:var(--colors-ink-soft);white-space:pre;">Close</p>
-          </div>
-        </div>
-        <div style="position:absolute;left:38px;top:94px;width:254px;height:150px;background:#111010;border:3px solid #3b4252;border-radius:9px 9px 0px 0px;overflow:hidden;">
-          <p style="position:absolute;left:20px;top:10px;font-family:'Inter', system-ui, sans-serif;font-size:6.5px;font-weight:500;color:var(--colors-paper);white-space:pre;">/&gt; gitfri</p>
-          <p style="position:absolute;left:80px;top:12px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:3.6px;letter-spacing:0.06em;color:var(--colors-ink-soft);white-space:pre;">FEATURES   DEMOS   STUDIO   PRICING   RESOURCES</p>
-          <div style="position:absolute;left:186px;top:9px;width:14px;height:8px;display:flex;flex-direction:row;align-items:center;justify-content:center;background:var(--colors-panel-2);border-radius:1.5px;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:3.5px;color:var(--colors-paper);white-space:pre;">login</p>
-          </div>
-          <div style="position:absolute;left:203px;top:9px;width:32px;height:8px;display:flex;flex-direction:row;align-items:center;justify-content:center;background:var(--colors-paper);border-radius:1.5px;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:3.5px;color:var(--colors-page);white-space:pre;">get started free →</p>
-          </div>
-          <div style="position:absolute;left:20px;top:32px;height:8px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:2px;padding:0px 2px;background:var(--colors-panel);border-radius:1.5px;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:3.5px;color:var(--colors-ink-soft);white-space:pre;">takes, drawn asks and a night shift</p>
-            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:0.5px 1.5px;background:var(--colors-panel-2);border-radius:1px;">
-              <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:3.2px;color:var(--colors-paper);white-space:pre;">new</p>
-            </div>
-          </div>
-          <p style="position:absolute;left:20px;top:44px;font-family:'Inter', system-ui, sans-serif;font-size:17px;line-height:1.02;letter-spacing:-0.03em;color:var(--colors-paper);white-space:pre;">Design in
-your real
-code.</p>
-          <p style="position:absolute;left:150px;top:64px;width:72px;font-family:'Inter', system-ui, sans-serif;font-size:4px;line-height:1.4;color:var(--colors-ink-soft);white-space:pre-wrap;overflow-wrap:break-word;">the shared canvas for teams shipping with agents. your real site or app, backed by your github repo.</p>
-          <div style="position:absolute;left:150px;top:86px;width:30px;height:7px;display:flex;flex-direction:row;align-items:center;justify-content:center;background:var(--colors-paper);border-radius:1.5px;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:3.2px;color:var(--colors-page);white-space:pre;">get started free →</p>
-          </div>
-          <div style="position:absolute;left:183px;top:86px;width:26px;height:7px;display:flex;flex-direction:row;align-items:center;justify-content:center;background:var(--colors-panel-2);border-radius:1.5px;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:3.2px;color:var(--colors-paper);white-space:pre;">see what's new</p>
-          </div>
-          <div style="position:absolute;left:-40px;top:118px;width:334px;height:120px;border-radius:50%;border:0.6px solid var(--colors-line-dark);"></div>
-          <div style="position:absolute;left:78px;top:108px;width:98px;height:50px;background:#0a0a0a;border:0.6px solid var(--colors-line-dark);border-radius:2px 2px 0px 0px;">
-            <div style="position:absolute;left:3px;top:3px;width:92px;height:7px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0px 3px;background:var(--colors-paper);border-radius:1px;">
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:3.2px;color:var(--colors-page);white-space:pre;">&gt; make the hero warmer</p>
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:2.8px;color:var(--colors-muted);white-space:pre;">claude · codex · gemini</p>
-            </div>
-          </div>
-          <div style="position:absolute;left:24px;top:130px;width:3px;height:3px;background:var(--colors-orange);border-radius:50%;"></div>
-          <p style="position:absolute;left:29px;top:129px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:3.4px;color:var(--colors-ink-soft);white-space:pre;">{hero.tsx, 12}</p>
-          <div style="position:absolute;left:190px;top:120px;width:3px;height:3px;background:var(--colors-orange);border-radius:50%;"></div>
-          <p style="position:absolute;left:195px;top:119px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:3.4px;color:var(--colors-ink-soft);white-space:pre;">{pricing.tsx, 42}</p>
-        </div>
-        <div style="position:absolute;left:24px;top:244px;width:282px;height:6px;background:#3b4252;border-radius:1px 1px 5px 5px;"></div>
-      </div>
-      <p style="position:absolute;left:170px;top:500px;width:380px;font-family:'Inter', system-ui, sans-serif;font-size:16px;line-height:1.45;color:#c8c6c0;white-space:pre-wrap;overflow-wrap:break-word;">gitfri is the canvas. claude, codex or gemini do the heavy lifting, with no extra api key and no extra bill.</p>
-      <div style="position:absolute;left:170px;top:580px;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:8px;">
-        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;padding:7px 12px;background:var(--colors-paper);border-radius:4px;box-shadow:inset 0 -1px 0 0 rgba(0,0,0,0.14);">
-          <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:500;color:#111111;white-space:pre;">see every feature</p>
-          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M5%2012h14M13%206l6%206-6%206%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:12px;height:12px;flex-shrink:0;display:block;object-fit:fill;">
-        </div>
-        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:7px 12px;background:#2c2a28;border-radius:4px;">
-          <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:500;color:#d6d4ce;white-space:pre;">see pricing</p>
-        </div>
-      </div>
-    </div>
-    <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:40px 170px 0px 170px;">
-      <div style="position:relative;align-self:stretch;height:360px;flex-shrink:0;background:var(--colors-paper);border-radius:4px;overflow:hidden;">
-        <div style="position:absolute;left:448px;top:96px;width:8px;height:8px;background:var(--colors-orange);border-radius:50%;"></div>
-        <div style="position:absolute;left:46px;top:80px;width:480px;height:182px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#1c1b1a;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,0.2);overflow:hidden;">
-          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:10px 14px 0px 14px;">
-            <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;">
-              <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;color:var(--colors-paper);white-space:pre;">prompt</p>
-              <div style="position:relative;align-self:stretch;height:2px;flex-shrink:0;background:var(--colors-paper);"></div>
-            </div>
-          </div>
-          <div style="position:relative;align-self:stretch;height:1px;flex-shrink:0;background:#33312e;"></div>
-          <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;padding:14px;">
-            <p style="position:relative;flex-shrink:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;line-height:1.6;color:var(--colors-paper);white-space:pre;">connect your repo at
-<span style="color:var(--colors-orange);-webkit-text-fill-color:var(--colors-orange);">app.gitfri.com</span>
-then ask your agent:
-make the hero warmer
-and put pricing on a grid.</p>
-          </div>
-        </div>
-        <p style="position:absolute;left:640px;top:64px;width:440px;font-family:'Inter', system-ui, sans-serif;font-size:36px;line-height:1.08;letter-spacing:-0.02em;color:#111111;white-space:pre-wrap;overflow-wrap:break-word;">design tools and code
-have been long-distance
-for way too long.</p>
-        <p style="position:absolute;left:640px;top:200px;width:320px;font-family:'Inter', system-ui, sans-serif;font-size:16px;line-height:1.45;color:#55534f;white-space:pre-wrap;overflow-wrap:break-word;">connect a repo and design in your real code, with your team and your own ai.</p>
-        <div style="position:absolute;left:640px;top:276px;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:8px;">
-          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;padding:7px 12px;background:#111111;border-radius:4px;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:500;color:var(--colors-paper);white-space:pre;">get started free</p>
-            <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ecebe5%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M5%2012h14M13%206l6%206-6%206%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="SVG" style="position:relative;width:12px;height:12px;flex-shrink:0;display:block;object-fit:fill;">
-          </div>
-          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:7px 12px;background:#d9d6ce;border-radius:4px;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;font-weight:500;color:#333333;white-space:pre;">login</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0px;padding:88px 170px 72px 170px;">
-      <div style="position:relative;align-self:stretch;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;">
-        <div style="position:relative;width:340px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;">
-          <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.03em;color:var(--colors-paper);white-space:pre;">/&gt; gitfri</p>
-          <p style="position:relative;align-self:stretch;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:15px;line-height:1.6;color:var(--colors-ink-soft);white-space:pre-wrap;overflow-wrap:break-word;">gitfri works only on repos you connect, on its own branch. it never pushes to main.</p>
-          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;">
-            <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20fill%3D%22%23a3a19b%22%20d%3D%22M18.9%202H22l-7.2%208.2L23.3%2022h-6.6l-5.2-6.8L5.5%2022H2.4l7.7-8.8L2%202h6.8l4.7%206.2L18.9%202zm-1.1%2018h1.7L7.3%203.9H5.5L17.8%2020z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="X" style="position:relative;width:20px;height:20px;flex-shrink:0;display:block;object-fit:fill;">
-            <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a3a19b%22%20stroke-width%3D%222%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%225%22%3E%3C%2Frect%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%226.5%22%20r%3D%221%22%20fill%3D%22%23a3a19b%22%20stroke%3D%22none%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E" alt="Instagram" style="position:relative;width:20px;height:20px;flex-shrink:0;display:block;object-fit:fill;">
-            <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20fill%3D%22%23a3a19b%22%20fill-rule%3D%22evenodd%22%20d%3D%22M21.6%207.2c-.2-.9-.9-1.6-1.8-1.8C18.2%205%2012%205%2012%205s-6.2%200-7.8.4c-.9.2-1.6.9-1.8%201.8C2%208.8%202%2012%202%2012s0%203.2.4%204.8c.2.9.9%201.6%201.8%201.8C5.8%2019%2012%2019%2012%2019s6.2%200%207.8-.4c.9-.2%201.6-.9%201.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10%2015V9l5.2%203L10%2015z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="YouTube" style="position:relative;width:22px;height:22px;flex-shrink:0;display:block;object-fit:fill;">
-            <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20viewBox%3D%220%200%2024%2024%22%20preserveAspectRatio%3D%22none%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20fill%3D%22%23a3a19b%22%20d%3D%22M19.3%205.3A16.6%2016.6%200%200%200%2015.2%204l-.5%201a15.4%2015.4%200%200%200-5.4%200l-.5-1a16.5%2016.5%200%200%200-4.1%201.3C2.1%209.2%201.4%2013%201.7%2016.7a16.7%2016.7%200%200%200%205%202.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.9l.4-.3a11.9%2011.9%200%200%200%2010.2%200l.4.3c-.5.4-1.1.7-1.7.9l1.1%201.7a16.6%2016.6%200%200%200%205-2.5c.4-4.3-.7-8-2.2-11.4zM8.7%2014.5c-1%200-1.8-.9-1.8-2s.8-2%201.8-2%201.8.9%201.8%202-.8%202-1.8%202zm6.6%200c-1%200-1.8-.9-1.8-2s.8-2%201.8-2%201.8.9%201.8%202-.8%202-1.8%202z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="Discord" style="position:relative;width:22px;height:22px;flex-shrink:0;display:block;object-fit:fill;">
-          </div>
-          <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:13px;color:var(--colors-ink-soft);white-space:pre;">© gitfri 2026 All Rights Reserved.</p>
-        </div>
-        <div style="position:relative;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:96px;">
-          <div style="position:relative;width:120px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;font-weight:600;color:var(--colors-paper);white-space:pre;">product</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./features</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./demos</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./whats-new</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./pricing</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./visual-editor</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./figma-to-code</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./vs-figma</p>
-          </div>
-          <div style="position:relative;width:120px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;font-weight:600;color:var(--colors-paper);white-space:pre;">resources</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./help</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./faq</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./mcp</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./connect-claude</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./support</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./discord</p>
-          </div>
-          <div style="position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;">
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;font-weight:600;color:var(--colors-paper);white-space:pre;">legal</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./privacy</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./security</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./terms</p>
-            <p style="position:relative;flex-shrink:0;font-family:'Inter', system-ui, sans-serif;font-size:14px;color:var(--colors-ink-soft);white-space:pre;">./refunds</p>
-          </div>
-        </div>
-      </div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="claude" viewBox="0 0 24 24"><path fill="#D97757" d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.970 2.970 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.030.456.898.243.832.091.255h.158V9.010l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.030.049.061 1.549.146.662.036h1.622l3.020.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.330.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.080-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.530.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo" aria-label="gitfri home">/&gt; gitfri</a>
+    <nav class="nav-links mono-label" id="navLinks" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#demos">Demos</a>
+      <a href="#studio">Studio</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#resources">Resources</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-gray" data-open="login">login</button>
+      <button class="btn btn-primary" data-open="signup"><span>get started</span><span class="long">free</span><svg><use href="#arrow"/></svg></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
     </div>
   </div>
-</div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-rings" aria-hidden="true">
+      <span style="width:1520px;height:900px;top:620px"></span>
+      <span style="width:1100px;height:900px;top:620px"></span>
+      <span style="width:600px;height:900px;top:620px"></span>
+      <span style="width:1520px;height:500px;top:820px"></span>
+    </div>
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="hero-left">
+          <a href="#studio" class="announce">takes, drawn asks and a night shift <b>new</b></a>
+          <h1>Design in<br>your real<br>code.</h1>
+        </div>
+        <div class="hero-right">
+          <p>the shared canvas for teams shipping with agents. your real site or app, backed by your github repo.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-open="signup">get started free <svg><use href="#arrow"/></svg></button>
+            <a class="btn btn-gray" href="#studio">see what's new</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="canvas-card" aria-label="An agent editing a live page on the gitfri canvas">
+          <div class="mock-site" id="mockSite">
+            <div class="bar" style="width:40%"></div>
+            <h3 class="sel">design in<br>your real code.</h3>
+            <div class="bar" style="width:80%"></div>
+            <div class="bar" style="width:65%"></div>
+            <div class="bar" style="width:30%;height:22px;background:#111;margin-top:16px"></div>
+          </div>
+          <div class="prompt">
+            <div class="row"><span id="typed" class="caret"></span><span>claude · codex · gemini</span></div>
+            <div class="status" id="heroStatus"></div>
+          </div>
+        </div>
+        <span class="file-pin" style="left:-4px;top:293px">{hero.tsx, 12}</span>
+        <span class="file-pin" style="left:14px;top:409px">{index.html, 3}</span>
+        <span class="file-pin" style="right:30px;top:256px">{pricing.tsx, 42}</span>
+        <span class="file-pin" style="right:10px;top:378px">{footer.tsx, 7}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agents -->
+  <section class="agents" aria-label="Supported agents">
+    <div class="wrap agents-inner">
+      <p class="mono-label">Works with the agents<br>you already pay for</p>
+      <ul class="agent-list">
+        <li><svg viewBox="0 0 24 24"><use href="#claude"/></svg>claude</li>
+        <li><svg viewBox="0 0 24 24"><use href="#claude"/></svg>claude code</li>
+        <li><svg viewBox="0 0 256 256" fill="#f5f5f3"><path d="M228.88,113.61A60,60,0,0,0,166,33.42,60,60,0,0,0,65.1,47.83a60,60,0,0,0-38,94.56A60.08,60.08,0,0,0,83.6,223a57.83,57.83,0,0,0,6.45-.36A60,60,0,0,0,190.9,208.17a60,60,0,0,0,38-94.56ZM181.81,58.3a36,36,0,0,1,26.58,37.6L170,73.73a12,12,0,0,0-12,0L120,95.67V81.81L154.5,61.9A35.74,35.74,0,0,1,181.81,58.3ZM136,123.38v9.24l-8,4.62-8-4.62v-9.24l8-4.62ZM84,72a36,36,0,0,1,56.39-29.670L102,64.49a12,12,0,0,0-6,10.39v43.88l-12-6.93ZM44.33,88.93A35.81,35.81,0,0,1,60,74.43v44.33a12,12,0,0,0,6,10.4l38,21.93L92,158,57.5,138.1A36,36,0,0,1,44.33,88.93ZM74.19,197.7a36,36,0,0,1-26.58-37.6L86,182.27a12,12,0,0,0,12,0l38-21.94v13.86L101.5,194.1A35.74,35.74,0,0,1,74.19,197.7ZM172,184a36,36,0,0,1-56.39,29.67L154,191.51a12,12,0,0,0,6-10.39V137.24l12,6.93Zm39.670-16.93A35.81,35.81,0,0,1,196,181.57V137.24a12,12,0,0,0-6-10.4l-38-21.93L164,98l34.5,19.92A36,36,0,0,1,211.67,167.07Z"/></svg>codex</li>
+        <li><svg viewBox="0 0 24 24"><defs><linearGradient id="gem" x1="4" y1="20" x2="20" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1a73e8"/><stop offset=".55" stop-color="#6d8cf7"/><stop offset="1" stop-color="#a58cf5"/></linearGradient></defs><path d="M12 2c.6 5.3 4.7 9.4 10 10-5.3.6-9.4 4.7-10 10-.6-5.3-4.7-9.4-10-10 5.3-.6 9.4-4.7 10-10Z" fill="url(#gem)"/></svg>gemini</li>
+        <li><svg viewBox="0 0 16 16" fill="#f5f5f3"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.530-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.020.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>github</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Product -->
+  <section class="product" id="features">
+    <div class="wrap product-inner">
+      <div class="features">
+        <span class="mono-label">Product</span>
+        <ul id="featureList">
+          <li class="feature open">
+            <button class="feature-head" aria-expanded="true"><span class="mono-label">01</span>websites and native apps</button>
+            <div class="feature-body"><div><div class="inner">
+              <p>html, next.js, react, react native, flutter. pages show as pages and phone screens as phones, straight from the repo you already have.</p>
+              <button class="btn btn-primary" data-open="features">see every feature <svg><use href="#arrow"/></svg></button>
+            </div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature-head" aria-expanded="false"><span class="mono-label">02</span>one live page</button>
+            <div class="feature-body"><div><div class="inner">
+              <p>no mockup next to the real thing. the page on the canvas is the page in your repo, running, clickable and up to date.</p>
+            </div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature-head" aria-expanded="false"><span class="mono-label">03</span>watch your agent work</button>
+            <div class="feature-body"><div><div class="inner">
+              <p>see what your agent reads, picks and changes, step by step, live on the canvas while everyone watches.</p>
+            </div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature-head" aria-expanded="false"><span class="mono-label">04</span>studio: that layout, those buttons</button>
+            <div class="feature-body"><div><div class="inner">
+              <p>point at one page's layout and another page's buttons. your agent puts them together in real code.</p>
+            </div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature-head" aria-expanded="false"><span class="mono-label">05</span>every edit, a real line</button>
+            <div class="feature-body"><div><div class="inner">
+              <p>every change you make on the canvas lands as a real line in a real file, on its own branch.</p>
+            </div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature-head" aria-expanded="false"><span class="mono-label">06</span>everyone, live</button>
+            <div class="feature-body"><div><div class="inner">
+              <p>designers, developers and agents on one canvas at once, with cursors, comments and a shared board.</p>
+            </div></div></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="product-right">
+        <h2 class="section-title">your real site, not a<br>picture of it.</h2>
+        <div class="log-visual" id="logVisual" aria-label="Agent activity log">
+          <div class="log-panel"></div>
+          <div class="log-paper" aria-hidden="true">
+            <i style="width:320px;height:170px;left:-60px;top:60px;transform:rotate(30deg)"></i>
+            <i style="width:260px;height:260px;left:-30px;top:20px"></i>
+            <i style="width:180px;height:300px;left:10px;top:0;transform:rotate(-20deg)"></i>
+            <i style="width:120px;height:80px;left:40px;top:110px"></i>
+          </div>
+          <div class="log-hole"></div>
+          <button class="replay" id="replay">↻ replay</button>
+          <div class="log-step" style="left:24px;top:228px"><small>claude · 1/5</small><span>reading index.html</span></div>
+          <div class="log-step" style="left:56px;top:194px"><small>claude · 2/5</small><span>found the hero section</span></div>
+          <div class="log-step" style="left:88px;top:160px"><small>claude · 3/5</small><span>warming the palette</span></div>
+          <div class="log-step" style="left:120px;top:126px"><small>claude · 4/5</small><span>hero.tsx · line 12 changed</span></div>
+          <div class="log-step last" style="left:152px;top:92px"><small>claude · done ✓</small><span>waiting for you to go live</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="numbers" aria-labelledby="numbersTitle">
+    <div class="wrap">
+      <h2 class="section-title" id="numbersTitle">one repo, one canvas,<br>one source of truth.</h2>
+      <div class="cards">
+        <article class="stat-card c4">
+          <div class="stat-icon"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></svg></div>
+          <h3>4 agents</h3>
+          <p>work on your canvas today: claude, claude code, codex and gemini.</p>
+          <div class="stat-visual dots-bg" style="height:196px">
+            <div class="mini-panel mini-canvas">
+              <div class="r" style="left:14px;top:14px;width:140px;height:11px"></div>
+              <div class="r" style="left:14px;top:32px;width:183px;height:5.6px"></div>
+              <div class="r" style="left:14px;top:42px;width:157px;height:5.6px"></div>
+              <div class="r" style="left:14px;top:56px;width:52px;height:13px;background:#ecebe5"></div>
+              <div class="r" style="left:214px;top:14px;width:80px;height:62px"></div>
+              <div class="r" style="left:14px;top:88px;width:84px;height:15px"></div>
+              <div class="r" style="left:104px;top:88px;width:84px;height:15px"></div>
+              <div class="r" style="left:194px;top:88px;width:100px;height:15px"></div>
+              <div class="sel" style="left:10px;top:10px;width:147px;height:19px;border-color:#D97757"></div>
+              <span class="tag" style="left:110px;top:-1px;background:#D97757">claude</span>
+              <div class="sel" style="left:210px;top:10px;width:88px;height:69px;border-color:#8a8883"></div>
+              <span class="tag" style="left:250px;top:80px;background:#a3a19b">codex</span>
+              <div class="sel" style="left:10px;top:53px;width:60px;height:20px;border-color:#6d8cf7"></div>
+              <span class="tag" style="left:72px;top:58px;background:#6d8cf7">gemini</span>
+              <div class="sel" style="left:100px;top:85px;width:91px;height:22px;border-color:var(--orange)"></div>
+              <span class="tag" style="left:140px;top:72px;background:var(--orange)">claude code</span>
+            </div>
+          </div>
+        </article>
+        <article class="stat-card c2">
+          <div class="stat-icon"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M216.57,39.43A80,80,0,0,0,83.91,120.78L28.69,176A15.86,15.86,0,0,0,24,187.31V216a16,16,0,0,0,16,16H72a8,8,0,0,0,8-8V208H96a8,8,0,0,0,8-8V184h16a8,8,0,0,0,5.66-2.34l9.56-9.57A79.73,79.73,0,0,0,160,176h.1A80,80,0,0,0,216.57,39.43ZM224,98.1c-1.09,34.09-29.75,61.86-63.89,61.9H160a63.7,63.7,0,0,1-23.65-4.51,8,8,0,0,0-8.84,1.68L116.69,168H96a8,8,0,0,0-8,8v16H72a8,8,0,0,0-8,8v16H40V187.31l58.83-58.82a8,8,0,0,0,1.68-8.84A63.72,63.72,0,0,1,96,95.92c0-34.14,27.81-62.8,61.9-63.89A64,64,0,0,1,224,98.1ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg></div>
+          <h3>2 ways</h3>
+          <p>to power your agents: the plan you already pay for, or your own api keys.</p>
+          <div class="stat-visual grid-bg" style="height:252px">
+            <div class="mini-panel panel-pad">
+              <div class="panel-head"><span class="mono-label">MCP · your plan</span><span class="pill">connected</span></div>
+              <div><span style="color:var(--paper)">claude</span> · codex · gemini</div>
+              <div style="color:var(--ink-soft);font-size:10px">signed in with the plan you already pay for</div>
+            </div>
+            <div class="or">OR</div>
+            <div class="mini-panel panel-pad">
+              <span class="mono-label" style="font-size:9px">API key · your own</span>
+              <div class="key-field"><span id="keyText">sk-••••••••••••••••4f2a</span><button id="keyToggle" aria-label="Show key">👁</button></div>
+            </div>
+          </div>
+        </article>
+        <article class="stat-card c1">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-12 7"/></svg></div>
+          <h3>1 repo</h3>
+          <p>one canvas, one source of truth. no “final_v7_REAL” anywhere.</p>
+          <div class="stat-visual dots-bg" style="height:308px;padding-top:17px">
+            <div class="mini-panel">
+              <div class="repo-head"><b>⌂ acme / website</b><span class="branch">⑂ main</span></div>
+              <div class="repo-row"><span>app/page.tsx</span><span style="color:var(--orange)">claude · now</span></div>
+              <div class="repo-row"><span>components/Hero.tsx</span><span>maya · 2m</span></div>
+              <div class="repo-row"><span>styles/globals.css</span><span>codex · 1h</span></div>
+              <div class="commit">warmer hero · saved to the working branch</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="news" id="studio">
+    <div class="wrap">
+      <p class="mono-label">Fresh out of the oven</p>
+      <h2 class="section-title">we ship most days.</h2>
+
+      <article class="release light">
+        <div class="tag-card">
+          <h3>studio</h3>
+          <div><p class="meta">NEW · DEC 28</p><p class="by">gitfri team</p></div>
+        </div>
+        <div class="note-card">
+          <p>take one page's layout and another page's buttons, wire them together, and your agent builds it on the canvas.</p>
+          <button class="btn btn-outline" data-open="studio">see how studio works <svg><use href="#arrow"/></svg></button>
+        </div>
+      </article>
+
+      <article class="release blue on-blue">
+        <div class="tag-card">
+          <h3>sliders</h3>
+          <div><p class="meta">NEW · DEC 27</p><p class="by">gitfri team</p></div>
+        </div>
+        <div class="note-card">
+          <p>ask for a mood and your agent hands back sliders, so you can tune the colours, sizes and spacing yourself.</p>
+          <button class="btn btn-outline" data-open="whatsnew">see what's new <svg><use href="#arrow"/></svg></button>
+        </div>
+      </article>
+    </div>
+
+    <div class="demos-band" id="demos">
+      <div class="left">
+        <p class="mono-label">Featured demos</p>
+        <button class="btn btn-outline" data-open="demos">watch all ten <svg><use href="#arrow"/></svg></button>
+      </div>
+      <p>see it move. recorded in the real product, with no voiceover and no mockups.</p>
+      <a class="count" href="index.html">▶ 10 demos</a>
+    </div>
+  </section>
+
+  <!-- Code -->
+  <section class="code">
+    <div class="wrap code-inner">
+      <div class="code-left">
+        <h2 class="section-title">your first change<br>is one prompt away.</h2>
+        <div class="btns">
+          <button class="btn btn-primary" data-open="signup">get started free <svg><use href="#arrow"/></svg></button>
+          <button class="btn btn-gray" data-open="studio">see how studio works</button>
+        </div>
+      </div>
+      <div class="code-frame">
+        <div class="window">
+          <div class="editor">
+            <div class="tabs" role="tablist" aria-label="Files">
+              <button class="tab" role="tab" aria-selected="true" data-file="hero">hero.tsx</button>
+              <button class="tab" role="tab" aria-selected="false" data-file="page">page.tsx</button>
+              <button class="tab" role="tab" aria-selected="false" data-file="pricing">Pricing.tsx</button>
+              <button class="tab" role="tab" aria-selected="false" data-file="footer">Footer.tsx</button>
+            </div>
+            <form class="ask" id="askForm">
+              <span>&gt;</span>
+              <input id="askInput" value="make the hero warmer" aria-label="Ask your agent" placeholder="ask your agent…">
+            </form>
+            <pre id="codeView" role="tabpanel"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Your plan -->
+  <section class="plan" id="pricing">
+    <div class="wrap">
+      <p class="mono-label">Your agents, your plan</p>
+      <h2 class="section-title">bring the agent you<br>already pay for.</h2>
+      <div class="plan-grid">
+        <div class="plan-left">
+          <article class="plan-card board-card">
+            <div class="text">
+              <h3>board</h3>
+              <p>every change, from “can we…” to live. the pull request comes back to the card.</p>
+            </div>
+            <div class="board-view">
+              <div class="col">
+                <header>Asked <span>4</span></header>
+                <div class="task">Make the pricing button stand out<span class="chip">◎ pricing section</span><span class="agent-chip">Claude Code</span><small>@TuralJ · 4h ago</small></div>
+                <div class="task">add new section<span class="chip">◎ “Chapter · real code”</span></div>
+              </div>
+              <div class="col">
+                <header>In progress <span>1</span></header>
+                <div class="task">Make takes 1 and 2 of “your live site”: a fresh idea for it<span class="chip">◎ Takes 1 and 2</span><span class="agent-chip">Claude</span><small>With Claude · now</small><span class="agent-chip" style="background:var(--panel-2)">✓ Done</span></div>
+              </div>
+            </div>
+          </article>
+          <p class="plan-left-text">gitfri is the canvas. claude, codex or gemini do the heavy lifting, with no extra api key and no extra bill.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-open="features">see every feature <svg><use href="#arrow"/></svg></button>
+            <button class="btn btn-gray" data-open="pricing">see pricing</button>
+          </div>
+        </div>
+
+        <article class="plan-card golive-card">
+          <h3>go live, when you say</h3>
+          <div class="toolbar">
+            <button class="save" id="saveBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"/><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="m8 17 4-4 4 4"/></svg>
+              Save to GitHub <span class="count" id="saveCount">2</span>
+            </button>
+            <button class="tb-icon" aria-label="Terminal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 10 3 2-3 2"/><path d="M12 15h4"/></svg></button>
+            <button class="tb-icon" aria-label="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4l14 8-14 8z"/></svg></button>
+            <button class="tb-btn" data-toast="share link copied">Share</button>
+            <button class="tb-btn live" id="goLive">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+              <span>Go live</span>
+            </button>
+          </div>
+          <p>edits land in your repo. nothing goes live until you press ⌘S.</p>
+        </article>
+
+        <article class="plan-card device-card">
+          <h3>show it on a real device</h3>
+          <div class="preview-bar">
+            <button class="picker">Home page ▾</button>
+            <div class="right">
+              <button class="picker" id="devicePicker">MacBook Air 13″ ▾</button>
+              <button class="lnk" id="frameToggle">◐ Dark frame</button>
+              <button class="lnk" data-toast="preview closed">Close</button>
+            </div>
+          </div>
+          <div class="device" id="device">
+            <div class="device-screen">
+              <div class="mini-nav"><span>/&gt; gitfri</span><i>FEATURES DEMOS STUDIO PRICING</i></div>
+              <div class="mini-hero">Design in<br>your real<br>code.</div>
+            </div>
+            <div class="device-base"></div>
+          </div>
+          <p>iphone · pixel · ipad · mac. phone screens show as phones, pages as pages.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-card">
+        <span class="cta-dot" aria-hidden="true"></span>
+        <div class="prompt-window">
+          <header><span>prompt</span><button class="copy" id="copyPrompt">copy</button></header>
+          <pre id="promptText">connect your repo at
+<b>app.gitfri.com</b>
+then ask your agent:
+make the hero warmer
+and put pricing on a grid.</pre>
+        </div>
+        <div class="cta-copy">
+          <h2>design tools and code<br>have been long-distance<br>for way too long.</h2>
+          <p>connect a repo and design in your real code, with your team and your own ai.</p>
+          <div class="btn-row">
+            <button class="btn btn-dark" data-open="signup">get started free <svg><use href="#arrow"/></svg></button>
+            <button class="btn btn-light" data-open="login">login</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="resources">
+  <div class="wrap footer-row">
+    <div class="brand">
+      <a href="#top" class="logo">/&gt; gitfri</a>
+      <p>gitfri works only on repos you connect, on its own branch. it never pushes to main.</p>
+      <div class="socials">
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.2 8.2L23.3 22h-6.6l-5.2-6.8L5.5 22H2.4l7.7-8.8L2 2h6.8l4.7 6.2L18.9 2zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px"><path fill-rule="evenodd" d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a>
+        <a href="#" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px"><path d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.7a16.7 16.7 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.9l.4-.3a11.9 11.9 0 0 0 10.2 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-2.2-11.4zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></a>
+      </div>
+      <small>© gitfri 2026 All Rights Reserved.</small>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <div>
+        <h3>product</h3>
+        <a href="#features">./features</a>
+        <a href="index.html">./demos</a>
+        <a href="#studio">./whats-new</a>
+        <a href="#pricing">./pricing</a>
+        <a href="#features">./visual-editor</a>
+        <a href="#" data-toast="figma-to-code: coming soon">./figma-to-code</a>
+        <a href="#" data-toast="vs-figma: coming soon">./vs-figma</a>
+      </div>
+      <div>
+        <h3>resources</h3>
+        <a href="#" data-toast="help centre: coming soon">./help</a>
+        <a href="#" data-toast="faq: coming soon">./faq</a>
+        <a href="#pricing">./mcp</a>
+        <a href="#" data-open="signup">./connect-claude</a>
+        <a href="#" data-toast="support: coming soon">./support</a>
+        <a href="#" data-toast="discord: coming soon">./discord</a>
+      </div>
+      <div>
+        <h3>legal</h3>
+        <a href="#" data-toast="privacy: coming soon">./privacy</a>
+        <a href="#" data-toast="security: coming soon">./security</a>
+        <a href="#" data-toast="terms: coming soon">./terms</a>
+        <a href="#" data-toast="refunds: coming soon">./refunds</a>
+      </div>
+    </nav>
+  </div>
+</footer>
+
+<!-- Dialogs -->
+<dialog id="dlg-signup" aria-labelledby="signupTitle">
+  <form class="dlg" method="dialog" data-form="signup" novalidate>
+    <header><h2 id="signupTitle">get started free</h2><button class="x" value="cancel" aria-label="Close">×</button></header>
+    <p>connect a github repo and design in your real code. no card needed.</p>
+    <button type="button" class="btn github-btn" data-fake-submit>continue with github</button>
+    <div class="or">OR</div>
+    <label class="field">work email<input type="email" name="email" placeholder="you@company.com" required><span class="err">enter a valid email</span></label>
+    <label class="field">your agent
+      <select name="agent"><option>claude</option><option>claude code</option><option>codex</option><option>gemini</option></select>
+    </label>
+    <button class="btn btn-primary" type="submit">create my canvas <svg><use href="#arrow"/></svg></button>
+    <p class="switch">already have an account? <button type="button" data-open="login">login</button></p>
+  </form>
+</dialog>
+
+<dialog id="dlg-login" aria-labelledby="loginTitle">
+  <form class="dlg" method="dialog" data-form="login" novalidate>
+    <header><h2 id="loginTitle">welcome back</h2><button class="x" value="cancel" aria-label="Close">×</button></header>
+    <button type="button" class="btn github-btn" data-fake-submit>login with github</button>
+    <div class="or">OR</div>
+    <label class="field">email<input type="email" name="email" placeholder="you@company.com" required><span class="err">enter a valid email</span></label>
+    <label class="field">password<input type="password" name="password" minlength="6" placeholder="••••••••" required><span class="err">at least 6 characters</span></label>
+    <button class="btn btn-primary" type="submit">login</button>
+    <p class="switch">new here? <button type="button" data-open="signup">get started free</button></p>
+  </form>
+</dialog>
+
+<dialog id="dlg-demos" aria-labelledby="demosTitle">
+  <div class="dlg">
+    <header><h2 id="demosTitle">featured demos</h2><button class="x" data-close aria-label="Close">×</button></header>
+    <p>recorded in the real product, with no voiceover and no mockups.</p>
+    <div class="demo-list" id="demoList"></div>
+    <a class="btn btn-primary" href="index.html">open the demo slides <svg><use href="#arrow"/></svg></a>
+  </div>
+</dialog>
+
+<dialog id="dlg-info" aria-labelledby="infoTitle">
+  <div class="dlg">
+    <header><h2 id="infoTitle"></h2><button class="x" data-close aria-label="Close">×</button></header>
+    <p id="infoBody"></p>
+    <ul id="infoList" style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--ink)"></ul>
+    <button class="btn btn-primary" data-open="signup">get started free <svg><use href="#arrow"/></svg></button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-/* gitfri: fit the design that matches this screen to its width (shrink to fit; the narrowest also grows on phones). */
-(function () {
-  var vs = document.querySelectorAll(".gf-v"), min = Infinity;
-  for (var i = 0; i < vs.length; i++) min = Math.min(min, +vs[i].getAttribute("data-w"));
-  function fit() {
-    var vw = document.documentElement.clientWidth;
-    for (var i = 0; i < vs.length; i++) {
-      var el = vs[i], w = +el.getAttribute("data-w");
-      if (getComputedStyle(el).display === "none") continue;
-      var s = w === min ? Math.min(vw / w, 1.25) : Math.min(vw / w, 1);
-      el.style.zoom = s === 1 ? "" : String(s);
-      var first = el.firstElementChild;
-      if (first) document.body.style.background = getComputedStyle(first).backgroundColor;
-    }
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  // Inline sprite icons so they render everywhere
+  $$('svg > use').forEach(u => {
+    const sym = document.querySelector(u.getAttribute('href'));
+    if (!sym) return;
+    const svg = u.parentNode;
+    svg.setAttribute('viewBox', sym.getAttribute('viewBox'));
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = sym.innerHTML;
+  });
+
+  // Toast
+  const toastEl = $('#toast');
+  let toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
   }
-  fit();
-  addEventListener("resize", fit);
-})();
+
+  // Nav: sticky border, mobile menu, active link
+  const nav = $('#nav'), menuToggle = $('#menuToggle');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+  menuToggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open);
+  });
+  $$('#navLinks a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open'); menuToggle.setAttribute('aria-expanded', false);
+  }));
+  const sections = ['features', 'demos', 'studio', 'pricing', 'resources'].map(id => document.getElementById(id));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) $$('#navLinks a').forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => s && io.observe(s));
+
+  // Dialogs
+  const info = {
+    features: ['every feature', 'everything gitfri does on your real code.', ['websites and native apps', 'one live page', 'watch your agent work', 'studio: that layout, those buttons', 'every edit, a real line', 'everyone, live']],
+    studio: ['how studio works', 'pick a layout from one page and buttons from another. wire them together and your agent builds it in real code on the canvas.', ['1 · point at the layout you like', '2 · point at the buttons you want', '3 · your agent writes it, you go live']],
+    whatsnew: ["what's new", 'we ship most days. the latest:', ['dec 28 · studio', 'dec 27 · sliders', 'dec 22 · takes, drawn asks and a night shift']],
+    pricing: ['pricing', 'bring the agent you already pay for. gitfri adds no api bill.', ['free · 1 repo, unlimited canvases', 'team · €12 per editor / month', 'enterprise · talk to us']]
+  };
+  function openDialog(name) {
+    $$('dialog[open]').forEach(d => d.close());
+    if (info[name]) {
+      const [title, body, list] = info[name];
+      $('#infoTitle').textContent = title;
+      $('#infoBody').textContent = body;
+      $('#infoList').innerHTML = list.map(i => `<li>${i}</li>`).join('');
+      $('#dlg-info').showModal();
+      return;
+    }
+    const d = document.getElementById('dlg-' + name);
+    if (!d) return;
+    resetForm(d);
+    d.showModal();
+  }
+  document.addEventListener('click', e => {
+    const opener = e.target.closest('[data-open]');
+    if (opener) { e.preventDefault(); openDialog(opener.dataset.open); return; }
+    const closer = e.target.closest('[data-close]');
+    if (closer) closer.closest('dialog').close();
+    const t = e.target.closest('[data-toast]');
+    if (t) { e.preventDefault(); toast(t.dataset.toast); }
+  });
+  $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+  // Forms
+  const formHTML = new Map();
+  $$('form[data-form]').forEach(f => formHTML.set(f, f.innerHTML));
+  function resetForm(d) {
+    const f = $('form[data-form]', d);
+    if (f && formHTML.has(f)) f.innerHTML = formHTML.get(f);
+  }
+  function success(form) {
+    const isLogin = form.dataset.form === 'login';
+    form.innerHTML = `<header><span></span><button class="x" value="cancel" aria-label="Close">×</button></header>
+      <div class="success"><div class="check">✓</div>
+      <h2>${isLogin ? 'you’re in' : 'your canvas is ready'}</h2>
+      <p style="margin-top:8px">${isLogin ? 'opening your projects…' : 'connect a repo and ask your agent for your first change.'}</p></div>
+      <button class="btn btn-primary" value="ok">${isLogin ? 'continue' : 'open my canvas'}</button>`;
+  }
+  document.addEventListener('submit', e => {
+    const f = e.target.closest('form[data-form]');
+    if (!f || e.submitter?.value === 'cancel') return;
+    e.preventDefault();
+    let ok = true;
+    $$('input[required]', f).forEach(inp => {
+      const field = inp.closest('.field');
+      const valid = inp.checkValidity();
+      field.classList.toggle('invalid', !valid);
+      if (!valid && ok) { inp.focus(); ok = false; }
+    });
+    if (ok) success(f);
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-fake-submit]')) success(e.target.closest('form'));
+  });
+  document.addEventListener('input', e => {
+    const field = e.target.closest('.field.invalid');
+    if (field && e.target.checkValidity()) field.classList.remove('invalid');
+  });
+
+  // Demos list
+  const demos = ['a page from your repo', 'watch claude work', 'studio in 60 seconds', 'sliders for a mood', 'takes side by side', 'drawn asks', 'the night shift', 'board to pull request', 'go live with ⌘S', 'a phone app on the canvas'];
+  $('#demoList').innerHTML = demos.map((d, i) => `<button type="button" data-href="index.html">▶ ${d}<span>0${(i % 3) + 1}:${String(12 + i * 7).padStart(2, '0')}</span></button>`).join('');
+  $('#demoList').addEventListener('click', e => { if (e.target.closest('button')) location.href = 'index.html'; });
+
+  // Hero: typed prompt + agent warming the page
+  const typed = $('#typed'), status = $('#heroStatus'), mock = $('#mockSite');
+  const phrase = '> make the hero warmer';
+  function runHero() {
+    let i = 0; typed.textContent = ''; status.textContent = ''; mock.classList.remove('warm');
+    const t = setInterval(() => {
+      typed.textContent = phrase.slice(0, ++i);
+      if (i >= phrase.length) {
+        clearInterval(t);
+        setTimeout(() => status.textContent = 'claude · editing hero.tsx, line 12', 500);
+        setTimeout(() => { mock.classList.add('warm'); status.textContent = 'claude · done ✓'; }, 1800);
+        setTimeout(runHero, 6000);
+      }
+    }, 60);
+  }
+  runHero();
+
+  // Feature accordion
+  $$('#featureList .feature-head').forEach(btn => btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    $$('#featureList .feature').forEach(f => {
+      const open = f === item;
+      f.classList.toggle('open', open);
+      $('.feature-head', f).setAttribute('aria-expanded', open);
+    });
+  }));
+
+  // Agent log steps
+  const steps = $$('.log-step');
+  function playLog() {
+    steps.forEach(s => s.classList.remove('show'));
+    steps.forEach((s, i) => setTimeout(() => s.classList.add('show'), 250 + i * 450));
+  }
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) { playLog(); obs.disconnect(); }
+  }, { threshold: .4 }).observe($('#logVisual'));
+  $('#replay').addEventListener('click', playLog);
+
+  // API key reveal
+  let keyShown = false;
+  $('#keyToggle').addEventListener('click', () => {
+    keyShown = !keyShown;
+    $('#keyText').textContent = keyShown ? 'sk-demo-7c1e9b03a2d84f2a' : 'sk-••••••••••••••••4f2a';
+  });
+
+  // Code tabs
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const files = {
+    hero: `<span class="c">// hero.tsx · line 12</span>\n${esc('<section className="hero">')}\n${esc('  <h1>design in your real code.</h1>')}\n<span class="del">${esc('- <p className="text-zinc-400">')}</span>\n<span class="add">${esc('+ <p className="text-orange-200">')}</span>\n${esc('</section>')}`,
+    page: `<span class="c">// page.tsx</span>\n${esc('import Hero from "./hero";')}\n${esc('import Pricing from "./Pricing";')}\n\n${esc('export default function Page() {')}\n${esc('  return <><Hero /><Pricing /></>;')}\n}`,
+    pricing: `<span class="c">// Pricing.tsx · line 42</span>\n<span class="del">${esc('- <div className="flex flex-col">')}</span>\n<span class="add">${esc('+ <div className="grid grid-cols-3 gap-4">')}</span>\n${esc('    {plans.map(p => <Plan {...p} />)}')}\n${esc('  </div>')}`,
+    footer: `<span class="c">// Footer.tsx · line 7</span>\n${esc('<footer className="footer">')}\n${esc('  <p>© gitfri 2026</p>')}\n${esc('</footer>')}`
+  };
+  const codeView = $('#codeView');
+  function showFile(name) {
+    $$('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.file === name));
+    codeView.innerHTML = files[name];
+  }
+  $$('.tab').forEach(t => t.addEventListener('click', () => showFile(t.dataset.file)));
+  showFile('hero');
+  $('#askForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = $('#askInput').value.trim();
+    if (!q) return;
+    showFile('hero');
+    codeView.innerHTML = `<span class="c">// claude · working on “${esc(q)}”…</span>`;
+    setTimeout(() => { showFile('hero'); toast('claude changed hero.tsx · line 12'); }, 1200);
+  });
+
+  // Go live toolbar
+  let unsaved = 2;
+  $('#saveBtn').addEventListener('click', () => {
+    if (!unsaved) return toast('nothing new to save');
+    unsaved = 0; $('#saveCount').textContent = '0';
+    toast('2 changes saved to the working branch');
+  });
+  $('#goLive').addEventListener('click', e => {
+    const b = e.currentTarget;
+    if (b.classList.contains('done')) return toast('already live');
+    b.classList.add('done'); $('span', b).textContent = 'Live';
+    toast('your site is live 🚀');
+  });
+
+  // Device preview
+  const devices = ['MacBook Air 13″', 'iPhone 15', 'iPad mini'];
+  let di = 0;
+  $('#devicePicker').addEventListener('click', e => {
+    di = (di + 1) % devices.length;
+    e.currentTarget.textContent = devices[di] + ' ▾';
+    $('#device').classList.toggle('phone', devices[di] === 'iPhone 15');
+  });
+  $('#frameToggle').addEventListener('click', e => {
+    const light = $('#device').classList.toggle('light');
+    e.currentTarget.textContent = light ? '◑ Light frame' : '◐ Dark frame';
+  });
+
+  // Copy prompt
+  $('#copyPrompt').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText($('#promptText').innerText); } catch (_) {}
+    e.currentTarget.textContent = 'copied ✓';
+    setTimeout(() => (e.target.textContent = 'copy'), 1600);
+  });
 </script>
 </body>
 </html>
