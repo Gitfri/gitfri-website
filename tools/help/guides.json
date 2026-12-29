@@ -46,6 +46,43 @@
       ]
     },
     {
+      "slug": "connect-github",
+      "title": "Bring a site or app you already have",
+      "blurb": "Connect its GitHub repo and your real pages open on the canvas.",
+      "category": "Getting started",
+      "minutes": 3,
+      "steps": [
+        {
+          "title": "Start from Home",
+          "body": "Press New, then Connect a GitHub repo. Keep the name or type your own, and press Next."
+        },
+        {
+          "title": "Connect your GitHub account",
+          "body": "Signed in with GitHub? You can skip this. With Google or email, press Connect GitHub once."
+        },
+        {
+          "title": "Choose what gitfri may open",
+          "body": "The first time, press Install on GitHub. GitHub asks which repos gitfri may use: all of them, or only the ones you pick. Then it brings you back to your project."
+        },
+        {
+          "title": "Open your repo",
+          "body": "Choose it from the list and press Open this repo. If you shared just one, it's already picked."
+        },
+        {
+          "title": "Your pages are on the canvas",
+          "body": "Each page or screen shows up running for real. Click anything to change it. gitfri saves to its own copy in your repo, and your live site stays as it is until you press Go live."
+        },
+        {
+          "title": "Repo not in the list?",
+          "body": "Press Give gitfri access to it on GitHub and add it there. If it belongs to an organisation, one of its owners may have to say yes first."
+        },
+        {
+          "title": "Connected, but no pages?",
+          "body": "gitfri shows HTML pages, and Next.js, Vite + React, Expo and Flutter apps. The app has to sit at the top of its repo, not in a folder inside it. You can still edit the files and design next to them."
+        }
+      ]
+    },
+    {
       "slug": "home",
       "title": "Find your way around Home",
       "blurb": "Recents, starred projects, search and everything a project's ⋯ menu can do.",

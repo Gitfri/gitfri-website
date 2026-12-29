@@ -12,6 +12,9 @@ The scenes show the floating look (Settings → Appearance → Floating look): b
 ask box at the bottom, panels on demand. `open(b, { floating: false })` gives the docked layout. Split, Code and the Board
 look the same in both. `hero` prints where the page's parts sit; those numbers are the boxes in the hero story in `index.html`.
 
+`node tools/shots-charcoal/repo.js`, then `webp.py`, takes the three steps in "already have a site?" on the home page
+(`repo-*.webp`): the New menu, the window that opens a GitHub repo, and its pages on the canvas.
+
 `python3 tools/shots-charcoal/textures.py` makes the charcoal panels behind pictures (`img/look/tex-*.webp`) and the keycaps on
 the home page (`img/look/keys/`) from the older coloured ones in `img/next/`.
 

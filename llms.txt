@@ -26,6 +26,7 @@
 
 ## help center
 - [gitfri in five minutes](https://www.gitfri.com/help/start): make a project, design a screen, ask your agent for help and put it live.
+- [bring a site or app you already have](https://www.gitfri.com/help/connect-github): connect its github repo and your real pages open on the canvas.
 - [find your way around home](https://www.gitfri.com/help/home): recents, starred projects, search and everything a project's ⋯ menu can do.
 - [the gitfri mac app](https://www.gitfri.com/help/mac-app): tabs for your projects, and your own agents starting by themselves.
 - [version history](https://www.gitfri.com/help/versions): go back to any earlier version of a design, or just look at one.

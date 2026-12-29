@@ -14,12 +14,20 @@ HERO = ["before"] + [f"{a}-{s}" for a in ("claude", "codex", "gemini") for s in 
 PARTS = {"panel-golive": ("go-live", 1060, 60, 360, 402), "panel-layout": ("auto-layout", 1150, 434, 276, 330), "panel-layers": ("layers", 66, 68, 246, 250),
          "win-device": ("device", 640, 96, 800, 500), "win-comments": ("comments", 820, 60, 620, 440),
          "part-line": ("line", 452, 612, 536, 280)}
+# the home page's three steps from a repo to the canvas (node repo.js), already cropped: 440 x 300
+REPO = ("repo-new", "repo-pick", "repo-canvas")
 OUT.mkdir(parents=True, exist_ok=True)
 
 
 def save(im, name, q=82):
     im.save(OUT / f"{name}.webp", quality=q, method=5)
 
+
+if (SRC / "repo-new.png").exists():
+    for n in REPO:
+        save(Image.open(SRC / f"{n}.png").convert("RGB").resize((1320, 900), Image.LANCZOS), n, 86)
+if not (SRC / "split.png").exists():
+    sys.exit()  # only repo.js was run
 
 for n, w in FULL.items():
     im = Image.open(SRC / f"{n}.png").convert("RGB")
