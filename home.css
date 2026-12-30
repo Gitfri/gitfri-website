@@ -945,3 +945,5 @@ th,td{border-color:#333}.gloss{gap:0 64px}.gloss div{border-color:#333}
 
 /* ---------- what is new ---------- */
 .news3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.news3 .card{padding:28px}.news3 h3{margin:14px 0 10px;font-size:24px}@media(max-width:800px){.news3{grid-template-columns:1fr}}
+/* on a phone the request keeps its buttons whole and its words wrap */
+@media(max-width:700px){.win>.drop{width:max-content;max-width:calc(100% - 24px)}.win>.drop .db{flex:none}.win>.drop .dt{min-width:0}}
