@@ -425,7 +425,7 @@ const strip=()=>`<div class="zstrip"><a class="mk" href="#home" aria-label="gitf
 const bar=t=>`<div class="zbar"><a class="b" href="#home" aria-label="Back home">${i('left')}</a><b>${t}</b><a class="zb w" href="${APP}">Use in browser</a></div>`;
 const link=(h,ic,t,e='',on)=>`<a href="${h[0]==='/'?h:'#'+h}" class="${on?'on':''}">${ic.includes('/')?`<img src="${ic}" alt="">`:i(ic)}<span>${t}</span>${e}</a>`;
 const cnt=g=>withConn(F.filter(f=>g==='all'||f.g===g),g).length;
-const side=()=>`<aside class="zside" id="zside"><button class="zacc" data-acc aria-haspopup="menu"><i><img src="/brand/gitfri-mark-dark.svg" alt=""></i><span>gitfri</span>${i('caret')}</button>
+const side=()=>`<aside class="zside" id="zside"><button class="zacc" data-acc aria-haspopup="menu"><i><img src="/brand/gitfri-mark-light.svg" alt=""></i><span>gitfri</span>${i('caret')}</button>
 <nav class="znav" aria-label="Home">${link('home','house','Home','',!pane)}</nav>
 <div class="zcap">Try it, no account</div><nav class="znav" aria-label="Try it">${Object.keys(TRY).map(k=>link(k,TRY[k][1],TRY[k][0],'',pane===k)).join('')}</nav>
 <div class="zcap">Get to know it</div><nav class="znav" aria-label="Pages">${Object.keys(PG).map(k=>link(k,PG[k][1],PG[k][0],k==='connect'?'<em class="zags"><img src="/img/agents/claude-color.svg" alt=""><img src="/img/home/codex-color.svg" alt=""><img src="/img/agents/gemini-color.svg" alt=""></em>':'',pane===k)).join('')}${SITE.product.map(plink).join('')}</nav>

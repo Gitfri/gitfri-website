@@ -12,8 +12,9 @@ Inter only, in two weights: 600 for titles, 400 for reading. 500 is for things y
 | `--t-section` | 20 / 28 | 600 | A part of the page, a film, a plan's name |
 | `--t-card` | 15 / 22 | 600 | A card, a question, a step, a row |
 | `--t-body` | 15 / 24 | 400 | Anything you read, also the line under a title |
-| `--t-ui` | 14 / 20 | 500 | Buttons, tabs, the sidebar |
+| `--t-ui` | 14 / 20 | 500 | Buttons and tabs |
 | `--t-small` | 13 / 20 | 400 | Labels, dates, notes, tables, lists inside plan cards |
+| `--t-side` | 12 / 18 (15 / 22 on a phone) | 400, 500 for the open one | The sidebar's links and group names, nothing else. 30px rows, 12px icons, each word with a capital |
 | `--t-price` | 32 / 40 | 600 | The prices, nothing else |
 
 - If something feels too quiet, give it space or a picture. Don't make it bigger.
@@ -28,6 +29,7 @@ Inter only, in two weights: 600 for titles, 400 for reading. 500 is for things y
 | `--c-ink` | #f1f1f1 | Titles, names, what someone should act on |
 | `--c-read` | #b9b9b9 | Body text |
 | `--c-quiet` | #9a9a9a | Dates, notes, hints |
+| `--z-main` / `--z-side` | #212121 / #181818 | The page, and the darker sidebar beside it |
 | `--card` / `--card-line` | #2a2a2a / #383838 | A card and its 1px edge |
 
 Everything else is grey. Colour comes from the product: the pictures, the films, and the agents' own marks.
