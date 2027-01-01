@@ -570,7 +570,7 @@
       "steps": [
         {
           "title": "Turn it on",
-          "body": "Select a frame and press ⇧A. gitfri reads how its layers sit and keeps them where they are. On loose layers, ⇧A wraps them in a new auto layout frame.",
+          "body": "Select a frame and press ⇧A. gitfri reads how its layers sit and keeps them where they are. On loose layers, ⇧A wraps them in a new auto layout frame, even when they sit in different frames.",
           "keys": [
             "⇧",
             "A"
@@ -598,7 +598,7 @@
         },
         {
           "title": "Layout guides",
-          "body": "Add column or row guides to a screen from the panel. Layers snap to them, ⌃G hides them, and Lay out on these columns turns them into a real grid.",
+          "body": "Add column or row guides to any frame from the panel, also a frame inside another. Layers snap to them, ⌃G hides them, and Lay out on these columns turns them into a real grid.",
           "keys": [
             "⌃",
             "G"
