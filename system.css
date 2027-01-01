@@ -14,6 +14,9 @@
   --t-tab:400 12px/18px Inter,system-ui,sans-serif;       /* every tab, and the sidebar */
   --i-tab:12px;--i-gap:4px;                               /* the icon in a tab, and the space to its text */
   --t-small:400 13px/20px Inter,system-ui,sans-serif;     /* labels, notes, tables, captions */
+  --t-film:600 22px/31px Inter,system-ui,sans-serif;     /* the title of a film card */
+  --t-step:500 16px/24px Inter,system-ui,sans-serif;     /* a step beside a film */
+  --t-num:300 18px/20px Inter,system-ui,sans-serif;      /* its number */
   --t-price:600 32px/40px Inter,system-ui,sans-serif;     /* the prices, nothing else */
   /* tracking goes with the size */
   --k-title:-.029em;--k-section:-.018em;--k-body:-.008em;
@@ -43,9 +46,9 @@ html.in body>main:not(:has(>.cmp-hero)),html.in .cmp-hero,html.in .sec.first,htm
 :is(.hwtop,.zn,.qa,.pr,.zhh,.zmh,.zpage,body>main:not(#stage)) h1:has(+p):not(.app *,.win *,.fit *,.mk *,.stage *){margin-bottom:0!important}
 :is(.hwtop,.zn,.qa,.pr,.zhh,.zmh,.zpage,body>main:not(#stage)) h1+p:not(.app *,.win *,.fit *,.mk *,.stage *){margin-top:var(--g-title)!important}
 /* the app shell's own small text */
-.zc .n,.hwmore,.hfn,.znc :is(summary,dd,dt),.znt span,.hfv .vt,.hww span,.hww b{font-size:13px!important;line-height:20px!important}
+.zc .n,.hwmore,.znc :is(summary,dd,dt),.znt span{font-size:13px!important;line-height:20px!important}
 /* ---- the pages of their own (kit.css) and their text. pictures of the app inside them keep their own sizes */
-body>main:not(#stage) :is(h1,h2,h3,h4,p,li,dt,dd,summary,td,th,figcaption):not(:is(.app,.win,.fit,.mk,.stage,.term,.vbar,pre) *){font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
+body>main:not(#stage) :is(h1,h2,h3,h4,p,li,dt,dd,summary,td,th,figcaption):not(:is(.app,.win,.fit,.mk,.stage,.term,pre) *){font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
 body>main:not(#stage) h1:not(.app *,.win *,.fit *,.mk *,.stage *){font:var(--t-title)!important;letter-spacing:var(--k-title)!important}
 body>main:not(#stage) :is(h2,.h2):not(.app *,.win *,.fit *,.mk *,.stage *){font:var(--t-section)!important;letter-spacing:var(--k-section)!important}
 body>main:not(#stage) :is(h3,h4,summary):not(.app *,.win *,.fit *,.mk *,.stage *,.fs-v *){font:var(--t-card)!important;letter-spacing:var(--k-body)!important}
@@ -59,7 +62,7 @@ body>main:not(#stage) :is(.film-index span,.fs-i h3 button,.fs-l button,.agent-r
 .plan-tag,.btry-k,.bmeta,.bmeta *,.byline *{font:var(--t-small)!important}.ghost{font:var(--t-ui)!important}
 /* what acts, and the small print, by name */
 body>main:not(#stage) :is(.btn,.mail,.help-index nav a,.addr button,.cmd button):not(:is(.app,.win,.fit,.mk,.stage) *),.btn.wht:not(#x){font:var(--t-ui)!important;letter-spacing:var(--k-body)!important}
-body>main:not(#stage) :is(.hcard :is(span,p),.stuck p,.film-t b,.film-t>p b,.fs-l h3,.film-links a,.split-t a):not(.app *){font-size:var(--s-read)!important;line-height:var(--l-read)!important}
+body>main:not(#stage) :is(.hcard :is(span,p),.stuck p,.fs-l h3,.fct .film-links a,.split-t a):not(.app *){font-size:var(--s-read)!important;line-height:var(--l-read)!important}
 body>main:not(#stage) .hcard :is(span,p):not(b){font:var(--t-small)!important}
 .hcard .hcard-t:not(#x),.bcard-t{font:var(--t-card)!important;letter-spacing:var(--k-body)!important}.bfeat .bcard-t{font:var(--t-section)!important;letter-spacing:var(--k-section)!important}
 .bcard-b{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}.bcard .bmeta,.bcard .btag{font:var(--t-small)!important}
@@ -76,15 +79,38 @@ html.in .fhead{padding-top:0!important}html:not(.in) .fhead{padding-top:96px!imp
 #zpane>#faq .ql summary:not(#x),.pr .ql summary{font:var(--t-card)!important;letter-spacing:var(--k-body)!important}
 #zpane>#faq .ql p:not(#x),.pr .ql p{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
 .hfg>h2{font:var(--t-small)!important;color:var(--c-quiet)!important;letter-spacing:0!important}
-.hft h3,.pr h2,main:not(#stage) .film-t h3:not(#x):not(#y){font:var(--t-section)!important;letter-spacing:var(--k-section)!important}
-.hft>p:not(.hfn),.hft li,.hwg p{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
-.hws b,.hwg h3,.pr h3,.zn h3,.zc b,.zmc b{font:var(--t-card)!important;letter-spacing:var(--k-body)!important}
+.pr h2{font:var(--t-section)!important;letter-spacing:var(--k-section)!important}
+.hwg p{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
+.hwg h3,.pr h3,.zn h3,.zc b,.zmc b{font:var(--t-card)!important;letter-spacing:var(--k-body)!important}
 .zmc span{font-size:13px!important;line-height:20px!important}.zc .t span{font:var(--t-tab)!important;letter-spacing:var(--k-body)!important}
+/* ---- the film card: the picture, a row under it for the time and play, and the steps beside it. how it works, demo films and
+   the player over the page all use it (films.js runs the first two). nothing sits on top of the picture */
+.fcd{display:grid!important;grid-template-columns:minmax(0,676fr) minmax(0,422fr)!important;gap:56px!important;align-items:center!important;scroll-margin-top:28px}.films .fcd{scroll-margin-top:96px}
+.fcv{min-width:0;border-radius:8px;overflow:hidden;background:#181818;box-shadow:inset 0 0 0 1px #2e2e2e;padding:1px!important}
+.fcv>video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:7px 7px 0 0;background:#181818;cursor:pointer}
+.fcr{display:flex;align-items:center;height:32px;color:var(--fc-2,#a5a5a5);font:var(--t-small)!important;font-variant-numeric:tabular-nums!important}
+.fcr>span{margin-right:auto!important;padding:0 11px!important}.fcr b{font-weight:400!important}.fcr span span{all:unset}
+.fcr button{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;height:32px;min-width:32px;padding:0 11px!important;border:0;border-radius:6px;background:none;color:var(--fc-1,#f5f5f5)!important;font:500 13px/20px Inter,system-ui,sans-serif!important;cursor:pointer}
+.fcr button:hover{background:var(--fc-h,#2a2a2a)}.fcr button:focus-visible,.fcs button:focus-visible{outline:2px solid #f1f1f1;outline-offset:-2px}.fcr svg{width:13px;height:13px}.fcv>.hwst{border-radius:7px 7px 0 0}
+@media(min-width:701px){.fcv>.hwst{min-height:0!important;aspect-ratio:16/9}}
+.fct.fct.fct h3:not(#x):not(#y){margin:0!important;font:var(--t-film)!important;letter-spacing:-.5px!important;color:#f1f1f1}
+.fct.fct.fct>p:not(#x):not(#y){margin:8px 0 0!important;font:var(--t-body)!important;color:#a6a6a6!important}
+.fcs.fcs{list-style:none;counter-reset:s;margin:12px 0 0!important;padding:0!important;display:block}
+.fcs.fcs li:not(#x){counter-increment:s;margin:0!important;padding:0!important;font:var(--t-step)!important;letter-spacing:var(--k-body)!important}.fcs li+li{border-top:1px solid #2a2a2a}
+.fcs li>*{display:grid!important;grid-template-columns:36px minmax(0,1fr);gap:16px;width:100%;padding:16px 0!important;border:0;background:none;text-align:left;font:inherit!important;letter-spacing:inherit!important;color:#f1f1f1!important}
+.fcs li>*::before{content:counter(s,decimal-leading-zero);font:var(--t-num);letter-spacing:-.5px;padding-top:2px;color:inherit;transition:color .25s}
+.fcs li>button{color:#8a8a8a!important;cursor:pointer;transition:color .25s}.fcs li>button::before{color:#4f4f4f}.fcs li>button:hover{color:#c8c8c8!important}.fcs li>button.on,.fcs li>button.on::before{color:#f1f1f1!important}
+.fcs b{display:block;font:inherit!important;letter-spacing:inherit!important;color:inherit!important}
+.fcs em{display:grid;grid-template-rows:0fr;font:var(--t-body)!important;color:#a6a6a6!important;transition:grid-template-rows .35s cubic-bezier(.16,1,.3,1)}.fcs em u{text-decoration:none;overflow:hidden;min-height:0;visibility:hidden}.fcs .on em{grid-template-rows:1fr}.fcs .on em u{visibility:visible;padding-top:3px}
+.fct .film-links{margin-top:12px!important}.fct .film-links .more{margin-top:0!important}
+@media(max-width:1000px){.fcd{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}}
+@media(max-width:700px){.fcr,.fcr button{height:44px}.fcr button{min-width:44px}}
+@media(prefers-reduced-motion:reduce){.fcs em,.fcs li>*,.fcs li>*::before{transition:none}}
 /* tabs: 12px text, a 12px icon, 4px between them, in every set of tabs and every menu that opens. a new one goes in this list.
    side by side they are all 500, so picking one never moves the others. a list down the side is 400, and 500 for the open one */
-:is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.hwpl,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button,.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysmn button,.ysnav>button):not(#x):not(#y){font-size:12px!important;line-height:18px!important;letter-spacing:var(--k-body)!important}
-:is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.hwpl,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button):not(.znav a):not(#x):not(#y){font-weight:500!important}
-:is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.hwpl,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button,.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysmn button,.ysnav>button):not(#x):not(#y)>:is(svg,img):first-child{width:var(--i-tab)!important;height:var(--i-tab)!important}
+:is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button,.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysmn button,.ysnav>button):not(#x):not(#y){font-size:12px!important;line-height:18px!important;letter-spacing:var(--k-body)!important}
+:is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button):not(.znav a):not(#x):not(#y){font-weight:500!important}
+:is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button,.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysmn button,.ysnav>button):not(#x):not(#y)>:is(svg,img):first-child{width:var(--i-tab)!important;height:var(--i-tab)!important}
 :is(.zt,.zl .znav a,.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysmn button,.ysnav>button):not(#x):not(#y){gap:var(--i-gap)!important}
 .zgo a:not(#x){font:500 12px/18px Inter,system-ui,sans-serif!important;letter-spacing:var(--k-body)!important}
 /* on a phone the sidebar, its menu and the settings list are full-width rows to tap, so they stay big */

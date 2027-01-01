@@ -9,8 +9,10 @@ Inter only, in two weights: 600 for titles, 400 for reading. 500 is for things y
 | Name | Size / line | Weight | Use it for |
 |---|---|---|---|
 | `--t-title` | 24 / 30 (26 / 32 on a phone) | 600 | The title of the page. One per page |
-| `--t-section` | 20 / 28 | 600 | A part of the page, a film, a plan's name |
-| `--t-card` | 14 / 20 (15 / 22 on a phone) | 600 | A card, a question, a step, a row |
+| `--t-section` | 20 / 28 | 600 | A part of the page, a plan's name |
+| `--t-film` | 22 / 31 | 600 | The title of a film card |
+| `--t-step` | 16 / 24 | 500 | A step beside a film; its number is `--t-num`, 18px and light |
+| `--t-card` | 14 / 20 (15 / 22 on a phone) | 600 | A card, a question, a row |
 | `--t-body` | 14 / 21 (15 / 24 on a phone) | 400 | Anything you read, also the line under a title |
 | `--t-ui` | 14 / 20 | 500 | Buttons |
 | `--t-small` | 13 / 20 | 400 | Labels, dates, notes, tables, lists inside plan cards |
@@ -51,7 +53,8 @@ Everything else is grey. Colour comes from the product: the pictures, the films,
 - **A feature on the home page:** 304px high, 4px inside, the picture on top, its name and one line under it.
 - **Icons:** the line icons in `tools/app/icons.json`, 16 to 18px, the colour of quiet text.
 - **Tabs:** 12px text, a 12px icon and 4px between them, in every set of tabs and every menu that opens. The one rule is in `system.css`; add a new one to its list. Only the phone menu and the settings list on a phone are bigger (15px), because they are rows to tap. Switching never moves the page. Everything behind the tabs takes the height of the longest one.
-- **Demos and films:** open in the player over the page, never in a new tab. Only the demo or film shows, with the close button inside the container.
+- **Demos and films:** open in the player over the page, never in a new tab. Only the demo or film shows. The container is the same size for all of them, and the demo or film fills it: 8px on the sides and below, and a 48px row at the top that belongs to the close button alone, so nothing can ever sit under it.
+- **Film cards (`.fcd` in `system.css`, run by `films.js`):** the picture, 16:9 and edge to edge, then a 32px row under it with the time on the left and Play on the right. Beside it a title, one line, and the steps, numbered 01, 02, with a line between them. Nothing sits on top of the picture. Where a step is a moment in the film it is a button that goes there, and it lights up when the film does (`data-t`, in seconds). How it works, demo films and the player all use it.
 - **Close buttons:** one look everywhere: 32px, 8px corners, a 16px cross, no fill at rest and a soft grey fill under the pointer. The rule is the `.zpl .x` block in `tools/app/app.css`; add a new close button there.
 - **Hover:** a button never changes size. An arrow may grow only in a link that stands on its own.
 
