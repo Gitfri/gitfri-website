@@ -4,7 +4,7 @@
 
 - `guides.json`: the guides, copied from the app's Learn guides (`canvas-code/lib/learn/articles.ts`), so the website and the app say the same thing. Don't edit by hand; re-sync instead:
   `node --experimental-strip-types tools/help/sync.mjs ../canvas-code/lib/learn/articles.ts`
-- `extras.json`: website-only additions, written lowercase in the website voice: each guide's "good to know" tips (`more`), a video (`video`), extra links (`links`), and a line under each category.
+- `extras.json`: website-only additions, written in sentence case, in the website voice: each guide's "good to know" tips (`more`), a video (`video`), extra links (`links`), and a line under each category.
 - `build.mjs`: writes `help/index.html` and one page per guide. Run `node tools/help/build.mjs` after any change above, and commit the result.
 - Styles: `/help.css`, on top of `/legal.css`.
 

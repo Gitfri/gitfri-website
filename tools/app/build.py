@@ -56,7 +56,7 @@ guides = guides if isinstance(guides, list) else guides["guides"]
 first = NOTE + "document.documentElement.classList.add('js');window.__ic=" + read("icons.json") + ";\n" + rename_js(read("set.js")).replace("/*KEYS*/[]", json.dumps(sorted(greys)))
 (ROOT / "app/first.js").write_text(first)
 app = [read("light.js"), rename_js(read("try.js")), read("play.js"), read("with.js"), read("phone.js"),
-       read("app.js").replace("/*GUIDES*/[]", json.dumps([[g["slug"], g["title"].lower(), g.get("blurb", "").lower()] for g in guides]))]
+       read("app.js").replace("/*GUIDES*/[]", json.dumps([[g["slug"], g["title"], g.get("blurb", "")] for g in guides]))]
 (ROOT / "app/app.js").write_text(NOTE + "\n".join(app))
 
 # ---- the pages: one page, opened on a different tab. without javascript they read as plain pages

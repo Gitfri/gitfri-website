@@ -7,7 +7,7 @@ fs.writeFileSync(path.join(R,'merrowby/window.css'),'/* generated from home.css 
 const row=(t,who,c,tag,bg,day)=>`<li><b>${t}</b><span><i style="--c:${c}">${who.slice(0,1)}</i>${who}</span><em style="--d:${bg}">${tag}</em><span>${day}</span></li>`;
 const O='#f3c9a5',B='#b9d3ee',G='#cfe3b4',P='#e0c6e8';
 const check=(t,who,done)=>`<li class="${done?'dn':''}"><u></u>${t}<span>${who}</span></li>`;
-const side=(on,items)=>`<div class="sd2"><b>merrowby</b>${items.map(x=>`<span class="${x===on?'on':''}">${x}</span>`).join('')}</div>`;
+const side=(on,items)=>`<div class="sd2"><b>Merrowby</b>${items.map(x=>`<span class="${x===on?'on':''}">${x}</span>`).join('')}</div>`;
 const launch=`<h3>Launch checklist</h3><p class="mt">4 of 6 done</p><ul class="ck">${check('Final copy','Noor',1)}${check('Press list','Jo',1)}${check('Pricing page','Lina',1)}${check('Test on a phone','Noor',1)}${check('Send the email','Jo')}${check('Cake','Everyone')}</ul>`;
 const room=`<h3>Who has room</h3><p class="mt">This week</p><ul class="bars">${[['Noor',O,82,'#e3a33b'],['Jo',B,58,'#2b6fd6'],['Lina',G,40,'#5a9a62'],['Ada',P,66,'#8b6fd0']].map(([n,c,w,k])=>`<li><i style="--c:${c}">${n[0]}</i>${n}<s><u style="width:${w}%;background:${k}"></u></s></li>`).join('')}</ul>`;
 const day=`<h3>Monday</h3><p class="mt">Three things, then lunch</p><ul class="ck">${check('Pricing page copy','9:30')}${check('Call with Atlas','11:00')}${check('Plan the offsite','14:00')}</ul>`;
@@ -23,7 +23,7 @@ const page=`<!doctype html>
 <link rel="stylesheet" href="/merrowby/window.css"><link rel="stylesheet" href="/merrowby/merrowby.css">
 </head>
 <body>
-<nav><b>merrowby</b><a href="#week">Product</a><a href="#teams">Teams</a><a href="#helpers">Helpers</a><a href="#pricing">Pricing</a><s></s><a class="p" href="#pricing">Try merrowby</a></nav>
+<nav><b>Merrowby</b><a href="#week">Product</a><a href="#teams">Teams</a><a href="#helpers">Helpers</a><a href="#pricing">Pricing</a><s></s><a class="p" href="#pricing">Try Merrowby</a></nav>
 <header><h1>One calm plan for the whole team.</h1><p>Merrowby turns scattered to-dos into one week everyone can see.</p><div class="bs"><a class="p" href="#pricing">Plan this week</a><a class="q" href="#week">See a real week</a></div></header>
 <section class="paint sea" id="week" aria-label="An example week">${week(5,'',1)}</section>
 <section class="one"><h2>Everything about the week, on one page.</h2>
@@ -34,7 +34,7 @@ const page=`<!doctype html>
 <div class="cards"><article class="paint night"><div class="win">${side('Launch room',['This week','Launch room','Who has room'])}<div>${launch}</div></div></article><article class="paint field"><div class="win">${side('Who has room',['This week','Launch room','Who has room'])}<div>${room}</div></div></article><article class="paint dawn"><div class="win">${side('This week',['This week','Launch room','Who has room'])}<div>${day}</div></div></article></div></section>
 <section class="pr" id="pricing"><p><b>Just me</b>Free, for as long as you like.</p><p><b>Small team</b>€9 a person, each month.</p><p><b>Everyone</b>€14 a person, with single sign-on.</p></section>
 <section class="end"><h2>Start with Monday.</h2><div class="bs"><a class="p" href="#pricing">Plan this week</a><a class="q" href="#week">See a real week</a></div></section>
-<footer><b>merrowby</b><p>Merrowby isn’t a real company. We made it up so <a href="https://www.gitfri.com">gitfri</a> has a website to show things on.</p></footer>
+<footer><b>Merrowby</b><p>Merrowby isn’t a real company. We made it up so <a href="https://www.gitfri.com">gitfri</a> has a website to show things on.</p></footer>
 </body>
 </html>
 `;

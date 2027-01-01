@@ -31,7 +31,7 @@ Never edit `index.html`, `how-it-works.html`, `pricing.html`, `app/` or files in
 
 ## Content
 
-- Everything on the page is lowercase, warm and a little cheeky; asides never hide the point. Short sentences.
+- Sentence case, warm and a little cheeky; asides never hide the point. gitfri itself is always lowercase, also at the start of a sentence; other names keep their own capitals (GitHub, Claude Code, Next.js). Short sentences.
 - Say only what the app does today. Check a claim against `gitfri-overview.md` or `docs/notes/` in canvas-code; plans and prices come from its `lib/billing/plans.ts`. The Figma comparison was last checked on December 8, 2026.
 - gitfri has no AI of its own: people bring their own agents.
 - Pictures and films show the real gitfri UI. How to record them again is in `tools/films-real/README.md` and `tools/shots/README.md`.

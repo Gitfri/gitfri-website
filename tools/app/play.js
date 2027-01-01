@@ -25,7 +25,7 @@ addEventListener('message',e=>{
 addEventListener('gfset',()=>say({gitfri:'look',...look()}));
 const fit=new ResizeObserver(()=>place());addEventListener('resize',()=>place());
 window.__play=(b,view,other,moved)=>{
- box=b;cb={view,moved};if(dead&&!window.__tpl){dead=false;host?.remove();host=f=null;other();return()=>{box=null}}b.classList.add('live');b.innerHTML=__nudge('opening the canvas');fit.observe(b);
+ box=b;cb={view,moved};if(dead&&!window.__tpl){dead=false;host?.remove();host=f=null;other();return()=>{box=null}}b.classList.add('live');b.innerHTML=__nudge('Opening the canvas');fit.observe(b);
  if(window.__tpl||!f){const t=window.__tpl&&'landing';window.__tpl=0;boot(view,t)}else if(ready){say({gitfri:'view',view});show()}
  const off=()=>{fit.disconnect();clearTimeout(late);box=null;cb={};if(host){host.classList.remove('on');host.inert=true}};
  cb.fail=()=>{off();host?.remove();host=f=null;dead=false;b.classList.remove('live');other()};

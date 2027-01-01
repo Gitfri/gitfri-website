@@ -302,7 +302,7 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 .cmp-hero h1 i{font-style:normal;color:var(--faint)}
 .plan-tag{background:rgba(255,255,255,.1)!important;color:var(--ink)!important;border-radius:var(--r)!important}
 .jump a{background:rgba(255,255,255,.05)!important;border-color:var(--glass-line)!important;border-radius:var(--r)}
-.film-v .vbar i{background:var(--claude)!important}.film-n b,.film-index b{color:var(--claude)!important}
+.film-v .vbar i{background:rgb(245 245 245/.85)!important}.film-n b,.film-index b{color:var(--ink)!important}
 .film-index img{border-radius:var(--r)!important}
 /* pricing */
 .pr-hero{background:none!important;border-bottom:0!important}
