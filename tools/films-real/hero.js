@@ -20,24 +20,24 @@ const SHOT = process.env.SHOT;
   const hx = ib.x + rel[0] * k, hy = ib.y + rel[1] * k;
   await L.click(pg, hx, hy, 45); await pg.waitForTimeout(1300); await snap(1);
   // 2. colour from the panel
-  const hex = pg.locator('input[value="FBF6EE"], input[value="fbf6ee"]').first();
-  if (await hex.count()) { await go(hex, 30); await pg.keyboard.press('Control+a'); await L.typeSlow(pg, 'F3BD72', 90); await pg.keyboard.press('Enter'); await pg.waitForTimeout(1300); }
+  const hex = pg.locator('input[value="111111"]').first();
+  if (await hex.count()) { await go(hex, 30); await pg.keyboard.press('Control+a'); await L.typeSlow(pg, '2B6FD6', 90); await pg.keyboard.press('Enter'); await pg.waitForTimeout(1300); }
   await snap(2);
   // 3. split view: the same element in the code
   await go(pg.locator('[data-view-tab=split]'), 35); await pg.waitForTimeout(3000); await snap(3);
   await go(pg.locator('[data-view-tab=design]'), 25); await pg.waitForTimeout(900);
   // 4. Claude builds a new section on a new page
   await pg.evaluate(L.HIDE_LAYERS); await pg.waitForTimeout(500);
-  await L.newPage(pg, 'Bread club'); await L.glide(pg, 1150, 720, 30); await pg.waitForTimeout(300); await pg.evaluate(L.HIDE_LAYERS); await pg.waitForTimeout(500);
+  await L.newPage(pg, 'Plans'); await L.glide(pg, 1150, 720, 30); await pg.waitForTimeout(300); await pg.evaluate(L.HIDE_LAYERS); await pg.waitForTimeout(500);
   const ops = a => pg.evaluate(o => window.__ccOps(o), a);
   const agent = (ids, text, state = 'editing') => pg.evaluate(([ids, text, state]) => window.__ccAgent({ by: 'tural', via: 'Claude', state, created: ids, ids, text }), [ids, text, state]);
   await agent([], 'Reading the site', 'looking'); await pg.waitForTimeout(1200);
-  const r1 = await ops([{ op: 'create', parent: 'canvas', node: { ...Y.clubFrame(0, 0), ref: 'club', children: [Y.heading] } }]);
-  const club = r1.created.club; await pg.evaluate(L.FIT); await agent([club], 'Laying out the bread club'); await pg.waitForTimeout(1400); await snap(4);
-  const r2 = await ops([{ op: 'create', parent: club, node: { ...Y.grid, ref: 'grid' } }]); const grid = r2.created.grid;
+  const r1 = await ops([{ op: 'create', parent: 'canvas', node: { ...Y.plansFrame(0, 0), ref: 'page', children: [Y.heading] } }]);
+  const plansPage = r1.created.page; await pg.evaluate(L.FIT); await agent([plansPage], 'Laying out the plans'); await pg.waitForTimeout(1400); await snap(4);
+  const r2 = await ops([{ op: 'create', parent: plansPage, node: { ...Y.grid, ref: 'grid' } }]); const grid = r2.created.grid;
   for (const [i, p] of Y.plans.entries()) {
     const r = await ops([{ op: 'create', parent: grid, node: { ...p, ref: 'p' } }]);
-    await agent([r.created.p], ['Adding the weekly plan', 'Making the family table the one to pick', 'Adding office drop'][i]);
+    await agent([r.created.p], ['Adding just me', 'Making small team the one to pick', 'Adding everyone'][i]);
     await pg.evaluate(L.FIT); await pg.waitForTimeout(1300);
   }
   await snap(5); await pg.waitForTimeout(1500);

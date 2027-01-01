@@ -5,7 +5,7 @@
 - `posts/<slug>.md`: one post. The file name is the address (`/blog/<slug>`), so keep it once published. Front matter:
   ```
   ---
-  title: how to … (lowercase, like the rest of the site)
+  title: how to … (sentence case, like the rest of the site)
   description: one or two sentences, shown on cards, in search results and link previews
   date: 2026-12-15
   audience: marketers, founders   (any of: vibe coders, founders, marketers, designers, developers; the first one shows in the breadcrumb)
@@ -23,4 +23,4 @@ After adding or changing a post:
 ```
 node tools/blog/build.mjs && node tools/help/build.mjs
 ```
-and commit the result. Voice: all lowercase, warm, a little cheeky, the point first. Link the app and pricing, at least two other posts and a help guide where it fits. Go easy on naming other design tools.
+and commit the result. Voice: sentence case (gitfri itself stays lowercase), warm, a little cheeky, the point first. Link the app and pricing, at least two other posts and a help guide where it fits. Go easy on naming other design tools.

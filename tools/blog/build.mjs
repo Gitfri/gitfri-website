@@ -1,6 +1,6 @@
 // Builds the blog: blog/index.html, one blog/<slug>.html per post and blog/rss.xml.
 // Run from the website repo:  node tools/blog/build.mjs   (then node tools/help/build.mjs for sitemap.xml + llms.txt)
-// Posts: tools/blog/posts/<slug>.md, written in the website voice (lowercase). See tools/blog/README.md.
+// Posts: tools/blog/posts/<slug>.md, written in the website voice (sentence case, gitfri stays lowercase). See tools/blog/README.md.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from "node:fs";
 import { loadPosts } from "./posts.mjs";
 
@@ -12,15 +12,17 @@ const SITE_HEAD = readFileSync(new URL("../site/header.html", import.meta.url), 
 const SITE_FOOT = readFileSync(new URL("../site/footer.html", import.meta.url), "utf8").trim();
 
 export const AUTHORS = {
-  marketing: { name: "gitfri marketing", role: "the gitfri team", url: SITE },
-  team: { name: "the gitfri team", role: "gitfri", url: SITE },
+  marketing: { name: "gitfri marketing", role: "The gitfri team", url: SITE },
+  team: { name: "The gitfri team", role: "gitfri", url: SITE },
 };
 // audience filters on the index, in this order
 export const AUDIENCES = ["vibe coders", "founders", "marketers", "designers", "developers"];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// "vibe coders" is the value in a post, "Vibe coders" is what people read
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const slugify = (s) => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const niceDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).toLowerCase();
+const niceDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 // ---------- image sizes (so pages don't jump while pictures load) ----------
 function imageSize(src) {
@@ -126,7 +128,7 @@ export function markdown(md, file = "post") {
 }
 
 // ---------- pages ----------
-const head = ({ title, description, path, type = "article", image = "/brand/og-gitfri-1227.png", ld, extra = "" }) => `<!doctype html>
+const head = ({ title, description, path, type = "article", image = "/brand/og-gitfri-0101.png", ld, extra = "" }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -146,13 +148,14 @@ const head = ({ title, description, path, type = "article", image = "/brand/og-g
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${description}">
 <meta name="twitter:image" content="${SITE}${image}">
-${extra}<link rel="alternate" type="application/rss+xml" title="the gitfri blog" href="/blog/rss.xml">
+${extra}<link rel="alternate" type="application/rss+xml" title="The gitfri blog" href="/blog/rss.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/legal.css">
 <link rel="stylesheet" href="/help.css">
 <link rel="stylesheet" href="/blog.css">
+<script src="/in.js"></script>
 <link rel="stylesheet" href="/kit.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 <!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
@@ -167,7 +170,7 @@ const foot = `${SITE_FOOT}
 </html>
 `;
 
-const tags = (p) => p.audience.map((a) => `<span class="btag" data-aud-tag="${slugify(a)}">${esc(a)}</span>`).join("");
+const tags = (p) => p.audience.map((a) => `<span class="btag" data-aud-tag="${slugify(a)}">${esc(cap(a))}</span>`).join("");
 const meta = (p) => `<span class="bmeta"><time datetime="${p.date}">${niceDate(p.date)}</time> · ${p.minutes} min read</span>`;
 const card = (p) => `<a class="bcard" href="/blog/${p.slug}" data-post data-aud="${esc(p.audience.join("|"))}">
 ${p.cover ? `<img src="${p.cover}" alt="" width="${imageSize(p.cover)[0]}" height="${imageSize(p.cover)[1]}" loading="lazy" decoding="async">` : ""}<span class="bcard-in">${meta(p)}
@@ -178,9 +181,9 @@ ${p.cover ? `<img src="${p.cover}" alt="" width="${imageSize(p.cover)[0]}" heigh
 
 const tryBox = `<aside class="btry">
 <span class="btry-k">// try it on your own repo</span>
-<h2>open your site in gitfri</h2>
-<p>connect a github repo and your pages show up on one canvas. click anything to change it, bring claude, codex or gemini along, and nothing goes live until you press go live.</p>
-<div class="btry-row"><a class="mail" href="https://github.com/Gitfri/gitfri-mac/releases/latest/download/gitfri.dmg">download for mac</a><a class="ghost" href="${APP}/login">use in browser</a><a class="ghost" href="/#pricing">see pricing</a><a class="ghost" href="/mcp">set up your agent</a></div>
+<h2>Open your site in gitfri</h2>
+<p>Connect a GitHub repo and your pages show up on one canvas. Click anything to change it, bring Claude, Codex or Gemini along, and nothing goes live until you press Go live.</p>
+<div class="btry-row"><a class="mail" href="https://github.com/Gitfri/gitfri-mac/releases/latest/download/gitfri.dmg">Download for Mac</a><a class="ghost" href="${APP}/login">Use in browser</a><a class="ghost" href="/#pricing">See pricing</a><a class="ghost" href="/mcp">Set up your agent</a></div>
 </aside>`;
 
 function postPage(p, posts) {
@@ -190,51 +193,51 @@ function postPage(p, posts) {
   const more = posts.filter((o) => o.slug !== p.slug)
     .map((o) => ({ o, score: o.audience.filter((a) => p.audience.includes(a)).length }))
     .sort((a, b) => b.score - a.score || b.o.date.localeCompare(a.o.date)).slice(0, 3).map((x) => x.o);
-  const image = p.cover || "/brand/og-gitfri-1227.png";
+  const image = p.cover || "/brand/og-gitfri-0101.png";
   const ld = { "@context": "https://schema.org", "@graph": [
     { "@type": "BlogPosting", headline: p.title, description: p.description, url, mainEntityOfPage: url, inLanguage: "en",
       datePublished: p.date, dateModified: p.date, wordCount: p.words, keywords: p.keyword, image: `${SITE}${image}`,
       author: { "@type": "Organization", name: author.name, url: author.url },
       publisher: { "@type": "Organization", "@id": `${SITE}/#org`, name: "gitfri", logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png` } },
-      isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "the gitfri blog" } },
+      isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "The gitfri blog" } },
     { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "gitfri", item: `${SITE}/` },
-      { "@type": "ListItem", position: 2, name: "blog", item: `${SITE}/blog` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
       { "@type": "ListItem", position: 3, name: p.title, item: url } ] } ] };
   const extra = `<meta property="article:published_time" content="${p.date}">\n<meta name="author" content="${esc(author.name)}">\n`;
   return `${head({ title: `${esc(p.title)} · gitfri blog`, description: esc(p.description), path: `/blog/${p.slug}`, image, ld, extra })}<main class="blog-post">
-<nav class="crumbs" aria-label="breadcrumb"><a href="/blog">blog</a><span>/</span><span>${esc(p.audience[0])}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/blog">Blog</a><span>/</span><span>${esc(cap(p.audience[0]))}</span></nav>
 <h1>${esc(p.title)}</h1>
 <p class="lead">${esc(p.description)}</p>
 <div class="byline"><img src="/apple-touch-icon.png" alt="" width="36" height="36"><span><b>${esc(author.name)}</b><span>${esc(author.role)}</span></span>${meta(p)}</div>
-${toc.length > 2 ? `<details class="btoc" open><summary>in this post</summary><ol>${toc.map((h) => `<li><a href="#${h.id}">${h.text}</a></li>`).join("")}</ol></details>` : ""}
+${toc.length > 2 ? `<details class="btoc" open><summary>In this post</summary><ol>${toc.map((h) => `<li><a href="#${h.id}">${h.text}</a></li>`).join("")}</ol></details>` : ""}
 <article class="bbody">
 ${html}
 </article>
 ${tryBox}
-${more.length ? `<section class="bmore"><h2>keep reading</h2><div class="bgrid">\n${more.map(card).join("\n")}\n</div></section>` : ""}
+${more.length ? `<section class="bmore"><h2>Keep reading</h2><div class="bgrid">\n${more.map(card).join("\n")}\n</div></section>` : ""}
 </main>
 ${foot}`;
 }
 
 function indexPage(posts) {
   const [first, ...rest] = posts;
-  const ld = { "@context": "https://schema.org", "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "the gitfri blog", url: `${SITE}/blog`, inLanguage: "en",
+  const ld = { "@context": "https://schema.org", "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "The gitfri blog", url: `${SITE}/blog`, inLanguage: "en",
     publisher: { "@id": `${SITE}/#org` },
     blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE}/blog/${p.slug}`, datePublished: p.date })) };
-  return `${head({ title: "the gitfri blog: design, code and ai agents, on your real site", description: "how to design and edit real websites and apps (html, react, next.js, expo) with your team and your own ai agents. for vibe coders, founders, marketers, designers and developers.", path: "/blog", type: "website", ld })}<main class="blog-index">
-<span class="chip">blog</span>
-<h1>design on the real thing</h1>
-<p class="lead">notes on designing and editing real websites and apps, with your team and your own ai agents. no mockups were harmed in the making of this blog.</p>
-<div class="cats" role="group" aria-label="who it's for"><button type="button" class="on" data-aud-pick="">everyone</button>${AUDIENCES.map((a) => `<button type="button" data-aud-pick="${esc(a)}" data-aud-tag="${slugify(a)}">${esc(a)}</button>`).join("")}</div>
+  return `${head({ title: "The gitfri blog: design, code and AI agents, on your real site", description: "How to design and edit real websites and apps (HTML, React, Next.js, Expo) with your team and your own AI agents. For vibe coders, founders, marketers, designers and developers.", path: "/blog", type: "website", ld })}<main class="blog-index">
+<span class="chip">Blog</span>
+<h1>Design on the real thing</h1>
+<p class="lead">Notes on designing and editing real websites and apps, with your team and your own AI agents. No mockups were harmed in the making of this blog.</p>
+<div class="cats" role="group" aria-label="Who it's for"><button type="button" class="on" data-aud-pick="">Everyone</button>${AUDIENCES.map((a) => `<button type="button" data-aud-pick="${esc(a)}" data-aud-tag="${slugify(a)}">${esc(cap(a))}</button>`).join("")}</div>
 ${first ? `<div class="bfeat">${card(first)}</div>` : ""}
 <section class="bposts">
 <div class="bgrid" data-posts>
 ${rest.map(card).join("\n")}
 </div>
 </section>
-<p class="none" data-none hidden>nothing for that crowd yet. it’s coming, we promise.</p>
-<p class="brss">new post every week</p>
+<p class="none" data-none hidden>Nothing for that crowd yet. It’s coming, we promise.</p>
+<p class="brss">New post every week</p>
 </main>
 <script>
 (() => {
@@ -251,10 +254,10 @@ function rss(posts) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>the gitfri blog</title>
+<title>The gitfri blog</title>
 <link>${SITE}/blog</link>
 <atom:link href="${SITE}/blog/rss.xml" rel="self" type="application/rss+xml"/>
-<description>design, code and ai agents, on your real website or app.</description>
+<description>Design, code and AI agents, on your real website or app.</description>
 <language>en</language>
 ${posts.map((p) => `<item>
 <title>${x(p.title)}</title>

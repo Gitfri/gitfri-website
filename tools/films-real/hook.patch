@@ -1,15 +1,15 @@
 diff --git a/app/p/[slug]/editor/Editor.tsx b/app/p/[slug]/editor/Editor.tsx
-index f7ba99b..a471c49 100644
+index 10a9c22..11b4750 100644
 --- a/app/p/[slug]/editor/Editor.tsx
 +++ b/app/p/[slug]/editor/Editor.tsx
 @@ -1,5 +1,6 @@
  "use client";
  
 +import { applyOperations } from "@/lib/design/operations";
+ import { readTilt } from "@/lib/shaders/tilt";
  import { asksBack, clearSpot } from "@/lib/desktop/quiet-terminal";
  import { missesOpenClaude } from "@/lib/desktop/version";
- import { showUpgrade } from "@/components/Upgrade";
-@@ -1718,6 +1719,20 @@ function ProjectEditor(props: Props) {
+@@ -2104,6 +2105,20 @@ function ProjectEditor(props: Props) {
      }
    }, [flash]);
  

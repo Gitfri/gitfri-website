@@ -34,7 +34,7 @@ ul{padding-left:20px;margin-top:8px}li+li{margin-top:6px}li::marker{color:var(--
 .mail::after{content:" ↵";margin-left:6px;opacity:.6}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
 th,td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
-th{color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:500;text-transform:lowercase}
+th{color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:500}
 footer{border-top:1px solid var(--line);padding:28px 20px 40px;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);font-size:13px;color:var(--muted)}
 footer a{color:var(--muted);text-decoration:none}footer a::before{content:"./"}footer a:hover{color:var(--ink)}
 @media (max-width:640px){main{padding-top:44px}table{font-size:14px}.nav{height:60px}}

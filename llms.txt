@@ -1,74 +1,73 @@
 # gitfri
 
-> gitfri is a shared design canvas for websites and apps that lives on your github repo. your real pages and app screens (html + css, next.js or vite + react, react native / expo, flutter) show up on the canvas, and every change edits the real code on gitfri's own branch. your team designs together with live cursors, comments and a board, and your own ai agents (claude, claude code, codex, gemini, cursor, vs code) work on the canvas through the gitfri mcp server. nothing goes live until someone presses go live or merges a pull request. free to start at https://app.gitfri.com.
+> gitfri is a shared design canvas for websites and apps that lives on your GitHub repo. Your real pages and app screens (HTML + CSS, Next.js or Vite + React, React Native / Expo, Flutter) show up on the canvas, and every change edits the real code on gitfri's own branch. Your team designs together with live cursors, comments and a board, and your own AI agents (Claude, Claude Code, Codex, Gemini, Cursor, VS Code) work on the canvas through the gitfri MCP server. Nothing goes live until someone presses Go live or merges a pull request. Free to start at https://app.gitfri.com.
 
-## product
-- [home](https://www.gitfri.com/): what gitfri is, features, planned pricing and faq
-- [how it works](https://www.gitfri.com/how-it-works): follow one change from the canvas to a safe copy to your live site, what gitfri can open, and the words you'll run into
-- [tutorials](https://www.gitfri.com/tutorials): short lessons with films and steps, for a site you have, a blank canvas or your own agent
-- [gitfri for mac](https://github.com/Gitfri/gitfri-mac/releases/latest/download/gitfri.dmg): the mac app, always the newest version
-- [figma to code, without the handoff](https://www.gitfri.com/figma-to-code): design on the real code, or have an agent rebuild figma frames in your repo
-- [features](https://www.gitfri.com/features): every gitfri feature on one page: the canvas, design tools, your agents, your team, going live and design to code
-- [demos](https://www.gitfri.com/demos): ten short films recorded in the real product, each with the steps to try it
-- [visual editor for your code](https://www.gitfri.com/visual-editor): edit html, react, next.js, react native and flutter visually; gitfri rewrites the exact line
-- [gitfri vs figma](https://www.gitfri.com/compare/figma): an honest side-by-side comparison
-- [pricing](https://www.gitfri.com/pricing): free, pro ($12), team ($24) and enterprise ($75) per editor a month billed yearly; viewers, commenters and agents are free; comments and @mentions on every plan
+## Product
+- [Home](https://www.gitfri.com/): What gitfri is, features, planned pricing and FAQ
+- [How it works](https://www.gitfri.com/how-it-works): Short lessons with films and steps too. Follow one change from the canvas to a safe copy to your live site, what gitfri can open, and the words you'll run into
+- [gitfri for Mac](https://github.com/Gitfri/gitfri-mac/releases/latest/download/gitfri.dmg): The Mac app, always the newest version
+- [Figma to code, without the handoff](https://www.gitfri.com/figma-to-code): Design on the real code, or have an agent rebuild Figma frames in your repo
+- [Features](https://www.gitfri.com/features): Every gitfri feature on one page: the canvas, design tools, your agents, your team, going live and design to code
+- [Demos](https://www.gitfri.com/demos): Ten short films recorded in the real product, each with the steps to try it
+- [Visual editor for your code](https://www.gitfri.com/visual-editor): Edit HTML, React, Next.js, React Native and Flutter visually; gitfri rewrites the exact line
+- [gitfri vs Figma](https://www.gitfri.com/compare/figma): An honest side-by-side comparison
+- [Pricing](https://www.gitfri.com/pricing): Free, Pro ($12), Team ($24) and Enterprise ($75) per editor a month billed yearly; viewers, commenters and agents are free; comments and @mentions on every plan
 
-## agents and mcp
-- [the gitfri mcp](https://www.gitfri.com/mcp): mcp server address https://app.gitfri.com/api/mcp, setup for claude, claude code, codex, gemini cli, cursor, vs code and windsurf, and every tool an agent can use
-- [connect claude](https://www.gitfri.com/claude): connect claude desktop, web and claude code to gitfri
+## Agents and MCP
+- [The gitfri MCP](https://www.gitfri.com/mcp): MCP server address https://app.gitfri.com/api/mcp, setup for Claude, Claude Code, Codex, Gemini CLI, Cursor, VS Code and Windsurf, and every tool an agent can use
+- [Connect Claude](https://www.gitfri.com/claude): Connect Claude Desktop, web and Claude Code to gitfri
 
-## blog
-- [the gitfri blog](https://www.gitfri.com/blog): guides on designing and editing real websites and apps with your team and your ai agents
-- [how to make claude code design like a designer (on your real site)](https://www.gitfri.com/blog/claude-code-ui-design): claude code writes great code and bland ui. here’s why it happens, and a workflow that gets it designing on your real react, next.js or html site with taste, a design system and a human pointing at things.
-- [what is a design mcp server, and why your agent needs one](https://www.gitfri.com/blog/design-mcp-server): mcp lets claude, codex, gemini and cursor use real tools instead of guessing. a plain explainer of what a design mcp server does, what to look for, and how to connect one in a line.
-- [designing in code in 2026: what designers actually need to know](https://www.gitfri.com/blog/designing-in-code): "production-ready" is turning into a design deliverable. you don’t need to learn to code, but you do need to design on it. tokens, components, real breakpoints and agents, explained for designers.
-- [how to edit a next.js website without a developer (and without a cms)](https://www.gitfri.com/blog/edit-nextjs-site-without-developer): your company site is built in next.js and every headline change is a ticket. here are your real options as a marketer, from headless cms to visual editing on the code, and how to pick.
-- [the non-technical founder’s guide to changing your own website](https://www.gitfri.com/blog/non-technical-founder-edit-website): your site was built by a developer, an agency or an ai, and now it lives in a github repo you’re scared to touch. what that actually means, and how to change your own website safely.
-- [your vibe coded site looks like everyone else’s. here’s how to fix it](https://www.gitfri.com/blog/vibe-coded-website-design): lovable, bolt, v0 and claude code all ship the same look by default. a practical guide to making a vibe coded website look like yours, with fixes you can make in an afternoon.
+## Blog
+- [The gitfri blog](https://www.gitfri.com/blog): Guides on designing and editing real websites and apps with your team and your AI agents
+- [How to make Claude Code design like a designer (on your real site)](https://www.gitfri.com/blog/claude-code-ui-design): Claude Code writes great code and bland UI. Here’s why it happens, and a workflow that gets it designing on your real React, Next.js or HTML site with taste, a design system and a human pointing at things.
+- [What is a design MCP server, and why your agent needs one](https://www.gitfri.com/blog/design-mcp-server): MCP lets Claude, Codex, Gemini and Cursor use real tools instead of guessing. A plain explainer of what a design MCP server does, what to look for, and how to connect one in a line.
+- [Designing in code in 2026: what designers actually need to know](https://www.gitfri.com/blog/designing-in-code): "Production-ready" is turning into a design deliverable. You don’t need to learn to code, but you do need to design on it. Tokens, components, real breakpoints and agents, explained for designers.
+- [How to edit a Next.js website without a developer (and without a CMS)](https://www.gitfri.com/blog/edit-nextjs-site-without-developer): Your company site is built in Next.js and every headline change is a ticket. Here are your real options as a marketer, from headless CMS to visual editing on the code, and how to pick.
+- [The non-technical founder’s guide to changing your own website](https://www.gitfri.com/blog/non-technical-founder-edit-website): Your site was built by a developer, an agency or an AI, and now it lives in a GitHub repo you’re scared to touch. What that actually means, and how to change your own website safely.
+- [Your vibe coded site looks like everyone else’s. Here’s how to fix it](https://www.gitfri.com/blog/vibe-coded-website-design): Lovable, Bolt, v0 and Claude Code all ship the same look by default. A practical guide to making a vibe coded website look like yours, with fixes you can make in an afternoon.
 
-## help center
-- [gitfri in five minutes](https://www.gitfri.com/help/start): make a project, design a screen, ask your agent for help and put it live.
-- [bring a site or app you already have](https://www.gitfri.com/help/connect-github): connect its github repo and your real pages open on the canvas.
-- [find your way around home](https://www.gitfri.com/help/home): recents, starred projects, search and everything a project's ⋯ menu can do.
-- [the gitfri mac app](https://www.gitfri.com/help/mac-app): tabs for your projects, and your own agents starting by themselves.
-- [version history](https://www.gitfri.com/help/versions): go back to any earlier version of a design, or just look at one.
-- [connect your claude](https://www.gitfri.com/help/connect-claude): use the claude you already have to design and build in your projects.
-- [ask claude about anything on the canvas](https://www.gitfri.com/help/ask-claude): point at a screen, a button or a page and say what should change.
-- [use any agent, and switch between them](https://www.gitfri.com/help/agents): codex, chatgpt, antigravity, grok build and more: set one up, switch, or ask two.
-- [get a few takes and keep the best](https://www.gitfri.com/help/takes): ask once, see two to four versions side by side, keep one.
-- [line up requests and the night shift](https://www.gitfri.com/help/line-up): leave your agent a list, and look through the results later.
-- [the board](https://www.gitfri.com/help/changes-board): tasks and changes in one place, from asked to live.
-- [frames, sizes and templates](https://www.gitfri.com/help/frames): phones, tablets, desktops, social posts and slides, ready to go.
-- [quiet suggestions](https://www.gitfri.com/help/suggestions): small helpful ideas under what you select. nothing changes until you press one.
-- [layers, pages and finding things](https://www.gitfri.com/help/layers-pages): keep a big design tidy with pages, the layers list and search.
-- [auto layout and grids](https://www.gitfri.com/help/auto-layout): rows, columns and grids that space themselves and grow with their content.
-- [working with text](https://www.gitfri.com/help/text): typing, sizing, lists and styling a few words differently.
-- [cut and combine shapes](https://www.gitfri.com/help/shapes): half circles, rings, cut-outs and custom shapes in a few clicks.
-- [components and variants](https://www.gitfri.com/help/components): make a button once and use it everywhere. change it once, it changes everywhere.
-- [colours, text styles and the theme tab](https://www.gitfri.com/help/theme): one place for the colours, type and sizes your whole design uses.
-- [preview your screens](https://www.gitfri.com/help/prototype): play your screens in a phone, tablet, laptop or browser window. your agent can make a design work in code when you ask.
-- [device mockups and exports](https://www.gitfri.com/help/devices-export): show screens inside a real-looking phone or laptop, then save them as pictures.
-- [turn a design into a video](https://www.gitfri.com/help/motion): ask your agent to animate a design, watch it play, and download it as an mp4.
-- [shortcuts worth knowing](https://www.gitfri.com/help/shortcuts): the handful of keys that make gitfri feel fast.
-- [pictures: crop, cut out and adjust](https://www.gitfri.com/help/pictures): everything you can do to a photo without leaving gitfri.
-- [fills, shadows, blurs, looks and shaders](https://www.gitfri.com/help/effects): depth, frosted glass, print textures, moving colour and 3d.
-- [how saving and go live work](https://www.gitfri.com/help/go-live): your work is saved for the team all the time. nothing goes live until you say so.
-- [design and code, side by side](https://www.gitfri.com/help/design-and-code): your real pages and app screens are on the canvas. edit them like a design.
-- [work as a team](https://www.gitfri.com/help/teams): make a team, invite people and share every project in it at once.
-- [share a project and choose who can edit](https://www.gitfri.com/help/share-roles): invite people by name or with a link, and decide what each person can do.
-- [comments and sticky notes](https://www.gitfri.com/help/comments-chat): talk about the work right where it is.
-- [design iphone and android apps](https://www.gitfri.com/help/apps): react native (expo) apps, running as phone screens you can edit.
+## Help center
+- [gitfri in five minutes](https://www.gitfri.com/help/start): Make a project, design a screen, ask your agent for help and put it live.
+- [Bring a site or app you already have](https://www.gitfri.com/help/connect-github): Connect its GitHub repo and your real pages open on the canvas.
+- [Find your way around Home](https://www.gitfri.com/help/home): Recents, starred projects, search and everything a project's ⋯ menu can do.
+- [The gitfri Mac app](https://www.gitfri.com/help/mac-app): Tabs for your projects, and your own agents starting by themselves.
+- [Version history](https://www.gitfri.com/help/versions): Go back to any earlier version of a design, or just look at one.
+- [Connect your Claude](https://www.gitfri.com/help/connect-claude): Use the Claude you already have to design and build in your projects.
+- [Ask Claude about anything on the canvas](https://www.gitfri.com/help/ask-claude): Point at a screen, a button or a page and say what should change.
+- [Use any agent, and switch between them](https://www.gitfri.com/help/agents): Codex, ChatGPT, Antigravity, Grok Build and more: set one up, switch, or ask two.
+- [Get a few takes and keep the best](https://www.gitfri.com/help/takes): Ask once, see two to four versions side by side, keep one.
+- [Line up requests and the night shift](https://www.gitfri.com/help/line-up): Leave your agent a list, and look through the results later.
+- [The Board](https://www.gitfri.com/help/changes-board): Tasks and changes in one place, from asked to live.
+- [Frames, sizes and templates](https://www.gitfri.com/help/frames): Phones, tablets, desktops, social posts and slides, ready to go.
+- [Quiet suggestions](https://www.gitfri.com/help/suggestions): Small helpful ideas under what you select. Nothing changes until you press one.
+- [Layers, pages and finding things](https://www.gitfri.com/help/layers-pages): Keep a big design tidy with pages, the Layers list and search.
+- [Auto layout and grids](https://www.gitfri.com/help/auto-layout): Rows, columns and grids that space themselves and grow with their content.
+- [Working with text](https://www.gitfri.com/help/text): Typing, sizing, lists and styling a few words differently.
+- [Cut and combine shapes](https://www.gitfri.com/help/shapes): Half circles, rings, cut-outs and custom shapes in a few clicks.
+- [Components and variants](https://www.gitfri.com/help/components): Make a button once and use it everywhere. Change it once, it changes everywhere.
+- [Colours, text styles and the Theme tab](https://www.gitfri.com/help/theme): One place for the colours, type and sizes your whole design uses.
+- [Preview your screens](https://www.gitfri.com/help/prototype): Play your screens in a phone, tablet, laptop or browser window. Your agent can make a design work in code when you ask.
+- [Device mockups and exports](https://www.gitfri.com/help/devices-export): Show screens inside a real-looking phone or laptop, then save them as pictures.
+- [Turn a design into a video](https://www.gitfri.com/help/motion): Ask your agent to animate a design, watch it play, and download it as an MP4.
+- [Shortcuts worth knowing](https://www.gitfri.com/help/shortcuts): The handful of keys that make gitfri feel fast.
+- [Pictures: crop, cut out and adjust](https://www.gitfri.com/help/pictures): Everything you can do to a photo without leaving gitfri.
+- [Fills, shadows, blurs, looks and shaders](https://www.gitfri.com/help/effects): Depth, frosted glass, print textures, moving colour and 3D.
+- [How saving and Go live work](https://www.gitfri.com/help/go-live): Your work is saved for the team all the time. Nothing goes live until you say so.
+- [Design and code, side by side](https://www.gitfri.com/help/design-and-code): Your real pages and app screens are on the canvas. Edit them like a design.
+- [Work as a team](https://www.gitfri.com/help/teams): Make a team, invite people and share every project in it at once.
+- [Share a project and choose who can edit](https://www.gitfri.com/help/share-roles): Invite people by name or with a link, and decide what each person can do.
+- [Comments and sticky notes](https://www.gitfri.com/help/comments-chat): Talk about the work right where it is.
+- [Design iPhone and Android apps](https://www.gitfri.com/help/apps): React Native (Expo) apps, running as phone screens you can edit.
 
-## optional
-- [support](https://www.gitfri.com/support)
-- [privacy](https://www.gitfri.com/privacy)
-- [security](https://www.gitfri.com/security)
-- [terms](https://www.gitfri.com/terms)
-- [refund policy](https://www.gitfri.com/refunds)
+## Optional
+- [Support](https://www.gitfri.com/support)
+- [Privacy](https://www.gitfri.com/privacy)
+- [Security](https://www.gitfri.com/security)
+- [Terms](https://www.gitfri.com/terms)
+- [Refund policy](https://www.gitfri.com/refunds)
 
-## elsewhere
-- [x](https://x.com/gitfri)
-- [instagram](https://www.instagram.com/gitfri_/)
-- [youtube](https://www.youtube.com/@gitfri)
-- [discord](https://discord.gg/KmukUEWfgh)
+## Elsewhere
+- [X](https://x.com/gitfri)
+- [Instagram](https://www.instagram.com/gitfri_/)
+- [YouTube](https://www.youtube.com/@gitfri)
+- [Discord](https://discord.gg/KmukUEWfgh)

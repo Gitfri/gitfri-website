@@ -2,7 +2,7 @@
 if (location.host === 'term.local') {
   const cbs = { data: [], state: [], toast: [] };
   window.term = { input: () => {}, size: () => {}, height: () => {}, heightNow: async () => 300, box: () => {}, boxNow: async () => ({ w: 620, h: 380, right: 24, bottom: 24 }), dock: () => {}, hide: () => {}, folder: () => {}, pasteImage: async () => null, drop: async () => null, theme: () => {}, attach: async () => null, agent: async () => null,
-    onData: f => cbs.data.push(f), onState: f => { cbs.state.push(f); f({ folder: '~/gitfri/moonbake', running: true, docked: false, name: 'moonbake', theme: 'system', dark: location.search === '?dark' }); }, onToast: f => cbs.toast.push(f) };
+    onData: f => cbs.data.push(f), onState: f => { cbs.state.push(f); f({ folder: '~/gitfri/merrowby', running: true, docked: false, name: 'merrowby', theme: 'system', dark: location.search === '?dark' }); }, onToast: f => cbs.toast.push(f) };
   window.__termWrite = d => cbs.data.forEach(f => f(d));
   window.__termState = s => cbs.state.forEach(f => f(s));
 } else if (window.top === window) {

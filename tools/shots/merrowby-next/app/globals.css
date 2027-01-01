@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@theme { --font-sans: "Inter Tight", system-ui, sans-serif; --color-ink: #111111; --color-soft: #6b6b66; --color-monday: #2b6fd6; }
+@font-face { font-family: "Inter Tight"; src: url("http://127.0.0.1:8123/inter-tight.woff2") format("woff2"); font-weight: 400 700; }
+body { font-family: var(--font-sans); color: var(--color-ink); background: #fff; }

@@ -1,18 +1,18 @@
-# moonbake design system
+# merrowby design system
 
 ## voice
-- warm, short, a little cheeky. lowercase headings.
-- prices always say what you get: "$34 · per week".
+- calm, short, sentence case. one idea a sentence.
+- prices always say what you get: "€9 · a person, each month".
 
 ## colour
-- **crust** is the only action colour. one crust button per screen.
-- text is **rye** on **flour**. never pure black or pure white.
-- **honey** is for badges only ("most loved", "new").
+- buttons are **ink** on **paper**. one ink button per section.
+- **blue** is for links and for today.
+- **amber** is for badges only ("most picked", "new").
 
 ## type
-- headings in Instrument Serif, everything else in Inter Tight.
-- small caps labels: 11px, 600, letter spacing 1.6.
+- Inter Tight for everything. headings 600, tight letter spacing.
+- no all-caps labels.
 
 ## layout
-- cards: oat fill, 14px corners, 32px padding, no borders.
+- cards: mist fill, 20px corners, 32px padding, no borders.
 - space in steps of 8: 8, 16, 32, 64.

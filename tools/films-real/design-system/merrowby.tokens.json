@@ -1,0 +1,30 @@
+{
+  "color": {
+    "$type": "color",
+    "paper": { "$value": "#ffffff", "$description": "page background" },
+    "ink": { "$value": "#111111", "$description": "text and buttons" },
+    "blue": { "$value": "#2b6fd6", "$description": "links and today" },
+    "amber": { "$value": "#f2c063", "$description": "badges and highlights" },
+    "mist": { "$value": "#f4f4f2", "$description": "cards and dividers" },
+    "primary": { "$value": "{color.ink}" },
+    "surface": { "$value": "{color.paper}" },
+    "text": { "$value": "{color.ink}" }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "sm": { "$value": "8px" },
+    "md": { "$value": "16px" },
+    "lg": { "$value": "32px" },
+    "xl": { "$value": "64px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "card": { "$value": "20px" },
+    "pill": { "$value": "999px" }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "display": { "$value": "Inter Tight" },
+    "body": { "$value": "Inter Tight" }
+  }
+}

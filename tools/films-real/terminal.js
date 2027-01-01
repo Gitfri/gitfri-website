@@ -3,7 +3,7 @@ const L = require('./lib'), Y = require('./layers'), C = require('./common');
 const ESC = '\x1b[', dim = s => `${ESC}2m${s}${ESC}0m`, bold = s => `${ESC}1m${s}${ESC}0m`, org = s => `${ESC}38;2;217;119;87m${s}${ESC}0m`, grn = s => `${ESC}38;2;64;160;90m${s}${ESC}0m`, gry = s => `${ESC}38;2;140;134;125m${s}${ESC}0m`;
 (async () => {
   const fake = fs.readFileSync(path.join(__dirname, 'term-fake.js'), 'utf8');
-  const { b, c, pg, snap, ops, agent, seedClub, start, byText } = await C.setup('terminal');
+  const { b, c, pg, snap, ops, agent, seedPlans, start, byText } = await C.setup('terminal');
   await c.route('http://term.local/**', async r => { const p = path.join('/tmp/term', new URL(r.request().url()).pathname); fs.existsSync(p) ? await r.fulfill({ status: 200, body: fs.readFileSync(p), contentType: p.endsWith('.js') ? 'application/javascript' : p.endsWith('.css') ? 'text/css' : 'text/html' }) : await r.fulfill({ status: 404, body: '' }); });
   await c.addInitScript({ content: fake });
   await pg.reload(); await pg.waitForTimeout(9000);
@@ -22,7 +22,7 @@ const ESC = '\x1b[', dim = s => `${ESC}2m${s}${ESC}0m`, bold = s => `${ESC}1m${s
   for (let i = 1; i <= 40; i++) { const t = i / 40, e = 1 - Math.pow(1 - t, 3); const cx = x0 + (x1 - x0) * e, cy = y0 + (y1 - y0) * e; await pg.mouse.move(cx, cy); await pg.evaluate(([a, b2]) => window.__cur(a, b2), [cx, cy]); await pg.waitForTimeout(16); }
   await pg.mouse.up(); await pg.waitForTimeout(1800); await snap();
   // the area's own card: say it, and Claude Code starts on it out of sight; its button in the top bar shows the terminal
-  const ASK = 'give the weekly plan a winter look: deep brown card, gold price';
+  const ASK = 'give the just me plan a night look: deep blue card, amber price';
   await L.clickLoc(pg, pg.locator('[data-area-field]').first(), 25); await L.typeSlow(pg, ASK, 32); await pg.waitForTimeout(500); await snap();
   await L.clickLoc(pg, pg.getByRole('button', { name: /Run in Claude Code/ }).first(), 25); await pg.waitForTimeout(1500); await snap();
   const info = await pg.evaluate(() => window.__termInfo);
@@ -33,15 +33,15 @@ const ESC = '\x1b[', dim = s => `${ESC}2m${s}${ESC}0m`, bold = s => `${ESC}1m${s
   await pg.waitForFunction(() => document.querySelector('#__term'));
   let tf; while (!(tf = pg.frames().find(f => f.url().startsWith('http://term.local')))) await pg.waitForTimeout(20);
   await tf.waitForFunction(() => window.__termState);
-  await tf.evaluate(dark => window.__termState({ folder: '~/gitfri/moonbake', running: true, docked: false, name: 'moonbake', about: 'An area on Ideas', theme: 'system', dark }), process.env.THEME === 'dark');
+  await tf.evaluate(dark => window.__termState({ folder: '~/gitfri/merrowby', running: true, docked: false, name: 'merrowby', about: 'An area on Ideas', theme: 'system', dark }), process.env.THEME === 'dark');
   await pg.waitForTimeout(400);
   const w = s => tf.evaluate(s => window.__termWrite(s), s);
-  const link = (info && info.link || 'https://app.gitfri.com/p/moonbake?area=ar_4f2k').replace('localhost:3005', 'app.gitfri.com').replace('http://', 'https://').replace(/&ask=.*/, '');
-  await w(`${grn('tural@mac')} ${gry('~/gitfri/moonbake')} % `);
+  const link = (info && info.link || 'https://app.gitfri.com/p/merrowby?area=ar_4f2k').replace('localhost:3005', 'app.gitfri.com').replace('http://', 'https://').replace(/&ask=.*/, '');
+  await w(`${grn('tural@mac')} ${gry('~/gitfri/merrowby')} % `);
   await w(`gitfri-agent claude '${link}'\r\n`);
   await w(`\r\n ${org('✻')} ${bold('Welcome to Claude Code')}\r\n   ${gry('gitfri connected · an area on Ideas')}\r\n\r\n`);
   await w(`${gry('> ')}${ASK}\r\n\r\n`); await pg.waitForTimeout(1300);
-  await w(`${org('●')} ${bold('gitfri')} - open_link ${gry('(area on Ideas)')}\r\n  ${gry('⎿  2 plans on Bread club — Phone · picture of the area')}\r\n`);
+  await w(`${org('●')} ${bold('gitfri')} - open_link ${gry('(area on Ideas)')}\r\n  ${gry('⎿  2 plans on Plans — Phone · picture of the area')}\r\n`);
   await agent([made.grid], 'Looking at the area', 'looking'); await pg.waitForTimeout(1600);
   await w(`${org('●')} ${bold('gitfri')} - edit_design ${gry('(6 operations)')}\r\n`);
   // the change lands on the canvas
@@ -49,19 +49,19 @@ const ESC = '\x1b[', dim = s => `${ESC}2m${s}${ESC}0m`, bold = s => `${ESC}1m${s
   const tree = await pg.evaluate(ids => ids.map(id => { const el = document.querySelector(`[data-design-id="${id}"]`); return [...el.querySelectorAll('[data-design-id]')].map(e => [e.getAttribute('data-design-id'), e.textContent.trim().slice(0, 20), e.children.length]); }), cards.slice(0, 2));
   const upd = [];
   for (const [ci, list] of [[cards[0], tree[0]]]) {
-    upd.push({ op: 'update', id: ci, props: { fill: '#3a2416', stroke: null } });
+    upd.push({ op: 'update', id: ci, props: { fill: '#1d2f5c', stroke: null } });
     list.forEach(([id, t]) => {
-      if (/^\$/.test(t)) upd.push({ op: 'update', id, props: { color: '#e9b45c' } });
-      else if (t === 'JOIN THE CLUB') upd.push({ op: 'update', id, props: { color: '#3a2416' } });
-      else if (/PLAN|LOAF|DROP/.test(t)) upd.push({ op: 'update', id, props: { color: '#e9b45c' } });
-      else if (/^—|per week/.test(t)) upd.push({ op: 'update', id, props: { color: '#ecdcc6' } });
+      if (/^€/.test(t)) upd.push({ op: 'update', id, props: { color: '#f2c063' } });
+      else if (t === 'Plan this week') upd.push({ op: 'update', id, props: { color: '#1d2f5c' } });
+      else if (t === 'Just me') upd.push({ op: 'update', id, props: { color: '#f2c063' } });
+      else if (/^✓|^for as/.test(t)) upd.push({ op: 'update', id, props: { color: '#d5def2' } });
     });
-    const btn = list.find(([, t, n]) => t === 'JOIN THE CLUB' && n > 0); if (btn) upd.push({ op: 'update', id: btn[0], props: { fill: '#e9b45c' } });
+    const btn = list.find(([, t, n]) => t === 'Plan this week' && n > 0); if (btn) upd.push({ op: 'update', id: btn[0], props: { fill: '#f2c063' } });
   }
   try { await ops(upd); } catch (e) { console.log('ops', e.message); }
-  await agent([], 'Warming up the plans', 'editing', [cards[0], cards[1]]);
-  await w(`  ${gry('⎿  Updated Weekly loaf plan')}\r\n\r\n`); await pg.waitForTimeout(1400);
-  await w(`${org('●')} Done. The weekly plan is deep brown with a gold price and button,\r\n  so both cards read as one winter set.\r\n\r\n${gry('> ')}`);
+  await agent([], 'Giving just me a night look', 'editing', [cards[0], cards[1]]);
+  await w(`  ${gry('⎿  Updated Just me plan')}\r\n\r\n`); await pg.waitForTimeout(1400);
+  await w(`${org('●')} Done. Just me is deep blue with an amber price and button,\r\n  so both cards read as one set.\r\n\r\n${gry('> ')}`);
   await pg.waitForTimeout(3000); await snap();
   if (rec) await rec.stop();
   await b.close();
