@@ -157,6 +157,7 @@ ${extra}<link rel="alternate" type="application/rss+xml" title="The gitfri blog"
 <link rel="stylesheet" href="/blog.css">
 <script src="/in.js"></script>
 <link rel="stylesheet" href="/kit.css">
+<link rel="stylesheet" href="/system.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 <!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>

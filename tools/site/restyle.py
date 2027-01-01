@@ -43,6 +43,8 @@ def restyle(path: pathlib.Path, current: str | None = None) -> str:
         s = s.replace("</head>", '<link rel="stylesheet" href="/kit.css">\n</head>', 1)
     if '/in.js' not in s:
         s = s.replace('<link rel="stylesheet" href="/kit.css">', '<script src="/in.js"></script>\n<link rel="stylesheet" href="/kit.css">', 1)
+    if '/system.css' not in s:
+        s = s.replace('<link rel="stylesheet" href="/kit.css">', '<link rel="stylesheet" href="/kit.css">\n<link rel="stylesheet" href="/system.css">', 1)
     s = tidy(s)
     path.write_text(s)
     return str(path.relative_to(ROOT))

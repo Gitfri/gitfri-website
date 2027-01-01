@@ -27,7 +27,7 @@ if($('#vid')){const V=$('#vid video'),C=[[0,'Open the real site','This is a real
 /* follow one change */
 /* how it works: one page on the left, and what each step does to it on the right */
 if($('#follow')){const F=$('#follow'),S=$('#hwst'),[pc,pl]=$$('.pgc',F).map(mk),b=$$('[data-h]',F),W=$$('.hww>div',F),PL=$('#hwpl'),NEW='Your week, sorted by Monday.',ASK='Make the headline shorter and friendlier',on={...BASE,text:NEW,tc:'#2b6fd6',ts:56};
- $$('[data-ic]',F).forEach(s=>{s.setAttribute('viewBox','0 0 256 256');s.innerHTML=`<path d="${(window.__ic||{})[s.dataset.ic]||''}"/>`});$('[data-o]',F).textContent=BASE.text;$('[data-n]',F).textContent=NEW;
+ $$('[data-ic]').forEach(s=>{s.setAttribute('viewBox','0 0 256 256');s.innerHTML=`<path d="${(window.__ic||{})[s.dataset.ic]||''}"/>`});$('[data-o]',F).textContent=BASE.text;$('[data-n]',F).textContent=NEW;
  let at=0,run=!calm,who='hand',k=0,tm=0;const seen=()=>F.offsetParent&&!document.hidden;
  const where=(a,c,l)=>[a,c,l].forEach((v,i)=>{W[i].classList.toggle('on',!!v);$('b',W[i]).textContent=v?NEW:BASE.text});
  const side=s=>{$('#hwtx').textContent=s.text;$('#hwsz').textContent=s.ts;$('#hwco').style.background=s.tc};
