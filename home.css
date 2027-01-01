@@ -131,16 +131,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .compat dt{color:var(--mute);font-size:15px}.compat dd{display:flex;flex-wrap:wrap;gap:8px 26px;font-weight:500}
 .compat dd span{display:flex;gap:8px;align-items:center}.compat dd img{width:18px;height:18px}
 
-/* drift */
 .seg{display:inline-flex;gap:4px;padding:5px;border-radius:var(--isl);background:var(--chrome);margin-bottom:40px}
 .seg button{min-height:44px;padding:0 18px;border-radius:9px;font-size:16px;font-weight:500;color:var(--ink2)}.seg button[aria-pressed=true]{background:var(--sel);color:#fff}
-.drift{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.drift figure{transition:transform 1s var(--ease),opacity .7s}.drift .pg{border-radius:10px}
-.drift figcaption{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:10px}.drift figcaption span{font-weight:400;color:var(--mute)}
-.drift.one .a{transform:translateX(calc(50% + 10px)) scale(1.06);z-index:2}.drift.one .b{transform:translateX(calc(-50% - 10px)) scale(1.06);opacity:0}
-.drift .b .pgc{position:relative}
 .pin{position:absolute;padding:4px 9px;border-radius:6px;background:#ffd34d;color:#1b1500;font-size:13px;font-weight:600;line-height:18px;transition:opacity .3s}
-.drift.one .pin{opacity:0}
 .say{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-top:52px}
 .say p{padding-top:16px;border-top:1px solid var(--line);transition:opacity .4s}.say b{color:var(--ink);font-weight:600}
 .say .off{opacity:.45}
@@ -754,7 +747,6 @@ p.big,:is(.c-hero,.c-pain,.c-proc,.c-dev,.c-agents,.c-film,.c-live,.c-price,.c-f
 /* pain */
 .c-pain .seg{background:rgba(255,255,255,.06);border:1px solid var(--glass-line);border-radius:8px;padding:3px;margin-bottom:24px}
 .c-pain .seg button{min-height:36px;padding:0 14px;border-radius:6px;font-size:14px;font-weight:600;color:#a6a6a6}.c-pain .seg button[aria-pressed=true]{background:#f2f2f2;color:#181818}
-.drift{padding:clamp(12px,3.9vw,56px);border:1px solid rgba(255,255,255,.07);border-radius:8px;background:#262626 url(/img/look/tex-dots.webp) center/cover no-repeat}.drift .pg{border-radius:8px}
 .say{gap:16px 64px;margin-top:40px}.say p{color:#a6a6a6!important;padding-top:24px;border-color:#333!important}
 
 /* words */
@@ -950,3 +942,7 @@ th,td{border-color:#333}.gloss{gap:0 64px}.gloss div{border-color:#333}
 /* ---------- what is new ---------- */
 /* on a phone the request keeps its buttons whole and its words wrap */
 @media(max-width:700px){.win>.drop{width:max-content;max-width:calc(100% - 24px)}.win>.drop .db{flex:none}.win>.drop .dt{min-width:0}}
+
+/* download for mac sits next to use in browser */
+.gnav .gbtn-line{background:#2a2a2a!important;color:#f2f2f2!important;padding:0 16px!important;border-radius:var(--r)!important}.gnav .gbtn-line:hover{background:#363636!important}.btn.alt{background:#2f2f2f!important;color:#f2f2f2!important}.btn.alt:hover{background:#3a3a3a!important}
+@media(max-width:700px){a[href$="gitfri.dmg"]{display:none!important}.btn.alt,.gcta-plans{background:#f2f2f2!important;color:#181818!important}.row2 .line{background:#f2f2f2;color:#181818}}

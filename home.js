@@ -14,14 +14,6 @@ document.documentElement.classList.add('js');
 window.__page={mk,BASE};
 const span=(c,t)=>{const e=document.createElement('span');if(c)e.className=c;e.textContent=t;return e};
 
-/* drift */
-if($('#drift')){const D=$('#drift'),[a,b]=$$('.pgc',D).map(mk),good={...BASE,bc:'#2d2894'};a(good);
- b({...BASE,text:'Weekly bread subscription',ts:58,bc:'#8d8178',br:2,pr:0});
- $('.b .pgc',D).insertAdjacentHTML('beforeend','<span class="pin" style="left:5%;top:14%">old headline</span><span class="pin" style="left:25%;top:60%">wrong button</span><span class="pin" style="right:8%;top:20%">square photo</span>');
- let touched=false;const go=one=>{D.classList.toggle('one',one);$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.d==='1')===one));$('#da').textContent=one?'the design is the website':'the design';$('#db').textContent=one?'one page':'homepage_final_v7';$$('#say p').forEach((p,i)=>p.classList.toggle('off',(i===1)!==one))};
- $$('.seg button').forEach(x=>x.onclick=()=>{touched=true;go(x.dataset.d==='1')});
- once(D,async()=>{if(calm)return;await wait(3200);if(!touched)go(true)},.7)}
-
 /* film */
 if($('#vid')){const V=$('#vid video'),C=[[0,'open the real site','this is a real website, opened from its github repo.'],[3,'click anything','click the headline. now you can change its words, font or size.'],[8.4,'see the code behind it','split view shows the exact line you’re changing.'],[13,'add a new page','need something new? it goes right next to the real pages.'],[20,'ask claude to build it','claude builds the bread club page while you watch.'],[31.4,'go live','happy? go live. until now, visitors saw nothing.']];
  const box=$('#chap'),cap=$('#cap');C.forEach(([t,l])=>{const b=document.createElement('button');b.append(span('','0:'+String(Math.floor(t)).padStart(2,'0')),l);b.onclick=async()=>{await load();if(V.readyState<1)await new Promise(r=>V.addEventListener('loadedmetadata',r,{once:true}));V.currentTime=t+.05;V.play()};box.append(b)});
@@ -30,9 +22,25 @@ if($('#vid')){const V=$('#vid video'),C=[[0,'open the real site','this is a real
  once($('#vid'),load,.01);$('#playbig').onclick=async()=>{await load();V.play()};V.onclick=()=>V.paused?V.play():V.pause();upd()}
 
 /* follow one change */
-if($('#follow')){const F=$('#follow'),p=$$('.pgc',F).map(mk),c=$$('.c',F),ar=$$('.ar',F),b=$$('[data-f]',F),neu={...BASE,text:'Still warm. Every Saturday.',tc:'#f2502e',ts:74};
- const T=['all three match. nothing has happened yet.','only your canvas changed. your team sees it too, live. your site doesn’t know yet.','now github has a safe copy. gitfri also does this by itself after a quiet half hour. visitors still see the old headline.','that was the only step visitors can see. your host publishes it like any other update.'];
- const go=n=>{p.forEach((d,i)=>d(i<n?neu:BASE));c.forEach((x,i)=>x.classList.toggle('lit',i===n-1));ar.forEach((x,i)=>x.classList.toggle('lit',i<n-1));b.forEach(x=>{const f=+x.dataset.f;x.disabled=f?f!==n+1:!n;x.classList.toggle('main',f===n+1||(n===3&&!f));x.classList.toggle('soft',!x.classList.contains('main'))});$('#fsay').textContent=T[n]};b.forEach(x=>x.onclick=()=>go(+x.dataset.f));go(0)}
+/* how it works: one page on the left, and what each step does to it on the right */
+if($('#follow')){const F=$('#follow'),S=$('#hwst'),[pc,pl]=$$('.pgc',F).map(mk),b=$$('[data-h]',F),W=$$('.hww>div',F),PL=$('#hwpl'),NEW='Your Saturday loaf, still warm.',ASK='make the headline shorter and warmer',on={...BASE,text:NEW,tc:'#f2502e',ts:72};
+ $$('[data-ic]',F).forEach(s=>{s.setAttribute('viewBox','0 0 256 256');s.innerHTML=`<path d="${(window.__ic||{})[s.dataset.ic]||''}"/>`});$('[data-o]',F).textContent=BASE.text;$('[data-n]',F).textContent=NEW;
+ let at=0,run=!calm,who='hand',k=0,tm=0;const seen=()=>F.offsetParent&&!document.hidden;
+ const where=(a,c,l)=>[a,c,l].forEach((v,i)=>{W[i].classList.toggle('on',!!v);$('b',W[i]).textContent=v?NEW:BASE.text});
+ const side=s=>{$('#hwtx').textContent=s.text;$('#hwsz').textContent=s.ts;$('#hwco').style.background=s.tc};
+ const live=()=>{S.classList.add('went');pl(on);where(1,1,1)};
+ const type=async(t,set,me,d=45)=>{for(let n=1;n<=t.length;n++){if(me!==k)return;set(t.slice(0,n));await wait(d)}};
+ const go=async(n,w)=>{const me=++k;clearTimeout(tm);at=n;if(w)who=w;S.dataset.s=n;S.classList.remove('went','busy');b.forEach((x,i)=>{x.classList.toggle('on',i===n);x.classList.toggle('done',i<n);i===n?x.setAttribute('aria-current','step'):x.removeAttribute('aria-current')});
+  pc(n>1?on:BASE);side(n>1?on:BASE);pl(BASE);where(n>1,n>2,0);F.classList.toggle('run',run);
+  $$('[data-w]',F).forEach(x=>x.setAttribute('aria-pressed',x.dataset.w===who));$('.hwhd',F).hidden=who!=='hand';$('.hwag',F).hidden=who==='hand';
+  if(n===1){const a=$('#hwa'),q=$('#hwq'),s=$('span',a);q.textContent='';a.hidden=true;await wait(700);if(me!==k)return;
+   if(who==='hand'){await type(NEW,t=>{pc({...BASE,text:t});side({...BASE,text:t})},me);await wait(350);if(me!==k)return;pc(on);side(on)}
+   else{await type(ASK,t=>q.textContent=t,me,32);await wait(300);if(me!==k)return;a.hidden=false;s.textContent='Claude is on it';S.classList.add('busy');await wait(1600);if(me!==k)return;S.classList.remove('busy');pc(on);s.textContent='Done. Keep it, or undo it'}where(1,0,0)}
+  if(n===4){if(calm)live();else if(run){await wait(2200);if(me!==k)return;live()}}
+  if(run&&me===k)tm=setTimeout(function f(){if(me!==k)return;if(!seen())return tm=setTimeout(f,800);if(n===1&&who==='hand')return go(1,'agent');if(n===4)who='hand';go((n+1)%5)},n===1?1800:n===4?4200:4600)};
+ const play=v=>{run=v;PL.setAttribute('aria-pressed',v);$('span',PL).textContent=v?'pause':'play';$('path',PL).setAttribute('d',v?'M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z':'M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z')};
+ PL.onclick=()=>{play(!run);go(at)};b.forEach(x=>x.onclick=()=>{play(false);go(+x.dataset.h)});$$('[data-w]',F).forEach(x=>x.onclick=()=>{play(false);go(1,x.dataset.w)});$('#hwgo').onclick=()=>{play(false);go(4);live()};
+ play(run);go(0)}
 
 /* tutorials: steps come from the app's own guides, shortened */
 if($('#pick')){

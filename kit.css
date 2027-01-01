@@ -323,3 +323,11 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 .gcta-go{background:#f2f2f2!important;color:#181818!important;border:0!important;border-radius:var(--r)!important;box-shadow:none!important;text-shadow:none!important}
 .gcta-go:hover{background:#fff!important}
 .gcta-plans{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:var(--r)!important}
+
+/* download for mac sits next to use in browser */
+.gnav .gbtn-line{background:#2a2a2a!important;color:#f2f2f2!important;padding:0 16px!important;border-radius:var(--r)!important}.gnav .gbtn-line:hover{background:#363636!important}.btn.alt{background:#2f2f2f!important;color:#f2f2f2!important}.btn.alt:hover{background:#3a3a3a!important}
+/* the same calm sizes as the app. pricing.html keeps its own */
+body:not(:has(.pr-box)):not(#x) main:not(#x) h1{font-size:clamp(28px,2.7vw,38px)!important;line-height:1.14!important;letter-spacing:-.028em!important}
+body:not(:has(.pr-box)):not(#x) main:not(#x) :is(h2,.h2){font-size:clamp(20px,1.6vw,24px)!important;line-height:1.25!important;letter-spacing:-.022em!important}
+body:not(:has(.pr-box)):not(#x) main:not(#x) h3{font-size:16px!important;line-height:1.4!important;letter-spacing:-.012em!important}
+@media(max-width:700px){a[href$="gitfri.dmg"]{display:none!important}.btn.alt,.gcta-plans{background:#f2f2f2!important;color:#181818!important}.row2 .line{background:#f2f2f2;color:#181818}}
