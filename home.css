@@ -1,4 +1,4 @@
-/* home.css: the look of /, /how-it-works, /tutorials and /whats-new. The header, footer and pricing rules are the ones in kit.css. */
+/* home.css: the look of /, /how-it-works and /tutorials. The header, footer and pricing rules are the ones in kit.css. */
 
 /* ---------- base ---------- */
 /* gitfri website redesign mockup: the app's Charcoal look (chrome, sheet, floating islands), Inter only */
@@ -871,9 +871,9 @@ th,td{border-color:#333}.gloss{gap:0 64px}.gloss div{border-color:#333}
 .scr{position:absolute}.scr .fn{top:-22px;font-size:12px;color:#c9c9c9;white-space:nowrap}.scr .fn em{font-style:normal;color:#8f8f8f;margin-left:8px}
 .askx{position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:12;width:520px;padding:8px;border-radius:14px;background:#292929;box-shadow:0 0 0 .5px rgb(255 255 255/.16),0 2px 6px rgb(0 0 0/.25),0 14px 34px -8px rgb(0 0 0/.6);transition:opacity .4s}
 .askx.away{opacity:.45}
-.askx input{width:100%;height:34px;padding:0 10px;border:0;background:none;color:#f2f2f2;font:400 14px/20px inherit;font-family:inherit;outline:none}.askx input::placeholder{color:#a3a3a3}.askx:focus-within{box-shadow:0 0 0 1px rgb(255 255 255/.34),0 14px 34px -8px rgb(0 0 0/.6)}
-.askx.rest p{height:34px;padding:8px 10px 0;color:#a3a3a3;font-size:14px;margin:0}
-.arow{display:flex;align-items:center;gap:6px;padding:2px}.arow s{flex:1}.arow :is(u,button:not(.send)){display:flex;align-items:center;gap:7px;height:30px;padding:0 10px;border-radius:8px;background:#383838;color:#e6e6e6;text-decoration:none;font-size:13px;font-weight:500}.arow button:not(.send):hover{background:#454545}.arow img{width:15px;height:15px}
+.askx input{width:100%;height:38px;padding:2px 12px 0;border:0;background:none;color:#f2f2f2;font:400 14px/20px inherit;font-family:inherit;outline:none!important}.askx input::placeholder{color:#a3a3a3}.askx:focus-within{box-shadow:0 0 0 1px rgb(255 255 255/.34),0 14px 34px -8px rgb(0 0 0/.6)}
+.askx.rest p{height:38px;padding:11px 12px 0;color:#a3a3a3;font-size:14px;margin:0}
+.arow{display:flex;align-items:center;gap:6px;padding:6px 2px 2px}.arow s{flex:1}.arow :is(u,button:not(.send)){display:flex;align-items:center;gap:7px;height:30px;padding:0 10px;border-radius:8px;background:#383838;color:#e6e6e6;text-decoration:none;font-size:13px;font-weight:500}.arow button:not(.send):hover{background:#454545}.arow img{width:15px;height:15px}
 .send{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#8a8a8a;color:#161616;font-size:14px;transition:background .25s}.has .send{background:#e6e6e6}
 .ideas{display:flex;gap:6px;padding:8px 2px 2px;flex-wrap:wrap}.ideas button{height:28px;padding:0 11px;border-radius:14px;background:#343434;color:#c9c9c9;font-size:12.5px}.ideas button:hover{background:#454545;color:#fff}
 /* a request on its way */
@@ -891,7 +891,11 @@ th,td{border-color:#333}.gloss{gap:0 64px}.gloss div{border-color:#333}
 .gst{position:absolute;z-index:5;border-radius:4px;outline:1.5px dashed var(--agent);background:color-mix(in srgb,var(--agent) 9%,transparent);animation:gst 1.7s ease-out both;pointer-events:none}@keyframes gst{0%{opacity:0;scale:1.015}18%,55%{opacity:1;scale:1}100%{opacity:0}}
 
 /* hero scene */
-.win .askx{width:560px}.app .pg p{margin-top:calc(16*var(--u))}.app .pg h4{margin-top:calc(12*var(--u))}
+/* the tools, layers and zoom sit where they do in the app */
+.win .dk2{left:12px;top:122px;translate:none;border-radius:22px;gap:2px}.lay2,.zp2{position:absolute;top:68px;z-index:8;width:44px;border-radius:14px;background:#292929;box-shadow:0 0 0 .5px rgb(255 255 255/.14),0 14px 34px -8px rgb(0 0 0/.6);color:#c4c4c4;display:grid;justify-items:center}.lay2{left:12px;height:44px;place-items:center}.zp2{right:12px;height:78px;padding:6px 0;font-size:12px}.zp2 i,.zp2 span{display:grid;place-items:center;height:32px}
+@media(max-width:700px){.win :is(.lay2,.zp2){display:none}}
+/* the demo is drawn small to fit: its ask box is made bigger again, so it stays readable and easy to press */
+.win .askx{width:560px;scale:var(--up,1);transform-origin:50% 100%}.win .pg .bt{width:fit-content}.app .pg p{margin-top:calc(16*var(--u))}.app .pg h4{margin-top:calc(12*var(--u))}
 #hscr{left:92px;top:134px;width:752px}#hscr .pgc{position:relative}#hscr .pg{border-radius:2px}
 #hph{left:916px;top:134px;width:212px}.pp2{position:relative;height:451px;border-radius:26px;background:#ffb3c7;color:#241610;padding:22px 18px;font-family:BakeSans;isolation:isolate}.pp2::after{content:"";position:absolute;inset:0;background:url(/img/home/paper.webp) 0 0/420px;mix-blend-mode:multiply;border-radius:inherit;pointer-events:none}.pp2.warm{background:linear-gradient(#ff9a5c,#ffc83d 70%)}
 .pp2 b{font:400 17px/1 Bake}.pp2 h5{margin:28px 0 14px;font:400 31px/.96 Bake;letter-spacing:-.02em;color:var(--tc)}.pp2 .bt2{display:inline-block;padding:10px 16px;border-radius:var(--br);background:var(--bc);color:#fff;font-weight:600;font-size:13px}.pp2 img{position:absolute;left:18px;right:18px;bottom:18px;width:176px;height:184px;object-fit:cover;border-radius:var(--pr)}
@@ -944,6 +948,5 @@ th,td{border-color:#333}.gloss{gap:0 64px}.gloss div{border-color:#333}
 .steps3{margin-bottom:56px}@media(max-width:760px){.steps3{margin-bottom:36px}}
 
 /* ---------- what is new ---------- */
-.news3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.news3 .card{padding:28px}.news3 h3{margin:14px 0 10px;font-size:24px}@media(max-width:800px){.news3{grid-template-columns:1fr}}
 /* on a phone the request keeps its buttons whole and its words wrap */
 @media(max-width:700px){.win>.drop{width:max-content;max-width:calc(100% - 24px)}.win>.drop .db{flex:none}.win>.drop .dt{min-width:0}}

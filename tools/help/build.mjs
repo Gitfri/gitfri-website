@@ -185,7 +185,7 @@ console.log(`built help/index.html and ${guides.length} guides`);
 // sitemap.xml for search engines: the site's own pages plus every help page, each with the date its file last changed.
 // Add a new top-level page to SITE_PAGES when you make one.
 const ROOT = new URL("../../", import.meta.url);
-const SITE_PAGES = ["/", "/how-it-works", "/tutorials", "/whats-new", "/figma-to-code", "/visual-editor", "/mcp", "/claude", "/compare/figma", "/pricing", "/support", "/privacy", "/security", "/terms", "/refunds"];
+const SITE_PAGES = ["/", "/how-it-works", "/tutorials", "/figma-to-code", "/visual-editor", "/mcp", "/claude", "/compare/figma", "/pricing", "/support", "/privacy", "/security", "/terms", "/refunds"];
 const fileOf = (u) => (u === "/" ? "index.html" : u === "/help" ? "help/index.html" : `${u.slice(1)}.html`);
 for (const u of SITE_PAGES) if (!existsSync(new URL(fileOf(u), ROOT))) throw new Error(`SITE_PAGES: no file for ${u}`);
 const today = new Date().toISOString().slice(0, 10);
@@ -235,7 +235,7 @@ const llms = `# gitfri
 - [home](https://www.gitfri.com/): what gitfri is, features, planned pricing and faq
 - [how it works](https://www.gitfri.com/how-it-works): follow one change from the canvas to a safe copy to your live site, what gitfri can open, and the words you'll run into
 - [tutorials](https://www.gitfri.com/tutorials): short lessons with films and steps, for a site you have, a blank canvas or your own agent
-- [what's new](https://www.gitfri.com/whats-new): the latest features
+- [gitfri for mac](https://github.com/Gitfri/gitfri-mac/releases/latest/download/gitfri.dmg): the mac app, always the newest version
 - [figma to code, without the handoff](https://www.gitfri.com/figma-to-code): design on the real code, or have an agent rebuild figma frames in your repo
 - [features](https://www.gitfri.com/features): every gitfri feature on one page: the canvas, design tools, your agents, your team, going live and design to code
 - [demos](https://www.gitfri.com/demos): ten short films recorded in the real product, each with the steps to try it
