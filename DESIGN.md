@@ -19,7 +19,7 @@ Inter only, in two weights: 600 for titles, 400 for reading. 500 is for things y
 
 - If something feels too quiet, give it space or a picture. Don't make it bigger.
 - Titles sit on the left, in sentence case, with no full stop. No centred titles, no small label above a title.
-- A title is followed by one line of `--t-body`, 4px under it.
+- A title is followed by one line of `--t-body`: 14px under the title of the page (`--g-title`), 4px under a smaller title.
 - Code is the one exception to Inter: `--code`, 13 or 14px.
 
 ## Colour
@@ -39,7 +39,7 @@ Everything else is grey. Colour comes from the product: the pictures, the films,
 
 - Every page starts 54px down and 24px in (20 and 16 on a phone), and is at most 1212px wide: `--p-top`, `--p-side`, `--p-max`.
 - Inside that are twelve columns with 24px between them. On the home page the words take five, the demo takes twelve, and a feature takes four.
-- 4px under a title, 24px from a heading to its content, 16px between cards, 72px between sections (56 on a phone).
+- 14px under the title of the page, 4px under a smaller one, 24px from a heading to its content, 16px between cards, 72px between sections (56 on a phone).
 
 ## Parts
 
