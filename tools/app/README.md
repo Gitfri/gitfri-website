@@ -26,3 +26,6 @@ python3 tools/app/build.py && node tools/help/build.mjs
 - Working on your own computer, the frame looks for the app at `localhost:3100` (`GITFRI_TEST_PAGES=1 npx next dev -p 3100` in canvas-code). `vercel.json` lists the app under `frame-src`.
 - Up to 700px wide it's the phone version: look, ask and comment, with the canvas and Studio offering a link for the computer.
 - Without JavaScript, and for search engines, the pages read as plain pages with the same words.
+- Type follows the app: page titles 24px, the home title 28px, section titles 15px, text 13 to 15px (the "type" block at the end of `app.css`, and the last block of `kit.css` for the single pages). Don't bring big headlines back.
+- There are two buttons everywhere: download for mac and use in browser (`two()` in `app.js`, `tools/site/header.html` and `footer.html`). Phones only get use in browser. The plan buttons on pricing keep their own words.
+- How it works is one stage with five steps (`#follow` in `home.js`, `.hw*` in `app.css`).

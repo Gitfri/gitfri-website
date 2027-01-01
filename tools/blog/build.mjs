@@ -180,7 +180,7 @@ const tryBox = `<aside class="btry">
 <span class="btry-k">// try it on your own repo</span>
 <h2>open your site in gitfri</h2>
 <p>connect a github repo and your pages show up on one canvas. click anything to change it, bring claude, codex or gemini along, and nothing goes live until you press go live.</p>
-<div class="btry-row"><a class="mail" href="${APP}/login">get started free</a><a class="ghost" href="/#pricing">see pricing</a><a class="ghost" href="/mcp">set up your agent</a></div>
+<div class="btry-row"><a class="mail" href="https://github.com/Gitfri/gitfri-mac/releases/latest/download/gitfri.dmg">download for mac</a><a class="ghost" href="${APP}/login">use in browser</a><a class="ghost" href="/#pricing">see pricing</a><a class="ghost" href="/mcp">set up your agent</a></div>
 </aside>`;
 
 function postPage(p, posts) {

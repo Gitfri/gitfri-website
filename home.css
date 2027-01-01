@@ -942,3 +942,7 @@ th,td{border-color:#333}.gloss{gap:0 64px}.gloss div{border-color:#333}
 /* ---------- what is new ---------- */
 /* on a phone the request keeps its buttons whole and its words wrap */
 @media(max-width:700px){.win>.drop{width:max-content;max-width:calc(100% - 24px)}.win>.drop .db{flex:none}.win>.drop .dt{min-width:0}}
+
+/* download for mac sits next to use in browser */
+.gnav .gbtn-line{background:#2a2a2a!important;color:#f2f2f2!important;padding:0 16px!important;border-radius:var(--r)!important}.gnav .gbtn-line:hover{background:#363636!important}.btn.alt{background:#2f2f2f!important;color:#f2f2f2!important}.btn.alt:hover{background:#3a3a3a!important}
+@media(max-width:700px){a[href$="gitfri.dmg"]{display:none!important}.btn.alt,.gcta-plans{background:#f2f2f2!important;color:#181818!important}.row2 .line{background:#f2f2f2;color:#181818}}
