@@ -10,7 +10,8 @@
   --t-card:600 15px/22px Inter,system-ui,sans-serif;      /* a card, a question, a row */
   --t-body:400 15px/24px Inter,system-ui,sans-serif;      /* anything you read */
   --t-ui:500 14px/20px Inter,system-ui,sans-serif;        /* buttons, tabs */
-  --t-side:400 12px/18px Inter,system-ui,sans-serif;      /* the sidebar, nothing else */
+  --t-tab:400 12px/18px Inter,system-ui,sans-serif;       /* every tab, and the sidebar */
+  --i-tab:12px;--i-gap:4px;                               /* the icon in a tab, and the space to its text */
   --t-small:400 13px/20px Inter,system-ui,sans-serif;     /* labels, notes, tables, captions */
   --t-price:600 32px/40px Inter,system-ui,sans-serif;     /* the prices, nothing else */
   /* tracking goes with the size */
@@ -31,7 +32,7 @@
 .hwlearn{padding-top:20px!important}
 @media(max-width:700px){.zscroll:not(.zmh){padding:20px 16px 48px!important}.zscroll.zmh,.zn,.hwtop,.qa{padding-top:20px!important}}
 /* the app shell's own small text */
-.zc .n,.zseg button,.hwmore,.hfn,.znc :is(summary,dd,dt),.znt span,.hfv .vt,.hww span,.hww b{font-size:13px!important;line-height:20px!important}
+.zc .n,.hwmore,.hfn,.znc :is(summary,dd,dt),.znt span,.hfv .vt,.hww span,.hww b{font-size:13px!important;line-height:20px!important}
 /* ---- the pages of their own (kit.css) and their text. pictures of the app inside them keep their own sizes */
 body>main:not(#stage) :is(h1,h2,h3,h4,p,li,dt,dd,summary,td,th,figcaption):not(:is(.app,.win,.fit,.mk,.stage,.term,.vbar,pre) *){font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
 body>main:not(#stage) h1:not(.app *,.win *,.fit *,.mk *,.stage *){font:var(--t-title)!important;letter-spacing:var(--k-title)!important}
@@ -46,7 +47,7 @@ body>main:not(#stage) :is(p,li,dd):not(.app *,.win *,.fit *,.mk *,.stage *,.term
 body>main:not(#stage) :is(.film-index span,.fs-i h3 button,.fs-l button,.agent-row span,a.more):not(.app *){font-size:15px!important;line-height:24px!important}
 .plan-tag,.btry-k,.bmeta,.bmeta *,.byline *{font:var(--t-small)!important}.ghost{font:var(--t-ui)!important}
 /* what acts, and the small print, by name */
-body>main:not(#stage) :is(.btn,.mail,.jump a,.cats :is(a,button),.help-index :is(button,nav a),.addr button,.cmd button):not(:is(.app,.win,.fit,.mk,.stage) *),.btn.wht:not(#x){font:var(--t-ui)!important;letter-spacing:var(--k-body)!important}
+body>main:not(#stage) :is(.btn,.mail,.help-index nav a,.addr button,.cmd button):not(:is(.app,.win,.fit,.mk,.stage) *),.btn.wht:not(#x){font:var(--t-ui)!important;letter-spacing:var(--k-body)!important}
 body>main:not(#stage) :is(.hcard :is(span,p),.stuck p,.film-t b,.film-t>p b,.fs-l h3,.film-links a,.split-t a):not(.app *){font-size:15px!important;line-height:24px!important}
 body>main:not(#stage) .hcard :is(span,p):not(b){font:var(--t-small)!important}
 .hcard .hcard-t:not(#x),.bcard-t{font:var(--t-card)!important;letter-spacing:var(--k-body)!important}.bfeat .bcard-t{font:var(--t-section)!important;letter-spacing:var(--k-section)!important}
@@ -68,7 +69,13 @@ html.in .fhead{padding-top:0!important}html:not(.in) .fhead{padding-top:96px!imp
 .hft>p:not(.hfn),.hft li,.hwg p{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
 .hws b,.hwg h3,.pr h3,.zn h3,.zc b,.zmc b{font:var(--t-card)!important;letter-spacing:var(--k-body)!important}
 .zc .t span:not(b span),.zmc span{font-size:13px!important;line-height:20px!important}
-.zside :is(.znav a,.zsb){font-size:12px!important;line-height:18px!important}
-@media(max-width:700px){.zside :is(.znav a,.zsb){font-size:15px!important;line-height:22px!important}}
-.zl .znav a,.zb,.hwpl,.pick button,.zmch button,.ztop .in,.qf div,.zwbt .zb{font-size:14px!important;line-height:20px!important}
+/* tabs: 12px text, a 12px icon, 4px between them, in every set of tabs. a new set goes in this list.
+   side by side they are all 500, so picking one never moves the others. a list down the side is 400, and 500 for the open one */
+:is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.hwpl,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button,.zside .znav a,.zside .zsb,.ysnav>button):not(#x):not(#y){font-size:12px!important;line-height:18px!important;letter-spacing:var(--k-body)!important}
+:is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.hwpl,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button):not(.znav a):not(#x):not(#y){font-weight:500!important}
+:is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.hwpl,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button,.zside .znav a,.zside .zsb,.ysnav>button):not(#x):not(#y)>:is(svg,img):first-child{width:var(--i-tab)!important;height:var(--i-tab)!important}
+:is(.zt,.zl .znav a,.zside .znav a,.zside .zsb,.ysnav>button):not(#x):not(#y){gap:var(--i-gap)!important}
+/* on a phone the sidebar and the settings list are full-width rows to tap, so they stay big */
+@media(max-width:700px){:is(.zside .znav a,.zside .zsb,.ysnav>button):not(#x):not(#y){font-size:15px!important;line-height:22px!important;gap:11px!important}:is(.zside .znav a,.zside .zsb,.ysnav>button):not(#x):not(#y)>svg:first-child{width:18px!important;height:18px!important}}
+.zb,.zmch button,.ztop .in,.qf div,.zwbt .zb{font-size:14px!important;line-height:20px!important}
 }
