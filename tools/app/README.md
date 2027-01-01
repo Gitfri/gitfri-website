@@ -36,3 +36,9 @@ python3 tools/app/build.py && node tools/help/build.mjs
 Pricing: the tab and `/pricing` are the same page, `pages/pricing.html`, styled by `pricing.css`, which sizes to the tab and not the window. `/globe.js` draws the globe behind its title. The plans and prices come from the app's `lib/billing/plans.ts`.
 
 Download for mac is one button everywhere: the last block of `home.css` and of `kit.css` finds links to `gitfri.dmg` and gives them the solid apple, white on dark and black on light. Change it in both.
+
+## The films on the cards
+
+`node tools/app/films.cjs` records the short films from the site's own demos, one at a time (`FILMS=/tmp/films` for where they go). Copy `big/*.mp4` (1600x900, for the player) to `app/th/big/` and the small ones (800x450) to `app/th/`, and make `app/th/<name>.webp` from a frame. `video/l-connect.mp4` is the connect film at 1280x720.
+
+A card on home, and anything with `data-player`, opens its film in the player over the page (`player()` in `app.js`), which can swap the film for the live demo. Nothing opens in a new tab.
