@@ -29,6 +29,13 @@ const MIME = { '.js': 'application/javascript', '.css': 'text/css', '.ttf': 'fon
 async function launch(more = []) { return chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', /* without this the screencast comes out at 1× and is only blown up */ `--force-device-scale-factor=${DSF}`, /* sandboxed page frames in the page's own process, or they draw at the wrong scale */ '--disable-features=IsolateSandboxedIframes', '--disable-site-isolation-trials', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', ...more] }); }
 async function ctx(b, { w = 1440, h = 810, theme = process.env.THEME || 'light', dsf = DSF, extra = '' } = {}) {
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' });
+  // every page of this context waits and animates on the slowed clock too, whoever opens it
+  const open = c.newPage.bind(c);
+  c.newPage = async () => {
+    const pg = await open(), wait0 = pg.waitForTimeout.bind(pg); pg.waitForTimeout = ms => wait0(ms * SLOW);
+    if (SLOW !== 1) { const an = await c.newCDPSession(pg); await an.send('Animation.enable'); await an.send('Animation.setPlaybackRate', { playbackRate: 1 / SLOW }); }
+    return pg;
+  };
   if (SLOW !== 1) await c.addInitScript({ content: CLOCK });
   await c.addInitScript(`try{localStorage.setItem('cc.theme','${theme}');localStorage.setItem('cc.tips.v1','1');localStorage.setItem('cc.tips.v2','1');localStorage.setItem('cc.helper','off');${process.env.GREY ? `localStorage.setItem('cc.look','quiet');localStorage.setItem('cc.grey','${process.env.GREY}');` : ''}${process.env.FLOATING === '0' ? '' : `localStorage.setItem('cc.floating','1');localStorage.setItem('cc.agentLook','1');`}}catch(e){}` + extra);
   await c.addInitScript("Object.defineProperty(Navigator.prototype,'platform',{get:()=>'MacIntel'})");
@@ -50,8 +57,7 @@ async function ctx(b, { w = 1440, h = 810, theme = process.env.THEME || 'light',
   return c;
 }
 async function page(c, { me = 'tural', wait = 7000, query = '' } = {}) {
-  const pg = await c.newPage(); const wait0 = pg.waitForTimeout.bind(pg); pg.waitForTimeout = ms => wait0(ms * SLOW);
-  if (SLOW !== 1) { const an = await c.newCDPSession(pg); await an.send('Animation.enable'); await an.send('Animation.setPlaybackRate', { playbackRate: 1 / SLOW }); }
+  const pg = await c.newPage();
   pg.on('console', m => m.type() === 'error' && !m.text().includes('500') && console.log('console:', m.text().slice(0, 160)));
   pg.on('pageerror', e => console.log('pageerror:', String(e).slice(0, 200)));
   await pg.goto(`${process.env.EDITOR || 'http://localhost:3005/zmock'}?me=${me}${query}`, { timeout: 180000 });
@@ -126,4 +132,4 @@ async function fitLeft(pg) {
   for (let i = 0; i < 8; i++) { await pg.mouse.wheel(0, 3.4); await pg.waitForTimeout(30); }
   await pg.keyboard.up('Control'); await pg.waitForTimeout(200);
 }
-module.exports = { place, fitLeft, launch, ctx, page, sleep, FIT, ZSEL, HIDE_LAYERS, showLayers, newPage, recorder, glide, typeSlow, press, click, clickLoc };
+module.exports = { SLOW, DSF, CLOCK, place, fitLeft, launch, ctx, page, sleep, FIT, ZSEL, HIDE_LAYERS, showLayers, newPage, recorder, glide, typeSlow, press, click, clickLoc };

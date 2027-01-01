@@ -6,7 +6,7 @@ const { L, club: M, open } = require('./lib');
 const { seed, say } = require('./stills');
 const esm = require('./esm');
 const { T, F, pill, IMG } = M;
-const INK = '#111111', BLUE = '#2b6fd6', AMBER = '#f2c063', D = 1.5;
+const INK = '#111111', BLUE = '#2b6fd6', AMBER = '#f2c063', D = +process.env.D || 2.5; // pixels for each point: a crop 960 wide gives 2400 real pixels
 const OUT = process.env.CLIPS || path.join(__dirname, '../../video/f');
 fs.mkdirSync(OUT, { recursive: true });
 const C = {};
@@ -15,13 +15,13 @@ async function rec(pg, name, [X, Y, W], act, { still, hold = 900, size = [1440, 
   const dir = `/tmp/clip-${name}`; fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
   const cdp = await pg.context().newCDPSession(pg), fr = []; let n = 0;
   cdp.on('Page.screencastFrame', f => { const file = `${dir}/${String(n++).padStart(4, '0')}.jpg`; fs.writeFileSync(file, Buffer.from(f.data, 'base64')); fr.push([file, f.metadata.timestamp]); cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {}); });
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 93, maxWidth: size[0] * D, maxHeight: size[1] * D, everyNthFrame: 1 });
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 93, maxWidth: Math.round(size[0] * D), maxHeight: Math.round(size[1] * D), everyNthFrame: 1 });
   const t0 = Date.now() / 1000; await pg.waitForTimeout(350); await act(); await pg.waitForTimeout(hold); const end = Date.now() / 1000;
   await cdp.send('Page.stopScreencast');
-  const txt = fr.map(([f, t], i) => `file '${f}'\nduration ${Math.max(.001, (i + 1 < fr.length ? fr[i + 1][1] : end) - t).toFixed(3)}`).join('\n') + `\nfile '${fr.at(-1)[0]}'\n`; fs.writeFileSync(dir + '/l.txt', txt);
+  const txt = fr.map(([f, t], i) => `file '${f}'\nduration ${Math.max(.001, ((i + 1 < fr.length ? fr[i + 1][1] : end) - t) / L.SLOW).toFixed(3)}`).join('\n') + `\nfile '${fr.at(-1)[0]}'\n`; fs.writeFileSync(dir + '/l.txt', txt);
   const r = v => Math.round(v * D / 2) * 2, out = `${OUT}/${name}.mp4`;
-  const q = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', dir + '/l.txt', '-vf', `crop=${r(W)}:${r(W / 1.6)}:${r(X)}:${r(Y)},fps=30,scale=1440:900:flags=lanczos,format=yuv420p`, '-c:v', 'libx264', '-crf', '25', '-preset', 'slow', '-movflags', '+faststart', out]); if (q.status) console.log(name, String(q.stderr).slice(0, 400));
-  const len = end - t0; spawnSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(Math.max(0, still ?? len - .7)), '-i', out, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '82', `${OUT}/${name}.webp`]);
+  const q = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', dir + '/l.txt', '-vf', `crop=${r(W)}:${r(W / 1.6)}:${r(X)}:${r(Y)},fps=30,scale=2400:1500:flags=lanczos,format=yuv420p`, '-c:v', 'libx264', '-crf', '23', '-preset', 'slow', '-movflags', '+faststart', out]); if (q.status) console.log(name, String(q.stderr).slice(0, 400));
+  const len = (end - t0) / L.SLOW; spawnSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(Math.max(0, still ?? len - .7)), '-i', out, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '82', `${OUT}/${name}.webp`]);
   console.log(name, fr.length, 'frames', len.toFixed(1) + 's', Math.round(fs.statSync(out).size / 1024) + 'KB');
 }
 // ---- hands ----
@@ -79,7 +79,7 @@ C.check = async b => { const TERM = process.env.TERM_DIR || '/tmp/term', FAKE = 
   await w(`${gry('> ')}fit the home page on a phone\r\n\r\n${org('●')} ${B('gitfri')} - edit_design ${gry('(5 operations)')}\r\n  ${gry('⎿  Updated Home — Phone')}\r\n\r\n`);
   await rec(pg, 'check', [330, 60, 1110], async () => { await x.w(300); await w(`${org('●')} ${B('gitfri')} - check_work ${gry('(Home — Phone)')}\r\n`); await x.w(800); await w(`  ${gry('⎿')}  ${yel('fix')}   Intro: Hard to read: 1.9 : 1 against\r\n            what’s behind it, and it needs 4.5 : 1\r\n\r\n`); await x.w(1300); await w(`${org('●')} ${B('gitfri')} - edit_design ${gry('(1 operation)')}\r\n\r\n`); await x.patch(I, { color: '#55554f' }); await x.w(1000); await w(`${org('●')} ${B('gitfri')} - check_work\r\n`); await x.w(600); await w(`  ${gry('⎿')}  ${grn('✓')} Nothing to fix\r\n\r\n${org('●')} Done. The intro is easy to read now.\r\n`); await x.w(900); }); await x.done(); };
 C.taste = async b => { const x = await go(b); const { pg } = x; const ids = await x.make([0, 440, 880].map((X, i) => ({ ...M.card({ img: ['mw-week', 'mw-launch', 'mw-team'][i], h: ['Your week, sorted.', 'Launch day, calmly.', 'See who has room.'][i] }), name: 'Card', x: X, radius: 28 }))); await x.esc(); await x.agent({ via: 'Claude', state: 'editing', created: ids, ids }); await x.w(1300); await x.place(ids[0], [110, 190, 300]); await pg.keyboard.press('Meta+a'); await x.hide(300, 860);
-  await rec(pg, 'taste', [60, 100, 1200], async () => { for (const id of ids) { await pg.evaluate(id => window.__ccDesign().patch(id, { radius: 0 }), id); await x.w(260); } await pg.keyboard.press('ArrowRight'); const y = pg.locator('[data-taste-yes]').first(); await y.waitFor({ timeout: 5000 }).catch(() => {}); await x.w(900); if (await y.count()) { await x.tapL(y, 26); } await x.w(1000); }, { still: 3 }); await x.done(); };
+  await rec(pg, 'taste', [60, 100, 1200], async () => { for (const id of ids) { await pg.evaluate(id => window.__ccDesign().patch(id, { radius: 0 }), id); await x.w(260); } await pg.keyboard.press('ArrowRight'); const y = pg.locator('[data-taste-yes]').first(); await y.waitFor({ timeout: 30000 }).catch(() => {}); await x.w(900); if (await y.count()) { await x.tapL(y, 26); } await x.w(1000); }, { still: 3 }); await x.done(); };
 C.chat = async b => { const APP = process.env.APP || path.join(__dirname, '../../../canvas-code'), es = require('module').createRequire((process.env.ESM_DIR || '/tmp/esm') + '/x.js')('esbuild'), out = '/tmp/chat-view.cjs'; es.buildSync({ entryPoints: [path.join(APP, 'lib/connector/chat-view.ts')], bundle: true, platform: 'node', format: 'cjs', outfile: out, tsconfigRaw: '{}', logLevel: 'error' }); const { VIEW_HTML } = require(out);
   const x = await go(b, { dsf: 2 }); const ids = await x.make([M.card({}), { ...M.card({ img: 'mw-launch', h: 'Launch day, without the panic.', fill: '#15131f', ink: '#f4f0ff', soft: '#a9a2c4', tag: '#b79bff' }), x: 480 }]); await x.esc(); await x.fit(); const pics = []; for (const id of ids) pics.push((await x.pg.locator(`[data-design-id="${id}"]`).first().screenshot()).toString('base64')); await x.done();
   const c = await L.ctx(b, { w: 1120, h: 700, dsf: D, theme: 'dark' }), p = await c.newPage(); await p.goto('about:blank'); await p.setContent(`<body style="margin:0;background:#262624;color:#eee;font:16px/1.5 Inter,system-ui"><div style="width:720px;margin:32px auto"><p id="q" style="margin:0 0 20px auto;width:max-content;min-height:24px;background:#141413;border-radius:14px;padding:11px 16px"></p><iframe id="v" sandbox="allow-scripts" style="border:0;width:720px;height:620px;border-radius:12px;opacity:0;transition:opacity .5s"></iframe></div></body>`);

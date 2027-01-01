@@ -20,8 +20,11 @@ const SHOT = process.env.SHOT;
   const hx = ib.x + rel[0] * k, hy = ib.y + rel[1] * k;
   await L.click(pg, hx, hy, 45); await pg.waitForTimeout(1300); await snap(1);
   // 2. colour from the panel
-  const hex = pg.locator('input[value="111111"]').first();
-  if (await hex.count()) { await go(hex, 30); await pg.keyboard.press('Control+a'); await L.typeSlow(pg, '2B6FD6', 90); await pg.keyboard.press('Enter'); await pg.waitForTimeout(1300); }
+  // the colour sits further down the panel: scroll to it like a person would
+  const hex = pg.locator('[data-color-row] input[aria-label="Hex colour"]').first();
+  await L.glide(pg, 1290, 560, 35);
+  for (let i = 0; i < 40 && (await hex.boundingBox()).y > 600; i++) { await pg.mouse.wheel(0, 14); await pg.waitForTimeout(18); }
+  await pg.waitForTimeout(400); await go(hex, 25); await pg.keyboard.press('Control+a'); await L.typeSlow(pg, '2B6FD6', 90); await pg.keyboard.press('Enter'); await pg.waitForTimeout(1600);
   await snap(2);
   // 3. split view: the same element in the code
   await go(pg.locator('[data-view-tab=split]'), 35); await pg.waitForTimeout(3000); await snap(3);

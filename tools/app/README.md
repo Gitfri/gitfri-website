@@ -39,6 +39,6 @@ Download for mac is one button everywhere: the last block of `home.css` and of `
 
 ## The films on the cards
 
-`node tools/app/films.cjs` records the short films from the site's own demos, one at a time (`FILMS=/tmp/films` for where they go). Copy `big/*.mp4` (1600x900, for the player) to `app/th/big/` and the small ones (800x450) to `app/th/`, and make `app/th/<name>.webp` from a frame. `video/l-connect.mp4` is the connect film at 1280x720.
+`node tools/app/films.cjs` records the short films from the site's own demos, one at a time (`FILMS=/tmp/films` for where they go). Copy the small ones (1280x720, for the cards) to `app/th/`; from `big/` (2560x1440) only `crew` and `draw` go to `app/th/big/` (how it works plays them), and `l-*`, `connect`, `draw`, `fit` (as `l-sizes`), `studio` and `takes` become `video/l-*.mp4`, the how it works films. The page's clock is slowed while it records, see `tools/films-real/README.md`. Make `app/th/<name>.webp` from a frame.
 
-A card on home, and anything with `data-player`, opens its film in the player over the page (`player()` in `app.js`), which can swap the film for the live demo. Nothing opens in a new tab.
+The player over the page is `player()` in `app.js`. A card on home opens as the live demo and nothing else: no title, no film, the close button inside the container (arrow keys go to the next one). Anything with `data-player` opens as a film. On a phone a card opens the page made for phones. The drawing of the connection (`#wire`) is on the Connect page (`wired` in `app.js`), not on a card. Nothing opens in a new tab.

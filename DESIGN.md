@@ -51,7 +51,9 @@ Everything else is grey. Colour comes from the product: the pictures, the films,
 - **A feature on the home page:** 304px high, 4px inside, the picture on top, its name and one line under it.
 - **Icons:** the line icons in `tools/app/icons.json`, 16 to 18px, the colour of quiet text.
 - **Tabs:** 12px text, a 12px icon and 4px between them, in every set of tabs and every menu that opens. The one rule is in `system.css`; add a new one to its list. Only the phone menu and the settings list on a phone are bigger (15px), because they are rows to tap. Switching never moves the page. Everything behind the tabs takes the height of the longest one.
-- **Films:** open in the player over the page, never in a new tab.
+- **Demos and films:** open in the player over the page, never in a new tab. Only the demo or film shows, with the close button inside the container.
+- **Close buttons:** one look everywhere: 32px, 8px corners, a 16px cross, no fill at rest and a soft grey fill under the pointer. The rule is the `.zpl .x` block in `tools/app/app.css`; add a new close button there.
+- **Hover:** a button never changes size. An arrow may grow only in a link that stands on its own.
 
 ## Checking
 
