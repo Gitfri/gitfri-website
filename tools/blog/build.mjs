@@ -153,6 +153,7 @@ ${extra}<link rel="alternate" type="application/rss+xml" title="the gitfri blog"
 <link rel="stylesheet" href="/legal.css">
 <link rel="stylesheet" href="/help.css">
 <link rel="stylesheet" href="/blog.css">
+<script src="/in.js"></script>
 <link rel="stylesheet" href="/kit.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 <!-- Vercel Web Analytics: cookieless page views, served from our own domain -->

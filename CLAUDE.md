@@ -10,7 +10,7 @@ gitfri.com: static HTML pages served by Vercel, no framework and no build step o
 |---|---|---|
 | Home, how it works, pricing | `tools/app/` (`tools/app/README.md`) | `python3 tools/app/build.py`, then `node tools/help/build.mjs` |
 | Features, demos, compare and other single pages | the `.html` file | `node tools/help/build.mjs` if you added a page or changed an FAQ (sitemap, `llms.txt`, FAQ data) |
-| Header or footer | `tools/site/header.html`, `footer.html` | `python3 tools/site/restyle.py`, `node tools/help/build.mjs`, then `node tools/blog/build.mjs` |
+| Header, or the row of small print under single pages (the home page has no footer: its links are in the sidebar, `tools/app/app.js`) | `tools/site/header.html`, `footer.html` | `python3 tools/site/restyle.py`, `node tools/help/build.mjs`, then `node tools/blog/build.mjs` |
 | Help center (`help/`) | the app's `lib/learn/articles.ts`, or `tools/help/extras.json` for website-only tips | `node --experimental-strip-types tools/help/sync.mjs ../canvas-code/lib/learn/articles.ts`, `node tools/help/build.mjs` |
 | Blog (`blog/`) | `tools/blog/posts/<slug>.md` | `node tools/blog/build.mjs && node tools/help/build.mjs` |
 
@@ -23,6 +23,7 @@ Never edit `index.html`, `how-it-works.html`, `pricing.html`, `app/` or files in
 - The panels behind pictures are textures in `img/look/tex-*.webp` (`tools/shots-charcoal/textures.py`). The globe (`globe.js`) is for the pricing page only.
 - Product pictures are real screenshots in `img/look/` (`tools/shots-charcoal/README.md`). Don't draw UI by hand, except the demos people can press on the home page, which copy the real editor.
 - `vercel.json` has a strict Content-Security-Policy. A script, picture, font, video or API from another domain is blocked until it is added there. Prefer hosting files here.
+- Every single page also opens inside the home page's pane (`/#p/security`), so `/in.js` stays first in its head.
 - `classic.html` (the old home) and `next*.html` (previews) are not the live home page.
 - `designs/` holds pages designed in gitfri that aren't part of the site yet. `.vercelignore` keeps them off gitfri.com, also after a Go live. Don't delete them on `main`: that clashes with the working copies on `canvas/…`. To publish one, move it to its real address.
 - `api/waitlist.js` is unused and kept on purpose.

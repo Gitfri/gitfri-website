@@ -50,6 +50,7 @@ const head = ({ title, description, path, type = "article", ld = null }) => `<!d
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/legal.css">
 <link rel="stylesheet" href="/help.css">
+<script src="/in.js"></script>
 <link rel="stylesheet" href="/kit.css">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ""}<!-- Vercel Web Analytics: cookieless page views, served from our own domain -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>

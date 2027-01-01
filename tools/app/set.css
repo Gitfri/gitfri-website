@@ -19,4 +19,4 @@
 :root[data-look=warm] :is(.zb.w,.tr .w,.sb.w,.askb .send){background:#0b6fe0!important;color:#fff!important}:root[data-look=warm] .swt[aria-checked=true]{background:#0b6fe0!important}:root[data-look=warm] .swt[aria-checked=true] i{background:#fff}
 :root[data-glow=false] :is(.tk2.busy,.nd2.on){box-shadow:inset 0 0 0 1px #555!important}
 :root[data-floating=false] .tr{--dk:1}:root[data-floating=false] .tb{left:0;right:0;top:0;gap:0;background:#292929;border-bottom:1px solid #3a3a3a}:root[data-floating=false] .tb .ti{box-shadow:none;border-radius:0}:root[data-floating=false] .dock{border-radius:0!important;left:0;top:89px;bottom:0;align-content:start;width:50px}:root[data-floating=false] .lay{left:0;top:45px;width:50px;border-radius:0;box-shadow:inset 0 0 0 1px #343434}:root[data-floating=false] .pl{left:50px;top:45px;bottom:0;border-radius:0}:root[data-floating=false] .pr{right:0;top:45px;bottom:0;max-height:none;border-radius:0}
-:root[data-th=light] :is(.znav,.zwt,.zws,.dock,.ch,.pop,.setw,.tk2) img[src*="codex"]{filter:invert(1)}
+:root[data-th=light] :is(.znav,.znt,.zws,.dock,.ch,.pop,.setw,.tk2) img[src*="codex"]{filter:invert(1)}

@@ -8,9 +8,9 @@ python3 tools/app/build.py && node tools/help/build.mjs
 
 | To change | Edit |
 |---|---|
-| The sidebar, tabs, search, features, footer's place | `app.js` (`F` is the list of features, `PG` the pages, `OLD` the old section links) |
+| The sidebar, tabs, search, features | `app.js` (`F` is the list of features, `PG` the pages, `SITE` the other pages in the sidebar, `OLD` the old section links) |
 | Words on how it works, pricing and questions; titles and link previews | `pages/*.html` |
-| Footer links | `footer.html` |
+| The plain links at the end of the page, for search engines and without JavaScript (people see the sidebar) | `footer.html` |
 | Blank canvas, Studio, Board | the app itself: they show `app.gitfri.com/play` in a frame (`play.js`; "The play page" in the app's `docs/notes/floating-look.md`), so they follow the app by themselves |
 | The small canvas for phones, and when the app can't be reached | `try.js`, `try.css` |
 | Settings | `set.js`, `set.css` |
@@ -23,6 +23,8 @@ python3 tools/app/build.py && node tools/help/build.mjs
 
 - The build writes `index.html`, `how-it-works.html`, `pricing.html`, `app/app.css`, `app/first.js` and `app/app.js`. `app/shaders.js` is the app's own shader code, bundled from `shaders.ts` the way `tools/home/build.mjs` does it. `app/th/` holds the card films and pictures (`m-*` are the phone ones), `app/sounds/` the app's finish sounds.
 - Class names in `try.*` and `set.*` get a `y` in front when built, so they can't meet the ones in `home.css`. Greys become `--kNN` variables so Settings can switch the theme: write greys as `#NNNNNN`, and use `rgb()` for a grey that must never change.
+- There is no footer. Security, help, blog and every other single page opens inside the pane (`#p/security`): `showPage` in `app.js` frames it, and `/in.js`, first thing in that page, takes its header and footer off, follows the theme and keeps its links inside. Their own addresses still work, with a header and one row of small print. A new page goes into `PAGE` in `app.js`. `vercel.json` therefore lets this site, and only this site, frame itself.
+- The editor's frame (`play.js`) sits beside the page, laid over the pane, and is never taken out: it starts loading when the home page goes quiet or a hand comes near, so the canvas opens at once and keeps what was drawn. The moving "/>" is the app's own (`components/LogoLoader.tsx` there).
 - Tabs live after the `#`. A feature's name there must not be an id on the page, or the browser scrolls to it.
 - Working on your own computer, the frame looks for the app at `localhost:3100` (`GITFRI_TEST_PAGES=1 npx next dev -p 3100` in canvas-code). `vercel.json` lists the app under `frame-src`.
 - Up to 700px wide it's the phone version: look, ask and comment, with the canvas and Studio offering a link for the computer.

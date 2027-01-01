@@ -6,14 +6,14 @@ const AG={claude:['Claude','/img/agents/claude-color.svg','#d97757'],codex:['Cod
 const ASK=[
  {q:'make it feel like morning',k:/morn|warm|sun|orange|yellow|cos|colou?r/i,d:'Warming up the colours',s:'It feels like sunrise now',o:{warm:1}},
  {q:'write a friendlier headline',k:/head|title|word|write|text|copy|friend/i,d:'Trying a few headlines',s:'Shorter, and a bit kinder',o:{text:'Your week, sorted by Monday.'}},
- {q:'round everything off',k:/round|corner|soft|shape/i,d:'Softening the corners',s:'Softer all the way round',o:{round:1}}];
-const BASE={warm:0,round:0,text:'One calm plan for the whole team.'};
+ {q:'give it sharper corners',k:/sharp|square|corner|round|shape/i,d:'Straightening the corners',s:'Crisp all the way round',o:{sharp:1}}];
+const BASE={warm:0,sharp:0,text:'One calm plan for the whole team.'};
 /* the page at its phone size, so nothing has to shrink */
 function hero(root){let s={...BASE},live={...BASE},hist=[],who='claude',busy=false,mine=false;const on=()=>root.isConnected&&E.isConnected;
- const E=document.createElement('div');E.className='zmo';E.innerHTML=`<div class="zmst"><div class="zmtop"><span>${i('file')}merrowby</span><button data-u aria-label="undo" disabled>${i('undo')}</button><button data-g class="g" disabled>${i('rocket')}<b>Go live</b></button></div><div class="zmpg"><div class="zmnav"><b>merrowby</b><span>Start free</span></div><h3></h3><small>one week everyone can see.</small><em>Plan this week</em>${window.__page.week(2)}<i class="zmsc"></i></div><div class="zmsay" role="status" hidden></div></div>
+ const E=document.createElement('div');E.className='zmo';E.innerHTML=`<div class="zmst"><div class="zmtop"><span>${i('file')}merrowby</span><button data-u aria-label="undo" disabled>${i('undo')}</button><button data-g class="g" disabled>${i('rocket')}<b>Go live</b></button></div><div class="zmpg"><div class="zmnav"><b>merrowby</b><span>Try merrowby</span></div><h3></h3><small>one week everyone can see.</small><em>Plan this week</em><div class="zmph">${window.__page.week(2)}</div><i class="zmsc"></i></div><div class="zmsay" role="status" hidden></div></div>
 <form class="zmask" autocomplete="off"><div class="zmch">${ASK.map((a,n)=>`<button type="button" data-n="${n}">${a.q}</button>`).join('')}</div><div class="zmin"><button type="button" data-w></button><input placeholder="What should change?" aria-label="what should change?" maxlength="80" enterkeyhint="send"><button class="s" aria-label="ask">${i('send')}</button></div></form>`;
  root.append(E);const P=$('.zmpg',E),T=$('h3',E),say=$('.zmsay',E),inp=$('input',E),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
- const draw=()=>{P.classList.toggle('warm',!!s.warm);P.classList.toggle('round',!!s.round);T.textContent=s.text;$('[data-u]',E).disabled=busy||!hist.length;$('[data-g]',E).disabled=busy||same(s,live);$$('.zmch button',E).forEach(b=>b.disabled=busy)};
+ const draw=()=>{P.classList.toggle('warm',!!s.warm);P.classList.toggle('sharp',!!s.sharp);T.textContent=s.text;$('[data-u]',E).disabled=busy||!hist.length;$('[data-g]',E).disabled=busy||same(s,live);$$('.zmch button',E).forEach(b=>b.disabled=busy)};
  const w=()=>{const b=$('[data-w]',E);b.innerHTML=`<img src="${AG[who][1]}" alt="">${i('ud')}`;b.setAttribute('aria-label',`${AG[who][0]} answers. change agent`)};w();
  const tell=(t,m,ic,work,btn='')=>{say.hidden=false;say.classList.toggle('w',!!work);say.innerHTML=`<i>${ic}</i><span><b></b><small></small></span>${btn}`;$('b',say).textContent=t;$('small',say).textContent=m};
  let ht;const hide=t=>{clearTimeout(ht);ht=setTimeout(()=>say.hidden=true,t)};
