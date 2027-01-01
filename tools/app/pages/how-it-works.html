@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>how gitfri works: follow one change</title>
+<title>how gitfri works: one change, from canvas to live site</title>
 <meta name="description" content="watch one headline go from your canvas, to a safe copy in your github repo, to your live site. nothing goes live until you press go live.">
 <link rel="canonical" href="https://www.gitfri.com/how-it-works">
 <meta property="og:title" content="how gitfri works: follow one change">
@@ -29,8 +29,11 @@
 </head>
 <body>
 <main class="view" id="v-how">
+<header class="wrap hwtop"><h1>how gitfri works.</h1><p>watch one change go from the canvas to a live site. then make your own, step by step.</p>
+<div class="pick" id="pick" role="group" aria-label="what do you want to see?"></div></header>
 <div class="wrap hw" id="follow">
-<header class="hwh"><div><h1>follow one change to your live site.</h1><p>five steps, and visitors only ever see the last one.</p></div><button type="button" class="hwpl" id="hwpl" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path/></svg><span>pause</span></button></header>
+<header class="hwh"><p>five steps, and visitors only ever see the last one.</p><button type="button" class="hwpl" id="hwpl" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path/></svg><span>pause</span></button></header>
+
 <div class="hwm">
 <ol class="hws" aria-label="the five steps"><li><button type="button" data-h="0"><i>1</i><span><b>open your repo</b><em><u>pick your site from github. every page shows up on the canvas, running. nothing has changed yet.</u></em></span></button></li><li><button type="button" data-h="1"><i>2</i><span><b>change something</b><em><u>click the headline and type, or ask your agent. your team sees it as it happens.</u></em></span></button></li><li><button type="button" data-h="2"><i>3</i><span><b>the code follows</b><em><u>gitfri rewrites that one line of your code. the rest stays the way you wrote it.</u></em></span></button></li><li><button type="button" data-h="3"><i>4</i><span><b>saved in your repo</b><em><u>your work is kept in gitfri’s own copy, inside your repo. visitors still see the old headline.</u></em></span></button></li><li><button type="button" data-h="4"><i>5</i><span><b>go live</b><em><u>check what will change, then put it live. this is the only step visitors can see.</u></em></span></button></li></ol>
 <div class="hwr"><div class="hwst" id="hwst" data-s="0">
@@ -47,8 +50,9 @@
 </div>
 <div class="hwl"><section><h2>what you can open</h2><dl><div><dt><svg class="k" data-ic="code" aria-hidden="true"></svg>an html + css site</dt><dd>every page, running. the simplest start.</dd></div><div><dt><svg class="k" data-ic="stack" aria-hidden="true"></svg>next.js or vite + react</dt><dd>each page in its own frame. sign-in and databases don’t run in the preview.</dd></div><div><dt><svg class="k" data-ic="frame" aria-hidden="true"></svg>react native (expo)</dt><dd>each screen, in an iphone. edits go into the right line of your app.</dd></div><div><dt><svg class="k" data-ic="cube" aria-hidden="true"></svg>flutter</dt><dd>your whole app, running on your own mac, in the mac app.</dd></div><div><dt><svg class="k" data-ic="blank" aria-hidden="true"></svg>nothing yet</dt><dd>a blank canvas or a template. turn it into code when you like it.</dd></div></dl></section>
 <section><h2>words you’ll run into</h2><dl><div><dt>canvas</dt><dd>the big space your pages sit on. zoom out and you see all of them.</dd></div><div><dt>repo</dt><dd>the folder on github that holds your site’s code.</dd></div><div><dt>agent</dt><dd>an ai that does things, not only chats. claude, codex and gemini are agents.</dd></div><div><dt>sketch</dt><dd>a design that isn’t code yet. only people you invite can see it.</dd></div><div><dt>turn into code</dt><dd>your agent writes a sketch as a real, working page.</dd></div><div><dt>go live</dt><dd>the button that sends your changes to your real site. the only one that does.</dd></div></dl></section></div>
-<div class="hwe"><p>that’s all of it. try it on a blank canvas, no account needed.</p><a class="zb" href="/tutorials">see the tutorials</a><a class="zb w" href="/#try-canvas">open the canvas</a></div>
+<div class="hwe"><p>that’s all of it. now try it on something of yours.</p><button type="button" class="zb" data-path="site">i have a website</button><button type="button" class="zb" data-path="new">i’m starting from nothing</button></div>
 </div>
+<section class="wrap hwlearn" id="lessons" hidden><div class="school"><div class="les" id="les"></div><article class="lesson" id="lesson"><video controls muted playsinline preload="metadata"></video><div class="nofilm" hidden></div><div class="lt"><h2></h2><p></p><ol class="steps"></ol><div class="ctas"><button class="btn main" id="next">done, next lesson</button></div></div></article></div><p class="hwmore">looking for one thing? there are 31 short guides in the <a href="/help">help center</a>.</p></section>
 <div class="wrap"><div class="final"><h2>what would you change first?</h2><p class="fsub">say it like you’d tell a teammate. nothing goes live until you say so.</p><div class="ask"><p class="typed" aria-hidden="true"></p><div class="row"><span class="small">free. no card needed.</span><span class="row2"><a class="btn main" href="https://github.com/Gitfri/gitfri-mac/releases/latest/download/gitfri.dmg">download for mac</a><a class="btn line" href="https://app.gitfri.com/login">use in browser</a></span></div></div></div></div>
 </main>
 </body>

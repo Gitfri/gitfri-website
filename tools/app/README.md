@@ -1,6 +1,6 @@
 # the site that works like the app
 
-Home, how it works, tutorials and what's new are one page that looks and works like gitfri: a sidebar, tabs, a canvas, Studio, the Board and Settings. It's generated, so edit here and build:
+Home, how it works, connect, pricing and questions are one page that looks and works like gitfri: a sidebar, tabs, a canvas, Studio, the Board and Settings. It's generated, so edit here and build:
 
 ```bash
 python3 tools/app/build.py && node tools/help/build.mjs
@@ -9,18 +9,19 @@ python3 tools/app/build.py && node tools/help/build.mjs
 | To change | Edit |
 |---|---|
 | The sidebar, tabs, search, features, footer's place | `app.js` (`F` is the list of features, `PG` the pages, `OLD` the old section links) |
-| Words on how it works, tutorials, pricing cards, questions; titles and link previews | `pages/*.html` |
+| Words on how it works, pricing and questions; titles and link previews | `pages/*.html` |
 | Footer links | `footer.html` |
 | Blank canvas, Studio, Board | the app itself: they show `app.gitfri.com/play` in a frame (`play.js`; "The play page" in the app's `docs/notes/floating-look.md`), so they follow the app by themselves |
 | The small canvas for phones, and when the app can't be reached | `try.js`, `try.css` |
 | Settings | `set.js`, `set.css` |
-| Claude, Codex, Gemini and GitHub page | `with.js` |
+| Connect: github, then the agents behind tabs (`#with-claude` opens a tab) | `with.js` |
+| The lessons, tabs of how it works (`#lessons`, `#lessons-new`, `#lessons-agent`) | `/home.js`; their films are `video/l-*.mp4` |
 | Backdrops | `light.js` (the eight looks are used by the blank canvas too) |
 | The phone version | `phone.js` and the end of `app.css` |
 | The demos inside features | `tools/home/demos.ts` and `/home.js` (`tools/home/README.md`) |
 | Icons | `icons.mjs`, run from here with gitfri/canvas-code at `/home/user/canvas-code` (change the path at the top if it's elsewhere) |
 
-- The build writes `index.html`, `how-it-works.html`, `tutorials.html`, `pricing.html`, `app/app.css`, `app/first.js` and `app/app.js`. `app/shaders.js` is the app's own shader code, bundled from `shaders.ts` the way `tools/home/build.mjs` does it. `app/th/` holds the card films and pictures (`m-*` are the phone ones), `app/sounds/` the app's finish sounds.
+- The build writes `index.html`, `how-it-works.html`, `pricing.html`, `app/app.css`, `app/first.js` and `app/app.js`. `app/shaders.js` is the app's own shader code, bundled from `shaders.ts` the way `tools/home/build.mjs` does it. `app/th/` holds the card films and pictures (`m-*` are the phone ones), `app/sounds/` the app's finish sounds.
 - Class names in `try.*` and `set.*` get a `y` in front when built, so they can't meet the ones in `home.css`. Greys become `--kNN` variables so Settings can switch the theme: write greys as `#NNNNNN`, and use `rgb()` for a grey that must never change.
 - Tabs live after the `#`. A feature's name there must not be an id on the page, or the browser scrolls to it.
 - Working on your own computer, the frame looks for the app at `localhost:3100` (`GITFRI_TEST_PAGES=1 npx next dev -p 3100` in canvas-code). `vercel.json` lists the app under `frame-src`.
