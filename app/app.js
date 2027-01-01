@@ -407,7 +407,7 @@ for(const k in nodes)nodes[k].hidden=false;
 const Z=document.createElement('div');Z.className='z';document.body.append(Z);
 const TRY={'try-canvas':['blank canvas','pen','design something from nothing'],'try-studio':['studio','flow','build from the things you like'],'try-board':['board','board','every request, from asked to live']};
 /* any other page of the site opens in the same pane (in.js takes its header and footer off). its own address still works, for links and search */
-const SITE={product:[['/features','list','every feature'],['/demos','film','demo films']],learn:[['/help','book','help center'],['/blog','note','blog'],['/mcp','code','mcp docs'],['/claude','/img/agents/claude-color.svg','gitfri + claude']]};
+const SITE={product:[['/features','list','every feature'],['/demos','film','demo films']],learn:[['/help','book','help center'],['/blog','note','blog'],['/mcp','code','mcp docs']]};
 const PAGE=/^\/(features|demos|mcp|claude|figma-to-code|visual-editor|security|privacy|terms|refunds|support|compare\/figma|(help|blog)(\/[\w-]+)?)\/?$/;
 const AG=['claude','codex','gemini','other'];let agent='';
 const M=window.__phone;let big=!M.is(),feat=false,poke=false,tabs=['merrowby'],at='',view='all',list=false,isNew=false,pane='',page='',stop=null;
