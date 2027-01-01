@@ -323,17 +323,23 @@ const WAY={claude:'One click in the desktop app',codex:'One line, then click All
 let now='claude',sub=0,el=null;
 const rows=o=>o.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
 const pick=(o,...k)=>k.map(x=>o.rows.find(r=>r[0]===x)).filter(Boolean);
-function spec(k,first){const o=W[k],s=o.set[sub],b=$('.znp',el);
+// every agent and every way to connect is on the page from the start, one on top of the other, and only one shows:
+// the card is as tall as the longest of them, so nothing moves when you switch
+const act=s=>s[2]==='c'?`<div class="zwcd"><code>${esc(s[3])}</code><button class="zb" data-cp>Copy</button></div>`:`<a class="zb w" href="${s[4]}" ${s[4][0]==='/'?'':'target="_blank" rel="noopener"'}>${s[3]}</a>`;
+const AG=['claude','codex','gemini','other'];
+const panels=()=>`<div class="znx">${AG.map(k=>{const o=W[k];return`<div class="zns" data-k="${k}"><h3>${L[k][0]} ${o.h}</h3><div class="zseg" role="group" aria-label="Ways to connect">${o.set.map((x,n)=>`<button data-n="${n}">${x[0]}</button>`).join('')}</div><div class="znx">${o.set.map((x,n)=>`<div class="znw" data-w="${n}"><p>${x[1]}</p>${act(x)}</div>`).join('')}</div><dl>${rows(pick(o,'Where it runs','Ready to go','Good to know','Who pays'))}</dl></div>`}).join('')}</div><div class="znx">${AG.map(k=>`<div class="zwv" data-k="${k}">${W[k].v()}</div>`).join('')}</div>`;
+const show=(e,on)=>{e.classList.toggle('on',on);e.inert=!on};
+function spec(k){
  $$('.znt a',el).forEach(a=>a.toggleAttribute('aria-current',a.dataset.k===k));
- b.innerHTML=`<div class="zns"><h3>${L[k][0]} ${o.h}</h3>${o.set.length>1?`<div class="zseg" role="group" aria-label="Ways to connect">${o.set.map((x,n)=>`<button data-n="${n}" aria-pressed="${n===sub}">${x[0]}</button>`).join('')}</div>`:''}<p>${s[1]}</p>${s[2]==='c'?`<div class="zwcd"><code>${esc(s[3])}</code><button class="zb" data-cp>Copy</button></div>`:`<a class="zb w" href="${s[4]}" ${s[4][0]==='/'?'':'target="_blank" rel="noopener"'}>${s[3]}</a>`}<dl>${rows(pick(o,'Where it runs','Ready to go','Good to know','Who pays'))}</dl></div><div class="zwv" data-k="${k}">${o.v()}</div>`;
- if(!first)b.animate?.([{opacity:.25},{opacity:1}],{duration:220,easing:'ease-out'})}
+ $$('.znp [data-k]',el).forEach(e=>show(e,e.dataset.k===k));
+ $$('.zns',el).forEach(z=>{const n=z.dataset.k===k?sub:0;$$('[data-w]',z).forEach(e=>show(e,+e.dataset.w===n));$$('[data-n]',z).forEach(e=>e.setAttribute('aria-pressed',+e.dataset.n===n))})}
 window.__with=(root,want)=>{const G=W.github;if(root){el=root;el.innerHTML=`<div class="zn"><header><h1>Plug in your repo and your agent</h1><p>Two things to connect, once. After that it’s all one canvas.</p></header>
 <section class="znc" id="zwrepo" aria-labelledby="zwr"><div class="znl"><span class="znk">${i('git')}</span><h2 id="zwr">Your code, from GitHub</h2><p>Pick a repo and your real pages open on the canvas. Changes are saved in a copy next to your live site. Visitors see them when you press Go live, and not before.</p><div class="zwbt"><a class="zb w" href="${APP}">Connect a repo</a><a class="zb" href="#try-canvas">Start blank</a></div></div>${G.v()}
 <details><summary>Good to know${i('caret')}</summary><dl>${rows(pick(G,'What it opens','Your developers','Secret files','On free'))}</dl></details></section>
 <section class="znc" id="zwagent" aria-labelledby="zwa"><div class="znl"><span class="znk">${i('robot')}</span><h2 id="zwa">The agent you already use</h2><p>It works on the same canvas as you, on your own plan. We have no AI of our own, so there’s no AI bill from us.</p></div>
-<nav class="znt" aria-label="Pick your agent">${['claude','codex','gemini','other'].map(x=>`<a href="#with-${x}" data-k="${x}">${mark(x)}<b>${L[x][0]}</b><span>${WAY[x]}</span></a>`).join('')}</nav><div class="znp"></div></section></div>`;
- el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n){sub=+b.dataset.n;const y=el.scrollTop;spec(now,1);el.scrollTop=y;$(`[data-n="${sub}"]`,el).focus({preventScroll:true})}else if('cp'in b.dataset){const c=$('.zwcd code',el);(navigator.clipboard?navigator.clipboard.writeText(c.textContent):Promise.reject()).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{getSelection().selectAllChildren(c);b.textContent='Press ⌘C'})}else if(b.closest('.gl')){const g=b.closest('.zwgh'),on=g.classList.toggle('live');$('span',b.parentNode).textContent=on?'It’s live. All three at once.':'3 changes waiting. visitors see none of them.';b.innerHTML=on?`${i('undo')}again`:`${i('rocket')}go live`}}}
- const k=W[want]&&want!=='github'?want:root?'claude':now;now=k;sub=0;spec(k,!!root);
+<nav class="znt" aria-label="Pick your agent">${AG.map(x=>`<a href="#with-${x}" data-k="${x}">${mark(x)}<b>${L[x][0]}</b><span>${WAY[x]}</span></a>`).join('')}</nav><div class="znp">${panels()}</div></section></div>`;
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n){sub=+b.dataset.n;spec(now)}else if('cp'in b.dataset){const c=$('code',b.parentNode);(navigator.clipboard?navigator.clipboard.writeText(c.textContent):Promise.reject()).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{getSelection().selectAllChildren(c);b.textContent='Press ⌘C'})}else if(b.closest('.gl')){const g=b.closest('.zwgh'),on=g.classList.toggle('live');$('span',b.parentNode).textContent=on?'It’s live. All three at once.':'3 changes waiting. Visitors see none of them.';b.innerHTML=on?`${i('undo')}Again`:`${i('rocket')}Go live`}}}
+ const k=W[want]&&want!=='github'?want:root?'claude':now;now=k;sub=0;spec(k);
  if(root&&want&&want!=='github')setTimeout(()=>$('#zwagent',el)?.scrollIntoView({block:'start'}),120);if(!root&&want==='github')el.scrollTo({top:0,behavior:'smooth'})};
 })();
 
@@ -470,7 +476,7 @@ function play(){$$('.hwg [data-player]').forEach(b=>{if(b.ok)return;b.ok=1;const
 /* /how-it-works and /pricing are this same page, opened on that tab. from there every other tab lives on / */
 const START=document.documentElement.dataset.start||'',T0=document.title,OLD={faq:'questions',news:'home','whats-new':'home',features:'show-all',demos:'show-all',demo:'show-all',moonbake:'merrowby','your-repo':'merrowby','one-page':'merrowby',cmp:'pricing',seats:'pricing',why:'merrowby',slides:'presenting'};
 function route(){shutFilm?.(1);let h=location.hash.slice(1);const les=({tutorials:'site',lessons:'site','lessons-new':'new','lessons-agent':'agent'})[h];if(les)h='how-it-works';const spot=/^(cmp|seats)$/.test(h)&&h;if(spot)setTimeout(()=>document.getElementById(spot)?.scrollIntoView({block:'start'}),350);if(OLD[h]){h=OLD[h];history.replaceState(null,'','#'+h)}if(h&&START&&location.pathname!=='/')history.replaceState(null,'','/#'+h);h=h?h.replace(/^home$/,''):location.pathname==='/'?'':START;
- const wk=/^with-(\w+)$/.exec(h);if(wk){h='connect';agent=wk[1];if(pane==='connect'&&$('.zw')){__with(null,agent);return}}else if(h==='connect')agent='';
+ const wk=/^with-(\w+)$/.exec(h);if(wk){h='connect';agent=wk[1];if(pane==='connect'&&$('.zn')){__with(null,agent);return}}else if(h==='connect')agent='';
  if(les)setTimeout(()=>window.__lessons(les),0);
  if(TRY[pane]&&TRY[h]&&$('.zplay.live')&&!window.__tpl){tried(h);window.__play.go(h.slice(4));return}
 if(h.startsWith('p/')&&PAGE.test(h.slice(1))){page=h.slice(1);h='page'}else if(h[0]==='p'&&h[1]==='/')h='';
