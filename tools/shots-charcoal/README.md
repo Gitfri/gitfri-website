@@ -12,7 +12,9 @@ The scenes show the floating look (Settings → Appearance → Floating look): b
 ask box at the bottom, panels on demand. `open(b, { floating: false })` gives the docked layout. Split, Code and the Board
 look the same in both. 
 
-The small picture on each card of `/features` (`img/look/f/`) comes from `features.js`, one scene a card, then `features.py`,
+The short clips on `/features` and under the steps of the help guides (`video/f/<name>.mp4`, with a `.webp` poster) come from `clips.js`, one scene a clip: `node clips.js undo taste` records only those two, `CLIPS=/tmp/clips` writes them somewhere else first, `AT_ONCE=2` records two side by side. It needs the same local editor as the stills, with `tools/films-real/hook.patch` applied. To add one, write a scene, then name it in a `data-clip` button in `features.html`, or as `f/<name>` in `tools/help/extras.json`.
+
+The two smaller stills left in `img/look/f/` (html and expo) come from `features.js`, one scene a picture, then `features.py`,
 which holds the crops. `features.js ask log` takes only those two. Some scenes open the small Next.js, Expo and Flutter apps in `tools/shots/merrowby-*`;
 `esm.js` answers esm.sh for them from npm packages in `/tmp/esm` (its first lines say which to install). `team` uses stills from `html`, `expo`
 and `takes`, so take those first.

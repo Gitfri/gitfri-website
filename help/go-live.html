@@ -81,19 +81,18 @@ html.gm-open,html.gm-open body{overflow:hidden}
 </style><script>(function(){var b=document.currentScript.parentNode.querySelector('.gm-btn'),m=document.getElementById('gm'),r=document.documentElement;function set(o){b.setAttribute('aria-expanded',o);m.hidden=!o;r.classList.toggle('gm-open',o)}b.addEventListener('click',function(){set(m.hidden)});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});addEventListener('resize',function(){if(r.clientWidth>=900&&!m.hidden)set(false)})})()</script><script>(function(){var g=document.currentScript.parentNode.querySelector('.gres');if(!g)return;var b=g.querySelector('.gres-b'),t;function set(o){clearTimeout(t);g.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}g.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)set(true)});g.addEventListener('mouseleave',function(){clearTimeout(t);t=setTimeout(function(){set(false)},160)});b.addEventListener('click',function(){set(!g.classList.contains('open'))});g.addEventListener('focusout',function(e){if(!g.contains(e.relatedTarget))set(false)});g.addEventListener('keydown',function(e){if(e.key==='Escape'&&g.classList.contains('open')){set(false);b.focus()}});document.addEventListener('click',function(e){if(!g.contains(e.target))set(false)})})()</script><script>(function(){var E='cubic-bezier(.22,.61,.36,1)';document.addEventListener('click',function(e){var s=e.target.closest('summary'),d=s&&s.parentNode;if(!d||d.tagName!=='DETAILS'||s!==d.firstElementChild)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!d.animate)return;e.preventDefault();var closing=d.open&&!d.classList.contains('fx-shut'),start=d.offsetHeight,end;if(d._fx)d._fx.cancel();if(closing){d.classList.add('fx-shut');d.open=false;end=d.offsetHeight;d.open=true}else{d.classList.remove('fx-shut');d.open=true;end=d.offsetHeight}d.style.overflow='hidden';var kids=[].slice.call(d.children,1);kids.forEach(function(k){k.animate(closing?{opacity:[1,0],transform:['none','translateY(-4px)']}:{opacity:[0,1],transform:['translateY(-6px)','none']},{duration:closing?260:420,easing:E,delay:closing?0:60,fill:'both'}).onfinish=function(){this.cancel()}});var a=d._fx=d.animate({height:[start+'px',end+'px']},{duration:closing?360:440,easing:E});a.onfinish=function(){d._fx=null;d.style.overflow='';if(closing){d.open=false;d.classList.remove('fx-shut')}}})})()</script></div></header>
 <main class="help-article">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/help">Help</a><span>/</span><a href="/help#code-and-github">Code and GitHub</a></nav>
-<span class="chip">Code and GitHub · 3 min read</span>
 <h1>How saving and Go live work</h1>
 <p class="lead">Your work is saved for the team all the time. Nothing goes live until you say so.</p>
+<div class="hbody"><div class="hmain">
 
-<h2>Step by step</h2>
 <ol class="steps">
-<li><span class="n">01</span><div><h3>Everything is shared as you work</h3><p>Teammates see changes live, and gitfri keeps a copy even when you’re offline.</p></div></li>
-<li><span class="n">02</span><div><h3>Save to GitHub <span class="keys"><kbd>⌘</kbd><kbd>S</kbd></span></h3><p>Press Save to GitHub (⌘S) to put your changes in the project’s repo. gitfri also saves after 30 quiet minutes.</p></div></li>
-<li><span class="n">03</span><div><h3>Go live</h3><p>When changes are waiting, Go live at the top right shows how many. Press it and gitfri shows each page that would change. Untick what isn’t ready, then put the rest live. New designs next to a site you already have start unticked. Once everything is live it reads Live, with a tick.</p></div></li>
-<li><span class="n">04</span><div><h3>Not on GitHub yet?</h3><p>A sketch has Push to GitHub in that spot instead. It makes a repo (or uses one you have), and from then on Save and Go live work as above.</p></div></li>
-<li><span class="n">05</span><div><h3>Time to reconnect GitHub</h3><p>Every few months GitHub asks again. The Go live menu then says so: press Reconnect GitHub and you’re straight back, nothing lost.</p></div></li>
-<li><span class="n">06</span><div><h3>Look at it first</h3><p>Preview in the same window opens a copy of exactly what would go live. Click through it like a visitor, at desktop, tablet and phone sizes. In a Next.js, Vite or Expo project, sign-in, databases and other server parts don’t run there. Flutter apps don’t have this preview yet. If it looks right, press Put this live; if not, go Back. Your live site stays as it is until then.</p></div></li>
-<li><span class="n">07</span><div><h3>Or ask for a review first</h3><p>Review first makes a copy of what you ticked, to look through side by side before it goes live. What you change afterwards stays out of it. Open reviews wait under Review, next to Go live. It comes with Pro and Team.</p></div></li>
+<li id="step-1"><span class="n">1</span><div><h2>Everything is shared as you work</h2><p>Teammates see changes live, and gitfri keeps a copy even when you’re offline.</p></div></li>
+<li id="step-2"><span class="n">2</span><div><h2>Save to GitHub <span class="keys"><kbd>⌘</kbd><kbd>S</kbd></span></h2><p>Press Save to GitHub (⌘S) to put your changes in the project’s repo. gitfri also saves after 30 quiet minutes.</p></div></li>
+<li id="step-3"><span class="n">3</span><div><h2>Go live</h2><p>When changes are waiting, Go live at the top right shows how many. Press it and gitfri shows each page that would change. Untick what isn’t ready, then put the rest live. New designs next to a site you already have start unticked. Once everything is live it reads Live, with a tick.</p><figure class="hshow"><video data-loop muted loop playsinline preload="none" poster="/video/l-live.jpg" src="/video/l-live.mp4" aria-label="Go live"></video></figure></div></li>
+<li id="step-4"><span class="n">4</span><div><h2>Not on GitHub yet?</h2><p>A sketch has Push to GitHub in that spot instead. It makes a repo (or uses one you have), and from then on Save and Go live work as above.</p></div></li>
+<li id="step-5"><span class="n">5</span><div><h2>Time to reconnect GitHub</h2><p>Every few months GitHub asks again. The Go live menu then says so: press Reconnect GitHub and you’re straight back, nothing lost.</p></div></li>
+<li id="step-6"><span class="n">6</span><div><h2>Look at it first</h2><p>Preview in the same window opens a copy of exactly what would go live. Click through it like a visitor, at desktop, tablet and phone sizes. In a Next.js, Vite or Expo project, sign-in, databases and other server parts don’t run there. Flutter apps don’t have this preview yet. If it looks right, press Put this live; if not, go Back. Your live site stays as it is until then.</p><figure class="hshow"><img src="/img/look/panel-golive.webp" alt="Look at it first" loading="lazy" decoding="async"></figure></div></li>
+<li id="step-7"><span class="n">7</span><div><h2>Or ask for a review first</h2><p>Review first makes a copy of what you ticked, to look through side by side before it goes live. What you change afterwards stays out of it. Open reviews wait under Review, next to Go live. It comes with Pro and Team.</p></div></li>
 </ol>
 <h2>Good to know</h2>
 <ul class="tips">
@@ -102,15 +101,10 @@ html.gm-open,html.gm-open body{overflow:hidden}
 <li>If saving hits a snag you’ll see “not saved · retry”. Press it. Nothing is lost.</li>
 <li>gitfri never puts anything live on its own. It’s always a person pressing <b>Go live</b>.</li>
 </ul>
-<div class="try"><a class="mail" href="https://app.gitfri.com/login">Try it free in gitfri</a></div>
-<h2>More in Code and GitHub</h2>
-<div class="hgrid">
-<a class="hcard" href="/help/design-and-code" data-guide data-cat="code-and-github" data-search="design and code, side by side your real pages and app screens are on the canvas. edit them like a design. code and github connect a repo your pages and screens show on the code page of the canvas, running for real. click and change select any element and use the panel. gitfri edits the real code: the page’s html and css, tailwind classes, or a react native style. play it right there press play on a page to use it on the canvas: links, menus and forms work. press esc to go back to editing. move things freely select something and press move freely, or find it in the page’s ⋯ menu. drag anything, then press put in the code. turn into code a screen you designed can become real code: press turn into code in its panel.">
-<span class="hcard-t">Design and code, side by side</span>
-<span class="hcard-b">Your real pages and app screens are on the canvas. Edit them like a design.</span>
-<span class="hcard-m">3 min · <span class="has-film">▶ Film</span></span>
-</a>
+
 </div>
+<aside class="htoc"><nav aria-label="In this guide"><b>In this guide</b><a href="#step-1">Everything is shared as you work</a><a href="#step-2">Save to GitHub</a><a href="#step-3">Go live</a><a href="#step-4">Not on GitHub yet?</a><a href="#step-5">Time to reconnect GitHub</a><a href="#step-6">Look at it first</a><a href="#step-7">Or ask for a review first</a></nav>
+<nav aria-label="More guides like this"><b>More in Code and GitHub</b><a href="/help/design-and-code">Design and code, side by side</a></nav></aside></div>
 <nav class="pager" aria-label="More guides"><a href="/help/effects"><span>← Previous</span>Fills, shadows, blurs, looks and shaders</a><a href="/help/design-and-code" class="nx"><span>Next →</span>Design and code, side by side</a></nav>
 <section class="stuck">
 <h2>Still stuck?</h2>
@@ -118,6 +112,13 @@ html.gm-open,html.gm-open body{overflow:hidden}
 <p>Or <a href="https://discord.gg/KmukUEWfgh" rel="noopener">come hang out on Discord</a>. Ask the community, show off what you made, heckle the founders (nicely).</p>
 </section>
 </main>
+<script>
+(() => {
+  const V = [...document.querySelectorAll("[data-loop]")], still = matchMedia("(prefers-reduced-motion: reduce)").matches, held = new WeakSet();
+  const io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: on }) => { if (on && !still && !held.has(v)) v.play().catch(() => {}); else if (!on) v.pause(); }), { threshold: 0.5 });
+  for (const v of V) { io.observe(v); v.addEventListener("click", () => { if (v.paused) { held.delete(v); v.play(); } else { held.add(v); v.pause(); } }); }
+})();
+</script>
 <footer class="gfoot"><nav class="gfs" aria-label="Small print"><a href="/">gitfri</a><a href="/help">Help</a><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/support">Support</a></nav></footer>
 </body>
 </html>

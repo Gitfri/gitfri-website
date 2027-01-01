@@ -81,19 +81,18 @@ html.gm-open,html.gm-open body{overflow:hidden}
 </style><script>(function(){var b=document.currentScript.parentNode.querySelector('.gm-btn'),m=document.getElementById('gm'),r=document.documentElement;function set(o){b.setAttribute('aria-expanded',o);m.hidden=!o;r.classList.toggle('gm-open',o)}b.addEventListener('click',function(){set(m.hidden)});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});addEventListener('resize',function(){if(r.clientWidth>=900&&!m.hidden)set(false)})})()</script><script>(function(){var g=document.currentScript.parentNode.querySelector('.gres');if(!g)return;var b=g.querySelector('.gres-b'),t;function set(o){clearTimeout(t);g.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}g.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)set(true)});g.addEventListener('mouseleave',function(){clearTimeout(t);t=setTimeout(function(){set(false)},160)});b.addEventListener('click',function(){set(!g.classList.contains('open'))});g.addEventListener('focusout',function(e){if(!g.contains(e.relatedTarget))set(false)});g.addEventListener('keydown',function(e){if(e.key==='Escape'&&g.classList.contains('open')){set(false);b.focus()}});document.addEventListener('click',function(e){if(!g.contains(e.target))set(false)})})()</script><script>(function(){var E='cubic-bezier(.22,.61,.36,1)';document.addEventListener('click',function(e){var s=e.target.closest('summary'),d=s&&s.parentNode;if(!d||d.tagName!=='DETAILS'||s!==d.firstElementChild)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!d.animate)return;e.preventDefault();var closing=d.open&&!d.classList.contains('fx-shut'),start=d.offsetHeight,end;if(d._fx)d._fx.cancel();if(closing){d.classList.add('fx-shut');d.open=false;end=d.offsetHeight;d.open=true}else{d.classList.remove('fx-shut');d.open=true;end=d.offsetHeight}d.style.overflow='hidden';var kids=[].slice.call(d.children,1);kids.forEach(function(k){k.animate(closing?{opacity:[1,0],transform:['none','translateY(-4px)']}:{opacity:[0,1],transform:['translateY(-6px)','none']},{duration:closing?260:420,easing:E,delay:closing?0:60,fill:'both'}).onfinish=function(){this.cancel()}});var a=d._fx=d.animate({height:[start+'px',end+'px']},{duration:closing?360:440,easing:E});a.onfinish=function(){d._fx=null;d.style.overflow='';if(closing){d.open=false;d.classList.remove('fx-shut')}}})})()</script></div></header>
 <main class="help-article">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/help">Help</a><span>/</span><a href="/help#getting-started">Getting started</a></nav>
-<span class="chip">Getting started · 2 min read</span>
 <h1>Find your way around Home</h1>
 <p class="lead">Recents, starred projects, search and everything a project’s ⋯ menu can do.</p>
+<div class="hbody"><div class="hmain">
 
-<h2>Step by step</h2>
 <ol class="steps">
-<li><span class="n">01</span><div><h3>Recents and All projects</h3><p>Recents lists what you opened lately in this browser. All projects lists everything you own or that’s shared with you. Shared with me shows up once someone shares a project.</p></div></li>
-<li><span class="n">02</span><div><h3>Star the ones you use most</h3><p>Open a project’s ⋯ menu and press Add to starred, or use the project name’s ▾ menu inside a project. Starred projects sit in the sidebar, one click away. Hover one and press its star to take it off.</p></div></li>
-<li><span class="n">03</span><div><h3>Search <span class="keys"><kbd>⌘</kbd><kbd>K</kbd></span></h3><p>Press ⌘K or / and type part of a name or repo. Enter opens the first match.</p></div></li>
-<li><span class="n">04</span><div><h3>Sort and filter</h3><p>Above the list, pick what to show (designs, projects on GitHub or one repo), sort by opened, edited or name, and switch between cards and a list.</p></div></li>
-<li><span class="n">05</span><div><h3>Who’s in right now</h3><p>A green Live badge with faces means teammates are inside that project at this moment. Jump in and you’ll see their cursors.</p></div></li>
-<li><span class="n">06</span><div><h3>Your settings</h3><p>Click your name at the top of the sidebar, then Settings, or press ⌘, anywhere. Pick light or dark and the look (Quiet greys or Warm) and how dark the dark theme is in Appearance, and the agent ⌘K asks and the sound when an agent finishes in Agents.</p></div></li>
-<li><span class="n">07</span><div><h3>More than one account</h3><p>Have a work and a personal account? Add account in the same menu signs in another one; Switch account moves between them in one click. A project tab from your other account offers Switch and open. Your Claude connection works for all of them.</p></div></li>
+<li id="step-1"><span class="n">1</span><div><h2>Recents and All projects</h2><p>Recents lists what you opened lately in this browser. All projects lists everything you own or that’s shared with you. Shared with me shows up once someone shares a project.</p><figure class="hshow"><video data-loop muted loop playsinline preload="none" poster="/video/f/team.webp" src="/video/f/team.mp4" aria-label="A team’s page with its people and projects"></video></figure></div></li>
+<li id="step-2"><span class="n">2</span><div><h2>Star the ones you use most</h2><p>Open a project’s ⋯ menu and press Add to starred, or use the project name’s ▾ menu inside a project. Starred projects sit in the sidebar, one click away. Hover one and press its star to take it off.</p></div></li>
+<li id="step-3"><span class="n">3</span><div><h2>Search <span class="keys"><kbd>⌘</kbd><kbd>K</kbd></span></h2><p>Press ⌘K or / and type part of a name or repo. Enter opens the first match.</p></div></li>
+<li id="step-4"><span class="n">4</span><div><h2>Sort and filter</h2><p>Above the list, pick what to show (designs, projects on GitHub or one repo), sort by opened, edited or name, and switch between cards and a list.</p></div></li>
+<li id="step-5"><span class="n">5</span><div><h2>Who’s in right now</h2><p>A green Live badge with faces means teammates are inside that project at this moment. Jump in and you’ll see their cursors.</p></div></li>
+<li id="step-6"><span class="n">6</span><div><h2>Your settings</h2><p>Click your name at the top of the sidebar, then Settings, or press ⌘, anywhere. Pick light or dark and the look (Quiet greys or Warm) and how dark the dark theme is in Appearance, and the agent ⌘K asks and the sound when an agent finishes in Agents.</p></div></li>
+<li id="step-7"><span class="n">7</span><div><h2>More than one account</h2><p>Have a work and a personal account? Add account in the same menu signs in another one; Switch account moves between them in one click. A project tab from your other account offers Switch and open. Your Claude connection works for all of them.</p></div></li>
 </ol>
 <h2>Good to know</h2>
 <ul class="tips">
@@ -101,25 +100,10 @@ html.gm-open,html.gm-open body{overflow:hidden}
 <li>Each card shows a live picture of the project’s canvas, or its start page if there are no designs yet.</li>
 <li>Looking at Home doesn’t show you as “in” a project. Only opening it does.</li>
 </ul>
-<div class="try"><a class="mail" href="https://app.gitfri.com/login">Try it free in gitfri</a></div>
-<h2>More in Getting started</h2>
-<div class="hgrid">
-<a class="hcard" href="/help/start" data-guide data-cat="getting-started" data-search="gitfri in five minutes make a project, design a screen, ask your agent for help and put it live. getting started make a project sign in with github, google or email; your account is free. press new on home and pick new design, or start from a template that’s ready to change. it opens straight away as a sketch, saved in gitfri; push it to github whenever you’re ready. already have a site or app? connect its github repo instead. start from a template or a frame picked a template on home? it’s already on the canvas. otherwise press f and choose a size like iphone 16 or desktop. everything on the canvas is real layers you can click and change. make it yours double-click a text until you can type in it: each double-click goes one level deeper. use the panel on the right for colours, fonts, spacing and corners. drag things around; they snap into place. ask your agent select something and press ⌘k. say what you want, press ↵ and paste what gitfri copied into claude, or whichever agent you use. it changes the design while you watch. in the mac app it starts by itself. go live when it looks right, press go live, check the list of pages and confirm. nothing goes live before that.">
-<span class="hcard-t">gitfri in five minutes</span>
-<span class="hcard-b">Make a project, design a screen, ask your agent for help and put it live.</span>
-<span class="hcard-m">5 min · <span class="has-film">▶ Film</span></span>
-</a>
-<a class="hcard" href="/help/connect-github" data-guide data-cat="getting-started" data-search="bring a site or app you already have connect its github repo and your real pages open on the canvas. getting started start from home press new, then connect a github repo. keep the name or type your own, and press next. connect your github account signed in with github? you can skip this. with google or email, press connect github once. choose what gitfri may open the first time, press install on github. github asks which repos gitfri may use: all of them, or only the ones you pick. then it brings you back to your project. open your repo choose it from the list and press open this repo. if you shared just one, it’s already picked. your pages are on the canvas each page or screen shows up running for real. click anything to change it. gitfri saves to its own copy in your repo, and your live site stays as it is until you press go live. repo not in the list? press give gitfri access to it on github and add it there. if it belongs to an organisation, one of its owners may have to say yes first. connected, but no pages? gitfri shows html pages, and next.js, vite + react, expo and flutter apps. the app has to sit at the top of its repo, not in a folder inside it. you can still edit the files and design next to them.">
-<span class="hcard-t">Bring a site or app you already have</span>
-<span class="hcard-b">Connect its GitHub repo and your real pages open on the canvas.</span>
-<span class="hcard-m">3 min · <span class="has-film">▶ Film</span></span>
-</a>
-<a class="hcard" href="/help/mac-app" data-guide data-cat="getting-started" data-search="the gitfri mac app tabs for your projects, and your own agents starting by themselves. getting started a tab per project every project opens in its own tab, next to home. ⌘n starts a new project, ⌘w closes a tab, ⌃tab moves between them. double-click a tab to rename the project. your tabs come back next time. open the terminal press ⌃` in a project. the first time, choose where the code lives: gitfri can get a copy for you, or you can pick a folder you already have. ask, and it starts press ⌘k, say what you want and send it. claude code starts in the terminal, already pointed at what you selected. codex, antigravity and grok build work without the terminal: their requests float over the screen, with stop on them, and several can run at once. it knows what’s selected select something else and just keep typing: “make this red” works on whatever is selected now. screenshots and files paste a screenshot (⌘v) or drop files on the terminal and the agent can read them. pick a look for the terminal with its palette button.">
-<span class="hcard-t">The gitfri Mac app</span>
-<span class="hcard-b">Tabs for your projects, and your own agents starting by themselves.</span>
-<span class="hcard-m">3 min · <span class="has-film">▶ Film</span></span>
-</a>
+
 </div>
+<aside class="htoc"><nav aria-label="In this guide"><b>In this guide</b><a href="#step-1">Recents and All projects</a><a href="#step-2">Star the ones you use most</a><a href="#step-3">Search</a><a href="#step-4">Sort and filter</a><a href="#step-5">Who’s in right now</a><a href="#step-6">Your settings</a><a href="#step-7">More than one account</a></nav>
+<nav aria-label="More guides like this"><b>More in Getting started</b><a href="/help/start">gitfri in five minutes</a><a href="/help/connect-github">Bring a site or app you already have</a><a href="/help/mac-app">The gitfri Mac app</a><a href="/help/versions">Version history</a></nav></aside></div>
 <nav class="pager" aria-label="More guides"><a href="/help/connect-github"><span>← Previous</span>Bring a site or app you already have</a><a href="/help/mac-app" class="nx"><span>Next →</span>The gitfri Mac app</a></nav>
 <section class="stuck">
 <h2>Still stuck?</h2>
@@ -127,6 +111,13 @@ html.gm-open,html.gm-open body{overflow:hidden}
 <p>Or <a href="https://discord.gg/KmukUEWfgh" rel="noopener">come hang out on Discord</a>. Ask the community, show off what you made, heckle the founders (nicely).</p>
 </section>
 </main>
+<script>
+(() => {
+  const V = [...document.querySelectorAll("[data-loop]")], still = matchMedia("(prefers-reduced-motion: reduce)").matches, held = new WeakSet();
+  const io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: on }) => { if (on && !still && !held.has(v)) v.play().catch(() => {}); else if (!on) v.pause(); }), { threshold: 0.5 });
+  for (const v of V) { io.observe(v); v.addEventListener("click", () => { if (v.paused) { held.delete(v); v.play(); } else { held.add(v); v.pause(); } }); }
+})();
+</script>
 <footer class="gfoot"><nav class="gfs" aria-label="Small print"><a href="/">gitfri</a><a href="/help">Help</a><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/support">Support</a></nav></footer>
 </body>
 </html>

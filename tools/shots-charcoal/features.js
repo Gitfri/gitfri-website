@@ -27,7 +27,7 @@ S.many = async b => { const x = await open(b, { query: '&app=many', wait: 9000, 
 S.live = async b => { const x = await open(b, { query: '', wait: 7000 }); const { pg } = x; await x.fit(); await headline(x); await shot(x, 'live-bar'); await pg.keyboard.press('Escape'); await pg.locator('[data-play-page="index.html"]').click(); await pg.waitForTimeout(1500); await shot(x, 'live'); await x.done(); };
 // ---- design tools ----
 S.variants = async b => {
-  const x = await open(b); const { pg } = x; const [id] = await x.make([{ ...pill('Button', 'Plan this week', true, { padding: [22, 36] }, 26), x: 0, y: 0 }]); await x.esc(); await x.place(id, [380, 250, 250]);
+  const x = await open(b); const { pg } = x; const [id] = await x.make([{ ...pill('Button', 'Plan this week', true, { padding: [22, 36] }, 26), x: 0, y: 0 }]); await x.esc(); await x.place(id, [250, 300, 190]);
   await x.click(id, { x: 8, y: 30 }); await pg.keyboard.press('Meta+Alt+k'); await pg.waitForTimeout(600);
   for (let i = 0; i < 2; i++) { await pg.locator('[data-add-variant]').first().click(); await pg.waitForTimeout(700); }
   const set = await pg.evaluate(() => { const o = window.__ccDesign(); const t = o.get(o.get('designs').children[0]); return [t.id, t.children]; }); console.log('  set', JSON.stringify(set));
@@ -48,7 +48,7 @@ S.pen = async b => {
   await d([420, 520], [470, 380]); await d([640, 300], [730, 330]); await d([820, 480], [900, 560]); await d([960, 340], [1000, 260]); await pg.waitForTimeout(400); await pg.mouse.move(960, 341); await shot(x, 'pen'); await x.done();
 };
 S.text = async b => {
-  const x = await open(b); const { pg } = x; await seed(x, false); await x.place(await x.id('Home'), [560, 118, 900]); const h = await x.id('Headline'); await x.patch(h, { runs: [{ from: 4, to: 8, color: BLUE }] }); await deep(x, h);
+  const x = await open(b); const { pg } = x; await seed(x, false); await x.place(await x.id('Home'), [90, 118, 980]); const h = await x.id('Headline'); await x.patch(h, { runs: [{ from: 4, to: 8, color: BLUE }] }); await deep(x, h);
   const f = pg.locator('[data-font-current], [data-font-picker]').first(); await panel(x, f); await f.click(); await pg.waitForTimeout(900); await pg.locator('[data-font-search]').first().fill('inter').catch(() => {}); await pg.waitForTimeout(1500); await shot(x, 'text'); await x.done();
 };
 S.picture = async b => {

@@ -1,5 +1,5 @@
 {
-  "_readme": "Website-only additions to the app's guides. sentence case (gitfri stays lowercase), website voice. 'more' = the good-to-know list under the steps. 'video' = { src, poster, label, voice } with files under /video (voice: true once it has narration). 'links' = extra reading [label, href].",
+  "_readme": "Website-only additions to the app's guides. sentence case (gitfri stays lowercase), website voice. 'more' = the good-to-know list under the steps. 'video' = { src, poster, label, voice } with files under /video (voice: true once it has narration). 'links' = extra reading [label, href]. 'pic' = the picture on the guide's card, 'show' = { step number from 0: a clip or picture under that step }; 'f/name' is a feature clip from video/f (tools/shots-charcoal/clips.js).",
   "categories": {
     "Getting started": "Your first project, finding your way around, and the Mac app.",
     "Claude": "Point at anything, say what should change, and watch it happen.",
@@ -11,45 +11,83 @@
   },
   "guides": {
     "start": {
-      "video": { "src": "/video/hero.mp4?v=0101", "poster": "/video/hero.jpg?v=0101", "label": "A team connects its GitHub repo, edits the real page and its code on the gitfri canvas, asks Claude Code for a change, and presses Go live" },
+      "video": {
+        "src": "/video/hero.mp4?v=0101",
+        "poster": "/video/hero.jpg?v=0101",
+        "label": "A team connects its GitHub repo, edits the real page and its code on the gitfri canvas, asks Claude Code for a change, and presses Go live"
+      },
       "more": [
         "Already have a site or app? <a href=\"/help/connect-github\">Connect its GitHub repo</a> and skip the blank canvas.",
         "No repo yet? That’s fine. Start a sketch with no repo and connect one later.",
         "Stuck on a name? New projects come with a fun one already filled in. Press the dice for another.",
         "gitfri saves for you as you go. Your live site only changes when someone presses <b>Go live</b>."
-      ]
+      ],
+      "pic": "/video/hero.jpg",
+      "show": {
+        "1": "f/templates",
+        "2": "f/theme",
+        "3": "f/ask",
+        "4": "/video/l-live.mp4"
+      }
     },
     "connect-github": {
-      "video": { "src": "/video/hero.mp4?v=0101", "poster": "/video/hero.jpg?v=0101", "label": "A real website on the gitfri canvas: a team edits the page and its code, asks Claude Code for a change, and presses Go live" },
+      "video": {
+        "src": "/video/hero.mp4?v=0101",
+        "poster": "/video/hero.jpg?v=0101",
+        "label": "A real website on the gitfri canvas: a team edits the page and its code, asks Claude Code for a change, and presses Go live"
+      },
       "more": [
         "gitfri only opens the repos you pick, and you can change the list on GitHub whenever you like.",
         "Your work goes to gitfri’s own copy in the repo, never straight to your live site.",
         "The free plan has room for one project on GitHub. Sketches don’t count.",
         "No repo yet? Start with a new design and press <b>Push to GitHub</b> when you’re ready. gitfri can make the repo for you."
       ],
-      "links": [["How gitfri looks after your code", "/security"]]
+      "links": [
+        [
+          "How gitfri looks after your code",
+          "/security"
+        ]
+      ],
+      "pic": "/video/l-repo.jpg",
+      "show": {
+        "0": "/video/l-repo.mp4",
+        "4": "/img/look/f/html.webp"
+      }
     },
     "home": {
       "more": [
         "Starred projects are remembered per browser, so your laptop and the Mac app can have different favourites.",
         "Each card shows a live picture of the project’s canvas, or its start page if there are no designs yet.",
         "Looking at Home doesn’t show you as “in” a project. Only opening it does."
-      ]
+      ],
+      "pic": "f/team",
+      "show": {
+        "0": "f/team"
+      }
     },
     "mac-app": {
-      "video": { "src": "/video/terminal.mp4?v=0101", "poster": "/video/terminal.jpg?v=0101", "label": "Typing claude in the gitfri Mac app’s terminal, and Claude Code giving the selected plan a night look, live on the canvas" },
+      "video": {
+        "src": "/video/terminal.mp4?v=0101",
+        "poster": "/video/terminal.jpg?v=0101",
+        "label": "Typing claude in the gitfri Mac app’s terminal, and Claude Code giving the selected plan a night look, live on the canvas"
+      },
       "more": [
         "⇧⌘O takes you back to home from any project.",
         "File → Open Recent remembers your last ten projects.",
         "The app keeps itself up to date. No downloads, no “please update” nags."
-      ]
+      ],
+      "pic": "/video/terminal.jpg"
     },
     "versions": {
       "more": [
         "Restoring changes the design for everyone in the project, so maybe give them a heads-up first.",
         "Looking at an old version with ▶ changes nothing. Look all you like.",
         "Named versions are easier to find later than “10 minutes ago”. Future you says thanks."
-      ]
+      ],
+      "pic": "f/versions",
+      "show": {
+        "2": "f/versions"
+      }
     },
     "connect-claude": {
       "more": [
@@ -57,7 +95,16 @@
         "Claude can only open projects you’re a member of, and gitfri refuses secret files like <code>.env</code>.",
         "Using Claude Code? One line in your terminal does it. The full setup is on the <a href=\"/claude\">connect Claude</a> page."
       ],
-      "links": [["Connect Claude, step by step", "/claude"]]
+      "links": [
+        [
+          "Connect Claude, step by step",
+          "/claude"
+        ]
+      ],
+      "pic": "f/mcp",
+      "show": {
+        "0": "f/mcp"
+      }
     },
     "ask-claude": {
       "more": [
@@ -65,16 +112,36 @@
         "The more specific the selection, the better the result. A button beats “the whole page”.",
         "When it’s done, a “Claude finished” notice tells you what changed, with a button to show you.",
         "Didn’t like it? ⌘Z takes the change back."
-      ]
+      ],
+      "pic": "f/ask",
+      "show": {
+        "2": "f/ask",
+        "4": "f/told"
+      }
     },
     "agents": {
-      "video": { "src": "/video/agents.mp4?v=0101", "poster": "/video/agents.jpg?v=0101", "label": "Drawing an area on the canvas, asking Claude Code for three plan cards, watching it build them live, then undoing and redoing its change from the agent log" },
+      "video": {
+        "src": "/video/agents.mp4?v=0101",
+        "poster": "/video/agents.jpg?v=0101",
+        "label": "Drawing an area on the canvas, asking Claude Code for three plan cards, watching it build them live, then undoing and redoing its change from the agent log"
+      },
       "more": [
         "Every agent gets its own colour on the canvas, so you always know who’s doing what.",
         "The agent log lists every change with its own undo: keep the good bits, drop the rest.",
         "When an agent is done, a “finished” notice with its name pops up with what it did: <b>Show me</b> selects the changes, <b>What it did</b> opens the agent log. Your own agent gets a little three-note sound too.",
         "If it needs an answer from you, the notice says it needs you instead. And if gitfri is in the background, a system notification taps you on the shoulder."
-      ]
+      ],
+      "pic": "f/pill",
+      "show": {
+        "1": "f/mcp",
+        "2": "f/pill",
+        "4": "f/area",
+        "5": "/img/look/draw-and-ask.webp",
+        "6": "f/taste",
+        "7": "f/told",
+        "8": "/img/look/agent-log.webp",
+        "9": "f/undo"
+      }
     },
     "changes-board": {
       "more": [
@@ -82,7 +149,11 @@
         "When Claude Code opens a review for a card, it finds its way back to that card.",
         "Ask your agent to “turn these ideas into tasks on the board” and a brainstorm becomes cards, each linked back to the note it came from.",
         "Nothing on the board goes live by itself. Someone still presses the button."
-      ]
+      ],
+      "pic": "/img/look/board.webp",
+      "show": {
+        "0": "/img/look/board.webp"
+      }
     },
     "suggestions": {
       "more": [
@@ -90,90 +161,163 @@
         "The ideas that need Claude (names, copy, alt text, HTML and CSS) run on gitfri's own key, with a daily allowance. The rest happen right on your computer.",
         "Pressed × on the bar? That hides it for that selection, and a kind of idea you wave away three times goes quiet on its own. The mark's menu brings it back.",
         "Like it calm? Pick “Only when I press .” and nothing shows until you ask."
-      ]
+      ],
+      "pic": "f/quiet",
+      "show": {
+        "1": "f/quiet"
+      }
     },
     "frames": {
-      "video": { "src": "/video/learn-frames.mp4?v=0101", "poster": "/video/learn-frames.jpg?v=0101", "label": "Pressing F and picking an iPhone size, dragging a frame of any size, switching it to an iPad in landscape, and adding the pricing template" },
+      "video": {
+        "src": "/video/learn-frames.mp4?v=0101",
+        "poster": "/video/learn-frames.jpg?v=0101",
+        "label": "Pressing F and picking an iPhone size, dragging a frame of any size, switching it to an iPad in landscape, and adding the pricing template"
+      },
       "more": [
         "Website-sized frames become real pages when you turn them into code.",
         "Phone and tablet versions of the same screen merge into one responsive page."
-      ]
+      ],
+      "pic": "/video/learn-frames.jpg",
+      "show": {
+        "3": "f/templates"
+      }
     },
     "layers-pages": {
       "more": [
         "On a real page, ⌘-click a link to jump to the frame of the page it points to.",
         "Hidden and locked layers stay that way for everyone in the project."
-      ]
+      ],
+      "pic": "f/masks",
+      "show": {
+        "0": "f/masks"
+      }
     },
     "auto-layout": {
       "more": [
         "⇧A reads the spacing that’s already there, so a messy row usually comes out right the first time.",
         "Padding can be different on each side, for when the top needs a little more room."
-      ]
+      ],
+      "pic": "f/layout",
+      "show": {
+        "1": "f/layout"
+      }
     },
     "text": {
       "more": [
         "Every Google font is there, plus the fonts on your own computer.",
         "gitfri only offers the weights a font actually has, so no fake bold."
-      ]
+      ],
+      "pic": "f/text",
+      "show": {
+        "3": "f/text"
+      }
     },
     "shapes": {
-      "video": { "src": "/video/learn-shapes.mp4?v=0101", "poster": "/video/learn-shapes.jpg?v=0101", "label": "Turning a circle into a half ring, cutting a circle out of a square, then union, intersect and exclude on two circles, and flattening the arc" },
+      "video": {
+        "src": "/video/learn-shapes.mp4?v=0101",
+        "poster": "/video/learn-shapes.jpg?v=0101",
+        "label": "Turning a circle into a half ring, cutting a circle out of a square, then union, intersect and exclude on two circles, and flattening the arc"
+      },
       "more": [
         "Outline text (⌥⌘O) turns letters into shapes, and those combine like any other shape.",
         "Everything here is in the right-click menu under <b>Shape</b>, if you forget where the buttons are."
-      ]
+      ],
+      "pic": "f/booleans",
+      "show": {
+        "2": "f/booleans"
+      }
     },
     "components": {
       "more": [
         "Team libraries: publish a project’s components and styles, use them in other projects, and get “update” when they change.",
         "Main components are purple, so you can spot them from across the canvas."
-      ]
+      ],
+      "pic": "f/variants",
+      "show": {
+        "2": "f/variants"
+      }
     },
     "theme": {
       "more": [
         "Turn into code writes your styles as a theme file for your framework, so screens say <code>bg-primary</code> instead of a hex code.",
         "It’s how you stop anyone inventing a 47th shade of blue."
-      ]
+      ],
+      "pic": "f/theme",
+      "show": {
+        "0": "f/theme",
+        "2": "f/text"
+      }
     },
     "prototype": {
       "more": [
         "No wiring screens together by hand: Preview asks your agent for the real thing, in code, so what you click through is what ships.",
         "Turn the view-only link off and old links stop working at once.",
         "People with the view-only link can click through, but they can’t change a thing."
-      ]
+      ],
+      "pic": "/img/look/preview.webp",
+      "show": {
+        "1": "/video/l-sizes.mp4"
+      }
     },
     "devices-export": {
       "more": [
         "Screens set to dark export in dark, devices and all.",
         "⇧⌘C is the fastest way to get a screen into a Slack message or a deck."
-      ]
+      ],
+      "pic": "f/device",
+      "show": {
+        "0": "f/device",
+        "2": "f/export"
+      }
     },
     "motion": {
       "more": [
         "Tell your agent what matters most. One star of the show and a quiet supporting cast beats everything bouncing at once.",
         "Moving shaders and video fills keep moving in the file too.",
         "The video has no sound, so add your music where you post it."
-      ]
+      ],
+      "pic": "/app/th/move.webp",
+      "show": {
+        "1": "/app/th/move.mp4"
+      }
     },
     "shortcuts": {
       "more": [
         "Can’t remember one? ⌘/ opens the command palette: search by name, and it shows the key next to it.",
         "On a Mac app tab, ⌘N starts a new project and ⌘W closes the tab."
-      ]
+      ],
+      "pic": "f/undo",
+      "show": {
+        "3": "f/ask",
+        "4": "f/undo"
+      }
     },
     "pictures": {
       "more": [
         "Remove background runs on your own computer. The picture never leaves it.",
         "Paste to replace (⇧⌘R) swaps the selection for what’s on your clipboard."
-      ]
+      ],
+      "pic": "f/picture",
+      "show": {
+        "1": "f/picture",
+        "4": "f/effects"
+      }
     },
     "effects": {
-      "video": { "src": "/video/effects.mp4?v=0101", "poster": "/video/effects.jpg?v=0101", "label": "Adding a halftone effect to a card, switching its fill to a moving shader and speeding it up" },
+      "video": {
+        "src": "/video/effects.mp4?v=0101",
+        "poster": "/video/effects.jpg?v=0101",
+        "label": "Adding a halftone effect to a card, switching its fill to a moving shader and speeding it up"
+      },
       "more": [
         "Frosted glass looks best over something busy: a photo, a gradient or a shader.",
         "Looks work on text too. A little grain on a big headline goes a long way."
-      ]
+      ],
+      "pic": "f/effects",
+      "show": {
+        "3": "f/effects",
+        "9": "f/masks"
+      }
     },
     "go-live": {
       "more": [
@@ -181,37 +325,81 @@
         "Changes a developer pushes to GitHub show up on the canvas as soon as you open the project or come back to its tab.",
         "If saving hits a snag you’ll see “not saved · retry”. Press it. Nothing is lost.",
         "gitfri never puts anything live on its own. It’s always a person pressing <b>Go live</b>."
-      ]
+      ],
+      "pic": "/video/l-live.jpg",
+      "show": {
+        "2": "/video/l-live.mp4",
+        "5": "/img/look/panel-golive.webp"
+      }
     },
     "design-and-code": {
-      "video": { "src": "/video/design.mp4?v=0101", "poster": "/video/design.jpg?v=0101", "label": "Drawing a frame, typing a heading, adding a button, turning on auto layout and turning the screen into Next.js code" },
+      "video": {
+        "src": "/video/design.mp4?v=0101",
+        "poster": "/video/design.jpg?v=0101",
+        "label": "Drawing a frame, typing a heading, adding a button, turning on auto layout and turning the screen into Next.js code"
+      },
       "more": [
         "Works with HTML and CSS sites, Next.js, Vite + React, React Native (Expo) and Flutter.",
         "Once someone edits the code by hand, gitfri stops overwriting it and keeps your design as a sketch. No fights."
-      ]
+      ],
+      "pic": "/img/look/split.webp",
+      "show": {
+        "1": "/video/l-edit.mp4",
+        "4": "f/code"
+      }
     },
     "teams": {
       "more": [
         "Everyone in a team sees all of its projects, so client work may want a team of its own.",
         "People who aren’t on gitfri yet get an email and join when they first sign in."
-      ]
+      ],
+      "pic": "f/team",
+      "show": {
+        "3": "f/team"
+      }
     },
     "share-roles": {
       "more": [
         "If an invite link ends up somewhere it shouldn’t, reset it. The old one stops working.",
         "Can view only is perfect for clients and bosses who like to look but not touch."
-      ]
+      ],
+      "pic": "f/share",
+      "show": {
+        "1": "f/share"
+      }
     },
     "comments-chat": {
       "more": [
         "On real pages, comments stick to the element itself, so they don’t drift when the layout changes.",
         "In a comment, <b>Make it a request →</b> puts it on the board."
-      ]
+      ],
+      "pic": "f/comments",
+      "show": {
+        "0": "f/comments",
+        "3": "f/sticky",
+        "4": "f/cursors"
+      }
     },
     "apps": {
       "more": [
         "Every change in the panel lands in the right line of your .tsx file."
-      ]
+      ],
+      "pic": "/img/look/f/expo.webp",
+      "show": {
+        "1": "/img/look/f/expo.webp"
+      }
+    },
+    "takes": {
+      "pic": "/video/l-takes.jpg",
+      "show": {
+        "2": "/video/l-takes.mp4"
+      }
+    },
+    "line-up": {
+      "pic": "/img/look/night-shift.webp",
+      "show": {
+        "4": "/img/look/night-shift.webp"
+      }
     }
   }
 }

@@ -71,24 +71,33 @@ const stuck = `<section class="stuck">
 <p>Or <a href="https://discord.gg/KmukUEWfgh" rel="noopener">come hang out on Discord</a>. Ask the community, show off what you made, heckle the founders (nicely).</p>
 </section>`;
 
+// a clip or a picture: "f/name" is a feature clip (video/f), anything else is a path. a clip gets its poster, and its alt from the features page
+const FEATURES = readFileSync(new URL("../../features.html", import.meta.url), "utf8");
+const altOf = (n) => FEATURES.match(new RegExp(`data-clip="${n}" data-alt="([^"]*)"`))?.[1] ?? "";
+const poster = (p) => (p.startsWith("f/") ? `/video/${p}.webp` : p);
+const media = (p, title) => {
+  const clip = p.startsWith("f/"), src = clip ? `/video/${p}.mp4` : p;
+  if (!src.endsWith(".mp4")) return `<figure class="hshow"><img src="${src}" alt="${t(title)}" loading="lazy" decoding="async"></figure>`;
+  const still = clip ? `/video/${p}.webp` : src.replace(/\.mp4$/, src.startsWith("/app/") ? ".webp" : ".jpg");
+  return `<figure class="hshow"><video data-loop muted loop playsinline preload="none" poster="${still}" src="${src}" aria-label="${(clip && altOf(p.slice(2))) || t(title)}"></video></figure>`;
+};
 const card = (g) => `<a class="hcard" href="/help/${g.slug}" data-guide data-cat="${catSlug(g.category)}" data-search="${lc(t([g.title, g.blurb, g.category, ...g.steps.flatMap((s) => [s.title, s.body])].join(" ")))}">
+<img src="${poster(extra(g.slug).pic)}" alt="" loading="lazy" decoding="async">
 <span class="hcard-t">${t(g.title)}</span>
 <span class="hcard-b">${t(g.blurb)}</span>
-<span class="hcard-m">${g.minutes} min${extra(g.slug).video ? ' · <span class="has-film">▶ Film</span>' : ""}</span>
 </a>`;
 
 const keys = (ks) => (ks?.length ? ` <span class="keys">${ks.map((k) => `<kbd>${esc(k)}</kbd>`).join("")}</span>` : "");
 
 const film = (v) => `<figure class="film">
 <video controls playsinline preload="none" poster="${v.poster}" width="1440" height="810" aria-label="Video: ${esc(v.label)}"><source src="${v.src}" type="video/mp4"></video>
-<figcaption>${v.voice ? "Watch it, with sound" : "No sound on this one yet. A proper walkthrough with a voice is on its way."}</figcaption>
 </figure>`;
 
 function articlePage(g, i) {
   const x = extra(g.slug);
   const prev = guides[(i - 1 + guides.length) % guides.length];
   const next = guides[(i + 1) % guides.length];
-  const related = guides.filter((o) => o.category === g.category && o.slug !== g.slug).slice(0, 3);
+  const others = guides.filter((o) => o.category === g.category && o.slug !== g.slug);
   const description = esc(g.blurb);
   const url = `https://www.gitfri.com/help/${g.slug}`;
   const ld = { "@context": "https://schema.org", "@graph": [
@@ -100,42 +109,42 @@ function articlePage(g, i) {
       { "@type": "ListItem", position: 3, name: g.title, item: url } ] } ] };
   return `${head({ title: `${t(g.title)} · gitfri help`, description, path: `/help/${g.slug}`, ld })}<main class="help-article">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/help">Help</a><span>/</span><a href="/help#${catSlug(g.category)}">${t(g.category)}</a></nav>
-<span class="chip">${t(g.category)} · ${g.minutes} min read</span>
 <h1>${t(g.title)}</h1>
 <p class="lead">${t(g.blurb)}</p>
+<div class="hbody"><div class="hmain">
 ${x.video ? film(x.video) : ""}
-<h2>Step by step</h2>
 <ol class="steps">
-${g.steps.map((s, n) => `<li><span class="n">${String(n + 1).padStart(2, "0")}</span><div><h3>${t(s.title)}${keys(s.keys)}</h3><p>${t(s.body)}</p></div></li>`).join("\n")}
+${g.steps.map((s, n) => `<li id="step-${n + 1}"><span class="n">${n + 1}</span><div><h2>${t(s.title)}${keys(s.keys)}</h2><p>${t(s.body)}</p>${x.show?.[n] ? media(x.show[n], s.title) : ""}</div></li>`).join("\n")}
 </ol>
 ${x.more?.length ? `<h2>Good to know</h2>\n<ul class="tips">\n${x.more.map((m) => `<li>${m}</li>`).join("\n")}\n</ul>` : ""}
-<div class="try"><a class="mail" href="${APP}/login">Try it free in gitfri</a>${(x.links ?? []).map(([label, href]) => `<a class="ghost" href="${href}">${esc(label)}</a>`).join("")}</div>
-${related.length ? `<h2>More in ${t(g.category)}</h2>\n<div class="hgrid">\n${related.map(card).join("\n")}\n</div>` : ""}
+${x.links?.length ? `<p class="hlinks">${x.links.map(([label, href]) => `<a href="${href}">${esc(label)}</a>`).join("")}</p>` : ""}
+</div>
+<aside class="htoc"><nav aria-label="In this guide"><b>In this guide</b>${g.steps.map((s, n) => `<a href="#step-${n + 1}">${t(s.title)}</a>`).join("")}</nav>
+${others.length ? `<nav aria-label="More guides like this"><b>More in ${t(g.category)}</b>${others.map((o) => `<a href="/help/${o.slug}">${t(o.title)}</a>`).join("")}</nav>` : ""}</aside></div>
 <nav class="pager" aria-label="More guides"><a href="/help/${prev.slug}"><span>← Previous</span>${t(prev.title)}</a><a href="/help/${next.slug}" class="nx"><span>Next →</span>${t(next.title)}</a></nav>
 ${stuck}
 </main>
+${LOOPS}
 ${foot}`;
 }
 
+// clips under the steps play while they're on screen; a press stops one
+const LOOPS = `<script>
+(() => {
+  const V = [...document.querySelectorAll("[data-loop]")], still = matchMedia("(prefers-reduced-motion: reduce)").matches, held = new WeakSet();
+  const io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: on }) => { if (on && !still && !held.has(v)) v.play().catch(() => {}); else if (!on) v.pause(); }), { threshold: 0.5 });
+  for (const v of V) { io.observe(v); v.addEventListener("click", () => { if (v.paused) { held.delete(v); v.play(); } else { held.add(v); v.pause(); } }); }
+})();
+</script>`;
+
 function indexPage() {
-  const start = guides[0];
-  const films = guides.filter((g) => extra(g.slug).video);
   return `${head({ title: "Help center · gitfri", description: "Short guides for every corner of gitfri: projects, Claude, designing, code, teams and apps.", path: "/help", type: "website" })}<main class="help-index">
-<span class="chip">Help center</span>
-<h1>How do I…?</h1>
-<p class="lead">Short guides for every corner of gitfri. Most take two minutes, so you’ll be done before your coffee’s cold.</p>
+<h1>Help center</h1>
+<p class="lead">Short guides with pictures. Most take two minutes.</p>
 <div class="hsearch">
 <label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input type="search" placeholder="Auto layout, go live, invite…" aria-label="Search the guides" data-help-search autocomplete="off"></label>
 <div class="cats" role="group" aria-label="Categories"><button type="button" class="on" data-help-cat="">All</button>${categories.map((c) => `<button type="button" data-help-cat="${catSlug(c)}">${t(c)}</button>`).join("")}</div>
 </div>
-<a class="hero-card" href="/help/${start.slug}"><span class="chip">New here? Start with this</span><span class="hero-t">${t(start.title)}</span><span class="hero-b">${t(start.blurb)}</span><span class="hero-go">Read it · ${start.minutes} min →</span></a>
-${films.length ? `<section class="films" data-help-films>
-<h2>Watch it move</h2>
-<p>Short films of the real app doing real things. Proper video tutorials, with a voice, are on their way.</p>
-<div class="fgrid">
-${films.map((g) => `<a class="fcard" href="/help/${g.slug}"><img src="${extra(g.slug).video.poster}" alt="" width="1440" height="810" loading="lazy"><span>${t(g.title)}</span></a>`).join("\n")}
-</div>
-</section>` : ""}
 ${categories.map((c) => {
     const list = guides.filter((g) => g.category === c);
     return `<section class="cat" id="${catSlug(c)}" data-help-section="${catSlug(c)}">
@@ -153,7 +162,7 @@ ${stuck}
 (() => {
   const q = document.querySelector("[data-help-search]"), cats = [...document.querySelectorAll("[data-help-cat]")];
   const cards = [...document.querySelectorAll("[data-guide]")], sections = [...document.querySelectorAll("[data-help-section]")];
-  const none = document.querySelector("[data-help-none]"), films = document.querySelector("[data-help-films]"), hero = document.querySelector(".hero-card");
+  const none = document.querySelector("[data-help-none]");
   let cat = "";
   const run = () => {
     const words = q.value.toLowerCase().split(/\\s+/).filter(Boolean);
@@ -164,8 +173,6 @@ ${stuck}
       c.hidden = !ok; if (ok) seen.add(c.dataset.cat);
     }
     for (const s of sections) s.hidden = !seen.has(s.dataset.helpSection);
-    const filtering = words.length > 0 || cat !== "";
-    if (films) films.hidden = filtering; hero.hidden = filtering;
     none.hidden = seen.size > 0;
   };
   q.addEventListener("input", run);
