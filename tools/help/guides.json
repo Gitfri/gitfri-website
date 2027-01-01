@@ -570,7 +570,7 @@
       "steps": [
         {
           "title": "Turn it on",
-          "body": "Select a frame and press ⇧A. gitfri reads how its layers sit and keeps them where they are. On loose layers, ⇧A wraps them in a new auto layout frame.",
+          "body": "Select a frame and press ⇧A. gitfri reads how its layers sit and keeps them where they are. On loose layers, ⇧A wraps them in a new auto layout frame, even when they sit in different frames.",
           "keys": [
             "⇧",
             "A"
