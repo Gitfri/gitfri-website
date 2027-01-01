@@ -598,7 +598,7 @@
         },
         {
           "title": "Layout guides",
-          "body": "Add column or row guides to a screen from the panel. Layers snap to them, ⌃G hides them, and Lay out on these columns turns them into a real grid.",
+          "body": "Add column or row guides to any frame from the panel, also a frame inside another. Layers snap to them, ⌃G hides them, and Lay out on these columns turns them into a real grid.",
           "keys": [
             "⌃",
             "G"
