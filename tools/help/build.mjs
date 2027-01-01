@@ -214,7 +214,8 @@ const strip = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&
 for (const u of SITE_PAGES) {
   const f = new URL(fileOf(u), ROOT);
   let html = readFileSync(f, "utf8");
-  const faq = html.match(/<section class="(?:c-)?faq"[\s\S]*?<\/section>/);
+  // how it works, tutorials and what's new carry the home page's questions too (tools/app): only home gets the data
+  const faq = !html.includes(' data-start="') && html.match(/<section class="(?:c-)?faq"[\s\S]*?<\/section>/);
   const qa = faq ? [...faq[0].matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)] : [];
   html = html.replace(/<script type="application\/ld\+json" id="faq-ld">[\s\S]*?<\/script>\n?/, "");
   if (qa.length) {
