@@ -4,9 +4,9 @@
 .pr-wrap{max-width:1200px;margin:0 auto;padding:0 40px 72px}
 
 /* the title, in the same place as on every page, with the globe behind it */
-.pr-hero{padding:0!important;position:relative;isolation:isolate;overflow:hidden;height:300px;margin-bottom:-100px}
+.pr-hero{padding:0!important;position:relative;isolation:isolate;overflow:hidden;height:322px;margin-bottom:-100px}
 .pr-hero>:is(h1,p){max-width:1200px;margin-inline:auto;padding-inline:40px}
-.pr-hero h1{padding-top:32px}.pr-hero p{margin-top:var(--g-text);color:var(--c-read)}
+.pr-hero h1{padding-top:var(--p-top)}.pr-hero p{margin-top:var(--g-text);color:var(--c-read)}
 .pr .globe{position:absolute;inset:0 0 0 auto;z-index:-1;width:72%;height:100%;pointer-events:none;-webkit-mask:linear-gradient(180deg,#000 30%,transparent 74%),linear-gradient(90deg,transparent 4%,#000 50%);-webkit-mask-composite:source-in;mask:linear-gradient(180deg,#000 30%,transparent 74%),linear-gradient(90deg,transparent 4%,#000 50%);mask-composite:intersect}
 
 /* billing switch */

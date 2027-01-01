@@ -1,5 +1,5 @@
 /* the app shell: colours read off the real Home screen */
-:root{--z-strip:#212121;--z-side:#181818;--z-main:#212121;--z-card:#2a2a2a;--z-in:#333;--z-line:#303030;--z-ink:#f1f1f1;--z-2:#a6a6a6;--z-3:#8c8c8c;--z-sel:#272727;--z-ctl:#353535}
+:root{--z-strip:#212121;--z-side:#181818;--z-main:#181818;--z-card:#2a2a2a;--z-in:#333;--z-line:#303030;--z-ink:#f1f1f1;--z-2:#a6a6a6;--z-3:#8c8c8c;--z-sel:#272727;--z-ctl:#353535}
 html.js,html.js body{overflow:hidden;height:100%;scrollbar-gutter:auto;background:#181818}
 .js #store,.js #foot,[hidden]{display:none!important}
 .z{position:fixed;inset:0;display:grid;grid-template-rows:46px minmax(0,1fr);font-size:14px;line-height:1.45;color:var(--z-ink)}
@@ -45,7 +45,7 @@ html.js,html.js body{overflow:hidden;height:100%;scrollbar-gutter:auto;backgroun
 .zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
 .zc{display:flex;flex-direction:column;border-radius:9px;background:var(--z-card);box-shadow:inset 0 0 0 1px #383838;padding:7px;transition:box-shadow .15s,background .15s}.zc:hover{background:#2e2e2e;box-shadow:inset 0 0 0 1px #4c4c4c}
 .zc .t{padding:12px 11px 14px;display:block}.zc b{display:block;font-weight:600;font-size:14.5px;letter-spacing:-.01em}.zc .t span{color:var(--z-2);font-size:13.5px}
-.zgrid.li{display:block;border-radius:9px;overflow:hidden;box-shadow:inset 0 0 0 1px #383838}.zgrid.li .zc{flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:6px;border-radius:0;background:none;box-shadow:inset 0 -1px #303030;padding:8px 12px}.zgrid.li .zc:hover{background:#292929}.zgrid.li .zth{width:104px;flex:none}.zgrid.li .t{display:flex;gap:24px;flex:1;padding:0 12px}.zgrid.li b{width:220px;flex:none}
+.zgrid.li{display:block;border-radius:9px;overflow:hidden;box-shadow:inset 0 0 0 1px #383838}.zgrid.li .zc{flex-direction:row;height:auto;align-items:center;gap:6px;border-radius:0;background:none;box-shadow:inset 0 -1px #303030;padding:8px 12px}.zgrid.li .zc:hover{background:#292929}.zgrid.li .zth{width:104px;flex:none}.zgrid.li .t{display:flex;gap:24px;flex:1;padding:0 12px}.zgrid.li b{width:220px;flex:none}
 /* a project: the editor */
 .zed{position:relative;min-height:0;display:grid;grid-template-columns:232px minmax(0,1fr) 304px;gap:10px;padding:10px;background:#212121}
 .zed::before{content:"";position:absolute;inset:0;background:rgb(33 33 33/.62)}.zed>*{position:relative}
@@ -100,9 +100,9 @@ html.js,html.js body{overflow:hidden;height:100%;scrollbar-gutter:auto;backgroun
 @media(max-width:700px){.zstage .seg button{font-size:14px;padding:0 12px}}
 
 .zmain{position:relative}.zpane{min-height:0;position:relative}.zpane:not(.zpage){overflow:hidden}.zsb{display:flex!important;align-items:center;gap:11px;height:34px;padding:0 10px!important;border-radius:8px;color:#c4c4c4!important;font-size:13.5px!important}.zsb:hover{background:#222!important;color:#f1f1f1!important}.zsb span{flex:1;text-align:left}.zpop button{display:flex!important;align-items:center;gap:11px;height:36px;width:100%;padding:0 10px!important;border-radius:7px;font-size:13.5px!important}.zpop button span{flex:1;text-align:left}.zpop button:hover{background:#383838!important}
-.zlivew{margin-bottom:36px}.zlivew .tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px);gap:20px 48px;align-items:end;margin-bottom:22px}.zlivew h1{font-size:clamp(34px,3.5vw,56px);line-height:1;letter-spacing:-.045em;max-width:12em}.zlivew .tx p{color:#b9b9b9;font-size:15.5px;line-height:1.48;margin:0 0 14px}.zlivew .bt{display:flex;gap:8px;flex-wrap:wrap}.zlive{border-radius:10px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}.zlive>*{animation:none!important;border-radius:10px}
+.zlive{border-radius:10px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}.zlive>*{animation:none!important;border-radius:10px}
 .zpage #connect{padding:56px 0 72px}.zside{scrollbar-width:none}.zside .zcap{margin-top:16px}
-@media(max-width:1000px){.zlivew .tx{grid-template-columns:1fr}}@media(max-width:700px){.zlivew h1{font-size:39px}.zlivew .bt .zb{flex:1}.zsb{height:42px;font-size:15px!important}}
+@media(max-width:700px){.zsb{height:42px;font-size:15px!important}}
 .zside>*{flex:none}
 .zlive>*{margin:0!important}.zlive .app.win{box-shadow:none!important}.zlive>*>*{margin-top:0!important}
 @media(min-width:701px) and (max-width:1180px){.zpane .wire{grid-template-columns:minmax(0,1.2fr) minmax(110px,.9fr) minmax(0,1.2fr)!important;gap:34px!important}.zpane .wl button,.zpane .wr div{font-size:14px!important;padding:10px 12px!important}.zpane .wc{width:100%!important}}
@@ -144,7 +144,7 @@ html.js,html.js body{overflow:hidden;height:100%;scrollbar-gutter:auto;backgroun
 @media(prefers-reduced-motion:reduce){.zmsh,.zmsh>div,.zmpg *,.zmsay i img{animation:none!important}}
 @media(max-width:700px){.zbot.two{display:grid;grid-template-columns:1fr auto 1fr}.zbot.two>*{min-width:0}.zbot.two b{overflow:hidden;text-overflow:ellipsis}
 .zstage #p-takes .stg{overflow-x:auto;justify-content:start;justify-items:start;scrollbar-width:none}.zstage #p-takes .fit{width:700px!important;max-width:none;flex:none}.zstage #p-line .stg{overflow:hidden;justify-content:center;justify-items:center}.zstage #p-line .fit{width:570px!important;max-width:none;flex:none}}
-@media(max-width:700px){.zmask{position:sticky;bottom:0;z-index:4;margin:0 -16px;padding:10px 16px;background:#212121}.zmpg img{height:clamp(84px,12.5svh,160px)}.zstage .zmask{margin:0 -8px}.zscroll.zmh{padding-top:14px}.zmhero .bt{margin-top:8px}.zmhero>p{margin-bottom:14px}
+@media(max-width:700px){.zmask{position:sticky;bottom:0;z-index:4;margin:0 -16px;padding:10px 16px;background:var(--z-main)}.zmpg img{height:clamp(84px,12.5svh,160px)}.zstage .zmask{margin:0 -8px}.zscroll.zmh{padding-top:14px}.zmhero .bt{margin-top:8px}.zmhero>p{margin-bottom:14px}
 .zstage #p-takes{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.zstage #p-takes .stg{width:185%;max-width:none;overflow:visible}.zstage #p-takes .fit{width:100%!important}
 #zpane>*{scroll-margin:0}.zpage>main>:first-child,.zpage section:first-of-type{padding-top:28px!important}}
 @media(max-width:700px){.zmask{bottom:-34px}.zstage .zmask{bottom:-28px}.zmsf .g .zmc:first-child:nth-last-child(odd){grid-column:1/-1}.zmsf .g .zmc:first-child:nth-last-child(odd) img{aspect-ratio:1.5}}
@@ -156,7 +156,6 @@ html.js,html.js body{overflow:hidden;height:100%;scrollbar-gutter:auto;backgroun
 .ztop .zb{flex:none}@media(max-width:1000px){.ztop .zs kbd{display:none}.ztop .zb{padding:0 12px!important}}.zr .go .zb{flex:1;padding:0 6px!important;font-size:13px!important}.zr .go .ic{flex:0 0 36px;padding:0!important;gap:0}.zr .go .ic.said{flex:0 0 auto;padding:0 10px!important}.ic.said svg{display:none}@media(max-width:700px){.zmac{display:none!important}}
 /* ---------- type: the app's own sizes. page titles 24, home 28, parts 15, reading text 14 */
 .z :is(h1,h2,h3){letter-spacing:-.02em}
-.zlivew h1{font-size:28px;line-height:34px;letter-spacing:-.025em;max-width:none}.zlivew .tx{align-items:start;margin-bottom:20px}.zlivew .tx p{font-size:14px;line-height:21px}
 :is(.zpage,.zwp,.znew) h1,.zpage .faq h2{font-size:24px!important;line-height:30px!important;letter-spacing:-.022em!important;font-weight:600}
 .znew>p{font-size:14px;margin:6px 0 26px}.znew .g b{font-size:14px}
 .zr :is(h1,h2){font-size:20px;line-height:26px;letter-spacing:-.02em}.zr .bd2>p{font-size:13.5px;line-height:20px;margin:8px 0 16px}
@@ -224,11 +223,26 @@ html.js,html.js body{overflow:hidden;height:100%;scrollbar-gutter:auto;backgroun
 .zmpg{--r:99px;padding:14px 14px 0;background:rgb(255 255 255);color:rgb(17 17 17)}.zmpg.sharp{--r:5px}.zmnav b{display:flex;align-items:center;gap:7px;font-size:17px;letter-spacing:-.035em}.zmnav b::before{content:"";width:15px;height:15px;border-radius:28%;background:linear-gradient(90deg,rgb(17 17 17) 50%,#bdbdb8 0)}.zmnav span,.zmpg>em,.zmpg.warm>em{background:rgb(17 17 17);font-weight:500}.zmpg>em{display:block;width:max-content;margin:0 auto;padding:12px 20px}.zmpg h3{min-height:0!important;margin:26px auto 10px;max-width:9em;font-weight:500;line-height:1;text-align:center;letter-spacing:-.05em;text-wrap:balance}.zmpg>small{display:block;margin:0 0 14px;text-align:center;font-weight:400}.zmpg.warm h3{color:rgb(122 58 16)}.zmpg.warm>em,.zmpg.warm .zmnav span{background:rgb(180 84 26)}
 .zmph{margin-top:18px;padding:16px 14px 0;border-radius:min(var(--r),16px) min(var(--r),16px) 0 0;background:url(/img/home/paint-sea.webp) 30% 40%/cover}.zmpg.warm .zmph{background-image:url(/img/home/paint-dawn.webp)}.zmpg .zmph .mwk{margin:0;border-radius:1em 1em 0 0;background:rgb(255 255 255)}.zmpg .mwk em{display:block;padding:.08em .5em!important;border-radius:.3em!important;background:var(--d)!important;color:rgb(61 61 58)!important;font:400 .86em/1.35 IT!important;animation:none!important}
 .zside .znav span{text-transform:capitalize}
-/* the sidebar on a computer, as drawn in gitfri ("Zside"): small type, 30px rows with 4 between them, 16 between groups */
-@media(min-width:701px){.zside{padding:12px 8px 0}.zside .zacc{gap:4px;padding:0 10px 0 0!important;margin-bottom:11px}.zside .zacc span{flex:none;margin-right:7px}.zside .zacc svg.k{width:12px;height:12px}
-.zside .znav{margin:0;gap:4px}.zside .znav :is(a,button){height:30px;gap:4px;padding:0 10px!important}.zside .znav :is(a,button)>svg.k{width:12px;height:12px}
+/* home on a computer, as drawn in gitfri ("Homepage 2"): twelve columns with 24 between them and 24 at the edges.
+   the words take five, the demo takes all twelve, a feature takes four with its picture on top */
+.zvh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.zhm>*{max-width:1164px;margin-inline:auto}.zhh>p{max-width:491px;color:#b9b9b9;margin:14px 0 24px;text-wrap:pretty}.zhm .zhd{gap:4px;margin-block:64px 16px}
+.zhm .zlive{margin-bottom:19px;border-radius:9px;background:#212121}
+.zhm .zgrid:not(.li){grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}.zgrid:not(.li) .zc{height:304px;padding:4px;gap:4px}.zgrid:not(.li) .zth{flex:1;min-height:0;aspect-ratio:auto;background:#141414}.zgrid .zth[data-th=connect]{background:#161616}.zgrid:not(.li) .zth :is(img,video){object-fit:contain}.zgrid:not(.li) .zc .t{padding:8px}.zc .t span{display:block;margin-top:2px}
+@media(max-width:1000px){.zhm .zgrid:not(.li){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the sidebar on a computer, as drawn in gitfri ("Zside"): small type, 30px rows with 4 between them, 16 between groups.
+   it holds the search and both buttons, so there is no bar over the page. a phone keeps its own top bar */
+.zacr{display:flex;align-items:center}.zsrc,.zside .zgo{display:none}
+.zgo{display:flex;gap:10px}.zgo a{display:flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 12px;border-radius:10px;background:#1f1f1f;box-shadow:inset 0 0 0 1px #353535,0 12px 26px -12px rgb(0 0 0/.65);color:var(--z-ink)}.zgo a:hover{background:#272727}.zgo a.w{background:#f1f1f1;color:#181818;box-shadow:0 12px 26px -12px rgb(0 0 0/.65)}.zgo a.w:hover{background:#fff}[data-th=light] .zgo a:not(#x){box-shadow:0 8px 18px -12px rgb(0 0 0/.35)}[data-th=light] .zgo a:not(.w):not(#x){box-shadow:inset 0 0 0 1px rgb(0 0 0/.12)}.zgo svg.k,.zgo .zapl{width:17px;height:17px}
+@media(min-width:701px){.zhome{grid-template-columns:228px minmax(0,1fr)}.ztop{display:none}.zmain{grid-template-rows:minmax(0,1fr)}.zside{padding:12px 10px 0}
+.zacr{justify-content:space-between;margin-bottom:11px}.zside .zacc{width:auto;gap:4px;padding:0 8px 0 0!important}.zside .zacc span{flex:none}.zside .zacc svg.k{width:12px;height:12px}
+.zsrc{display:grid!important;place-items:center;width:32px;height:32px;border-radius:6px;color:var(--z-3)!important}.zsrc:hover{background:var(--z-sel)!important;color:var(--z-ink)!important}.zsrc svg.k{width:12px;height:12px}
+.zside .znav{margin:0;gap:4px}.zside .znav :is(a,button){height:30px;padding:0 10px!important;border-radius:6px}
 .zside .zcap{margin:16px 10px 4px;font-size:12px;line-height:18px}.zside .zags img{width:12px;height:12px}
-.zlow{position:sticky;bottom:0;padding:12px 0;background:var(--z-side)}.zside .zlow>.znav{margin:0 0 4px!important}.zhi{padding:0 1px}}
+.zlow{position:sticky;bottom:0;padding:16px 0 18px;background:var(--z-side)}.zside .zlow>.znav{display:none}
+.zside .zgo{display:grid;margin-bottom:24px}
+.zhi{justify-content:center;padding:0}}
+@media(max-width:700px){.zpop button[data-settings],.zpop button[data-settings]+hr{display:none!important}}
 .zr .go{flex-wrap:wrap}.zr .go .zmac{flex:1 0 100%;font-size:13.5px!important}
 @media(max-width:700px){.ztop .zb:not(.zmac){background:#f2f2f2!important;color:#181818!important}}
 /* light theme: pages are turned light by inverting them, so anything in them is set for dark */
@@ -271,7 +285,9 @@ html[data-th=light] .pr :is(.pr-plan,.pr-seat,.pr-card,.pr-qs){background:rgb(0 
 .zsite iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .15s}.zsite.on iframe{opacity:1}
 .zapl{flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--apple) center/contain no-repeat;mask:var(--apple) center/contain no-repeat}.zlow>.znav{margin:0 -2px 8px!important}
 @media(prefers-reduced-motion:reduce){.znud i,.zload{animation:none}}
-@media(min-width:701px) and (max-height:760px){.zside .zacc{margin-bottom:4px}.zside .znav{gap:1px}.zside .zcap{margin-top:10px}.zlow{padding:6px 0}}
+@media(min-width:701px) and (max-height:860px){.zlow{padding:10px 0}.zside .zgo{gap:8px;margin-bottom:8px}}
+@media(min-width:701px) and (max-height:800px){.zacr{margin-bottom:4px}.zside .znav{gap:1px}.zside .zcap{margin-top:10px}}
+@media(min-width:701px) and (max-height:740px){.zside{padding-top:6px}.zside .znav :is(a,button){height:27px}.zside .zcap{margin:8px 10px 2px}.zlow{padding:6px 0 4px}.zside .zgo{gap:6px;margin-bottom:2px}.zside .zgo a{height:32px}}
 @media(min-width:701px) and (max-height:600px){.zlow{position:static;padding-top:18px}}
 /* how it works, laid out like the demo films: a list of films, then each one big with its steps beside it */
 .hfi{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.hfi a{display:flex;align-items:center;gap:9px;height:36px;padding:0 14px;border-radius:9px;background:var(--z-card);box-shadow:inset 0 0 0 1px #333333;font-size:13.5px;font-weight:500}.hfi a:hover{background:#333333}.hfi small{color:var(--z-3);font-size:12.5px;font-weight:400}
