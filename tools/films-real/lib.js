@@ -13,12 +13,23 @@ const CURSOR = `if (window.top === window) document.addEventListener('DOMContent
   window.__press = (x, y) => { ring.style.transition = 'none'; ring.style.left = x + 'px'; ring.style.top = y + 'px'; ring.style.opacity = 1; ring.style.transform = 'scale(.4)'; requestAnimationFrame(() => { ring.style.transition = 'opacity .45s, transform .45s'; ring.style.opacity = 0; ring.style.transform = 'scale(1.3)'; }); };
   window.__cur(-50, -50);
 });`;
+// 2 = every pixel a Retina screen has (2880×1620); DSF=1.3333 is the old 1920×1080
+const DSF = +process.env.DSF || 2;
+// drawing that many pixels is slow without a graphics card, so the page's clock runs SLOW times slower while it is filmed
+// (timers, animations and the waits in the scripts alike) and the film is sped up again: every move stays smooth
+const SLOW = +process.env.SLOW || 2.5;
+const CLOCK = `(() => { const K = ${SLOW}, D = Date, d0 = D.now(), pn = performance.now.bind(performance), p0 = pn(), st = setTimeout, si = setInterval, ra = requestAnimationFrame;
+  const now = () => d0 + (D.now() - d0) / K; performance.now = () => p0 + (pn() - p0) / K;
+  window.Date = new Proxy(D, { construct: (t, a) => a.length ? new t(...a) : new t(now()), get: (t, k) => k === 'now' ? () => Math.floor(now()) : typeof t[k] === 'function' ? t[k].bind(t) : t[k] });
+  window.setTimeout = (f, ms, ...a) => st(f, (ms || 0) * K, ...a); window.setInterval = (f, ms, ...a) => si(f, (ms || 0) * K, ...a);
+  window.requestAnimationFrame = f => ra(() => f(performance.now())); })();`;
 const pos = new WeakMap();
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+const sleep = ms => new Promise(r => setTimeout(r, ms * SLOW));
 const MIME = { '.js': 'application/javascript', '.css': 'text/css', '.ttf': 'font/ttf', '.json': 'application/json' };
-async function launch(more = []) { return chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', /* sandboxed page frames in the page's own process, or they draw at the wrong scale */ '--disable-features=IsolateSandboxedIframes', '--disable-site-isolation-trials', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', ...more] }); }
-async function ctx(b, { w = 1440, h = 810, theme = process.env.THEME || 'light', dsf = 4 / 3, extra = '' } = {}) {
+async function launch(more = []) { return chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', /* without this the screencast comes out at 1× and is only blown up */ `--force-device-scale-factor=${DSF}`, /* sandboxed page frames in the page's own process, or they draw at the wrong scale */ '--disable-features=IsolateSandboxedIframes', '--disable-site-isolation-trials', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', ...more] }); }
+async function ctx(b, { w = 1440, h = 810, theme = process.env.THEME || 'light', dsf = DSF, extra = '' } = {}) {
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' });
+  if (SLOW !== 1) await c.addInitScript({ content: CLOCK });
   await c.addInitScript(`try{localStorage.setItem('cc.theme','${theme}');localStorage.setItem('cc.tips.v1','1');localStorage.setItem('cc.tips.v2','1');localStorage.setItem('cc.helper','off');${process.env.GREY ? `localStorage.setItem('cc.look','quiet');localStorage.setItem('cc.grey','${process.env.GREY}');` : ''}${process.env.FLOATING === '0' ? '' : `localStorage.setItem('cc.floating','1');localStorage.setItem('cc.agentLook','1');`}}catch(e){}` + extra);
   await c.addInitScript("Object.defineProperty(Navigator.prototype,'platform',{get:()=>'MacIntel'})");
   await c.addInitScript({ content: fs.readFileSync(path.join(TOOLS, 'fakes.js'), 'utf8') });
@@ -39,7 +50,8 @@ async function ctx(b, { w = 1440, h = 810, theme = process.env.THEME || 'light',
   return c;
 }
 async function page(c, { me = 'tural', wait = 7000, query = '' } = {}) {
-  const pg = await c.newPage();
+  const pg = await c.newPage(); const wait0 = pg.waitForTimeout.bind(pg); pg.waitForTimeout = ms => wait0(ms * SLOW);
+  if (SLOW !== 1) { const an = await c.newCDPSession(pg); await an.send('Animation.enable'); await an.send('Animation.setPlaybackRate', { playbackRate: 1 / SLOW }); }
   pg.on('console', m => m.type() === 'error' && !m.text().includes('500') && console.log('console:', m.text().slice(0, 160)));
   pg.on('pageerror', e => console.log('pageerror:', String(e).slice(0, 200)));
   await pg.goto(`${process.env.EDITOR || 'http://localhost:3005/zmock'}?me=${me}${query}`, { timeout: 180000 });
@@ -70,7 +82,7 @@ async function recorder(pg, name, outDir) {
     cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
   });
   const vp = pg.viewportSize();
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1920, maxHeight: 1080, everyNthFrame: 1 });
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 95, maxWidth: Math.round(vp.width * DSF), maxHeight: Math.round(vp.height * DSF), everyNthFrame: 1 });
   const t0 = Date.now();
   return {
     async stop() {
@@ -78,13 +90,13 @@ async function recorder(pg, name, outDir) {
       await cdp.send('Page.stopScreencast');
       const list = frames.filter(f => f.t >= t0);
       let txt = '';
-      for (let i = 0; i < list.length; i++) { const d = ((i + 1 < list.length ? list[i + 1].t : end) - list[i].t) / 1000; txt += `file '${list[i].file}'\nduration ${Math.max(d, 0.001).toFixed(3)}\n`; }
+      for (let i = 0; i < list.length; i++) { const d = ((i + 1 < list.length ? list[i + 1].t : end) - list[i].t) / 1000 / SLOW; txt += `file '${list[i].file}'\nduration ${Math.max(d, 0.001).toFixed(3)}\n`; }
       txt += `file '${list[list.length - 1].file}'\n`;
       fs.writeFileSync(path.join(dir, 'list.txt'), txt);
       const mp4 = path.join(outDir, `${name}.mp4`);
-      const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'list.txt'), '-vf', 'fps=30,scale=1920:1080:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-crf', process.env.CRF || '23', '-preset', 'slow', '-movflags', '+faststart', mp4]);
+      const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'list.txt'), '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-crf', process.env.CRF || '23', '-preset', 'slow', '-movflags', '+faststart', mp4]);
       if (r.status) console.log(String(r.stderr));
-      const dur = (end - t0) / 1000;
+      const dur = (end - t0) / 1000 / SLOW;
       spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(Math.max(0, dur - 0.6)), '-i', mp4, '-frames:v', '1', '-q:v', '3', path.join(outDir, `${name}.jpg`)]);
       console.log(name, list.length, 'frames', dur.toFixed(1) + 's');
     }

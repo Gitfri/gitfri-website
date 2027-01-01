@@ -29,7 +29,9 @@ repo yet, laid out from `../shots/club-canvas.js`. They become `img/next/hero-*.
 
 `prototype.js` plays merrowby's real pages (`../shots/merrowby-site/`), because the app's Preview plays code, not drawings.
 
-Recording is the Chrome DevTools screencast at 1440×810 (×4/3 = 1920×1080), in real time; the
+Recording is the Chrome DevTools screencast at 1440×810, two pixels to each (2880×1620), so it is sharp on a Retina screen. Drawing that is
+slow without a graphics card, so the page's clock runs 2.5 times slower while it is filmed and the film is sped up again (`SLOW=1` turns that off,
+`DSF=1.3333` records the old 1920×1080, `CRF=21` is the quality used). A film takes about four minutes. The
 pointer is drawn into the page, since a headless browser has none.
 
 `design-system.js` is the design system film: the mockup files in `design-system/` (merrowby tokens, dark tokens and a DESIGN.md) are shown in a Finder-like window drawn over the editor, dragged onto the Theme tab's Design system card (a real drop with those files), brought in, then "Claude" links the plan cards to the styles and the Code tab opens the `design-system/DESIGN.md` gitfri wrote. The poster is the frame at 3.6 s, with the files showing (`ffmpeg -ss 3.6 -i design-system.mp4 -frames:v 1 -q:v 3 design-system.jpg`).
