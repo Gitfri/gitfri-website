@@ -13,9 +13,9 @@ window.__play=(box,view,other,moved)=>{
  me.src=AT+'?'+q;me.title='gitfri, the real editor';me.allow='clipboard-write; fullscreen';
  const set=()=>say({gitfri:'look',...look()}),wipe=()=>say({gitfri:'wipe'});
  const heard=e=>{
-  if(e.source!==me.contentWindow||e.origin!==FROM||!e.data||e.data.gitfri!=='view')return;
+  if(e.source!==me.contentWindow||e.origin!==FROM||!e.data||!/^(ready|view)$/.test(e.data.gitfri))return;
   if(!box.classList.contains('on')){clearTimeout(late);box.classList.add('on');me.focus();if(owed()){owe(0);wipe()}}
-  moved(e.data.view)};
+  if(e.data.gitfri==='view')moved(e.data.view)};
  const off=()=>{fit.disconnect();clearTimeout(late);removeEventListener('message',heard);removeEventListener('gfset',set);removeEventListener('gfwipe',wipe);if(f===me)f=null};
  const late=setTimeout(()=>{off();other()},15000);
  addEventListener('message',heard);addEventListener('gfset',set);addEventListener('gfwipe',wipe);

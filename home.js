@@ -14,14 +14,6 @@ document.documentElement.classList.add('js');
 window.__page={mk,BASE};
 const span=(c,t)=>{const e=document.createElement('span');if(c)e.className=c;e.textContent=t;return e};
 
-/* drift */
-if($('#drift')){const D=$('#drift'),[a,b]=$$('.pgc',D).map(mk),good={...BASE,bc:'#2d2894'};a(good);
- b({...BASE,text:'Weekly bread subscription',ts:58,bc:'#8d8178',br:2,pr:0});
- $('.b .pgc',D).insertAdjacentHTML('beforeend','<span class="pin" style="left:5%;top:14%">old headline</span><span class="pin" style="left:25%;top:60%">wrong button</span><span class="pin" style="right:8%;top:20%">square photo</span>');
- let touched=false;const go=one=>{D.classList.toggle('one',one);$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.d==='1')===one));$('#da').textContent=one?'the design is the website':'the design';$('#db').textContent=one?'one page':'homepage_final_v7';$$('#say p').forEach((p,i)=>p.classList.toggle('off',(i===1)!==one))};
- $$('.seg button').forEach(x=>x.onclick=()=>{touched=true;go(x.dataset.d==='1')});
- once(D,async()=>{if(calm)return;await wait(3200);if(!touched)go(true)},.7)}
-
 /* film */
 if($('#vid')){const V=$('#vid video'),C=[[0,'open the real site','this is a real website, opened from its github repo.'],[3,'click anything','click the headline. now you can change its words, font or size.'],[8.4,'see the code behind it','split view shows the exact line you’re changing.'],[13,'add a new page','need something new? it goes right next to the real pages.'],[20,'ask claude to build it','claude builds the bread club page while you watch.'],[31.4,'go live','happy? go live. until now, visitors saw nothing.']];
  const box=$('#chap'),cap=$('#cap');C.forEach(([t,l])=>{const b=document.createElement('button');b.append(span('','0:'+String(Math.floor(t)).padStart(2,'0')),l);b.onclick=async()=>{await load();if(V.readyState<1)await new Promise(r=>V.addEventListener('loadedmetadata',r,{once:true}));V.currentTime=t+.05;V.play()};box.append(b)});

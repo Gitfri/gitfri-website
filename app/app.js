@@ -271,9 +271,9 @@ window.__play=(box,view,other,moved)=>{
  me.src=AT+'?'+q;me.title='gitfri, the real editor';me.allow='clipboard-write; fullscreen';
  const set=()=>say({gitfri:'look',...look()}),wipe=()=>say({gitfri:'wipe'});
  const heard=e=>{
-  if(e.source!==me.contentWindow||e.origin!==FROM||!e.data||e.data.gitfri!=='view')return;
+  if(e.source!==me.contentWindow||e.origin!==FROM||!e.data||!/^(ready|view)$/.test(e.data.gitfri))return;
   if(!box.classList.contains('on')){clearTimeout(late);box.classList.add('on');me.focus();if(owed()){owe(0);wipe()}}
-  moved(e.data.view)};
+  if(e.data.gitfri==='view')moved(e.data.view)};
  const off=()=>{fit.disconnect();clearTimeout(late);removeEventListener('message',heard);removeEventListener('gfset',set);removeEventListener('gfwipe',wipe);if(f===me)f=null};
  const late=setTimeout(()=>{off();other()},15000);
  addEventListener('message',heard);addEventListener('gfset',set);addEventListener('gfwipe',wipe);
@@ -368,7 +368,6 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedi
 /* every feature is a project: name, line on the card, group, what to move onto the canvas, words for the panel */
 const F=[
 ['moonbake','edit a real page','a bakery we made up, open and editable','code','hero','open your website like a design file.','change it by hand, or ask your own agent. this is a real page, so every change is real code.','ask for something in the box, or click the headline and type.',['click anything on the page','type, or say what should change','keep it, then go live when you’re happy'],[['shortcut','⌘K to ask'],['visitors see','nothing, until go live']]],
-['one-page','no handoff','the design is the website','code','drift','one page. not a drawing of one.','usually you design a page, then someone builds it again in code, and the two drift apart. here, the page you design is the page people visit.','switch between today and gitfri.',['open the page you already have','change it on the canvas','that’s it. there’s no second copy'],[['copies to keep in step','one']]],
 ['connect','repo and agents','your code on one side, your agents on the other','code','wire','your repo and your agents, on one canvas.','github keeps the code. your agents bring the brains. it’s your plan with them, so there’s no ai bill from us.','press an agent and watch where its work goes.',['connect your github repo','connect the agent you already use','both meet on the canvas'],[['works with','claude, codex, gemini and more'],['saved in','your own repo']]],
 ['agents','agents at work','three agents, three screens, all at once','agent','p-crew','your agents work here, not in a chat.','each one shows up on the canvas in its own colour. you see what it’s touching, and you can always undo it.','just watch. they’re busy.',['ask one agent for the desktop page','ask another for the phone','keep designing while they work'],[['take it back','⌘Z']]],
 ['takes','compare takes','ask once, keep the version you like','agent','p-takes','ask once. keep the one you like.','a few versions, side by side on the canvas. no scrolling back through a chat to find the good one.','press keep this one under your favourite.',['pick something on the canvas','ask for a few takes','keep one. the rest are put away'],[['side by side','on the canvas']]],
@@ -380,11 +379,11 @@ const F=[
 ['every-screen','every screen size','fix the phone, leave the desktop alone','design','p-sizes','one page, every screen.','pull the edge and the page rearranges itself. fix only the phone, where only the phone looks cramped.','drag the handle on the right edge.',['open a page','pull it to phone size','change what looks cramped'],[['sizes','desktop, tablet, phone']]],
 ['presenting','slides','present from the same canvas','design','slides','slides, on the same canvas.','same fonts, same colours, same agents. change the look of the whole deck in one press.','press a look, then press present.',['press new, then slides','write, or ask your agent to','present, or download it'],[['download as','powerpoint, pdf or a web page']]],
 ['light','moving backgrounds','a little light behind the words','design','p-light','a little light, behind your words.','soft, slow backgrounds in your own colours. they stay behind the page and never fight the headline.','pick a mood, then slide the strength down until it feels right.',['pick a mood','give it your colours','turn it down a notch'],[['colours','yours'],['needs','nothing extra']]]
-].map((a,n)=>({id:a[0],name:a[1],line:a[2],g:a[3],node:a[4],h:a[5],p:a[6],tr:a[7],st:a[8],dl:a[9],n,th:['hero','drift','connect','crew','takes','line','board','studio','draw','move','fit','present','light'][n]}));
+].map((a,n)=>({id:a[0],name:a[1],line:a[2],g:a[3],node:a[4],h:a[5],p:a[6],tr:a[7],st:a[8],dl:a[9],n,th:['hero','connect','crew','takes','line','board','studio','draw','move','fit','present','light'][n]}));
 const G={all:'all features',code:'your real code',agent:'with your agents',design:'design tools'},GI={all:'grid',code:'git',agent:'robot',design:'pen'};
 const PG={'how-it-works':['how it works','path','#v-how','follow one change to your live site'],tutorials:['tutorials','learn','#v-learn','learn it by making something'],pricing:['pricing','tag','#pricing','pay for editors, that’s it'],questions:['questions','q','#faq','the things people ask first']};
 const by=Object.fromEntries(F.map(f=>[f.id,f])),store=$('#store');
-const nodes={hero:$('#heroStage'),drift:$('#drift').closest('.wrap'),wire:$('#connect .stg')};$('#why .head2')?.remove();
+const nodes={hero:$('#heroStage'),wire:$('#connect .stg')};
 for(const f of F)if(!nodes[f.node])nodes[f.node]=document.getElementById(f.node);
 for(const k in nodes)nodes[k].hidden=false;
 const Z=document.createElement('div');Z.className='z';document.body.append(Z);
@@ -439,7 +438,7 @@ function play(){const vs=$$('.zth',Z);const run=(t,on)=>{const v=$('video',t);if
  if(calm)return;const o=new IntersectionObserver(es=>es.forEach(e=>run(e.target,e.isIntersecting)),{threshold:.8});
  vs.forEach(t=>{if(t.classList.contains('auto')||touch)o.observe(t);else{const c=t.closest('.zc');c.onpointerenter=()=>run(t,true);c.onpointerleave=()=>run(t,false);c.onfocus=()=>run(t,true);c.onblur=()=>run(t,false)}})}
 /* /how-it-works and /tutorials are this same page, opened on that tab. from there every other tab lives on / */
-const START=document.documentElement.dataset.start||'',T0=document.title,OLD={faq:'questions',news:'home','whats-new':'home',features:'show-all',demos:'show-all',demo:'show-all','your-repo':'one-page',slides:'presenting'};
+const START=document.documentElement.dataset.start||'',T0=document.title,OLD={faq:'questions',news:'home','whats-new':'home',features:'show-all',demos:'show-all',demo:'show-all','your-repo':'moonbake','one-page':'moonbake',why:'moonbake',slides:'presenting'};
 function route(){let h=location.hash.slice(1);if(OLD[h]){h=OLD[h];history.replaceState(null,'','#'+h)}if(h&&START&&location.pathname!=='/')history.replaceState(null,'','/#'+h);h=h?h.replace(/^home$/,''):location.pathname==='/'?'':START;
  if(WITH[pane]&&WITH[h]&&$('.zw')){pane=h;$('.zpal')?.remove();$$('#zside a').forEach(a=>{if(a.hash.startsWith('#with-'))a.classList.toggle('on',a.hash==='#'+h)});document.title=WITH[h][0]+' · gitfri';__with(null,h.slice(5));return}
  if(TRY[pane]&&TRY[h]&&$('.zplay iframe')&&!window.__tpl){tried(h);window.__play.go(h.slice(4));return}
