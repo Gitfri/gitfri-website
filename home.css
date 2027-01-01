@@ -897,3 +897,5 @@ th,td{border-color:#333}.gloss{gap:0 64px}.gloss div{border-color:#333}
 :is(a.btn,a.zb,.gnav a.gbtn,a.gm-line,a.gcta-go,a.mail)[href$="gitfri.dmg"]::after{content:none!important}
 .gnav .gbtn-white,.btn.alt,.gcta-plans{background:#2f2f2f!important;color:#f2f2f2!important;border-radius:10px!important}.gnav .gbtn-white:hover,.btn.alt:hover,.gcta-plans:hover{background:#3a3a3a!important}
 @media(max-width:700px){a[href$="gitfri.dmg"]:not(#x){display:none!important}.gnav .gbtn-white,.btn.alt,.gcta-plans{background:#f2f2f2!important;color:#181818!important}.row2 .line{background:#f2f2f2;color:#181818}}
+/* only a plain link grows an arrow on hover: in a button, or beside an icon, it pushed the row about */
+:is(button.btn,.btn:has(svg),button.mail)::after{content:none!important;display:none!important}
