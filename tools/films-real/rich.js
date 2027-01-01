@@ -1,3 +1,4 @@
+process.env.SITE ||= 'demo-site'; // the bakery
 // Richer product stills for the website (THEME=dark). node rich.js claude device split changes
 const fs = require('fs'), path = require('path');
 const L = require('./lib');

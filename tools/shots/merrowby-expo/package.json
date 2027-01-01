@@ -1,0 +1,1 @@
+{ "name": "merrowby-app", "private": true, "main": "expo-router/entry", "dependencies": { "expo": "54.0.0", "expo-router": "6.0.0", "react": "19.2.0", "react-native": "0.82.0", "@expo/vector-icons": "15.1.1", "react-native-safe-area-context": "5.0.0" } }

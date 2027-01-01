@@ -62,7 +62,7 @@ here's where vibe coders get stuck: you can prompt "make it less generic" and ro
 
 gitfri gives you a third way. connect your repo and every page shows up on a canvas, running for real. click a heading and change its font, size or colour in a design panel, and gitfri rewrites that exact line of your code: a tailwind class, a css rule, a style object. double-click text to type straight into it. when it's a bigger change, select the section and ask claude, codex or gemini to do it right there, and watch it happen.
 
-![a bakery site on the gitfri canvas after claude made the hero warmer, with a phone version next to it and a notice saying what changed](/img/look/hero-claude-done.webp "a vibe coded hero, warmed up: one accent colour, a real photo, a short headline")
+![a planner’s site on the gitfri canvas after claude made the hero warmer, with a phone version next to it and a notice saying what changed](/img/look/hero-claude-done.webp "a vibe coded hero, warmed up: one accent colour, one picture, a short headline")
 
 everything you change is saved as a draft on gitfri's own branch. your live site stays exactly as it is until you press go live, so you can experiment as much as you like and throw away what doesn't work.
 

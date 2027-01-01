@@ -40,7 +40,7 @@ the fastest way to better agent ui is a feedback loop: change, look, fix. a huma
 
 you can rig this up with a headless browser and screenshots, and plenty of people do. or you put the agent on a canvas that draws your real pages. gitfri opens your github repo and shows every page and screen side by side, running for real: your next.js routes inside their layouts, your html pages, your expo screens as iphones. when claude changes a file through the gitfri mcp, the page redraws for everyone looking, and claude can take a screenshot of what it just did with `get_screenshot` and check its own work.
 
-![the gitfri canvas with claude laying out the plans section of a bakery website, the agent log on the right listing what claude, codex and claude code did](/img/look/agent-log.webp "claude working on a real site in gitfri, with the log of what each agent did")
+![the gitfri canvas with claude fitting the phone version of a website, the agent log on the right listing what claude, codex and gemini did](/img/look/agent-log.webp "claude working on a real site in gitfri, with the log of what each agent did")
 
 ## step 3: point instead of describing
 

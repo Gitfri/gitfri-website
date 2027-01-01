@@ -11,7 +11,7 @@
   },
   "guides": {
     "start": {
-      "video": { "src": "/video/hero.mp4?v=1227", "poster": "/video/hero.jpg?v=1227", "label": "a team connects its github repo, edits the real page and its code on the gitfri canvas, asks claude code for a change, and presses go live" },
+      "video": { "src": "/video/hero.mp4?v=0101", "poster": "/video/hero.jpg?v=0101", "label": "a team connects its github repo, edits the real page and its code on the gitfri canvas, asks claude code for a change, and presses go live" },
       "more": [
         "already have a site or app? <a href=\"/help/connect-github\">connect its github repo</a> and skip the blank canvas.",
         "no repo yet? that’s fine. start a sketch with no repo and connect one later.",
@@ -20,7 +20,7 @@
       ]
     },
     "connect-github": {
-      "video": { "src": "/video/hero.mp4?v=1227", "poster": "/video/hero.jpg?v=1227", "label": "a real bakery website on the gitfri canvas: a team edits the page and its code, asks claude code for a change, and presses go live" },
+      "video": { "src": "/video/hero.mp4?v=0101", "poster": "/video/hero.jpg?v=0101", "label": "a real website on the gitfri canvas: a team edits the page and its code, asks claude code for a change, and presses go live" },
       "more": [
         "gitfri only opens the repos you pick, and you can change the list on github whenever you like.",
         "your work goes to gitfri’s own copy in the repo, never straight to your live site.",
@@ -37,7 +37,7 @@
       ]
     },
     "mac-app": {
-      "video": { "src": "/video/terminal.mp4?v=1227", "poster": "/video/terminal.jpg?v=1227", "label": "typing claude in the gitfri mac app’s terminal, and claude code making the selected headline warmer, live on the canvas" },
+      "video": { "src": "/video/terminal.mp4?v=0101", "poster": "/video/terminal.jpg?v=0101", "label": "typing claude in the gitfri mac app’s terminal, and claude code giving the selected plan a night look, live on the canvas" },
       "more": [
         "⇧⌘O takes you back to home from any project.",
         "file → open recent remembers your last ten projects.",
@@ -68,7 +68,7 @@
       ]
     },
     "agents": {
-      "video": { "src": "/video/agents.mp4?v=1227", "poster": "/video/agents.jpg?v=1227", "label": "drawing an area on the canvas, asking claude code for three plan cards, watching it build them live, then undoing and redoing its change from the agent log" },
+      "video": { "src": "/video/agents.mp4?v=0101", "poster": "/video/agents.jpg?v=0101", "label": "drawing an area on the canvas, asking claude code for three plan cards, watching it build them live, then undoing and redoing its change from the agent log" },
       "more": [
         "every agent gets its own colour on the canvas, so you always know who’s doing what.",
         "the agent log lists every change with its own undo: keep the good bits, drop the rest.",
@@ -93,7 +93,7 @@
       ]
     },
     "frames": {
-      "video": { "src": "/video/learn-frames.mp4?v=1227", "poster": "/video/learn-frames.jpg?v=1227", "label": "pressing f and picking an iphone size, dragging a frame of any size, switching it to an ipad in landscape, and adding the pricing template" },
+      "video": { "src": "/video/learn-frames.mp4?v=0101", "poster": "/video/learn-frames.jpg?v=0101", "label": "pressing f and picking an iphone size, dragging a frame of any size, switching it to an ipad in landscape, and adding the pricing template" },
       "more": [
         "website-sized frames become real pages when you turn them into code.",
         "phone and tablet versions of the same screen merge into one responsive page."
@@ -118,7 +118,7 @@
       ]
     },
     "shapes": {
-      "video": { "src": "/video/learn-shapes.mp4?v=1227", "poster": "/video/learn-shapes.jpg?v=1227", "label": "turning a circle into a half ring, cutting a circle out of a square, then union, intersect and exclude on two circles, and flattening the arc" },
+      "video": { "src": "/video/learn-shapes.mp4?v=0101", "poster": "/video/learn-shapes.jpg?v=0101", "label": "turning a circle into a half ring, cutting a circle out of a square, then union, intersect and exclude on two circles, and flattening the arc" },
       "more": [
         "outline text (⌥⌘O) turns letters into shapes, and those combine like any other shape.",
         "everything here is in the right-click menu under <b>shape</b>, if you forget where the buttons are."
@@ -169,7 +169,7 @@
       ]
     },
     "effects": {
-      "video": { "src": "/video/effects.mp4?v=1227", "poster": "/video/effects.jpg?v=1227", "label": "adding a halftone effect to a card, switching its fill to a moving shader and speeding it up" },
+      "video": { "src": "/video/effects.mp4?v=0101", "poster": "/video/effects.jpg?v=0101", "label": "adding a halftone effect to a card, switching its fill to a moving shader and speeding it up" },
       "more": [
         "frosted glass looks best over something busy: a photo, a gradient or a shader.",
         "looks work on text too. a little grain on a big headline goes a long way."
@@ -184,7 +184,7 @@
       ]
     },
     "design-and-code": {
-      "video": { "src": "/video/design.mp4?v=1227", "poster": "/video/design.jpg?v=1227", "label": "drawing a frame, typing a heading, adding a button, turning on auto layout and turning the screen into next.js code" },
+      "video": { "src": "/video/design.mp4?v=0101", "poster": "/video/design.jpg?v=0101", "label": "drawing a frame, typing a heading, adding a button, turning on auto layout and turning the screen into next.js code" },
       "more": [
         "works with html and css sites, next.js, vite + react, react native (expo) and flutter.",
         "once someone edits the code by hand, gitfri stops overwriting it and keeps your design as a sketch. no fights."

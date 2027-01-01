@@ -1,3 +1,4 @@
+process.env.SITE ||= 'demo-site'; // the bakery
 // Product stills for the website, from the real editor (see README.md). THEME=dark|light.
 const L = require('./lib');
 const THEME = process.env.THEME || 'dark', OUT = process.env.OUT || '/tmp/darkshots';

@@ -131,11 +131,11 @@ details[open].fx-shut summary::after{transform:none!important}
 .sec-head h2+p{grid-row:auto}
 .fineprint{margin-top:16px;font-size:14px;color:var(--faint)}
 
-/* product shots sit on charcoal textures: the dots and light of the old colour panels (tools/shots-charcoal/textures.py) */
-.stage-g,.sec .win,.panel-shot,.film-v{border:1px solid rgba(255,255,255,.07)!important;border-radius:var(--r)!important;background:#262626 url(/img/look/tex-dots-deep.webp) center/cover no-repeat!important}
-.sec:nth-of-type(even) .win,.film-row:nth-child(3n+2) .film-v,.panel-shot.lime{background-image:url(/img/look/tex-dots.webp)!important}
-.film-row:nth-child(3n) .film-v{background-image:url(/img/look/tex-light.webp)!important}
-.sec .win{padding:56px;overflow:visible}
+/* product shots stand on the page by themselves: no panel, no texture behind them */
+.stage-g,.sec .win,.panel-shot,.film-v{border:0!important;border-radius:var(--r)!important;background:none!important;padding:0!important}
+.panel-shot img,.film-v video{box-shadow:0 0 0 1px rgba(255,255,255,.09),0 40px 80px -40px rgba(0,0,0,.7)!important}
+.film-v .vbtn{right:14px!important;bottom:16px!important}.film-v .vbar{left:0!important;right:0!important;bottom:0!important}
+.sec .win{overflow:visible}
 .sec .win>.bar{background:#212121;border:1px solid #3a3a3a;border-bottom-color:#2e2e2e;border-radius:var(--r) var(--r) 0 0}
 .sec .win>img,.sec .win>video,.sec .win>.stage{border:1px solid #3a3a3a;border-top:0;border-radius:0 0 var(--r) var(--r);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
 .sec .win>.status{border:1px solid #3a3a3a;border-top:0;border-radius:0 0 var(--r) var(--r)}
@@ -144,13 +144,13 @@ details[open].fx-shut summary::after{transform:none!important}
 
 /* cards: sheets of frosted glass */
 .cards,.short{gap:16px!important}
-.glass,.tile,.cards .card,.short .card,.grid .card,.hgrid .hcard,.pr-plan,.pr-seat,.pr-card,.pr-qs,.film-index a,.gfeat{
+.glass,.cards .card,.short .card,.grid .card,.hgrid .hcard,.pr-plan,.pr-seat,.pr-card,.pr-qs,.film-index a,.gfeat{
   position:relative;border:1px solid var(--glass-line)!important;border-radius:var(--r)!important;color:var(--ink);
   background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035))!important;
   background-blend-mode:soft-light,normal,normal!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 48px -32px rgba(0,0,0,.7)
 }
-.tile:hover,.cards .card:hover,.short .card:hover,.grid .card:hover,.hgrid .hcard:hover{border-color:rgba(255,255,255,.2)!important}
+.cards .card:hover,.short .card:hover,.grid .card:hover,.hgrid .hcard:hover{border-color:rgba(255,255,255,.2)!important}
 .cards .card p,.short .card dd,.short .card dt,.grid .card p,.hgrid .hcard p,.hgrid .hcard span{color:var(--muted)}
 .cards .card a,.grid .card a{text-decoration:underline;text-underline-offset:3px}
 /* the pixel icons are one light colour, and light up on hover */
