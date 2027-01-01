@@ -37,6 +37,8 @@ html.in body>main:not(:has(>.cmp-hero)),html.in .cmp-hero,html.in .sec.first,htm
 #zpane>#faq,#zpane>.pr>:first-child{padding-top:0!important}
 .hwlearn{padding-top:20px!important}
 @media(max-width:700px){.zscroll.zmh{padding-top:20px!important}}
+/* the room for a scrollbar is always there, so a short tab and a long one start at the same place */
+.zscroll,.zpage,.zpane.zwp,html.in:not(#x){scrollbar-gutter:stable!important}html.in:not(#x){scrollbar-width:thin!important;scrollbar-color:#444 transparent!important}
 /* the line under the title of a page sits --g-title below it, on every page */
 :is(.hwtop,.zn,.qa,.pr,.zhh,.zmh,.zpage,body>main:not(#stage)) h1:has(+p):not(.app *,.win *,.fit *,.mk *,.stage *){margin-bottom:0!important}
 :is(.hwtop,.zn,.qa,.pr,.zhh,.zmh,.zpage,body>main:not(#stage)) h1+p:not(.app *,.win *,.fit *,.mk *,.stage *){margin-top:var(--g-title)!important}

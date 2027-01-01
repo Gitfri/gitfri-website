@@ -227,6 +227,8 @@ html.js,html.js body{overflow:hidden;height:100%;scrollbar-gutter:auto;backgroun
    the words take five, the demo takes all twelve, a feature takes four with its picture on top */
 .zvh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .zhm>*{max-width:1164px;margin-inline:auto}.zhh>p{max-width:491px;color:#b9b9b9;margin:14px 0 24px;text-wrap:pretty}.zhm .zhd{gap:4px;margin-block:64px 16px}
+/* whatever is picked, there is a page's worth under the tabs, so they can stay where they were on the screen */
+.zbel{min-height:calc(100dvh - 170px)}
 .zhm .zlive{margin-bottom:19px;border-radius:9px;background:#212121}
 .zhm .zgrid:not(.li){grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}.zgrid:not(.li) .zc{height:304px;padding:4px;gap:4px}.zgrid:not(.li) .zth{flex:1;min-height:0;aspect-ratio:auto;background:#141414}.zgrid .zth[data-th=connect]{background:#161616}.zgrid:not(.li) .zth :is(img,video){object-fit:contain}.zgrid:not(.li) .zc .t{padding:8px}.zc .t span{display:block;margin-top:2px}
 @media(max-width:1000px){.zhm .zgrid:not(.li){grid-template-columns:repeat(2,minmax(0,1fr))}}
