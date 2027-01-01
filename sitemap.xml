@@ -2,7 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.gitfri.com/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.gitfri.com/how-it-works</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://www.gitfri.com/tutorials</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.gitfri.com/figma-to-code</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.gitfri.com/visual-editor</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.gitfri.com/mcp</loc><lastmod>2027-01-01</lastmod></url>
@@ -46,11 +45,11 @@
   <url><loc>https://www.gitfri.com/help/share-roles</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.gitfri.com/help/comments-chat</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.gitfri.com/help/apps</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://www.gitfri.com/blog</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://www.gitfri.com/blog/design-mcp-server</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://www.gitfri.com/blog/designing-in-code</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://www.gitfri.com/blog/claude-code-ui-design</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://www.gitfri.com/blog/vibe-coded-website-design</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://www.gitfri.com/blog/edit-nextjs-site-without-developer</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://www.gitfri.com/blog/non-technical-founder-edit-website</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://www.gitfri.com/blog</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.gitfri.com/blog/design-mcp-server</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.gitfri.com/blog/designing-in-code</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.gitfri.com/blog/claude-code-ui-design</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.gitfri.com/blog/vibe-coded-website-design</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.gitfri.com/blog/edit-nextjs-site-without-developer</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.gitfri.com/blog/non-technical-founder-edit-website</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

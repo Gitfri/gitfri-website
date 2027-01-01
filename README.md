@@ -2,9 +2,10 @@
 
 The gitfri.com site: static pages, responsive for desktop, tablet and phone. No build step on deploy.
 
-- `index.html`, `how-it-works.html`, `tutorials.html`: the home page, which looks and works like the app, and the two pages that open it on another tab. Generated from `tools/app/` (its README says how); `app/` holds the built styles, scripts, films and sounds, and `home.css`, `home.js` and `home-demos.js` the demos.
-- `moonbake/`: the made-up bakery's website, linked from the home page demo. Hidden from search.
-- `kit.css`: the look of every page except home and the pages that share `home.css`: charcoal, grain, frosted glass cards. Loaded last.
+- `index.html`, `how-it-works.html`, `pricing.html`: the home page, which looks and works like the app, and the two pages that open it on another tab. Generated from `tools/app/` (its README says how); `app/` holds the built styles, scripts, films and sounds, and `home.css`, `home.js` and `home-demos.js` the demos.
+- `merrowby/`: the made-up team planner's website, linked from the home page demo. Hidden from search.
+- `system.css`: the design system, loaded last on every page: type sizes, text colours, cards, gaps. The rules are in `DESIGN.md`, and `tools/check-type.cjs` checks them.
+- `kit.css`: the look of every page except home and the pages that share `home.css`: charcoal, header, menus.
 - `globe.js`: the globe behind the title on `/pricing`, and only there. It stops off screen and holds still for people who prefer reduced motion.
 - `img/`: the images it uses. `img/look/` holds the product pictures, taken in the real editor (`tools/shots-charcoal/README.md`).
 - `video/`: the ten films (MP4 + poster JPG), recorded in the real gitfri editor working on the demo bakery site (`tools/shots/demo-site/`). How to record them again is in `tools/films-real/README.md`. The older hand-built reenactments are still in `tools/films/`. The videos play muted, only while on screen, with a pause button; people who prefer reduced motion get the poster and a play button.

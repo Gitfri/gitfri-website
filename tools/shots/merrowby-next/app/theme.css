@@ -1,0 +1,19 @@
+/* Merrowby's styles. Every screen uses these names. */
+:root {
+  --color-ink: #111111;
+  --color-soft: #6b6b66;
+  --color-mist: #f6f5f2;
+  --color-monday: #2b6fd6;
+  --color-amber: #f2c063;
+
+  --font-sans: "Inter Tight", system-ui, sans-serif;
+  --text-headline: 78px;
+  --text-body: 18px;
+
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+
+  --radius-card: 18px;
+  --radius-pill: 999px;
+}

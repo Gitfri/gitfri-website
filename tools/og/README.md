@@ -7,7 +7,7 @@ the link preview (`og`), the Product Hunt gallery (`ph1` to `ph7`) and the Linke
 
 The connect dialog in `ph2` comes from `node tools/shots-charcoal/more.js mac-connect` (into `/tmp/stills`).
 
-The current link preview is `brand/og-gitfri-1227.png`; the app has the same one as `public/og-1227.jpg`. When you change it,
+The current link preview is `brand/og-gitfri-0101.png`; the app has the same one as `public/og-1227.jpg`. When you change it,
 save it under a new file name and replace the old name in the pages, `tools/help/build.mjs` and `tools/blog/build.mjs`, then
 rebuild help and blog: Slack, X, LinkedIn and iMessage keep old pictures for the same address for days.
 

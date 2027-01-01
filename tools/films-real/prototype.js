@@ -1,9 +1,9 @@
-// The preview film: the bread club's four phone pages (tools/shots/demo-site/club, plain HTML) on the Code page, then
+// The preview film: merrowby's four phone pages (tools/shots/merrowby-site/app, plain HTML) on the Code page, then
 // Preview playing that code in the phone, then the frame menu: a Safari window, back to the phone.
 const L = require('./lib'), C = require('./common');
 (async () => {
-  const { b, pg, snap, start } = await C.setup('prototype', { query: '&app=club' });
-  await pg.evaluate(() => window.__ccMeta('pageSizes', Object.fromEntries(['plans', 'family', 'pickup', 'welcome'].map(p => [p + '.html', [402]]))));
+  const { b, pg, snap, start } = await C.setup('prototype', { query: '&app=app' });
+  await pg.evaluate(() => window.__ccMeta('pageSizes', Object.fromEntries(['plans', 'team', 'start', 'welcome'].map(p => [p + '.html', [402]]))));
   await pg.waitForTimeout(3000);
   await pg.evaluate(L.HIDE_LAYERS); await pg.waitForTimeout(400);
   await pg.mouse.click(1200, 760); await pg.evaluate(L.FIT); await pg.waitForTimeout(1500);
@@ -34,7 +34,7 @@ const L = require('./lib'), C = require('./common');
     if (at) { await L.click(pg, at[0], at[1], 30); await pg.waitForTimeout(wait); } else console.log('missing', label);
     await snap();
   };
-  for (const [label, wait] of [['Family table', 1900], ['Join the club', 1900], ['Pay $28 a week', 2100], ['Back to plans', 1900]]) await tap(label, wait);
+  for (const [label, wait] of [['Small team', 1900], ['Choose small team', 1900], ['Start with Monday', 2100], ['Back to plans', 1900]]) await tap(label, wait);
   const pick = async v => {
     const sel = pg.locator('[data-player-frame-select]').first();
     await L.clickLoc(pg, sel, 25); await pg.waitForTimeout(500);
@@ -42,7 +42,7 @@ const L = require('./lib'), C = require('./common');
     await L.clickLoc(pg, pg.locator(`[data-select-option="${v}"]`).first(), 20); await pg.waitForTimeout(2000); await snap();
   };
   await pick('safari');
-  await tap('Family table', 1900);
+  await tap('Small team', 1900);
   await L.clickLoc(pg, pg.locator('[data-player-tone]').first(), 25); await pg.waitForTimeout(1500); await snap();
   await pick('auto');
   await pg.waitForTimeout(800);

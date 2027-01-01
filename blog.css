@@ -25,7 +25,7 @@ main.blog-post>.bbody{grid-row:5}
 .bcard img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
 .bcard-in{display:flex;flex-direction:column;gap:8px;padding:22px 24px 24px;flex:1}
 .bcard-t{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
-.bcard-b{font-size:15px;line-height:1.55;color:var(--muted);flex:1}
+.bcard-b{font-size:15px;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-bottom:auto}
 .bfeat .bcard{background:radial-gradient(120% 140% at 100% 0,rgba(255,255,255,.09),transparent 55%),var(--surface)}
 .bfeat .bcard-in{padding:34px 36px}
 .bfeat .bcard-t{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.03em;max-width:760px}

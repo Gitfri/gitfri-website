@@ -83,3 +83,27 @@ code{font:13px var(--mono);background:var(--surface);border:1px solid var(--line
   .nav-link{display:none}
 }
 @media (prefers-reduced-motion:reduce){.hcard,.hero-card,.fcard img{transition:none}.hcard:hover,.hero-card:hover{transform:none}}
+
+/* ---------- the layout (Jan 1): cards with pictures, and guides that show each step. after kit.css, hence the ids ---------- */
+main.help-index:not(#x):not(#y)>section.cat{display:block;margin-top:48px;padding-top:0;border-top:0}
+main.help-index:not(#x):not(#y)>section.cat>h2{margin:0!important;font-size:18px!important;line-height:25px!important;letter-spacing:-.018em!important}
+main.help-index:not(#x):not(#y)>section.cat>p{margin:2px 0 18px!important;font-size:14px;line-height:21px}
+main.help-index .hsearch:not(#x){position:static;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0 0;padding:0;background:none!important}
+main.help-index .search:not(#x){flex:0 1 320px;height:38px;padding:0 12px;background:#181818;font:14px Inter,system-ui,sans-serif}main.help-index .search input:not(#x){font:14px Inter,system-ui,sans-serif}.search input::placeholder{color:#949494!important}
+main.help-index .cats:not(#x){margin:0;gap:4px}main.help-index .cats button:not(#x){height:38px;padding:0 13px;border:0;background:none;font:500 13.5px Inter,system-ui,sans-serif;color:var(--muted)}main.help-index .cats button:not(#x):hover{color:var(--ink)}main.help-index .cats button.on:not(#x){background:#333;color:var(--ink)}
+main.help-index .hgrid:not(#x){grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;margin:0}
+main.help-index .hgrid .hcard:not(#x):not(#y){gap:2px;padding:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none}main.help-index .hcard:is(:before,:after):not(#x){display:none}
+.hcard img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;margin-bottom:12px;border-radius:var(--r);box-shadow:0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .2s}.hcard:hover img{box-shadow:0 0 0 1px rgba(255,255,255,.34)}
+.hcard .hcard-t:not(#x){font-size:15px;line-height:22px;color:var(--ink)}.hcard .hcard-b:not(#x){font-size:14px;line-height:21px}
+main.help-article:not(#x):not(#y){display:block}
+main.help-article>.crumbs:not(#x){margin:0 0 12px;font:13.5px/20px Inter,system-ui,sans-serif}
+.hbody{display:grid;grid-template-columns:minmax(0,760px) minmax(180px,240px);justify-content:space-between;gap:64px;margin-top:32px}
+.hbody .film{margin:0 0 40px}.hbody .steps:not(#x){margin:0}.hbody .steps li:not(#x){display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;margin:0;padding:0 0 40px;border:0;scroll-margin-top:88px}html.in .hbody .steps li{scroll-margin-top:28px}
+.hbody .steps .n:not(#x){display:grid;place-items:center;width:26px;height:26px;padding:0;border-radius:7px;background:#2e2e2e;color:var(--muted);font:500 13px Inter,system-ui,sans-serif}
+.hbody .steps h2:not(#x){display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 4px;font-size:17px;line-height:26px;font-weight:600;letter-spacing:-.016em;color:var(--ink)}.hbody .steps p:not(#x){margin:0;font-size:15px;line-height:23px;color:#b9b9b9}
+.hshow{margin:18px 0 0;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1)}.hshow :is(video,img){display:block;width:100%;height:auto}.hshow video{cursor:pointer}
+.hmain>h2:not(#x){margin:8px 0 12px;font-size:17px;line-height:26px;letter-spacing:-.016em}.hmain .tips li{font-size:15px;line-height:23px}.hlinks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:15px}.hlinks a{color:var(--ink);text-underline-offset:4px}
+.htoc{position:sticky;top:96px;align-self:start;display:grid;gap:28px;max-height:calc(100vh - 128px);overflow:auto;scrollbar-width:none}html.in .htoc{top:28px;max-height:calc(100vh - 56px)}.htoc nav{display:grid;gap:1px}.htoc b{margin-bottom:6px;font-size:13px;line-height:20px;font-weight:500;color:var(--faint)}.htoc a{padding:4px 0;color:var(--muted);font-size:13.5px;line-height:20px;text-decoration:none}.htoc a:hover{color:var(--ink)}
+main.help-article>.pager:not(#x){margin-top:32px}
+@media (max-width:1000px){.hbody{grid-template-columns:minmax(0,1fr);gap:24px}.htoc{position:static;max-height:none}.htoc nav:first-child{display:none}main.help-index .hgrid:not(#x){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){main.help-index .hgrid:not(#x){grid-template-columns:minmax(0,1fr)}main.help-index .search:not(#x){flex:1 0 100%;height:46px}main.help-index .search input:not(#x){font-size:16px}main.help-index .cats:not(#x){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.cats button{flex:none}.hbody .steps li:not(#x){gap:12px}.htoc a{padding:10px 0;font-size:15px}}

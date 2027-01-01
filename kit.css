@@ -131,11 +131,11 @@ details[open].fx-shut summary::after{transform:none!important}
 .sec-head h2+p{grid-row:auto}
 .fineprint{margin-top:16px;font-size:14px;color:var(--faint)}
 
-/* product shots sit on charcoal textures: the dots and light of the old colour panels (tools/shots-charcoal/textures.py) */
-.stage-g,.sec .win,.panel-shot,.film-v{border:1px solid rgba(255,255,255,.07)!important;border-radius:var(--r)!important;background:#262626 url(/img/look/tex-dots-deep.webp) center/cover no-repeat!important}
-.sec:nth-of-type(even) .win,.film-row:nth-child(3n+2) .film-v,.panel-shot.lime{background-image:url(/img/look/tex-dots.webp)!important}
-.film-row:nth-child(3n) .film-v{background-image:url(/img/look/tex-light.webp)!important}
-.sec .win{padding:56px;overflow:visible}
+/* product shots stand on the page by themselves: no panel, no texture behind them */
+.stage-g,.sec .win,.panel-shot,.film-v{border:0!important;border-radius:var(--r)!important;background:none!important;padding:0!important}
+.panel-shot img,.film-v video{box-shadow:0 0 0 1px rgba(255,255,255,.09),0 40px 80px -40px rgba(0,0,0,.7)!important}
+.film-v .vbtn{right:14px!important;bottom:16px!important}.film-v .vbar{left:0!important;right:0!important;bottom:0!important}
+.sec .win{overflow:visible}
 .sec .win>.bar{background:#212121;border:1px solid #3a3a3a;border-bottom-color:#2e2e2e;border-radius:var(--r) var(--r) 0 0}
 .sec .win>img,.sec .win>video,.sec .win>.stage{border:1px solid #3a3a3a;border-top:0;border-radius:0 0 var(--r) var(--r);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
 .sec .win>.status{border:1px solid #3a3a3a;border-top:0;border-radius:0 0 var(--r) var(--r)}
@@ -144,13 +144,11 @@ details[open].fx-shut summary::after{transform:none!important}
 
 /* cards: sheets of frosted glass */
 .cards,.short{gap:16px!important}
-.glass,.tile,.cards .card,.short .card,.grid .card,.hgrid .hcard,.pr-plan,.pr-seat,.pr-card,.pr-qs,.film-index a,.gfeat{
+.glass,.cards .card,.short .card,.grid .card,.hgrid .hcard,.film-index a,.gfeat{
   position:relative;border:1px solid var(--glass-line)!important;border-radius:var(--r)!important;color:var(--ink);
-  background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035))!important;
-  background-blend-mode:soft-light,normal,normal!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 48px -32px rgba(0,0,0,.7)
+  background:var(--card)!important;border-color:var(--card-line)!important;box-shadow:none
 }
-.tile:hover,.cards .card:hover,.short .card:hover,.grid .card:hover,.hgrid .hcard:hover{border-color:rgba(255,255,255,.2)!important}
+.cards .card:hover,.short .card:hover,.grid .card:hover,.hgrid .hcard:hover{border-color:rgba(255,255,255,.2)!important}
 .cards .card p,.short .card dd,.short .card dt,.grid .card p,.hgrid .hcard p,.hgrid .hcard span{color:var(--muted)}
 .cards .card a,.grid .card a{text-decoration:underline;text-underline-offset:3px}
 /* the pixel icons are one light colour, and light up on hover */
@@ -297,26 +295,13 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 .gres-in{background:rgba(38,38,38,.97)!important;border:1px solid var(--glass-line)!important;border-radius:var(--r)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 70px rgba(0,0,0,.6)!important}
 .gres-col a:hover,.gres-col a:focus-visible,.gres-col a[aria-current]{background:rgba(255,255,255,.07)!important}
 /* the globe (globe.js) sits behind the title on pricing */
-.pr-hero.has-globe{position:relative;overflow:hidden;isolation:isolate}
 .globe{position:absolute!important;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 96%);mask-image:linear-gradient(180deg,#000 45%,transparent 96%)}
 .cmp-hero h1 i{font-style:normal;color:var(--faint)}
 .plan-tag{background:rgba(255,255,255,.1)!important;color:var(--ink)!important;border-radius:var(--r)!important}
 .jump a{background:rgba(255,255,255,.05)!important;border-color:var(--glass-line)!important;border-radius:var(--r)}
-.film-v .vbar i{background:var(--claude)!important}.film-n b,.film-index b{color:var(--claude)!important}
+.film-v .vbar i{background:rgb(245 245 245/.85)!important}.film-n b,.film-index b{color:var(--ink)!important}
 .film-index img{border-radius:var(--r)!important}
 /* pricing */
-.pr-hero{background:none!important;border-bottom:0!important}
-.pr-eyebrow{margin-bottom:0;font-weight:400;color:var(--muted)!important}
-.pr-bill{background:rgba(255,255,255,.06)!important;border-color:var(--glass-line)!important;border-radius:var(--r)!important}
-.pr-bill .save,.pr-bill button[aria-pressed=true] .save{color:var(--claude)!important}.pr-bill button[aria-pressed=true] .save{color:#a8461f!important}
-.pr-found b{background:#d9d9d9!important;color:#181818!important;border-radius:var(--r)!important}
-.pr-plan.pop{border-color:rgba(255,255,255,.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 80px -30px rgba(224,120,84,.45)}
-.pr-tag{border-radius:var(--r)!important}
-.pr-inc i{background:rgba(255,255,255,.1)!important;color:var(--ink)!important;border-radius:var(--r)!important}.pr-inc i.no{background:rgba(255,255,255,.04)!important;color:var(--faint)!important}
-.pr-box,.pr-inc div,.pr-table th,.pr-table td,.pr-qs details{border-color:rgba(255,255,255,.08)!important}
-.pr-qs a{color:var(--ink)!important;text-decoration:underline;text-underline-offset:3px}
-.pr-end{border:0!important;border-radius:var(--r)!important;background:#1c1c1c url(/img/look/tex-glow.webp) center/cover no-repeat!important}
-.pr-card{backdrop-filter:none}
 
 /* the little "start building" card: the same frosted glass as the app's floating bars */
 .gcta{background:var(--grain),rgba(40,40,40,.72)!important;background-blend-mode:soft-light,normal!important;-webkit-backdrop-filter:blur(28px) saturate(1.3);backdrop-filter:blur(28px) saturate(1.3);border:1px solid rgba(255,255,255,.1)!important;border-radius:var(--r)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 80px -20px rgba(0,0,0,.7)!important}
@@ -327,7 +312,28 @@ main.help-index>section>p{margin:0 0 20px!important;color:var(--muted)}
 /* download for mac sits next to use in browser */
 .gnav .gbtn-line{background:#2a2a2a!important;color:#f2f2f2!important;padding:0 16px!important;border-radius:var(--r)!important}.gnav .gbtn-line:hover{background:#363636!important}.btn.alt{background:#2f2f2f!important;color:#f2f2f2!important}.btn.alt:hover{background:#3a3a3a!important}
 /* the same calm sizes as the app. pricing.html keeps its own */
-body:not(:has(.pr-box)):not(#x) main:not(#x) h1{font-size:clamp(28px,2.7vw,38px)!important;line-height:1.14!important;letter-spacing:-.028em!important}
-body:not(:has(.pr-box)):not(#x) main:not(#x) :is(h2,.h2){font-size:clamp(20px,1.6vw,24px)!important;line-height:1.25!important;letter-spacing:-.022em!important}
-body:not(:has(.pr-box)):not(#x) main:not(#x) h3{font-size:16px!important;line-height:1.4!important;letter-spacing:-.012em!important}
-@media(max-width:700px){a[href$="gitfri.dmg"]{display:none!important}.btn.alt,.gcta-plans{background:#f2f2f2!important;color:#181818!important}.row2 .line{background:#f2f2f2;color:#181818}}
+/* download for mac: solid apple, soft corners, and the same on every page. white on dark, black on light */
+:root{--apple:url(/img/apple.png);--mac:rgb(246 246 246);--mac-ink:rgb(23 23 23);--mac-h:rgb(255 255 255);--mac-sh:0 12px 26px -12px rgb(0 0 0/.65)}html[data-th=light]{--mac:rgb(28 28 28);--mac-ink:rgb(255 255 255);--mac-h:rgb(0 0 0);--mac-sh:0 12px 24px -10px rgb(0 0 0/.38)}
+:is(a.btn,a.zb,.gnav a.gbtn,a.gm-line,a.gcta-go,a.mail)[href$="gitfri.dmg"]{display:inline-flex;align-items:center;justify-content:center;gap:9px!important;background:var(--mac)!important;color:var(--mac-ink)!important;border:0!important;border-radius:10px!important;font-weight:500!important;letter-spacing:-.005em!important;box-shadow:var(--mac-sh)!important;transition:background .2s,scale .2s!important}
+:is(a.btn,a.zb,.gnav a.gbtn,a.gm-line,a.gcta-go,a.mail)[href$="gitfri.dmg"]:is(:hover,:focus-visible){background:var(--mac-h)!important;color:var(--mac-ink)!important}
+:is(a.btn,a.zb,.gnav a.gbtn,a.gm-line,a.gcta-go,a.mail)[href$="gitfri.dmg"]::before{content:"";flex:none;width:1.25em;height:1.25em;margin-top:-.1em;background:currentColor;-webkit-mask:var(--apple) center/contain no-repeat;mask:var(--apple) center/contain no-repeat}
+:is(a.btn,a.zb,.gnav a.gbtn,a.gm-line,a.gcta-go,a.mail)[href$="gitfri.dmg"]::after{content:none!important}
+.gnav .gbtn-white,.btn.alt,.gcta-plans{background:#2f2f2f!important;color:#f2f2f2!important;border-radius:10px!important}.gnav .gbtn-white:hover,.btn.alt:hover,.gcta-plans:hover{background:#3a3a3a!important}
+@media(max-width:700px){a[href$="gitfri.dmg"]:not(#x){display:none!important}.gnav .gbtn-white,.btn.alt,.gcta-plans{background:#f2f2f2!important;color:#181818!important}.row2 .line{background:#f2f2f2;color:#181818}}
+
+/* shown inside the home page (in.js): the pane has the header, the sidebar has the links */
+html.in :is(.gnav,.gfoot,.gcta){display:none!important}html.in,html.in body{background:#212121!important}html.in body{--bg:#212121}html.in[data-th=light]{background:#fff!important}html.in[data-th=light] body{background:#000!important;filter:invert(1) hue-rotate(180deg)}html.in[data-th=light] :is(video,canvas,iframe,img:not([src$=".svg"])){filter:invert(1) hue-rotate(180deg)}
+/* in the pane every page keeps the same measure as the home page's own (tools/app/app.css): 1120 wide at most, 40 at the sides, the title first, 32 from the top */
+html.in body>main:not(#x):not(#y):not(:has(>.cmp-hero)),html.in .cmp-hero:not(#x):not(#y){padding-top:32px!important}html.in body>main:not(#x):not(#y):not(:has(>section>.wrap)),html.in .wrap:not(#x):not(#y){max-width:1200px!important;margin-inline:auto!important;padding-inline:40px!important}html.in :is(main>.chip:first-child,.cmp-hero .eyebrow):not(#x){display:none!important}
+html.in body h1:not(#x):not(#y){font-size:24px!important;line-height:30px!important;letter-spacing:-.022em!important;margin:0 0 4px!important}html.in body :is(h1+p,.lead,.cmp-hero p):not(#x):not(#y){font-size:14px!important;line-height:21px!important;color:var(--muted)!important}
+html.in .cmp-hero .inner:not(#x):not(#y){display:block!important}html.in .cmp-hero .film-index:not(#x):not(#y){margin-top:24px!important}
+html.in :is(.split-t,.film-t)>p:not(#x):not(#y),html.in .film-row p:not(#x):not(#y){font-size:15px!important;line-height:23px!important}html.in .sec .agent-row:not(#x):not(#y){margin:0 0 28px!important;padding:0!important}html.in .split:not(#x):not(#y){margin-top:72px!important}
+/* in the pane every section starts the same way: a small title, one short line under it, then the thing itself */
+html.in .sec:not(#x):not(#y){padding-top:72px!important}html.in .sec.first:not(#x):not(#y),html.in main>.sec:first-child:not(#x):not(#y),html.in .sr+.sec:not(#x):not(#y),html.in #canvas.sec:not(#x):not(#y){padding-top:32px!important}html.in #canvas .wrap:not(#x):not(#y){padding-top:0!important}
+html.in .sec-head:not(#x):not(#y){display:block!important;max-width:640px;margin:0 0 24px!important}html.in .sec-head .eyebrow:not(#x):not(#y),html.in .sec-head h2 br{display:none!important}
+html.in .sec-head h2:not(#x):not(#y){margin:0 0 4px!important;font-size:20px!important;line-height:27px!important;letter-spacing:-.02em!important}html.in .sec-head p:not(#x):not(#y){font-size:14px!important;line-height:21px!important;color:var(--muted)!important}
+@media(max-width:700px){html.in body>main:not(#x):not(#y):not(:has(>.cmp-hero)),html.in .cmp-hero:not(#x):not(#y){padding-top:20px!important}html.in body>main:not(#x):not(#y):not(:has(>section>.wrap)),html.in .wrap:not(#x):not(#y){padding-inline:16px!important}html.in body h1:not(#x):not(#y){font-size:26px!important;line-height:31px!important}html.in body :is(h1+p,.lead,.cmp-hero p):not(#x):not(#y){font-size:15px!important;line-height:22px!important}}
+/* where a film is, and how long it takes */
+.film-v .vt{position:absolute;left:14px;bottom:16px;display:flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:var(--r);background:rgba(18,18,20,.78);color:#a5a5a5;font-size:13px;font-variant-numeric:tabular-nums;pointer-events:none}.film-v .vt b{font-weight:600;color:#f5f5f5}.film-t>h3:first-child{margin-top:0!important}
+/* a page opened at its own address keeps one quiet row at the end: everything else is in the sidebar of the home page */
+.gfoot{min-height:0!important;padding:0!important;background:none!important;border:0!important}.gfs{display:flex;flex-wrap:wrap;gap:4px 22px;max-width:1280px;margin:0 auto;padding:28px 40px 36px;border-top:1px solid #333;font:400 14px/24px Inter,system-ui,sans-serif}.gfs a{color:#a6a6a6!important;text-decoration:none}.gfs a:hover{color:#f2f2f2!important}.gfs a:first-child{margin-right:auto}@media(max-width:700px){.gfs{padding:24px 20px 32px;line-height:36px}.gfs a:first-child{width:100%}}

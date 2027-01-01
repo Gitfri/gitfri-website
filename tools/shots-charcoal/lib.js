@@ -1,13 +1,14 @@
 // Product stills for gitfri.com in the app's own look (Quiet, Charcoal). See README.md.
 const L = require('../films-real/lib');
-const club = require('../shots/club-canvas');
+const club = require('../shots/merrowby-pages');
 const OUT = process.env.OUT || '/tmp/stills';
 require('fs').mkdirSync(OUT, { recursive: true });
-const URL0 = process.env.EDITOR || 'http://localhost:3005/test/mock';
+const URL0 = process.env.EDITOR || 'http://localhost:3005/zmock';
 const strip = n => { if (Array.isArray(n)) return n.map(strip); if (n && typeof n === 'object') { const { ref, ...r } = n; if (r.children) r.children = strip(r.children); return r; } return n; };
-async function open(b, { me = 'tural', query = '&sketch=1', w = 1440, h = 900, floating = true, agentLook = true, extra = '', wait = 2500, dsf = 2 } = {}) {
+async function open(b, { me = 'tural', query = '&sketch=1', w = 1440, h = 900, floating = true, agentLook = true, extra = '', wait = 2500, dsf = 2, prep } = {}) {
   const c = await L.ctx(b, { w, h, theme: 'dark', dsf, extra: `try{localStorage.setItem('cc.look','quiet');localStorage.setItem('cc.grey','charcoal');localStorage.setItem('cc.floating','${+floating}');localStorage.setItem('cc.agentLook','${+(agentLook || floating)}')}catch(e){}
 document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#__cur,nextjs-portal{display:none!important}';document.head.append(s)});` + extra });
+  await prep?.(c);
   const pg = await c.newPage();
   pg.on('pageerror', e => console.log('pageerror:', String(e).slice(0, 200)));
   await pg.goto(`${URL0}?me=${me}${query}`, { timeout: 180000 });

@@ -1,3 +1,4 @@
+process.env.SITE ||= 'demo-site'; // the bakery
 // The bread club stills on the home page (img/next/hero-*.webp, app-agents.webp): a project with no repo yet, dark,
 // 1440x900. The design is ../shots/club-canvas.js.
 // node moonbake.js hero agents -> /tmp/rich/*.png
