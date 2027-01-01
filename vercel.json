@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [{ "source": "/whats-new", "destination": "/", "permanent": false }],
+  "redirects": [{ "source": "/whats-new", "destination": "/", "permanent": false }, { "source": "/moonbake", "destination": "/merrowby", "permanent": false }],
   "headers": [
     {
       "source": "/(.*)",

@@ -3,19 +3,22 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=t=>new Promise(r=>setTimeout(r,calm?0:t));
 const once=(el,fn,th=.4)=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();fn()}},{threshold:th});o.observe(el)};
 
-/* the bakery page: one drawing, used in the demo, the comparison and the how-it-works page */
-const BASE={text:'A loaf every Saturday, kept for you.',tc:'#241610',ts:64,bc:'#241610',br:24,pr:20,warm:false};
-const TPL='<div class="pg" aria-hidden="true"><div class="bar"><b>moonbake</b><span>Menu</span><span>Bread club</span><span>Visit us</span><em>Order ahead</em></div><div class="hr"><div><div class="eb">The bread club</div><h4 data-el="title"></h4><p>Pick a plan, choose your loaf the night before, and skip the queue. Ready by seven.</p><span class="bt" data-el="button">Join the club</span></div><img class="ph" data-el="photo" src="/img/home/mb-loaf.webp" alt="" draggable="false"></div><div class="lower"><img src="/img/home/mb-rye.webp" alt=""><img src="/img/home/mb-croissant.webp" alt=""><img src="/img/home/mb-hands.webp" alt=""></div></div>';
+/* merrowby's home page: one drawing, used in the demo, the comparison and the how-it-works page */
+const BASE={text:'One calm plan for the whole team.',tc:'#17191c',ts:50,bc:'#17191c',br:8,pr:12,warm:false};
+const WEEK=[['Mon 8',['Pricing page copy','Noor','#e08a3c'],['Call with Atlas','Jo','#4b86c9'],['Plan the offsite','Lina','#8aa84a']],['Tue 9',['Launch checklist','Everyone','#a9d3bd','on']],['Wed 10',['Onboarding emails','Jo','#4b86c9'],['Fix invoice export','Lina','#8aa84a'],['Test on a phone','Noor','#e08a3c']],['Thu 11',['Team review','Lina','#8aa84a'],['Update the roadmap','Jo','#4b86c9']],['Fri 12',['Nothing planned','Keep it that way','#c9c9c4']]];
+/* its week, in any size: everything inside follows the font size */
+const week=(days=5,at='')=>`<div class="mwk" ${at}><div class="wkh">This week<em>On track</em><s></s><i style="--c:#f3c9a5">NO</i><i style="--c:#b9d3ee">JP</i><i style="--c:#cfe3b4">LS</i></div><div class="wkg">${WEEK.slice(0,days).map(([d,...c])=>`<div><small>${d}</small>${c.map(x=>`<p class="${x[3]||''}" style="--d:${x[2]}">${x[0]}<span>${x[1]}</span></p>`).join('')}</div>`).join('')}</div></div>`;
+const TPL=`<div class="pg" aria-hidden="true"><div class="bar"><b>merrowby</b><span>Product</span><span>Teams</span><span>Pricing</span><em>Start free</em></div><div class="hr"><h4 data-el="title"></h4><div><p>Merrowby turns scattered to-dos into one week everyone can see.</p><span class="bt" data-el="button">Plan this week</span></div></div><div class="ph" data-el="photo">${week()}</div></div>`;
 const mk=box=>{box.innerHTML=TPL;return s=>{const p=$('.pg',box),h=$('h4',box);for(const k of['tc','ts','bc','br','pr'])p.style.setProperty('--'+k,s[k]);p.classList.toggle('warm',s.warm);if(h.textContent!==s.text)h.textContent=s.text}};
 
 document.documentElement.classList.add('js');
 
 
-window.__page={mk,BASE};
+window.__page={mk,BASE,week};
 const span=(c,t)=>{const e=document.createElement('span');if(c)e.className=c;e.textContent=t;return e};
 
 /* film */
-if($('#vid')){const V=$('#vid video'),C=[[0,'open the real site','this is a real website, opened from its github repo.'],[3,'click anything','click the headline. now you can change its words, font or size.'],[8.4,'see the code behind it','split view shows the exact line you’re changing.'],[13,'add a new page','need something new? it goes right next to the real pages.'],[20,'ask claude to build it','claude builds the bread club page while you watch.'],[31.4,'go live','happy? go live. until now, visitors saw nothing.']];
+if($('#vid')){const V=$('#vid video'),C=[[0,'open the real site','this is a real website, opened from its github repo.'],[3,'click anything','click the headline. now you can change its words, font or size.'],[8.4,'see the code behind it','split view shows the exact line you’re changing.'],[13,'add a new page','need something new? it goes right next to the real pages.'],[20,'ask claude to build it','claude builds the page while you watch.'],[31.4,'go live','happy? go live. until now, visitors saw nothing.']];
  const box=$('#chap'),cap=$('#cap');C.forEach(([t,l])=>{const b=document.createElement('button');b.append(span('','0:'+String(Math.floor(t)).padStart(2,'0')),l);b.onclick=async()=>{await load();if(V.readyState<1)await new Promise(r=>V.addEventListener('loadedmetadata',r,{once:true}));V.currentTime=t+.05;V.play()};box.append(b)});
  const upd=()=>{let k=0;C.forEach((c,i)=>{if(V.currentTime>=c[0])k=i});[...box.children].forEach((b,i)=>b.classList.toggle('on',i===k));cap.textContent=C[k][2]};
  V.ontimeupdate=upd;V.onplay=()=>{$('#playbig').hidden=true;cap.hidden=false;V.controls=false;upd()};V.onended=()=>$('#playbig').hidden=false;const load=async()=>{V.preload='auto';if(!V.src)V.src='/video/hero.mp4'};
@@ -23,7 +26,7 @@ if($('#vid')){const V=$('#vid video'),C=[[0,'open the real site','this is a real
 
 /* follow one change */
 /* how it works: one page on the left, and what each step does to it on the right */
-if($('#follow')){const F=$('#follow'),S=$('#hwst'),[pc,pl]=$$('.pgc',F).map(mk),b=$$('[data-h]',F),W=$$('.hww>div',F),PL=$('#hwpl'),NEW='Your Saturday loaf, still warm.',ASK='make the headline shorter and warmer',on={...BASE,text:NEW,tc:'#f2502e',ts:72};
+if($('#follow')){const F=$('#follow'),S=$('#hwst'),[pc,pl]=$$('.pgc',F).map(mk),b=$$('[data-h]',F),W=$$('.hww>div',F),PL=$('#hwpl'),NEW='Your week, sorted by Monday.',ASK='make the headline shorter and friendlier',on={...BASE,text:NEW,tc:'#1c6b4a',ts:56};
  $$('[data-ic]',F).forEach(s=>{s.setAttribute('viewBox','0 0 256 256');s.innerHTML=`<path d="${(window.__ic||{})[s.dataset.ic]||''}"/>`});$('[data-o]',F).textContent=BASE.text;$('[data-n]',F).textContent=NEW;
  let at=0,run=!calm,who='hand',k=0,tm=0;const seen=()=>F.offsetParent&&!document.hidden;
  const where=(a,c,l)=>[a,c,l].forEach((v,i)=>{W[i].classList.toggle('on',!!v);$('b',W[i]).textContent=v?NEW:BASE.text});

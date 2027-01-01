@@ -20,7 +20,7 @@ python3 tools/app/build.py && node tools/help/build.mjs
 | The demos inside features | `tools/home/demos.ts` and `/home.js` (`tools/home/README.md`) |
 | Icons | `icons.mjs`, run from here with gitfri/canvas-code at `/home/user/canvas-code` (change the path at the top if it's elsewhere) |
 
-- The build writes `index.html`, `how-it-works.html`, `tutorials.html`, `app/app.css`, `app/first.js` and `app/app.js`. `app/shaders.js` is the app's own shader code, bundled from `shaders.ts` the way `tools/home/build.mjs` does it. `app/th/` holds the card films and pictures (`m-*` are the phone ones), `app/sounds/` the app's finish sounds.
+- The build writes `index.html`, `how-it-works.html`, `tutorials.html`, `pricing.html`, `app/app.css`, `app/first.js` and `app/app.js`. `app/shaders.js` is the app's own shader code, bundled from `shaders.ts` the way `tools/home/build.mjs` does it. `app/th/` holds the card films and pictures (`m-*` are the phone ones), `app/sounds/` the app's finish sounds.
 - Class names in `try.*` and `set.*` get a `y` in front when built, so they can't meet the ones in `home.css`. Greys become `--kNN` variables so Settings can switch the theme: write greys as `#NNNNNN`, and use `rgb()` for a grey that must never change.
 - Tabs live after the `#`. A feature's name there must not be an id on the page, or the browser scrolls to it.
 - Working on your own computer, the frame looks for the app at `localhost:3100` (`GITFRI_TEST_PAGES=1 npx next dev -p 3100` in canvas-code). `vercel.json` lists the app under `frame-src`.
@@ -29,3 +29,7 @@ python3 tools/app/build.py && node tools/help/build.mjs
 - Type follows the app: page titles 24px, the home title 28px, section titles 15px, text 13 to 15px (the "type" block at the end of `app.css`, and the last block of `kit.css` for the single pages). Don't bring big headlines back.
 - There are two buttons everywhere: download for mac and use in browser (`two()` in `app.js`, `tools/site/header.html` and `footer.html`). Phones only get use in browser. The plan buttons on pricing keep their own words.
 - How it works is one stage with five steps (`#follow` in `home.js`, `.hw*` in `app.css`).
+
+Pricing: the tab and `/pricing` are the same page, `pages/pricing.html`, styled by `pricing.css`, which sizes to the tab and not the window. `/globe.js` draws the globe behind its title. The plans and prices come from the app's `lib/billing/plans.ts`.
+
+Download for mac is one button everywhere: the last block of `home.css` and of `kit.css` finds links to `gitfri.dmg` and gives them the solid apple, white on dark and black on light. Change it in both.

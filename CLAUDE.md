@@ -8,17 +8,17 @@ gitfri.com: static HTML pages served by Vercel, no framework and no build step o
 
 | Change | Edit | Then run |
 |---|---|---|
-| Home, how it works, tutorials | `tools/app/` (`tools/app/README.md`) | `python3 tools/app/build.py`, then `node tools/help/build.mjs` |
-| Features, demos, pricing, compare and other single pages | the `.html` file | `node tools/help/build.mjs` if you added a page or changed an FAQ (sitemap, `llms.txt`, FAQ data) |
+| Home, how it works, tutorials, pricing | `tools/app/` (`tools/app/README.md`) | `python3 tools/app/build.py`, then `node tools/help/build.mjs` |
+| Features, demos, compare and other single pages | the `.html` file | `node tools/help/build.mjs` if you added a page or changed an FAQ (sitemap, `llms.txt`, FAQ data) |
 | Header or footer | `tools/site/header.html`, `footer.html` | `python3 tools/site/restyle.py`, `node tools/help/build.mjs`, then `node tools/blog/build.mjs` |
 | Help center (`help/`) | the app's `lib/learn/articles.ts`, or `tools/help/extras.json` for website-only tips | `node --experimental-strip-types tools/help/sync.mjs ../canvas-code/lib/learn/articles.ts`, `node tools/help/build.mjs` |
 | Blog (`blog/`) | `tools/blog/posts/<slug>.md` | `node tools/blog/build.mjs && node tools/help/build.mjs` |
 
-Never edit `index.html`, `how-it-works.html`, `tutorials.html`, `app/` or files in `help/`, `blog/`, `sitemap.xml`, `llms.txt` or `tools/help/guides.json` by hand: the next build overwrites them. Commit the generated files. Each folder in `tools/` has its own README (films, shots, mockups, social picture).
+Never edit `index.html`, `how-it-works.html`, `tutorials.html`, `pricing.html`, `app/` or files in `help/`, `blog/`, `sitemap.xml`, `llms.txt` or `tools/help/guides.json` by hand: the next build overwrites them. Commit the generated files. Each folder in `tools/` has its own README (films, shots, mockups, social picture).
 
 ## Gotchas
 
-- The look lives in `kit.css` (charcoal #181818, a little grain, frosted glass cards, Inter only, 8px corners), loaded last on every page except home, how it works and tutorials, which use `home.css` and `tools/app/*.css`: a colour or texture change goes in both. The older `<style>` blocks inside pages still hold earlier colours, monospace labels and pills that `kit.css` overrides: change `kit.css`, and don't copy values from those blocks.
+- The look lives in `kit.css` (charcoal #181818, a little grain, frosted glass cards, Inter only, 8px corners), loaded last on every page except home, how it works, tutorials and pricing, which use `home.css` and `tools/app/*.css`: a colour or texture change goes in both. The older `<style>` blocks inside pages still hold earlier colours, monospace labels and pills that `kit.css` overrides: change `kit.css`, and don't copy values from those blocks.
 - The home page's demos run from `home-demos.js`, which is generated: edit `tools/home/demos.ts`, then `node tools/home/build.mjs` (`tools/home/README.md`). Check desktop, tablet and phone widths after any change.
 - The panels behind pictures are textures in `img/look/tex-*.webp` (`tools/shots-charcoal/textures.py`). The globe (`globe.js`) is for the pricing page only.
 - Product pictures are real screenshots in `img/look/` (`tools/shots-charcoal/README.md`). Don't draw UI by hand, except the demos people can press on the home page, which copy the real editor.
