@@ -4,12 +4,13 @@
    The type rules sit in a layer on purpose: an !important rule inside a layer beats every one outside it,
    so an old size left in a page's own styles can't come back. */
 :root{
-  /* type: six sizes, two weights (600 for titles, 400 for reading, 500 only on buttons and links that act) */
+  /* type: seven sizes, two weights (600 for titles, 400 for reading, 500 only on buttons and links that act) */
   --t-title:600 28px/34px Inter,system-ui,sans-serif;     /* one per page */
   --t-section:600 20px/28px Inter,system-ui,sans-serif;   /* a part of the page */
   --t-card:600 15px/22px Inter,system-ui,sans-serif;      /* a card, a question, a row */
   --t-body:400 15px/24px Inter,system-ui,sans-serif;      /* anything you read */
-  --t-ui:500 14px/20px Inter,system-ui,sans-serif;        /* buttons, tabs, the sidebar */
+  --t-ui:500 14px/20px Inter,system-ui,sans-serif;        /* buttons, tabs */
+  --t-side:400 12px/18px Inter,system-ui,sans-serif;      /* the sidebar, nothing else */
   --t-small:400 13px/20px Inter,system-ui,sans-serif;     /* labels, notes, tables, captions */
   --t-price:600 32px/40px Inter,system-ui,sans-serif;     /* the prices, nothing else */
   /* tracking goes with the size */
@@ -67,5 +68,7 @@ html.in .fhead{padding-top:0!important}html:not(.in) .fhead{padding-top:96px!imp
 .hft>p:not(.hfn),.hft li,.hwg p{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
 .hws b,.hwg h3,.pr h3,.zn h3,.zc b,.zmc b{font:var(--t-card)!important;letter-spacing:var(--k-body)!important}
 .zc .t span:not(b span),.zmc span{font-size:13px!important;line-height:20px!important}
-.znav a,.zsb,.zb,.hwpl,.pick button,.zmch button,.ztop .in,.qf div,.zwbt .zb{font-size:14px!important;line-height:20px!important}
+.zside :is(.znav a,.zsb){font-size:12px!important;line-height:18px!important}
+@media(max-width:700px){.zside :is(.znav a,.zsb){font-size:15px!important;line-height:22px!important}}
+.zl .znav a,.zb,.hwpl,.pick button,.zmch button,.ztop .in,.qf div,.zwbt .zb{font-size:14px!important;line-height:20px!important}
 }
