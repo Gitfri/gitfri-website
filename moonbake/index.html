@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>moonbake, baked while you sleep</title>
+<meta name="description" content="A small bakery on Mill Lane. We start at ten at night, you wake up to warm bread.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2d2894">
+<link rel="stylesheet" href="/moonbake/moonbake.css">
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the bread</a>
+<header class="nav" id="nav">
+ <a class="logo" href="#top">moonbake</a>
+ <nav><a href="#night">Our night</a><a href="#menu">Menu</a><a href="#club">Bread club</a><a href="#visit">Visit</a></nav>
+ <p class="clock" aria-hidden="true"><i></i><span id="clock">22:00</span></p>
+ <button class="bag" id="bag" aria-label="Your bag, empty"><img src="/moonbake/img/cut-bag.webp" alt=""><span id="bagn">0</span></button>
+</header>
+
+<main id="top">
+<section class="hero">
+ <canvas class="sky" data-sh='{"kind":"noise","colors":["#2a258c","#3b35bd","#5049dd","#2a258c"],"speed":22,"scale":16,"grain":0}'></canvas><i class="grain"></i>
+ <canvas class="wax" id="wax-hero" width="1440" height="900"></canvas>
+ <button class="moon" id="moon" aria-label="Turn the moon into a croissant"><img class="m1" src="/moonbake/img/cut-moon.webp" alt=""><img class="m2" src="/moonbake/img/cut-croissant.webp" alt=""></button>
+ <div class="say"><h1 data-rise>Baked while you sleep.</h1><p>We light the oven when the street goes dark. You wake up to warm bread.</p><a class="btn" href="#menu">Order for the morning</a></div>
+ <div class="town" aria-hidden="true"><img class="tb" src="/moonbake/img/town-back.webp" alt=""><div class="shop"><img src="/moonbake/img/shop.webp" alt=""><canvas id="smoke" width="300" height="420"></canvas></div><img class="tf" src="/moonbake/img/town-front.webp" alt=""></div>
+</section>
+
+<section class="quiet paper oat ruled" data-c="#f6ead4">
+ <canvas class="wax" data-wax="quiet" width="1440" height="1100"></canvas>
+ <div class="q1"><h2 data-rise>Everyone’s asleep. The dough isn’t.</h2><p>Flour from one farm, water, salt, and a whole night of doing not very much. That’s the trick. Most bread is rushed. Ours gets a lie-in.</p></div>
+ <img class="ph a" data-drift="-90" src="/moonbake/img/torn-hands.webp" alt="Hands shaping dough on a floured table" loading="lazy">
+ <img class="ph b" data-drift="70" src="/moonbake/img/torn-loaf.webp" alt="The open crumb of a sliced loaf" loading="lazy">
+ <img class="cutb c1" data-drift="-160" data-spin="40" src="/moonbake/img/cut-pretzel.webp" alt=""><img class="cutb c2" data-drift="-60" data-spin="-50" src="/moonbake/img/cut-roll.webp" alt="">
+</section>
+
+<section class="night" id="night" data-c="#2d2894"><div class="pin paper" id="pin">
+ <canvas class="wax" id="wax-night" width="1440" height="900"></canvas>
+ <div class="arc" aria-hidden="true"><img id="arcm" src="/moonbake/img/cut-moon.webp" alt=""></div>
+ <div class="ntext"><p class="big" id="nclock">22:00</p><h2 id="ntitle">Mix</h2><p id="nsay"></p><ol id="ndots"></ol></div>
+ <div class="table"><canvas class="fire" id="fire" data-sh='{"kind":"warp","colors":["#7e1d08","#f2502e","#ffb02e","#fff0b8"],"speed":80,"scale":34}'></canvas><canvas id="dough" width="900" height="760" aria-label="The dough, hour by hour"></canvas></div>
+</div></section>
+
+<section class="menu paper butter" id="menu" data-c="#ffc83d">
+ <canvas class="wax" data-wax="menu" width="1440" height="1400"></canvas>
+ <div class="mh"><h2 data-rise>On the shelf by seven.</h2><p>Pick tonight, collect in the morning. When it’s gone, it’s gone, and it does go.</p></div>
+ <ul class="shelf" id="shelf"></ul>
+</section>
+
+<section class="strip" aria-hidden="true"><div class="tape"><div id="tape"></div></div></section>
+
+<section class="club paper tomato" id="club" data-c="#f2502e">
+ <canvas class="wax" data-wax="club" width="1440" height="1100"></canvas>
+ <div class="ch"><h2 data-rise>A loaf every Saturday, kept for you.</h2><p>Pick a plan, choose your loaf the night before, and skip the queue. Pause whenever you’re away.</p></div>
+ <div class="plans" id="plans" role="radiogroup" aria-label="Bread club plans"></div>
+ <div class="join"><p id="joinsay">The house: two loaves and a baguette, every Saturday.</p><button class="btn" id="join">Join the club</button></div>
+</section>
+
+<section class="visit paper sage ruled" id="visit" data-c="#a9d4ae">
+ <canvas class="wax" data-wax="visit" width="1440" height="1000"></canvas>
+ <img class="ph v" data-drift="-50" src="/moonbake/img/torn-counter.webp" alt="A sliced loaf on the counter" loading="lazy">
+ <div class="vt"><h2 data-rise>Follow the smell.</h2><p>12 Mill Lane, the red house with the warm window. Knock before seven and you might get a test bun.</p>
+ <dl><div><dt>Tuesday to Friday</dt><dd>7 to 2</dd></div><div><dt>Saturday</dt><dd>7 until it’s gone</dd></div><div><dt>Sunday and Monday</dt><dd>We sleep</dd></div></dl></div>
+ <img class="house" src="/moonbake/img/shop.webp" alt="" loading="lazy">
+</section>
+
+<footer class="dawn paper pink" data-c="#ffb3c7">
+ <canvas class="wax" data-wax="dawn" width="1440" height="900"></canvas>
+ <img class="sun" src="/moonbake/img/cut-bun.webp" alt="" loading="lazy">
+ <div class="ft"><p>Good morning.<br>Your bread’s ready.</p><a class="btn" href="#menu">Order for the morning</a></div>
+ <div class="word" id="word" aria-label="moonbake"></div>
+ <p class="fine"><span>12 Mill Lane</span><span>hello@moonbake.example</span><span>a made-up bakery from the people at gitfri. sorry about the bread.</span></p>
+</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="/moonbake/moonbake.js"></script>
+</body>
+</html>
