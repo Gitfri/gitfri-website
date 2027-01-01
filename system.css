@@ -69,13 +69,13 @@ html.in .fhead{padding-top:0!important}html:not(.in) .fhead{padding-top:96px!imp
 .hft>p:not(.hfn),.hft li,.hwg p{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
 .hws b,.hwg h3,.pr h3,.zn h3,.zc b,.zmc b{font:var(--t-card)!important;letter-spacing:var(--k-body)!important}
 .zc .t span:not(b span),.zmc span{font-size:13px!important;line-height:20px!important}
-/* tabs: 12px text, a 12px icon, 4px between them, in every set of tabs. a new set goes in this list.
+/* tabs: 12px text, a 12px icon, 4px between them, in every set of tabs and every menu that opens. a new one goes in this list.
    side by side they are all 500, so picking one never moves the others. a list down the side is 400, and 500 for the open one */
-:is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.hwpl,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button,.zside .znav a,.zside .zsb,.ysnav>button):not(#x):not(#y){font-size:12px!important;line-height:18px!important;letter-spacing:var(--k-body)!important}
+:is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.hwpl,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button,.zside .znav a,.zside .zsb,.zpop a,.ysmn button,.ysnav>button):not(#x):not(#y){font-size:12px!important;line-height:18px!important;letter-spacing:var(--k-body)!important}
 :is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.hwpl,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button):not(.znav a):not(#x):not(#y){font-weight:500!important}
-:is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.hwpl,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button,.zside .znav a,.zside .zsb,.ysnav>button):not(#x):not(#y)>:is(svg,img):first-child{width:var(--i-tab)!important;height:var(--i-tab)!important}
-:is(.zt,.zl .znav a,.zside .znav a,.zside .zsb,.ysnav>button):not(#x):not(#y){gap:var(--i-gap)!important}
-/* on a phone the sidebar and the settings list are full-width rows to tap, so they stay big */
-@media(max-width:700px){:is(.zside .znav a,.zside .zsb,.ysnav>button):not(#x):not(#y){font-size:15px!important;line-height:22px!important;gap:11px!important}:is(.zside .znav a,.zside .zsb,.ysnav>button):not(#x):not(#y)>svg:first-child{width:18px!important;height:18px!important}}
+:is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.hwpl,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button,.zside .znav a,.zside .zsb,.zpop a,.ysmn button,.ysnav>button):not(#x):not(#y)>:is(svg,img):first-child{width:var(--i-tab)!important;height:var(--i-tab)!important}
+:is(.zt,.zl .znav a,.zside .znav a,.zside .zsb,.zpop a,.ysmn button,.ysnav>button):not(#x):not(#y){gap:var(--i-gap)!important}
+/* on a phone the sidebar, its menu and the settings list are full-width rows to tap, so they stay big */
+@media(max-width:700px){:is(.zside .znav a,.zside .zsb,.zpop a,.ysnav>button):not(#x):not(#y){font-size:15px!important;line-height:22px!important;gap:11px!important}:is(.zside .znav a,.zside .zsb,.zpop a,.ysnav>button):not(#x):not(#y)>svg:first-child{width:18px!important;height:18px!important}}
 .zb,.zmch button,.ztop .in,.qf div,.zwbt .zb{font-size:14px!important;line-height:20px!important}
 }

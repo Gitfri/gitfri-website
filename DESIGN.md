@@ -14,7 +14,7 @@ Inter only, in two weights: 600 for titles, 400 for reading. 500 is for things y
 | `--t-body` | 15 / 24 | 400 | Anything you read, also the line under a title |
 | `--t-ui` | 14 / 20 | 500 | Buttons |
 | `--t-small` | 13 / 20 | 400 | Labels, dates, notes, tables, lists inside plan cards |
-| `--t-tab` | 12 / 18 | 500 side by side; 400 in a list, 500 for the open one | Every tab: the sidebar, the tabs at the top, settings, filters, switches |
+| `--t-tab` | 12 / 18 | 500 side by side; 400 in a list, 500 for the open one | Every tab and menu: the sidebar, the gitfri menu, the tabs at the top, settings, filters, switches |
 | `--t-price` | 32 / 40 | 600 | The prices, nothing else |
 
 - If something feels too quiet, give it space or a picture. Don't make it bigger.
@@ -46,7 +46,7 @@ Everything else is grey. Colour comes from the product: the pictures, the films,
 - **Questions:** a plain list with a line between questions and a plus on the right. No box, no line above the first.
 - **Sidebar:** 30px rows with 4px between them, 16px between groups, each word with a capital.
 - **Icons:** the line icons in `tools/app/icons.json`, 16 to 18px, the colour of quiet text.
-- **Tabs:** 12px text, a 12px icon and 4px between them, in every set of tabs. The one rule is in `system.css`; add a new set to its list. Only the phone menu and the settings list on a phone are bigger (15px), because they are rows to tap. Switching never moves the page. Everything behind the tabs takes the height of the longest one.
+- **Tabs:** 12px text, a 12px icon and 4px between them, in every set of tabs and every menu that opens. The one rule is in `system.css`; add a new one to its list. Only the phone menu and the settings list on a phone are bigger (15px), because they are rows to tap. Switching never moves the page. Everything behind the tabs takes the height of the longest one.
 - **Films:** open in the player over the page, never in a new tab.
 
 ## Checking
