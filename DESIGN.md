@@ -43,6 +43,7 @@ Everything else is grey. Colour comes from the product: the pictures, the films,
 - **Main button:** white with dark text, one per group. **Other buttons:** grey. 36px high, 44 on a phone, 8px corners.
 - **Questions:** a plain list with a line between questions and a plus on the right. No box, no line above the first.
 - **Icons:** the line icons in `tools/app/icons.json`, 16 to 18px, the colour of quiet text.
+- **Tabs:** switching never moves the page. Everything behind the tabs takes the height of the longest one.
 - **Films:** open in the player over the page, never in a new tab.
 
 ## Checking

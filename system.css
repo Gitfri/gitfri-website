@@ -59,7 +59,7 @@ html.in .fhead{padding-top:0!important}html:not(.in) .fhead{padding-top:96px!imp
 :is(.zpage,.zn,.qa,.hw,.hwtop,.znew,.pr) h1{font:var(--t-title)!important;letter-spacing:var(--k-title)!important}
 .zlivew h1,.zmh h1,.zmlk h2,.zmgt h1{font:var(--t-title)!important;letter-spacing:var(--k-title)!important}
 :is(.hwg,.zn,.pr,.zhd,.zmsf) h2{font:var(--t-section)!important;letter-spacing:var(--k-section)!important}
-:is(.hwtop,.hwh,.zn header,.qa header,.hwg .hd,.pr-hero,.znew,.zlivew .tx)>p,.zlivew p,.zn :is(.znl,.zns)>p,.zmhero>p,.zmp,.zmlk>p,.zmgt>p{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
+:is(.hwtop,.hwh,.zn header,.qa header,.hwg .hd,.pr-hero,.znew,.zlivew .tx)>p,.zlivew p,.zn :is(.znl,.znw)>p,.zmhero>p,.zmp,.zmlk>p,.zmgt>p{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
 #zpane>#faq .ql summary:not(#x),.pr .ql summary{font:var(--t-card)!important;letter-spacing:var(--k-body)!important}
 #zpane>#faq .ql p:not(#x),.pr .ql p{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
 .hfg>h2{font:var(--t-small)!important;color:var(--c-quiet)!important;letter-spacing:0!important}

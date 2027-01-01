@@ -89,7 +89,7 @@ function play(){$$('.hwg [data-player]').forEach(b=>{if(b.ok)return;b.ok=1;const
 /* /how-it-works and /pricing are this same page, opened on that tab. from there every other tab lives on / */
 const START=document.documentElement.dataset.start||'',T0=document.title,OLD={faq:'questions',news:'home','whats-new':'home',features:'show-all',demos:'show-all',demo:'show-all',moonbake:'merrowby','your-repo':'merrowby','one-page':'merrowby',cmp:'pricing',seats:'pricing',why:'merrowby',slides:'presenting'};
 function route(){shutFilm?.(1);let h=location.hash.slice(1);const les=({tutorials:'site',lessons:'site','lessons-new':'new','lessons-agent':'agent'})[h];if(les)h='how-it-works';const spot=/^(cmp|seats)$/.test(h)&&h;if(spot)setTimeout(()=>document.getElementById(spot)?.scrollIntoView({block:'start'}),350);if(OLD[h]){h=OLD[h];history.replaceState(null,'','#'+h)}if(h&&START&&location.pathname!=='/')history.replaceState(null,'','/#'+h);h=h?h.replace(/^home$/,''):location.pathname==='/'?'':START;
- const wk=/^with-(\w+)$/.exec(h);if(wk){h='connect';agent=wk[1];if(pane==='connect'&&$('.zw')){__with(null,agent);return}}else if(h==='connect')agent='';
+ const wk=/^with-(\w+)$/.exec(h);if(wk){h='connect';agent=wk[1];if(pane==='connect'&&$('.zn')){__with(null,agent);return}}else if(h==='connect')agent='';
  if(les)setTimeout(()=>window.__lessons(les),0);
  if(TRY[pane]&&TRY[h]&&$('.zplay.live')&&!window.__tpl){tried(h);window.__play.go(h.slice(4));return}
 if(h.startsWith('p/')&&PAGE.test(h.slice(1))){page=h.slice(1);h='page'}else if(h[0]==='p'&&h[1]==='/')h='';
