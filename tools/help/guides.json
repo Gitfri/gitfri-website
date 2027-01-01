@@ -29,7 +29,7 @@
         },
         {
           "title": "Make it yours",
-          "body": "Triple-click any text to change it. Use the panel on the right for colours, fonts, spacing and corners. Drag things around; they snap into place."
+          "body": "Double-click a text until you can type in it: each double-click goes one level deeper. Use the panel on the right for colours, fonts, spacing and corners. Drag things around; they snap into place."
         },
         {
           "title": "Ask your agent",
@@ -557,7 +557,7 @@
         },
         {
           "title": "Click deeper",
-          "body": "A click picks a whole card or group. Once it's selected, a click inside picks the next layer in (a double-click does too), or hold ⌘ to pick the exact layer under the pointer. In the Layers list a selected frame and everything in it share one highlight. A double-click on a text picks that text, however deep it sits. One more click, or Enter, types in it."
+          "body": "A click picks a whole card or group. Once it's selected, a click inside picks the next layer in. A double-click goes one level in too: from a component set to a component, then to its layers. Or hold ⌘ to pick the exact layer under the pointer. In the Layers list a selected frame and everything in it share one highlight. Once a text is picked, double-click it or press Enter to type in it."
         }
       ]
     },
@@ -732,7 +732,7 @@
         },
         {
           "title": "Style a few words",
-          "body": "Triple-click a text and pick some of its words. The panel then changes just those: colour, font, weight, size. ⌘B, ⌘I and ⌘U work too.",
+          "body": "Double-click into a text and pick some of its words. The panel then changes just those: colour, font, weight, size. ⌘B, ⌘I and ⌘U work too.",
           "keys": [
             "⌘",
             "B"
