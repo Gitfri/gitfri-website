@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the site that works like the app: index.html, how-it-works.html, tutorials.html, whats-new.html, app/app.css, app/first.js and app/app.js.
+"""Builds the site that works like the app: index.html, how-it-works.html, tutorials.html, app/app.css, app/first.js and app/app.js.
 Run from the repo root: python3 tools/app/build.py, then node tools/help/build.mjs (sitemap and FAQ data)."""
 import json, pathlib, re
 
@@ -51,14 +51,14 @@ guides = json.loads((ROOT / "tools/help/guides.json").read_text())
 guides = guides if isinstance(guides, list) else guides["guides"]
 first = NOTE + "document.documentElement.classList.add('js');window.__ic=" + read("icons.json") + ";\n" + rename_js(read("set.js")).replace("/*KEYS*/[]", json.dumps(sorted(greys)))
 (ROOT / "app/first.js").write_text(first)
-app = [read("light.js"), rename_js(read("try.js")), read("with.js"), read("phone.js"),
-       read("app.js").replace("/*GUIDES*/[]", json.dumps([[g["slug"], g["title"].lower()] for g in guides]))]
+app = [read("light.js"), rename_js(read("try.js")), read("play.js"), read("with.js"), read("phone.js"),
+       read("app.js").replace("/*GUIDES*/[]", json.dumps([[g["slug"], g["title"].lower(), g.get("blurb", "").lower()] for g in guides]))]
 (ROOT / "app/app.js").write_text(NOTE + "\n".join(app))
 
 # ---- the pages: one page, opened on a different tab. without javascript they read as plain pages
 main = lambda f: (lambda s: s[s.index("<main"):s.index("</main>") + 7])(read(f"pages/{f}.html"))
 GZ = '<script>(function(){var r=document.documentElement;function f(){var w=r.clientWidth;r.style.setProperty("--gz",w<900?1:Math.min(w/1440,1.25).toFixed(4))}f();addEventListener("resize",f)})()</script>'
-PAGES = ["home", "how-it-works", "tutorials", "whats-new"]
+PAGES = ["home", "how-it-works", "tutorials"]
 for p in PAGES:
     src = read(f"pages/{p}.html")
     head = src[src.index("<head>"):src.index("</head>")]

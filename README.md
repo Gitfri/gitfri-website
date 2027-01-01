@@ -2,7 +2,7 @@
 
 The gitfri.com site: static pages, responsive for desktop, tablet and phone. No build step on deploy.
 
-- `index.html`, `how-it-works.html`, `tutorials.html`, `whats-new.html`: the home page, which looks and works like the app, and the three pages that open it on another tab. Generated from `tools/app/` (its README says how); `app/` holds the built styles, scripts, films and sounds, and `home.css`, `home.js` and `home-demos.js` the demos.
+- `index.html`, `how-it-works.html`, `tutorials.html`: the home page, which looks and works like the app, and the two pages that open it on another tab. Generated from `tools/app/` (its README says how); `app/` holds the built styles, scripts, films and sounds, and `home.css`, `home.js` and `home-demos.js` the demos.
 - `moonbake/`: the made-up bakery's website, linked from the home page demo. Hidden from search.
 - `kit.css`: the look of every page except home and the pages that share `home.css`: charcoal, grain, frosted glass cards. Loaded last.
 - `globe.js`: the globe behind the title on `/pricing`, and only there. It stops off screen and holds still for people who prefer reduced motion.
