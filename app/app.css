@@ -284,7 +284,7 @@ html[data-th=light] .pr :is(.pr-plan,.pr-seat,.pr-card,.pr-qs){background:rgb(0 
 /* where a film is, and how long it takes */
 .vt{position:absolute;left:12px;bottom:14px;display:flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:8px;background:rgb(24 24 24/.82);color:rgb(165 165 165);font-size:13px;font-variant-numeric:tabular-nums;pointer-events:none}.vt b{font-weight:500;color:rgb(245 245 245)}@media(max-width:700px){.vt{height:44px}}.zpage .hft>h3:first-child{margin-top:0}
 @media(max-width:700px){.qa{padding-block:0 48px}#zpane>#faq:not(#x){padding-top:20px!important}}
-#mark{width:38%!important;height:auto!important;margin:auto auto 6px;display:block}
+.wc{justify-content:center!important;padding:0!important}#mark{width:36%!important;height:auto!important;margin:0;display:block}
 /* pictures for what you can open, and for the words */
 .hwg{margin-top:56px}.hw .hwg h2{font-size:18px!important;line-height:25px!important;letter-spacing:-.018em!important;margin:0 0 16px!important}.hw .hwg ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 20px}.hwg li{grid-column:span 2;min-width:0}.hwg .op li:nth-child(-n+2){grid-column:span 3}
 .hwg :is(img,video){display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:8px;background:var(--k1c);box-shadow:0 0 0 1px rgb(255 255 255/.1)}.hwg .op li:nth-child(-n+2) img{aspect-ratio:16/9}
