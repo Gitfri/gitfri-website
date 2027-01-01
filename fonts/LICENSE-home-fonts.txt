@@ -1,0 +1,5 @@
+Archivo, Bagel Fat One, DM Serif Display, Figtree, Fraunces, Inter Tight and Space Grotesk
+(archivo, bagel, dm-serif, figtree, fraunces, inter-tight and space-grotesk .woff2) are used in the
+demos on the home page and in /moonbake. Each belongs to its own project authors and is licensed under
+the SIL Open Font License, Version 1.1: https://openfontlicense.org
+The full text is in JetBrainsMono-OFL.txt.

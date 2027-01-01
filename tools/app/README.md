@@ -1,0 +1,26 @@
+# the site that works like the app
+
+Home, how it works, tutorials and what's new are one page that looks and works like gitfri: a sidebar, tabs, a canvas, Studio, the Board and Settings. It's generated, so edit here and build:
+
+```bash
+python3 tools/app/build.py && node tools/help/build.mjs
+```
+
+| To change | Edit |
+|---|---|
+| The sidebar, tabs, search, features, footer's place | `app.js` (`F` is the list of features, `PG` the pages, `OLD` the old section links) |
+| Words on how it works, tutorials, what's new, pricing cards, questions; titles and link previews | `pages/*.html` |
+| Footer links | `footer.html` |
+| Blank canvas, Studio, Board | `try.js`, `try.css` |
+| Settings | `set.js`, `set.css` |
+| Claude, Codex, Gemini and GitHub page | `with.js` |
+| Backdrops | `light.js` (the eight looks are used by the blank canvas too) |
+| The phone version | `phone.js` and the end of `app.css` |
+| The demos inside features | `tools/home/demos.ts` and `/home.js` (`tools/home/README.md`) |
+| Icons | `icons.mjs`, run from here with gitfri/canvas-code at `/home/user/canvas-code` (change the path at the top if it's elsewhere) |
+
+- The build writes `index.html`, `how-it-works.html`, `tutorials.html`, `whats-new.html`, `app/app.css`, `app/first.js` and `app/app.js`. `app/shaders.js` is the app's own shader code, bundled from `shaders.ts` the way `tools/home/build.mjs` does it. `app/th/` holds the card films and pictures (`m-*` are the phone ones), `app/sounds/` the app's finish sounds.
+- Class names in `try.*` and `set.*` get a `y` in front when built, so they can't meet the ones in `home.css`. Greys become `--kNN` variables so Settings can switch the theme: write greys as `#NNNNNN`, and use `rgb()` for a grey that must never change.
+- Tabs live after the `#`. A feature's name there must not be an id on the page, or the browser scrolls to it.
+- Up to 700px wide it's the phone version: look, ask and comment, with the canvas and Studio offering a link for the computer.
+- Without JavaScript, and for search engines, the pages read as plain pages with the same words.
