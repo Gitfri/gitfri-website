@@ -73,9 +73,9 @@ html.in .fhead{padding-top:0!important}html:not(.in) .fhead{padding-top:96px!imp
 
 /* ---- the tabs inside the app shell */
 :is(.zpage,.zn,.qa,.hw,.hwtop,.znew,.pr) h1{font:var(--t-title)!important;letter-spacing:var(--k-title)!important}
-.zhh h1,.zmh h1,.zmlk h2,.zmgt h1{font:var(--t-title)!important;letter-spacing:var(--k-title)!important}
-:is(.hwg,.zn,.pr,.zhd,.zmsf) h2{font:var(--t-section)!important;letter-spacing:var(--k-section)!important}
-:is(.hwtop,.hwh,.zn header,.qa header,.hwg .hd,.pr-hero,.znew,.zhh)>p,.zn :is(.znl,.znw)>p,.zmhero>p,.zmp,.zmlk>p,.zmgt>p{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
+.zhh h1,.zmh h1,.zmgt h1{font:var(--t-title)!important;letter-spacing:var(--k-title)!important}
+:is(.hwg,.zn,.pr,.zhd,.zmsf,.zmho) h2{font:var(--t-section)!important;letter-spacing:var(--k-section)!important}
+:is(.hwtop,.hwh,.zn header,.qa header,.hwg .hd,.pr-hero,.znew,.zhh)>p,.zn :is(.znl,.znw)>p,.zmho section>p,.zmp,.zmgt>p{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
 #zpane>#faq .ql summary:not(#x),.pr .ql summary{font:var(--t-card)!important;letter-spacing:var(--k-body)!important}
 #zpane>#faq .ql p:not(#x),.pr .ql p{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
 .hfg>h2{font:var(--t-small)!important;color:var(--c-quiet)!important;letter-spacing:0!important}
@@ -84,6 +84,8 @@ html.in .fhead{padding-top:0!important}html:not(.in) .fhead{padding-top:96px!imp
 .znc .zng :is(dt,dd),.zwgh .gl span{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}.znt a{font:var(--t-ui)!important;letter-spacing:var(--k-body)!important}
 .hwo span{font:var(--t-file)!important}
 .hwg h3,.pr h3,.zn h3,.zc b,.zmc b{font:var(--t-card)!important;letter-spacing:var(--k-body)!important}
+/* the phone's home and try it: rows, buttons and the line that says what the agent is doing */
+.zmo h1,.zmho b,.zmho .zb,.zmsay b,.zmsay button{font:var(--t-card)!important;letter-spacing:var(--k-body)!important}.zmho small,.zmsay small{font:var(--t-small)!important;letter-spacing:0!important}.zmq{font:var(--t-ui)!important;letter-spacing:var(--k-body)!important}.zmsay p,.zsbx span{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
 .zmc span{font-size:13px!important;line-height:20px!important}.zc .t span{font:var(--t-tab)!important;letter-spacing:var(--k-body)!important}
 /* ---- the film card: the picture, a row under it for the time and play, and the steps beside it. how it works, demo films and
    the player over the page all use it (films.js runs the first two). nothing sits on top of the picture */
@@ -116,6 +118,6 @@ html.in .fhead{padding-top:0!important}html:not(.in) .fhead{padding-top:96px!imp
 :is(.zt,.zl .znav a,.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysmn button,.ysnav>button):not(#x):not(#y){gap:var(--i-gap)!important}
 .zgo a:not(#x){font:500 12px/18px Inter,system-ui,sans-serif!important;letter-spacing:var(--k-body)!important}
 /* on a phone the sidebar, its menu and the settings list are full-width rows to tap, so they stay big */
-@media(max-width:700px){:is(.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysnav>button):not(#x):not(#y){font-size:15px!important;line-height:22px!important;gap:11px!important}:is(.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysnav>button):not(#x):not(#y)>svg:first-child{width:18px!important;height:18px!important}}
+@media(max-width:700px){.zside .znav a:not(#x):not(#y):not(#z){font:500 16px/22px Inter,system-ui,sans-serif!important;gap:12px!important}.zside .znav a:not(#x):not(#y):not(#z)>svg:first-child{width:20px!important;height:20px!important}:is(.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysnav>button):not(#x):not(#y){font-size:15px!important;line-height:22px!important;gap:11px!important}:is(.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysnav>button):not(#x):not(#y)>svg:first-child{width:18px!important;height:18px!important}}
 .zb,.zmch button,.ztop .in,.qf div,.zwbt .zb{font-size:14px!important;line-height:20px!important}#faq .qf .zb:not(#x){font-size:12px!important;line-height:16px!important}
 }

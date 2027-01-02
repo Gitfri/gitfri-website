@@ -27,7 +27,7 @@ python3 tools/app/build.py && node tools/help/build.mjs
 - The editor's frame (`play.js`) sits beside the page, laid over the pane, and is never taken out: it starts loading when the home page goes quiet or a hand comes near, so the canvas opens at once and keeps what was drawn. The moving "/>" is the app's own (`components/LogoLoader.tsx` there).
 - Tabs live after the `#`. A feature's name there must not be an id on the page, or the browser scrolls to it.
 - Working on your own computer, the frame looks for the app at `localhost:3100` (`GITFRI_TEST_PAGES=1 npx next dev -p 3100` in canvas-code). `vercel.json` lists the app under `frame-src`.
-- Up to 700px wide it's the phone version: look, ask and comment, with the canvas and Studio offering a link for the computer.
+- Up to 700px wide it's the phone version, drawn in gitfri first. Home is one list (`mhome()`), the bar at the bottom has Home, Try it, Pricing and Menu (`bot()`), and the menu is the sidebar itself over the whole screen. Try it (`#merrowby`, `hero()` in `phone.js`) covers the screen: the page on top, and under it one place, always as tall, for asking, watching, then undo or go live. The canvas and Studio offer a link for the computer.
 - Without JavaScript, and for search engines, the pages read as plain pages with the same words.
 - Type follows the app: page titles 24px, the home title 28px, section titles 15px, text 13 to 15px (the "type" block at the end of `app.css`, and the last block of `kit.css` for the single pages). Don't bring big headlines back.
 - There are two buttons everywhere: download for mac and use in browser (`two()` in `app.js`, `tools/site/header.html` and `footer.html`). Phones only get use in browser. The plan buttons on pricing keep their own words.
