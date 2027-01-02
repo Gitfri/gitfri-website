@@ -6,7 +6,7 @@
 :root{
   /* type: seven sizes, two weights (600 for titles, 400 for reading, 500 only on buttons and links that act) */
   --t-title:600 24px/30px Inter,system-ui,sans-serif;     /* one per page */
-  --t-section:600 20px/28px Inter,system-ui,sans-serif;   /* a part of the page */
+  --t-section:600 18px/25px Inter,system-ui,sans-serif;   /* every title under the page's own: a part of the page, a film card, a plan */
   --t-card:600 14px/20px Inter,system-ui,sans-serif;      /* a card, a question, a row */
   --s-read:14px;--l-read:21px;
   --t-body:400 var(--s-read)/var(--l-read) Inter,system-ui,sans-serif;      /* anything you read */
@@ -14,13 +14,12 @@
   --t-tab:400 12px/18px Inter,system-ui,sans-serif;       /* every tab, and the sidebar */
   --i-tab:12px;--i-gap:4px;                               /* the icon in a tab, and the space to its text */
   --t-small:400 13px/20px Inter,system-ui,sans-serif;     /* labels, notes, tables, captions */
-  --t-film:600 18px/25px Inter,system-ui,sans-serif;     /* the title of a film card */
   --t-step:500 16px/24px Inter,system-ui,sans-serif;     /* a step beside a film */
   --t-num:300 18px/20px Inter,system-ui,sans-serif;      /* its number */
   --t-price:600 32px/40px Inter,system-ui,sans-serif;     /* the prices, nothing else */
   --t-file:400 12px/18px JBM,ui-monospace,monospace;     /* a file's name at the end of a row */
   /* tracking goes with the size */
-  --k-title:-.029em;--k-section:-.018em;--k-body:-.008em;
+  --k-title:-.029em;--k-section:-.022em;--k-body:-.008em;
   /* text on the page */
   --c-ink:#f1f1f1;--c-read:#b9b9b9;--c-quiet:#9a9a9a;
   /* a card */
@@ -96,7 +95,7 @@ html.in .fhead{padding-top:0!important}html:not(.in) .fhead{padding-top:96px!imp
 .fcr button{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;height:32px;min-width:32px;padding:0 11px!important;border:0;border-radius:6px;background:none;color:var(--fc-1,#f5f5f5)!important;font:500 13px/20px Inter,system-ui,sans-serif!important;cursor:pointer}
 .fcr button:hover{background:var(--fc-h,#2a2a2a)}.fcr button:focus-visible,.fcs button:focus-visible{outline:2px solid #f1f1f1;outline-offset:-2px}.fcr svg{width:13px;height:13px}.fcv>.hwst{border-radius:7px 7px 0 0}
 @media(min-width:701px){.fcv>.hwst{min-height:0!important;aspect-ratio:16/9}}
-.fct.fct.fct h3:not(#x):not(#y){margin:0!important;font:var(--t-film)!important;letter-spacing:-.4px!important;color:#f1f1f1}
+.fct.fct.fct h3:not(#x):not(#y){margin:0!important;font:var(--t-section)!important;letter-spacing:var(--k-section)!important;color:#f1f1f1}
 .fct.fct.fct>p:not(#x):not(#y){margin:8px 0 0!important;font:var(--t-body)!important;color:#a6a6a6!important}
 .fcs.fcs{list-style:none;counter-reset:s;margin:12px 0 0!important;padding:0!important;display:block}
 .fcs.fcs li:not(#x){counter-increment:s;margin:0!important;padding:0!important;font:var(--t-step)!important;letter-spacing:var(--k-body)!important}.fcs li+li{border-top:1px solid #2a2a2a}
