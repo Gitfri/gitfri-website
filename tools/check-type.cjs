@@ -1,7 +1,7 @@
 // Lists text on gitfri.com whose size isn't one of the sizes in DESIGN.md.
 // python3 -m http.server 8000, then: node tools/check-type.cjs   (PORT=8600 for another port)
 const { chromium } = require("playwright");
-const OK = new Set(["24/30", "14/21", "26/32", "20/28", "15/22", "15/24", "14/20", "12/18", "13/20", "32/40", "22/31", "16/24"]);
+const OK = new Set(["24/30", "14/21", "26/32", "15/22", "15/24", "14/20", "12/18", "13/20", "32/40", "18/25", "16/24"]);
 const PAGES = "home how-it-works connect pricing questions p/features p/demos p/help p/help/agents p/blog p/blog/claude-code-ui-design p/mcp p/claude p/security p/privacy p/terms p/refunds p/support p/figma-to-code p/visual-editor".split(" ");
 // pictures of the app and code keep their own sizes
 const SKIP = ".zmst,.zmpg,.mwk,.fit,.app,.zstage,.zlive,.win,.mk,.stage,.hwst,.hww,.zwgh,.zwv,.ct,.vbar,.vt,.hfv,.zpage .pgc,figure,svg,pre,code,kbd,.cmd,.addr,.term,sup,nav,header.gnav,footer";

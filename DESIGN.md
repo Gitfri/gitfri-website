@@ -9,8 +9,7 @@ Inter only, in two weights: 600 for titles, 400 for reading. 500 is for things y
 | Name | Size / line | Weight | Use it for |
 |---|---|---|---|
 | `--t-title` | 24 / 30 (26 / 32 on a phone) | 600 | The title of the page. One per page |
-| `--t-section` | 20 / 28 | 600 | A part of the page, a plan's name |
-| `--t-film` | 22 / 31 | 600 | The title of a film card |
+| `--t-section` | 18 / 25 | 600 | Every title under the page's own: a part of the page, a film card, a plan's name |
 | `--t-step` | 16 / 24 | 500 | A step beside a film; its number is `--t-num`, 18px and light |
 | `--t-card` | 14 / 20 (15 / 22 on a phone) | 600 | A card, a question, a row |
 | `--t-body` | 14 / 21 (15 / 24 on a phone) | 400 | Anything you read, also the line under a title |
