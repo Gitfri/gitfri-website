@@ -19,12 +19,13 @@
     if (!g) return;
     cv.className = 'globe'; cv.setAttribute('aria-hidden', 'true');
     box.classList.add('has-globe'); box.insertBefore(cv, box.firstChild);
-    var W = 0, H = 0, X = 0, Y = 0, R = 0, V = 0, k = 1, t0 = 0, on = false, raf = 0, last = 0;
+    var W = 0, H = 0, bw = 0, X = 0, Y = 0, R = 0, V = 0, k = 1, t0 = 0, on = false, raf = 0, last = 0;
     var tilt = 7 * D, st = Math.sin(tilt), ct = Math.cos(tilt);
     function size() {
-      W = box.clientWidth; H = box.clientHeight; k = Math.min(devicePixelRatio || 1, 2);
+      // drawn at the size it is shown: the canvas can be narrower than its box, and the names must not get squeezed with it
+      bw = box.clientWidth; H = box.clientHeight; W = cv.clientWidth || bw; k = Math.min(devicePixelRatio || 1, 2);
       cv.width = W * k; cv.height = H * k;
-      var p = place(W, H); X = p[0]; Y = p[1]; R = p[2]; V = p[3];
+      var p = place(bw, H), n = W / (bw || 1); X = p[0] * n; Y = p[1]; R = p[2] * n; V = p[3];
     }
     // a place on the globe: screen x, screen y, and how much it faces us (1 the middle, 0 the edge, below 0 behind)
     function put(lat, lon) {
@@ -69,7 +70,7 @@
         glow.addColorStop(0, 'rgba(' + a.c + ',' + .55 * fade + ')'); glow.addColorStop(1, 'rgba(' + a.c + ',0)');
         g.fillStyle = glow; g.fillRect(e[0] - 22, e[1] - 22, 44, 44);
         g.fillStyle = 'rgba(' + a.c + ',' + fade + ')'; g.beginPath(); g.arc(e[0], e[1], 2.6, 0, 7); g.fill();
-        if (!a.n || W < 700) return;
+        if (!a.n || bw < 700) return;
         g.font = '500 12px Inter, system-ui, sans-serif'; var tw = g.measureText(a.n).width, lx = e[0] + 12, ly = e[1] + 10;
         g.globalAlpha = fade; g.fillStyle = 'rgba(41,41,41,.86)'; g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 1;
         g.beginPath(); if (g.roundRect) g.roundRect(lx, ly, tw + 28, 24, 8); else g.rect(lx, ly, tw + 28, 24); g.fill(); g.stroke();
@@ -84,7 +85,7 @@
     }
     function go(v) { on = v; if (v && !raf && !still) raf = requestAnimationFrame(tick); }
     size(); draw(0);
-    if ('ResizeObserver' in window) new ResizeObserver(function () { if (W !== box.clientWidth || H !== box.clientHeight) { size(); draw(still ? 0 : (performance.now() - t0) / 1000); } }).observe(box);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { if (bw !== box.clientWidth || H !== box.clientHeight) { size(); draw(still ? 0 : (performance.now() - t0) / 1000); } }).observe(box);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { go(es[es.length - 1].isIntersecting); }).observe(box); else go(true);
     document.addEventListener('visibilitychange', function () { if (document.hidden) on = false; else if (cv.getBoundingClientRect().bottom > 0) go(true); });
   }
