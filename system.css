@@ -47,7 +47,7 @@ html.in body>main:not(:has(>.cmp-hero)),html.in .cmp-hero,html.in .sec.first,htm
 :is(.hwtop,.zn,.qa,.pr,.zhh,.zmh,.zpage,body>main:not(#stage)) h1:has(+p):not(.app *,.win *,.fit *,.mk *,.stage *){margin-bottom:0!important}
 :is(.hwtop,.zn,.qa,.pr,.zhh,.zmh,.zpage,body>main:not(#stage)) h1+p:not(.app *,.win *,.fit *,.mk *,.stage *){margin-top:var(--g-title)!important}
 /* the app shell's own small text */
-.zc .n,.hwmore,.znc :is(summary,dd,dt),.znt span{font-size:13px!important;line-height:20px!important}
+.zc .n,.hwmore,.znc :is(dd,dt){font-size:13px!important;line-height:20px!important}
 /* ---- the pages of their own (kit.css) and their text. pictures of the app inside them keep their own sizes */
 body>main:not(#stage) :is(h1,h2,h3,h4,p,li,dt,dd,summary,td,th,figcaption):not(:is(.app,.win,.fit,.mk,.stage,.term,pre) *){font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
 body>main:not(#stage) h1:not(.app *,.win *,.fit *,.mk *,.stage *){font:var(--t-title)!important;letter-spacing:var(--k-title)!important}
@@ -82,6 +82,7 @@ html.in .fhead{padding-top:0!important}html:not(.in) .fhead{padding-top:96px!imp
 .hfg>h2{font:var(--t-small)!important;color:var(--c-quiet)!important;letter-spacing:0!important}
 .pr h2{font:var(--t-section)!important;letter-spacing:var(--k-section)!important}
 .hwg p{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
+.znc .zng :is(dt,dd),.zwgh .gl span{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}.znt a{font:var(--t-ui)!important;letter-spacing:var(--k-body)!important}
 .hwo span{font:var(--t-file)!important}
 .hwg h3,.pr h3,.zn h3,.zc b,.zmc b{font:var(--t-card)!important;letter-spacing:var(--k-body)!important}
 .zmc span{font-size:13px!important;line-height:20px!important}.zc .t span{font:var(--t-tab)!important;letter-spacing:var(--k-body)!important}
@@ -112,7 +113,7 @@ html.in .fhead{padding-top:0!important}html:not(.in) .fhead{padding-top:96px!imp
    side by side they are all 500, so picking one never moves the others. a list down the side is 400, and 500 for the open one */
 :is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button,.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysmn button,.ysnav>button):not(#x):not(#y){font-size:12px!important;line-height:18px!important;letter-spacing:var(--k-body)!important}
 :is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button):not(.znav a):not(#x):not(#y){font-weight:500!important}
-:is(.zt,.zl .znav a,.zseg :is(button,a),.hwsg button,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button,.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysmn button,.ysnav>button):not(#x):not(#y)>:is(svg,img):first-child{width:var(--i-tab)!important;height:var(--i-tab)!important}
+:is(.zt:not(.home),.zl .znav a,.zseg :is(button,a),.hwsg button,.pick button,.pr-bill button,.cats :is(a,button),.jump a,.yseg3 button,.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysmn button,.ysnav>button):not(#x):not(#y)>:is(svg,img):first-child{width:var(--i-tab)!important;height:var(--i-tab)!important}
 :is(.zt,.zl .znav a,.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysmn button,.ysnav>button):not(#x):not(#y){gap:var(--i-gap)!important}
 .zgo a:not(#x){font:500 12px/18px Inter,system-ui,sans-serif!important;letter-spacing:var(--k-body)!important}
 /* on a phone the sidebar, its menu and the settings list are full-width rows to tap, so they stay big */
