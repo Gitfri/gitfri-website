@@ -17,6 +17,7 @@ Inter only, in two weights: 600 for titles, 400 for reading. 500 is for things y
 | `--t-ui` | 14 / 20 | 500 | Buttons |
 | `--t-small` | 13 / 20 | 400 | Labels, dates, notes, tables, lists inside plan cards |
 | `--t-tab` | 12 / 18 | 500 side by side; 400 in a list, 500 for the open one | Every tab and menu: the sidebar, the gitfri menu, the tabs at the top, settings, filters, switches. Also the line under a feature on the home page |
+| `--t-file` | 12 / 18 | 400, JetBrains Mono | A file's name at the end of a row, in the list of what you can open |
 | `--t-price` | 32 / 40 | 600 | The prices, nothing else |
 
 - If something feels too quiet, give it space or a picture. Don't make it bigger.

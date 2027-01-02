@@ -26,6 +26,8 @@ for(const f of F)if(!nodes[f.node])nodes[f.node]=document.getElementById(f.node)
 for(const k in nodes)nodes[k].hidden=false;
 /* the drawing at the top of the connect page */
 const wired=document.createElement('div');wired.className='znwi';wired.append($('#wire'));store.append(wired);
+/* presenting covers the whole window, so its dialog can't stay inside the hidden store: it would open unseen and lock the page */
+document.body.append($('#pres'));const presenting=()=>$('#pres').open;
 const Z=document.createElement('div');Z.className='z';document.body.append(Z);
 const TRY={'try-canvas':['Blank canvas','pen','Design something from nothing'],'try-studio':['Studio','flow','Build from the things you like'],'try-board':['Board','board','Every request, from asked to live']};
 /* any other page of the site opens in the same pane (in.js takes its header and footer off). its own address still works, for links and search */
@@ -122,7 +124,7 @@ function player(L,n){shutFilm?.(1);const from=document.activeElement,P=document.
   if(calm)v.pause();else v.play().catch(()=>{});face()};
  const close=quiet=>{if(shutFilm!==close)return;shutFilm=null;back();P.remove();rest.forEach(e=>e.inert=false);removeEventListener('keydown',key,true);removeEventListener('popstate',pop);if(!quiet){if(history.state?.film)history.back();from?.isConnected&&from.focus({preventScroll:true})}};
  const act=a=>{if(a==='x')close();else if(a==='pp')v.click();else{show(n+(a==='next'?1:-1));$(o?'[data-f=x]':`[data-f=${a}]`,P).focus()}};
- const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}else if(o&&e.target.closest('.sc')||e.metaKey||e.ctrlKey)return;else if(e.key==='ArrowRight'&&L.length>1)act('next');else if(e.key==='ArrowLeft'&&L.length>1)act('prev');else if(e.key===' '&&!o&&e.target.tagName!=='BUTTON'){e.preventDefault();v.click()}};
+ const key=e=>{if(presenting())return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}else if(o&&e.target.closest('.sc')||e.metaKey||e.ctrlKey)return;else if(e.key==='ArrowRight'&&L.length>1)act('next');else if(e.key==='ArrowLeft'&&L.length>1)act('prev');else if(e.key===' '&&!o&&e.target.tagName!=='BUTTON'){e.preventDefault();v.click()}};
  const pop=()=>close(1);
  P.onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-f]');if(b)act(b.dataset.f);else if(e.target===P)close()};
  shutFilm=close;history.pushState({film:1},'');addEventListener('keydown',key,true);addEventListener('popstate',pop);show(n);$(o?'[data-f=x]':'[data-f=pp]',P).focus({preventScroll:true})}
@@ -145,7 +147,7 @@ Z.addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let b;
  if(q('[data-acc]')){if($('.zpop')){shut();return}const m=document.createElement('div');m.className='zpop';m.innerHTML=`<button data-settings>${i('gear')}<span>Settings</span><kbd>⌘,</kbd></button><hr><a href="/help">${i('book')}Help center</a><a href="https://discord.gg/KmukUEWfgh" ${ext}>${i('discord')}Join the community</a><a href="mailto:hello@gitfri.com">${i('mail')}hello@gitfri.com</a><hr>${[['security','shield'],['privacy','lock'],['terms','scroll'],['refunds','refund'],['support','buoy']].map(x=>{const on=pane==='page'&&page==='/'+x[0];return `<a href="/${x[0]}"${on?' class="on" aria-current="page"':''}>${i(x[1])}${x[0][0].toUpperCase()+x[0].slice(1)}</a>`}).join('')}`;$('#zside').append(m);setTimeout(()=>addEventListener('pointerdown',e=>{if(!m.contains(e.target)&&!e.target.closest('[data-acc]'))m.remove()},{once:true}));return}
  const a=q('a[href^="#"]');if(a&&$('.zscrim'))shut()});
 addEventListener('gfwipe',()=>TRY[pane]&&!$('.zplay.live')&&draw());
-addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();e.stopImmediatePropagation();pal()}else if(e.key==='Escape')shut()},true);
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();e.stopImmediatePropagation();pal()}else if(e.key==='Escape'&&!presenting())shut()},true);
 /* links inside the old pages open as tabs here */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;if('tplo' in a.dataset)window.__tpl=1;const h=a.getAttribute('href');const m={'/how-it-works':'how-it-works','/tutorials':'lessons','/pricing':'pricing','#pricing':'pricing','#connect':'connect','/new':'try-canvas'}[h];if(m){e.preventDefault();go(m)}else if(!a.target&&PAGE.test(h.split('#')[0])){e.preventDefault();window.__site.open(h)}},true);
 /* a slider's filled part follows its value */
