@@ -117,5 +117,5 @@ html.in .fhead{padding-top:0!important}html:not(.in) .fhead{padding-top:96px!imp
 .zgo a:not(#x){font:500 12px/18px Inter,system-ui,sans-serif!important;letter-spacing:var(--k-body)!important}
 /* on a phone the sidebar, its menu and the settings list are full-width rows to tap, so they stay big */
 @media(max-width:700px){:is(.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysnav>button):not(#x):not(#y){font-size:15px!important;line-height:22px!important;gap:11px!important}:is(.zside .znav a,.zside .zsb,.zpop :is(a,button),.ysnav>button):not(#x):not(#y)>svg:first-child{width:18px!important;height:18px!important}}
-.zb,.zmch button,.ztop .in,.qf div,.zwbt .zb{font-size:14px!important;line-height:20px!important}
+.zb,.zmch button,.ztop .in,.qf div,.zwbt .zb{font-size:14px!important;line-height:20px!important}#faq .qf .zb:not(#x){font-size:12px!important;line-height:16px!important}
 }
