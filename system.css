@@ -15,7 +15,7 @@
   --i-tab:12px;--i-gap:4px;                               /* the icon in a tab, and the space to its text */
   --t-small:400 13px/20px Inter,system-ui,sans-serif;     /* labels, notes, tables, captions */
   --t-step:500 16px/24px Inter,system-ui,sans-serif;     /* a step beside a film */
-  --t-num:300 18px/20px Inter,system-ui,sans-serif;      /* its number */
+  --t-num:300 12px/24px Inter,system-ui,sans-serif;      /* its number */
   --t-price:600 32px/40px Inter,system-ui,sans-serif;     /* the prices, nothing else */
   --t-file:400 12px/18px JBM,ui-monospace,monospace;     /* a file's name at the end of a row */
   /* tracking goes with the size */
@@ -100,7 +100,7 @@ html.in .fhead{padding-top:0!important}html:not(.in) .fhead{padding-top:96px!imp
 .fcs.fcs{list-style:none;counter-reset:s;margin:12px 0 0!important;padding:0!important;display:block}
 .fcs.fcs li:not(#x){counter-increment:s;margin:0!important;padding:0!important;font:var(--t-step)!important;letter-spacing:var(--k-body)!important}.fcs li+li{border-top:1px solid #2a2a2a}
 .fcs li>*{display:grid!important;grid-template-columns:36px minmax(0,1fr);gap:16px;width:100%;padding:16px 0!important;border:0;background:none;text-align:left;font:inherit!important;letter-spacing:inherit!important;color:#f1f1f1!important}
-.fcs li>*::before{content:counter(s,decimal-leading-zero);font:var(--t-num);letter-spacing:-.5px;padding-top:2px;color:inherit;transition:color .25s}
+.fcs li>*::before{content:counter(s,decimal-leading-zero);font:var(--t-num);letter-spacing:0;color:inherit;transition:color .25s}
 .fcs li>button{color:#8a8a8a!important;cursor:pointer;transition:color .25s}.fcs li>button::before{color:#4f4f4f}.fcs li>button:hover{color:#c8c8c8!important}.fcs li>button.on,.fcs li>button.on::before{color:#f1f1f1!important}
 .fcs b{display:block;font:inherit!important;letter-spacing:inherit!important;color:inherit!important}
 .fcs em{display:grid;grid-template-rows:0fr;font:var(--t-body)!important;color:#a6a6a6!important;transition:grid-template-rows .35s cubic-bezier(.16,1,.3,1)}.fcs em u{text-decoration:none;overflow:hidden;min-height:0;visibility:hidden}.fcs .on em{grid-template-rows:1fr}.fcs .on em u{visibility:visible;padding-top:3px}

@@ -10,7 +10,7 @@ Inter only, in two weights: 600 for titles, 400 for reading. 500 is for things y
 |---|---|---|---|
 | `--t-title` | 24 / 30 (26 / 32 on a phone) | 600 | The title of the page. One per page |
 | `--t-section` | 18 / 25 | 600 | Every title under the page's own: a part of the page, a film card, a plan's name |
-| `--t-step` | 16 / 24 | 500 | A step beside a film; its number is `--t-num`, 18px and light |
+| `--t-step` | 16 / 24 | 500 | A step beside a film; its number is `--t-num`, 12px and light |
 | `--t-card` | 14 / 20 (15 / 22 on a phone) | 600 | A card, a question, a row |
 | `--t-body` | 14 / 21 (15 / 24 on a phone) | 400 | Anything you read, also the line under a title |
 | `--t-ui` | 14 / 20 | 500 | Buttons |
