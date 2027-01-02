@@ -18,6 +18,7 @@
   --t-step:500 16px/24px Inter,system-ui,sans-serif;     /* a step beside a film */
   --t-num:300 18px/20px Inter,system-ui,sans-serif;      /* its number */
   --t-price:600 32px/40px Inter,system-ui,sans-serif;     /* the prices, nothing else */
+  --t-file:400 12px/18px JBM,ui-monospace,monospace;     /* a file's name at the end of a row */
   /* tracking goes with the size */
   --k-title:-.029em;--k-section:-.018em;--k-body:-.008em;
   /* text on the page */
@@ -81,6 +82,7 @@ html.in .fhead{padding-top:0!important}html:not(.in) .fhead{padding-top:96px!imp
 .hfg>h2{font:var(--t-small)!important;color:var(--c-quiet)!important;letter-spacing:0!important}
 .pr h2{font:var(--t-section)!important;letter-spacing:var(--k-section)!important}
 .hwg p{font:var(--t-body)!important;letter-spacing:var(--k-body)!important}
+.hwo span{font:var(--t-file)!important}
 .hwg h3,.pr h3,.zn h3,.zc b,.zmc b{font:var(--t-card)!important;letter-spacing:var(--k-body)!important}
 .zmc span{font-size:13px!important;line-height:20px!important}.zc .t span{font:var(--t-tab)!important;letter-spacing:var(--k-body)!important}
 /* ---- the film card: the picture, a row under it for the time and play, and the steps beside it. how it works, demo films and

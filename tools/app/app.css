@@ -287,12 +287,15 @@ html[data-th=light] .pr :is(.pr-plan,.pr-seat,.pr-card,.pr-qs){background:rgb(0 
 @media(max-width:1000px){.hfs{gap:72px;padding-block:64px 16px}.hfg{gap:56px}}
 @media(max-width:700px){.qa{padding-block:0 48px}#zpane>#faq:not(#x){padding-top:20px!important}}
 .wc{justify-content:center!important;padding:0!important}#mark{width:36%!important;height:auto!important;margin:0;display:block}
-/* pictures for what you can open, and for the words */
-.hwg{margin-top:56px}.hw .hwg h2{font-size:18px!important;line-height:25px!important;letter-spacing:-.018em!important;margin:0 0 16px!important}.hw .hwg ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 20px}.hwg li{grid-column:span 2;min-width:0}.hwg .op li:nth-child(-n+2){grid-column:span 3}
-.hwg :is(img,video){display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:8px;background:#1c1c1c;box-shadow:0 0 0 1px rgb(255 255 255/.1)}.hwg .op li:nth-child(-n+2) img{aspect-ratio:16/9}
+/* what you can open: a plain list, the name, what happens and the file. then pictures for the words */
+.hw .hwo{margin-top:60px}.hw .hwg.hwo ul{display:block;border-bottom:1px solid #2e2e2e}.hwo li{display:grid;grid-template-columns:280px minmax(0,1fr) 130px;gap:0 24px;align-items:baseline;margin:0!important;padding:18px 4px 18px 0;border-top:1px solid #2e2e2e}.hw .hwg.hwo h3{display:block;margin:0!important}.hwo span{text-align:right;color:#6f6f6f}
+@media(max-width:1000px){.hwo li{grid-template-columns:180px minmax(0,1fr) 90px}}
+@media(max-width:700px){.hwo li{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding-right:0}.hwo p{grid-area:2/1/auto/-1}}
+.hwg{margin-top:56px}.hw .hwg h2{font-size:18px!important;line-height:25px!important;letter-spacing:-.018em!important;margin:0 0 16px!important}.hw .hwg ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 20px}.hwg li{grid-column:span 2;min-width:0}
+.hwg :is(img,video){display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:8px;background:#1c1c1c;box-shadow:0 0 0 1px rgb(255 255 255/.1)}
 .hwg button{position:relative;display:block;width:100%;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}.hwg button:hover video{box-shadow:0 0 0 1px rgb(255 255 255/.34)}.hwg button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.hw .hwg h3{display:flex;align-items:center;gap:8px;margin:12px 0 2px!important;font-size:15px!important;line-height:22px!important;font-weight:600;letter-spacing:-.012em!important}.hwg h3 svg.k{flex:none;width:17px;height:17px;color:var(--z-2)}.hwg h3 svg path{fill:currentColor;stroke:none}.hwg p{font-size:14px;line-height:21px;color:var(--z-2)}.hw .hwmore{margin:48px 0 0}
-@media(max-width:900px){.hw .hwg ul{gap:28px 14px}.hwg li,.hwg .op li:nth-child(-n+2){grid-column:span 3}.hwg .op li:last-child{grid-column:1/-1}}
+.hw .hwg h3{display:flex;align-items:center;gap:8px;margin:12px 0 2px!important;font-size:15px!important;line-height:22px!important;font-weight:600;letter-spacing:-.012em!important}.hwg p{font-size:14px;line-height:21px;color:var(--z-2)}.hw .hwmore{margin:48px 0 0}
+@media(max-width:900px){.hw .hwg ul{gap:28px 14px}.hwg li{grid-column:span 3}}
 @media(max-width:560px){.hw .hwg ul{display:block}.hwg li+li{margin-top:28px}.hwg{margin-top:44px}}
 /* the player: a live demo or a film, over the page */
 .zpl{position:fixed;inset:0;z-index:180;display:grid;place-items:center;padding:24px;background:rgb(0 0 0/.72);backdrop-filter:blur(10px);font-size:14px;line-height:21px;color:var(--z-ink);animation:zplo .18s}.zpl .bx{position:relative;--top:48px;--row:8px;--w:min(1264px,100vw - 64px,(100dvh - 104px)*16/9);width:calc(var(--w) + 16px);padding:var(--top) 8px 0;background:#181818;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #3c3c3c,0 50px 120px -20px rgb(0 0 0/.8);animation:zpli .26s cubic-bezier(.2,.8,.2,1)}
@@ -319,6 +322,13 @@ html .zpl .x.x{color:var(--z-ink)!important}html .zpl .x.x:hover{background:var(
 /* draw and design plays through by itself: its steps aren't shown */
 #psteps{display:none!important}
 /* the drawing at the top of connect */
-.znwi{margin-bottom:16px;padding:28px;border-radius:14px;background:rgb(33 33 33)}.znwi .wire{grid-template-columns:250px minmax(0,1fr) 250px;min-height:280px}.znwi .wl button,.znwi .wr div{min-height:46px;padding:8px 14px;font-size:14px;line-height:20px;font-weight:500}.znwi .wl img{width:18px;height:18px}.znwi :is(.wl,.wr) svg{font-size:18px}.znwi .wr span{font-size:13px;line-height:20px}.znwi .wr{gap:56px}.znwi .wc{width:190px;border-radius:12px}
+.znwi{margin-bottom:16px;padding:28px;border-radius:14px;background:rgb(33 33 33)}.znwi .wire{grid-template-columns:250px minmax(0,1fr) 250px;min-height:280px}.znwi .wl button,.znwi .wr div{min-height:46px;padding:8px 14px;font-size:14px;line-height:20px;font-weight:500}.znwi .wl img{width:18px;height:18px}.znwi :is(.wl,.wr) svg{font-size:18px}.znwi .wr span{font-size:13px;line-height:20px}.znwi .wr{gap:56px}.znwi .wc{width:190px}
+/* the cards are flat with a hair of an edge, the picked one is darker. the middle is an app icon: its smooth corners are a picture, since only Chrome can draw them in css */
+.znwi .wl button,.znwi .wr div{border-color:rgb(255 255 255/.06);box-shadow:none}.znwi .wl button.on{background:rgb(24 24 24)}.znwi :is(.wl button,.wr div:not(.lit)){color:rgb(241 241 241)}.znwi .wc.wc{border-radius:0;background:url(/img/home/hub.svg) center/100% 100% no-repeat;backdrop-filter:none;box-shadow:none!important}
+.znwi .wr div{grid-template-columns:18px minmax(0,1fr);gap:0 16px;min-height:62.5px;padding-inline:15px;align-content:center}.znwi .wr span{grid-column:2}.znwi .wr svg{width:18px;height:18px;margin-top:1px;align-self:start;opacity:.5}.znwi .wr b{font-weight:600}
 @media(min-width:701px) and (max-width:1180px){.znwi .wire{grid-template-columns:minmax(0,1.2fr) minmax(110px,.9fr) minmax(0,1.2fr)!important;gap:34px!important}}
 @media(max-width:700px){.znwi{padding:16px}.znwi .wire{grid-template-columns:1fr;gap:40px}.znwi .wr{gap:10px}.znwi .wc{width:130px}}
+
+/* presenting: the whole window, with a way out for a hand that has no Esc key */
+#pres{outline:0}#pres .x{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:none;color:rgb(241 241 241);cursor:pointer}#pres .x:hover{background:rgb(53 53 53)}#pres .x svg{width:16px;height:16px;fill:currentColor}
+@media(max-width:700px){#pres .x{width:44px;height:44px}#pres>p{display:none}}
