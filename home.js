@@ -26,34 +26,26 @@ if($('#vid')){const V=$('#vid video'),C=[[0,'Open the real site','This is a real
 
 /* follow one change */
 /* how it works: one page on the left, and what each step does to it on the right */
-if($('#follow')){const F=$('#follow'),S=$('#hwst'),[pc,pl]=$$('.pgc',F).map(mk),b=$$('[data-h]',F),W=$$('.hww>div',F),PL=$('#hwpl'),NEW='Your week, sorted by Monday.',ASK='Make the headline shorter and friendlier',on={...BASE,text:NEW,tc:'#2b6fd6',ts:56};
+if($('#follow')){const F=$('#follow'),S=$('#hwst'),[pc,pl]=$$('.pgc',F).map(mk),b=$$('[data-h]',F),PL=$('#hwpl'),NEW='Your week, sorted by Monday.',ASK='Make the headline shorter and friendlier',on={...BASE,text:NEW,tc:'#2b6fd6',ts:56};
  $$('[data-ic]').forEach(s=>{s.setAttribute('viewBox','0 0 256 256');s.innerHTML=`<path d="${(window.__ic||{})[s.dataset.ic]||''}"/>`});$('[data-o]',F).textContent=BASE.text;$('[data-n]',F).textContent=NEW;
  let at=0,run=!calm,who='hand',k=0,tm=0;const seen=()=>F.offsetParent&&!document.hidden;
- const where=(a,c,l)=>[a,c,l].forEach((v,i)=>{W[i].classList.toggle('on',!!v);$('b',W[i]).textContent=v?NEW:BASE.text});
  const side=s=>{$('#hwtx').textContent=s.text;$('#hwsz').textContent=s.ts;$('#hwco').style.background=s.tc};
- const live=()=>{S.classList.add('went');pl(on);where(1,1,1)};
+ const live=()=>{S.classList.add('went');pl(on)};
  const type=async(t,set,me,d=45)=>{for(let n=1;n<=t.length;n++){if(me!==k)return;set(t.slice(0,n));await wait(d)}};
  const go=async(n,w)=>{const me=++k;clearTimeout(tm);at=n;if(w)who=w;S.dataset.s=n;S.classList.remove('went','busy');b.forEach((x,i)=>{x.classList.toggle('on',i===n);x.classList.toggle('done',i<n);i===n?x.setAttribute('aria-current','step'):x.removeAttribute('aria-current')});
-  pc(n>1?on:BASE);side(n>1?on:BASE);pl(BASE);where(n>1,n>2,0);F.classList.toggle('run',run);
+  pc(n>1?on:BASE);side(n>1?on:BASE);pl(BASE);$('#hwat').textContent=`Step ${n+1} of 5`;F.classList.toggle('run',run);
   $$('[data-w]',F).forEach(x=>x.setAttribute('aria-pressed',x.dataset.w===who));$('.hwhd',F).hidden=who!=='hand';$('.hwag',F).hidden=who==='hand';
   if(n===1){const a=$('#hwa'),q=$('#hwq'),s=$('span',a);q.textContent='';a.hidden=true;await wait(700);if(me!==k)return;
    if(who==='hand'){await type(NEW,t=>{pc({...BASE,text:t});side({...BASE,text:t})},me);await wait(350);if(me!==k)return;pc(on);side(on)}
-   else{await type(ASK,t=>q.textContent=t,me,32);await wait(300);if(me!==k)return;a.hidden=false;s.textContent='Claude is on it';S.classList.add('busy');await wait(1600);if(me!==k)return;S.classList.remove('busy');pc(on);s.textContent='Done. Keep it, or undo it'}where(1,0,0)}
+   else{await type(ASK,t=>q.textContent=t,me,32);await wait(300);if(me!==k)return;a.hidden=false;s.textContent='Claude is on it';S.classList.add('busy');await wait(1600);if(me!==k)return;S.classList.remove('busy');pc(on);s.textContent='Done. Keep it, or undo it'}}
   if(n===4){if(calm)live();else if(run){await wait(2200);if(me!==k)return;live()}}
   if(run&&me===k)tm=setTimeout(function f(){if(me!==k)return;if(!seen())return tm=setTimeout(f,800);if(n===1&&who==='hand')return go(1,'agent');if(n===4)who='hand';go((n+1)%5)},n===1?1800:n===4?4200:4600)};
- const play=v=>{run=v;PL.setAttribute('aria-pressed',v);$('span',PL).textContent=v?'Pause':'Play';$('path',PL).setAttribute('d',v?'M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z':'M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z')};
+ const play=v=>{run=v;$('span',PL).textContent=v?'Pause':'Play';PL.setAttribute('aria-label',(v?'Pause':'Play')+' the five steps');$('path',PL).setAttribute('d',v?'M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z':'M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z')};
  PL.onclick=()=>{play(!run);go(at)};b.forEach(x=>x.onclick=()=>{play(false);go(+x.dataset.h)});$$('[data-w]',F).forEach(x=>x.onclick=()=>{play(false);go(1,x.dataset.w)});$('#hwgo').onclick=()=>{play(false);go(4);live()};
  play(run);go(0)}
 
-/* how it works: each film plays while it is in the middle of the screen, one at a time */
-{const V=$$('[data-hf]');if(V.length){const own=new WeakSet(),seen=new Map();
- const play=v=>{V.forEach(o=>o!==v&&!o.paused&&o.pause());v.play().catch(()=>{})};
- V.forEach(v=>{const b=v.parentNode.querySelector('button'),bar=v.parentNode.querySelector('.hfb'),n=v.getAttribute('aria-label').split(':')[0];
-  const flip=()=>{if(v.paused){own.delete(v);play(v)}else{own.add(v);v.pause()}},ic=$('path',b),tri=ic.getAttribute('d'),ui=()=>{ic.setAttribute('d',v.paused?tri:'M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z');const w=v.paused?(v.ended?'Play again':'Play'):'Pause';$('span',b).textContent=w;b.setAttribute('aria-label',w+' '+n)};
-  b.onclick=v.onclick=flip;['play','pause','ended'].forEach(e=>v.addEventListener(e,ui));const tm=v.parentNode.querySelector('.vt b');v.addEventListener('timeupdate',()=>{if(!v.duration)return;bar.style.setProperty('--p',v.currentTime/v.duration);const t=Math.floor(v.currentTime);if(tm)tm.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')});ui()});
- if(!calm){const o=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.intersectionRatio));let best=null,top=.6;V.forEach(v=>{const r=seen.get(v)||0;if(r>=top&&!own.has(v)&&!v.ended&&(!best||r>top)){best=v;top=r}});V.forEach(v=>v!==best&&!v.paused&&(seen.get(v)||0)<.6&&v.pause());best&&best.paused&&play(best)},{threshold:[0,.3,.6,.8,1]});V.forEach(v=>o.observe(v))}
- const to=id=>document.getElementById('h-'+id)?.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});
- document.addEventListener('click',e=>{const a=e.target.closest('.hfi a');if(a){e.preventDefault();to(a.hash.slice(3))}});window.__lessons=to}}
+/* a lesson's address opens how it works at its film. the films themselves are in films.js */
+window.__lessons=id=>document.getElementById('h-'+id)?.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});
 
 /* the closing ask box types what people really ask for */
 {const W=['Make the logo bigger. No, bigger','Fix the typo nobody has fixed since March','Make the button stop shouting','A phone version that isn’t squashed'];

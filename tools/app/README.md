@@ -31,7 +31,7 @@ python3 tools/app/build.py && node tools/help/build.mjs
 - Without JavaScript, and for search engines, the pages read as plain pages with the same words.
 - Type follows the app: page titles 24px, the home title 28px, section titles 15px, text 13 to 15px (the "type" block at the end of `app.css`, and the last block of `kit.css` for the single pages). Don't bring big headlines back.
 - There are two buttons everywhere: download for mac and use in browser (`two()` in `app.js`, `tools/site/header.html` and `footer.html`). Phones only get use in browser. The plan buttons on pricing keep their own words.
-- How it works is one stage with five steps (`#follow` in `home.js`, `.hw*` in `app.css`).
+- How it works is one stage with five steps (`#follow` in `home.js`, `.hw*` in `app.css`), then ten films. All eleven are film cards: `.fcd` in `system.css`, run by `/films.js`, the same as on `demos.html`.
 
 Pricing: the tab and `/pricing` are the same page, `pages/pricing.html`, styled by `pricing.css`, which sizes to the tab and not the window. `/globe.js` draws the globe behind its title. The plans and prices come from the app's `lib/billing/plans.ts`.
 
@@ -41,4 +41,6 @@ Download for mac is one button everywhere: the last block of `home.css` and of `
 
 `node tools/app/films.cjs` records the short films from the site's own demos, one at a time (`FILMS=/tmp/films` for where they go). Copy the small ones (1280x720, for the cards) to `app/th/`; from `big/` (2560x1440) only `crew` and `draw` go to `app/th/big/` (how it works plays them), and `l-*`, `connect`, `draw`, `fit` (as `l-sizes`), `studio` and `takes` become `video/l-*.mp4`, the how it works films. The page's clock is slowed while it records, see `tools/films-real/README.md`. Make `app/th/<name>.webp` from a frame.
 
-The player over the page is `player()` in `app.js`. A card on home opens as the live demo and nothing else: no title, no film, the close button inside the container (arrow keys go to the next one). Anything with `data-player` opens as a film. On a phone a card opens the page made for phones. The drawing of the connection (`#wire`) is on the Connect page (`wired` in `app.js`), not on a card. Nothing opens in a new tab.
+The films show the demo the way the player does: `?film` gives the stage the class `zfull`, which makes a demo fill it (`fit()` in `app.js` and the `.zfull` rules in `app.css`).
+
+The player over the page is `player()` in `app.js`. A card on home opens as the live demo and nothing else: no title, no film, the close button in a row of its own at the top of the container (arrow keys go to the next one). Anything with `data-player` opens as a film. On a phone a card opens the page made for phones. The drawing of the connection (`#wire`) is on the Connect page (`wired` in `app.js`), not on a card. Nothing opens in a new tab.
